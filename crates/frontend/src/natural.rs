@@ -946,7 +946,10 @@ fn v3_source(
 
 fn v3_scalar(context: &EvaluationContext, input: &str) -> Result<Rational, AdvancedError> {
     let kinds = school_tokens(input)?;
-    if kinds.iter().any(|kind| matches!(kind, TokenKind::Identifier(_))) {
+    if kinds
+        .iter()
+        .any(|kind| matches!(kind, TokenKind::Identifier(_)))
+    {
         return Err(unsupported("expected an exact rational constant"));
     }
     validate_school_tokens(&kinds, "", false)?;
@@ -1073,7 +1076,9 @@ fn v3_periodic(
     };
     let form = affine(context, linear, &variable)?;
     if form.constant != Integer::zero().into() || form.slope == Integer::zero().into() {
-        return Err(unsupported("periodic argument requires nonzero slope and pi shift"));
+        return Err(unsupported(
+            "periodic argument requires nonzero slope and pi shift",
+        ));
     }
     Ok(NaturalV3Request::Periodic {
         function,
@@ -1163,8 +1168,22 @@ pub fn parse_v3(
     let variable = problem::variable(context, variable).map_err(school_request_error)?;
     if matches!(
         variable.name(),
-        "pi" | "π" | "abs" | "sqrt" | "log" | "ln" | "sin" | "cos" | "tan" | "exp"
-            | "limit" | "at" | "solve" | "evaluate" | "expand" | "differentiate" | "integrate"
+        "pi" | "π"
+            | "abs"
+            | "sqrt"
+            | "log"
+            | "ln"
+            | "sin"
+            | "cos"
+            | "tan"
+            | "exp"
+            | "limit"
+            | "at"
+            | "solve"
+            | "evaluate"
+            | "expand"
+            | "differentiate"
+            | "integrate"
             | "infinity"
     ) {
         return Err(invalid("reserved natural variable"));
@@ -1172,7 +1191,14 @@ pub fn parse_v3(
     let normalized = v3_normalize(source)?;
     let mut operation = "";
     let mut input = normalized.trim();
-    for prefix in ["limit", "solve", "evaluate", "expand", "differentiate", "integrate"] {
+    for prefix in [
+        "limit",
+        "solve",
+        "evaluate",
+        "expand",
+        "differentiate",
+        "integrate",
+    ] {
         if let Some(rest) = input.strip_prefix(prefix) {
             if let Some(rest) = rest.strip_prefix(':') {
                 operation = prefix;
@@ -1201,9 +1227,10 @@ pub fn parse_v3(
             .and_then(|rest| rest.trim_start().strip_prefix('('))
             .and_then(|rest| rest.strip_suffix(')'))
             .ok_or_else(|| unsupported("expected standalone sqrt(...)"))?;
-        if school_tokens(argument)?.iter().any(
-            |kind| matches!(kind, TokenKind::Identifier(name) if *name != variable.name()),
-        ) {
+        if school_tokens(argument)?
+            .iter()
+            .any(|kind| matches!(kind, TokenKind::Identifier(name) if *name != variable.name()))
+        {
             return Err(unsupported("nested radical functions are not admitted"));
         }
         return Ok(NaturalV3Request::SquareRoot(v3_source(context, argument)?));
@@ -1220,7 +1247,9 @@ pub fn parse_v3(
         });
     }
     if rewritten.contains('=')
-        && kinds.iter().any(|kind| matches!(kind, TokenKind::Identifier("sin" | "cos" | "tan")))
+        && kinds
+            .iter()
+            .any(|kind| matches!(kind, TokenKind::Identifier("sin" | "cos" | "tan")))
     {
         if !matches!(operation, "" | "solve") {
             return Err(invalid("expression operation cannot consume a relation"));
@@ -1298,8 +1327,14 @@ mod v3_tests {
         };
         assert_eq!(function, TrigFunction::Sin);
         assert_eq!(slope, Integer::from(2).into());
-        assert_eq!(shift.coefficient(), &Rational::new(Integer::from(-1), Integer::from(3)).unwrap());
-        assert_eq!(target, Rational::new(Integer::one(), Integer::from(2)).unwrap());
+        assert_eq!(
+            shift.coefficient(),
+            &Rational::new(Integer::from(-1), Integer::from(3)).unwrap()
+        );
+        assert_eq!(
+            target,
+            Rational::new(Integer::one(), Integer::from(2)).unwrap()
+        );
         assert_eq!(variable.name(), "x");
         assert!(matches!(
             parse_v3(&context, "solve sin(2x)=1/2", "x"),
@@ -1314,8 +1349,11 @@ mod v3_tests {
             ("|x-1|+|x+1|=4", "abs(x-1)+abs(x+1)"),
             ("solve: 2*|x−1|−3*abs(x+1)=4", "2*abs(x-1)-3*abs(x+1)"),
         ] {
-            let NaturalV3Request::AbsoluteSum { left: value, right, variable } =
-                parse_v3(&context, input, "x").unwrap()
+            let NaturalV3Request::AbsoluteSum {
+                left: value,
+                right,
+                variable,
+            } = parse_v3(&context, input, "x").unwrap()
             else {
                 panic!("expected absolute sum");
             };
@@ -1337,7 +1375,12 @@ mod v3_tests {
                 panic!("expected finite limit");
             };
             assert_eq!(request.operation, ProblemOperation::Limit);
-            let ProblemStatement::Limit { source, at, direction: actual } = request.statement else {
+            let ProblemStatement::Limit {
+                source,
+                at,
+                direction: actual,
+            } = request.statement
+            else {
                 panic!("expected limit statement");
             };
             assert_eq!(source, v3_source(&context, "sin(3x)/x").unwrap());
@@ -1358,13 +1401,32 @@ mod v3_tests {
     fn refuses_ambiguous_nested_restricted_and_gated_sources() {
         let context = context();
         for input in [
-            "||x||=1", "|x=1", "|x| |x|=1", "abs(abs(x))=1",
-            "0*abs(1/x)=0", "|0/x|=0", "0*abs(x^2)=0", "1/2|x|=1",
-            "sin(0/x+2x)=1/2", "sin(2x+1)=1/2", "sin(sin(x))=0",
-            "sin(2x)=0/x", "sin(2x)=1/2x", "1/2x=1", "x^2(x+1)=1",
-            "sqrt(sqrt(2))", "sqrt(2)+1", "x²2=4", "log(x)", "ln(x)",
-            "x^(1/2)", "x^x", "limit y→0: x", "limit x at 1/2x",
-            "solve sqrt(2)", "evaluate sin(2x)=1/2",
+            "||x||=1",
+            "|x=1",
+            "|x| |x|=1",
+            "abs(abs(x))=1",
+            "0*abs(1/x)=0",
+            "|0/x|=0",
+            "0*abs(x^2)=0",
+            "1/2|x|=1",
+            "sin(0/x+2x)=1/2",
+            "sin(2x+1)=1/2",
+            "sin(sin(x))=0",
+            "sin(2x)=0/x",
+            "sin(2x)=1/2x",
+            "1/2x=1",
+            "x^2(x+1)=1",
+            "sqrt(sqrt(2))",
+            "sqrt(2)+1",
+            "x²2=4",
+            "log(x)",
+            "ln(x)",
+            "x^(1/2)",
+            "x^x",
+            "limit y→0: x",
+            "limit x at 1/2x",
+            "solve sqrt(2)",
+            "evaluate sin(2x)=1/2",
         ] {
             assert!(parse_v3(&context, input, "x").is_err(), "{input}");
         }
@@ -1377,8 +1439,7 @@ mod v3_tests {
     #[test]
     fn ordinary_routes_stay_bound_and_legacy_pi_stays_unchanged() {
         let context = context();
-        let NaturalV3Request::Problem(request) =
-            parse_v3(&context, "solve 0/x=0", "x").unwrap()
+        let NaturalV3Request::Problem(request) = parse_v3(&context, "solve 0/x=0", "x").unwrap()
         else {
             panic!("expected equation route");
         };

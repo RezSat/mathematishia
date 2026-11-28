@@ -117,12 +117,9 @@ fn wave3_log_absolute_value_preserves_its_pole() {
         let argument = Expr::from(value);
         let source = bound(Expr::log(Expr::abs(argument.clone())));
         assert_eq!(source.conditions(), &[Condition::NonZero(argument)]);
-        let report = DomainPreconditionReport::check_bound(
-            &source,
-            ScalarDomain::Real,
-            &assumptions,
-        )
-        .unwrap();
+        let report =
+            DomainPreconditionReport::check_bound(&source, ScalarDomain::Real, &assumptions)
+                .unwrap();
         assert_eq!(report.status(), expected);
     }
 }
@@ -141,7 +138,10 @@ fn wave3_partial_roots_cannot_be_relabelled_as_empty_or_verified_under_zero_budg
         .solve_pattern_polynomial_equation(&left, &right, &variable, domain)
         .unwrap()
         .unwrap();
-    assert!(matches!(good.solutions, CertifiedSolutionSet::Partial { .. }));
+    assert!(matches!(
+        good.solutions,
+        CertifiedSolutionSet::Partial { .. }
+    ));
     assert!(
         context
             .verify_pattern_polynomial_equation(&left, &right, &variable, domain, &good)

@@ -93,7 +93,9 @@ fn field<'a>(input: &'a str, path: &str) -> Option<&'a str> {
     let mut value = input;
     for segment in path.split('/') {
         value = if value.starts_with('[') {
-            members(value)?.get(segment.parse::<usize>().ok()?).copied()?
+            members(value)?
+                .get(segment.parse::<usize>().ok()?)
+                .copied()?
         } else {
             *object(value)?.get(segment)?
         };
@@ -380,7 +382,10 @@ fn routed_school_benchmark() {
         let args: Vec<_> = command.split('¦').collect();
         let result = match execute(&args) {
             Ok(out) => {
-                timings.entry((family, cohort)).or_default().push(out.micros);
+                timings
+                    .entry((family, cohort))
+                    .or_default()
+                    .push(out.micros);
                 let result = classify(&args, &out, status, checks);
                 if matches!(
                     result,
@@ -406,7 +411,10 @@ fn routed_school_benchmark() {
         };
         if matches!(
             result,
-            "process_failure" | "schema_failure" | "verification_failure" | "adapter_mismatch"
+            "process_failure"
+                | "schema_failure"
+                | "verification_failure"
+                | "adapter_mismatch"
                 | "invalid_accepted"
         ) {
             failures.push(format!("{id}: {result}"));
@@ -423,7 +431,11 @@ fn routed_school_benchmark() {
     for ((family, kind, cohort, outcome), count) in counts {
         writeln!(report, "{family}\t{kind}\t{cohort}\t{outcome}\t{count}").unwrap();
     }
-    writeln!(report, "family\tcohort\tprocesses\tmedian_us\tp95_us\tmax_us").unwrap();
+    writeln!(
+        report,
+        "family\tcohort\tprocesses\tmedian_us\tp95_us\tmax_us"
+    )
+    .unwrap();
     for ((family, cohort), mut samples) in timings {
         samples.sort_unstable();
         let n = samples.len();
@@ -439,7 +451,10 @@ fn routed_school_benchmark() {
     drop(report);
     assert!(new_valid >= 200);
     assert!(mapped >= 10);
-    assert!(failures.is_empty(), "execution/schema failures: {failures:#?}");
+    assert!(
+        failures.is_empty(),
+        "execution/schema failures: {failures:#?}"
+    );
 }
 
 #[test]

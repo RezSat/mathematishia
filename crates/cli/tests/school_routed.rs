@@ -292,14 +292,17 @@ fn unevaluated_radical(actual: &str, expected: &str) -> bool {
     };
     let (numerator, denominator) = match field(arg, "kind") {
         Some("\"integer\"") => (field(arg, "value"), Some("\"1\"")),
-        Some("\"rational\"") => (field(arg, "value/numerator"), field(arg, "value/denominator")),
+        Some("\"rational\"") => (
+            field(arg, "value/numerator"),
+            field(arg, "value/denominator"),
+        ),
         _ => return false,
     };
     let Some(n) = numerator.and_then(|n| n.strip_prefix('"')?.strip_suffix('"')) else {
         return false;
     };
-    let expected_n = field(expected, "value/numerator")
-        .and_then(|n| n.strip_prefix('"')?.strip_suffix('"'));
+    let expected_n =
+        field(expected, "value/numerator").and_then(|n| n.strip_prefix('"')?.strip_suffix('"'));
     Some(n.trim_start_matches('-')) == expected_n
         && denominator == field(expected, "value/denominator")
 }

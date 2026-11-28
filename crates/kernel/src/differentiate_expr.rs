@@ -175,7 +175,9 @@ fn log_abs_inner(expression: &Expr) -> Option<&Expr> {
 }
 
 fn has_log_abs_step(steps: &[DifferentiationStep]) -> bool {
-    steps.iter().any(|step| log_abs_inner(&step.before).is_some())
+    steps
+        .iter()
+        .any(|step| log_abs_inner(&step.before).is_some())
 }
 
 fn trusted_real_source(source: &DomainExpression, domain: ScalarDomain) -> bool {
@@ -700,8 +702,13 @@ mod log_abs_tests {
             16,
         )
         .unwrap();
-        DomainExpression::function(Symbol::new("log").unwrap(), absolute, ScalarDomain::Real, 16)
-            .unwrap()
+        DomainExpression::function(
+            Symbol::new("log").unwrap(),
+            absolute,
+            ScalarDomain::Real,
+            16,
+        )
+        .unwrap()
     }
 
     #[test]
@@ -713,7 +720,10 @@ mod log_abs_tests {
         let proof = context
             .differentiate_domain_expression(&source, &variable, ScalarDomain::Real)
             .unwrap();
-        assert_eq!(proof.derivative(), &Expr::pow(x_expr.clone(), Expr::from(-1)));
+        assert_eq!(
+            proof.derivative(),
+            &Expr::pow(x_expr.clone(), Expr::from(-1))
+        );
         assert_eq!(proof.conditions(), &[Condition::NonZero(x_expr.clone())]);
         assert_eq!(proof.steps().len(), 2);
         assert_eq!(proof.steps()[0].before(), &x_expr);
@@ -730,7 +740,11 @@ mod log_abs_tests {
             .unwrap();
         assert_eq!(
             proof.derivative(),
-            &Expr::mul([Expr::from(2), x_expr, Expr::pow(inner.clone(), Expr::from(-1))])
+            &Expr::mul([
+                Expr::from(2),
+                x_expr,
+                Expr::pow(inner.clone(), Expr::from(-1))
+            ])
         );
         assert_eq!(proof.conditions(), &[Condition::NonZero(inner)]);
         assert_eq!(verify_symbolic_derivative(&proof), Ok(()));
@@ -748,8 +762,15 @@ mod log_abs_tests {
         let proof = context
             .differentiate_domain_expression(&source, &variable, ScalarDomain::Real)
             .unwrap();
-        assert_eq!(proof.derivative(), &Expr::pow(x_expr.clone(), Expr::from(-1)));
-        assert!(proof.conditions().contains(&Condition::NonZero(hole.clone())));
+        assert_eq!(
+            proof.derivative(),
+            &Expr::pow(x_expr.clone(), Expr::from(-1))
+        );
+        assert!(
+            proof
+                .conditions()
+                .contains(&Condition::NonZero(hole.clone()))
+        );
         assert!(proof.conditions().contains(&Condition::NonZero(x_expr)));
         assert_eq!(
             proof.verify_against_source(&source, &variable, ScalarDomain::Real),
@@ -762,13 +783,9 @@ mod log_abs_tests {
             Err(DerivativeVerificationError::UnexpectedStep)
         );
 
-        let external = DomainExpression::with_conditions(
-            Expr::from(0),
-            [Condition::NonZero(hole)],
-            128,
-            16,
-        )
-        .unwrap();
+        let external =
+            DomainExpression::with_conditions(Expr::from(0), [Condition::NonZero(hole)], 128, 16)
+                .unwrap();
         let external = DomainExpression::add([external, source], 16).unwrap();
         assert!(
             context

@@ -179,3 +179,53 @@ changes to shared module registration.
 ## Checked school result envelope (v1)
 
 The opt-in native school projection uses the same bounded canonical encoder and verifies native certificates before serialization. It has `schema_version: 1`, `kind: "checked_school_result"`, `status`, `method`, `request`, `answer`, and `evidence`. Exact rationals and algebraic roots use the existing wire shapes. Source-bound expressions retain conditions; infinity and periodic arguments are explicit typed inputs. Evidence is specific to the method and may be absent (for example an exact principal square root). A method name alone is not a proof or full teaching trace. Unsupported/refused operations may return typed errors; a fallback native operation uses the unchanged problem-result envelope. `school methods` uses the independent methods envelope above. This is an output-only projection, never an admission authority for untrusted JSON.
+
+## Unified checked solution (v2, opt-in)
+
+`ProblemResult::dispatch_solution_json(context, request, include_alternative)`
+uses legacy dispatch and `ProblemResult::school_solution_json` selects the
+source-checked school routes first. Existing v1 methods are unchanged. A
+`MethodEnvelope` can also be projected with `to_solution_json`; it is
+immutable and already checked. The five standalone school operations have
+corresponding `school_*_solution_json` associated functions. These functions
+return typed errors for verification failures and standalone refusals; standard
+school request scope/domain/resource refusals use explicit outcome statuses.
+
+The stable v2 kind is `checked_solution`. Fields: operation, nullable method,
+typed request (including source domain, construction conditions and external
+history flags in operand order for standard requests), result_domain,
+restrictions, outcome (status and optional answer/reason/unresolved data),
+method-specific checked evidence, teaching (coverage and steps), warnings,
+and alternative. Source is the admitted typed statement, not recovered raw
+text. Standalone school requests retain their existing typed inputs; their
+source conditions and periodic pole families are explicitly projected where
+applicable. Structured
+rational/algebraic/expression values use existing exact wire types. No parsing
+of rendered strings is necessary. Unknown method is null, not a guessed
+algorithm. Evidence may contain native references rather than full proofs.
+
+This first increment distinguishes `none`, `checked_final_answer`,
+`local_evidence` and `partial_trace`. Native school polynomial substitution/factorization,
+rational derivatives and sign charts retain their actual checked evidence.
+The two actual rational-calculus certificates are independently verified
+against the source and projected as ordered structured steps, marked
+`partial_trace` with a `teaching_trace_partial` warning. Legacy symbolic
+derivatives can use `checked_derivative_solution_json` with native evidence
+and independently checked StepRecords bound to the same request. A record
+list does not claim an exhaustive pedagogical derivation. Other evidence has
+an empty steps array and a `teaching_trace_unavailable` warning. W5's
+independently verified typed teaching record API is an integration dependency
+for the full polynomial and inequality teaching traces and complete strategy
+coverage. No full teaching completeness is inferred. W1/W3/W12 new contracts
+remain gated; no new math or public routing is introduced here.
+
+Optional legacy alternatives use the existing independent verification and
+same-result checks. Alternative failure cannot modify the primary. School
+alternative exploration is not implemented in this increment; requesting it
+on a school-specific route returns `not_available`, not a fake alternative
+or a claim of inapplicability. The standard fallback retains the existing
+legacy optional search. The same 2 MiB aggregate encoder, depth and scalar
+limits apply to all output; the native call count is bounded by the fixed
+school selection and at most one legacy alternative attempt. Native budgets
+are per call, not a cumulative time guarantee. A failed encoding returns an
+error, never a truncated success. This is output-only, not a trusted decoder.

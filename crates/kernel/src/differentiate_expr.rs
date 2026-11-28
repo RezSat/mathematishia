@@ -7,6 +7,8 @@
 //! and the inner derivative is supported. Standalone abs and general powers
 //! remain unsupported.
 
+pub mod real_power;
+
 use std::error::Error;
 use std::fmt;
 

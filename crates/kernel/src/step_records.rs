@@ -775,9 +775,11 @@ pub mod teaching {
     use super::{Budget, RecordResult, StepLimits, StepRecordError, check_name, previous};
     use crate::polynomial_equation_dispatch::PolynomialEquationError;
     use crate::{
-        AlgebraicRootResult, CertifiedSolutionSet, ComparisonOperator, ExactQuadraticRoot,
-        InequalityCriticalPoint, InequalityError, InequalityResult, PolynomialLift,
-        PolynomialLiftEvidence, RationalCalculusCertificate, RationalCalculusError,
+        AlgebraicRootEvidence, AlgebraicRootResult, AlgebraicRootSet, CertifiedSolutionSet,
+        ComparisonOperator, ExactQuadraticRoot, InequalityCriticalPoint, InequalityError,
+        InequalityResult, PolynomialLift,
+        PolynomialLiftEvidence, PolynomialRootMultiplicity, PolynomialZeroSet,
+        RationalCalculusCertificate, RationalCalculusError,
         RationalCalculusRelation, RationalFunction, RationalPolynomial, RealBound, RealInterval,
         SchoolFactorRule, SchoolPolynomialResult, certify_rational_calculus,
         verify_rational_calculus,
@@ -1006,6 +1008,105 @@ pub mod teaching {
         Ok(())
     }
 
+    fn charge_scalar(value: &Rational, budget: &mut Budget) -> RecordResult<()> {
+        budget.context.check_rational(value)?;
+        budget.consume(1)
+    }
+
+    fn charge_root(root: &ExactQuadraticRoot, budget: &mut Budget) -> RecordResult<()> {
+        budget.consume(1)?;
+        match root {
+            ExactQuadraticRoot::Rational(value) => charge_scalar(value, budget),
+            ExactQuadraticRoot::Algebraic {
+                minimal_polynomial, ..
+            } => budget.polynomial(minimal_polynomial),
+        }
+    }
+
+    fn charge_roots(roots: &[PolynomialRootMultiplicity], budget: &mut Budget) -> RecordResult<()> {
+        for root in roots {
+            budget.consume(1)?;
+            charge_root(root.root(), budget)?;
+        }
+        Ok(())
+    }
+
+    fn charge_root_proof(proof: &AlgebraicRootResult, budget: &mut Budget) -> RecordResult<()> {
+        budget.polynomial(proof.original())?;
+        if let AlgebraicRootSet::Finite(roots) = proof.roots() {
+            for root in roots {
+                charge_root(root, budget)?;
+            }
+        }
+        for item in proof.evidence() {
+            budget.consume(1)?;
+            match item {
+                AlgebraicRootEvidence::MonicNormalization(poly) => budget.polynomial(poly)?,
+                AlgebraicRootEvidence::Discriminant(value) => charge_scalar(value, budget)?,
+                AlgebraicRootEvidence::Classification(_) => {}
+            }
+        }
+        Ok(())
+    }
+
+    fn charge_lift(lift: &PolynomialLift, budget: &mut Budget) -> RecordResult<()> {
+        budget.polynomial(&lift.factor)?;
+        budget.consume(1)?;
+        match &lift.evidence {
+            PolynomialLiftEvidence::Excluded(_) => Ok(()),
+            PolynomialLiftEvidence::Quadratic(proof) => charge_root_proof(proof, budget),
+            PolynomialLiftEvidence::FactorSearch(search) => {
+                budget.polynomial(search.original())?;
+                if let PolynomialZeroSet::Finite {
+                    roots,
+                    unresolved_cofactor,
+                    ..
+                } = search.zero_set()
+                {
+                    charge_roots(roots, budget)?;
+                    if let Some(cofactor) = unresolved_cofactor {
+                        budget.polynomial(cofactor)?;
+                    }
+                }
+                if let Some(factorization) = search.factorization() {
+                    charge_scalar(factorization.unit(), budget)?;
+                    for factor in factorization.factors().iter().chain(factorization.unresolved()) {
+                        budget.consume(1)?;
+                        budget.polynomial(factor.polynomial())?;
+                    }
+                }
+                for item in search.root_evidence() {
+                    budget.consume(1)?;
+                    budget.polynomial(item.factor())?;
+                    charge_root_proof(item.roots(), budget)?;
+                }
+                Ok(())
+            }
+        }
+    }
+
+    fn charge_solution(solution: &CertifiedSolutionSet, budget: &mut Budget) -> RecordResult<()> {
+        match solution {
+            CertifiedSolutionSet::Finite(roots) => charge_roots(roots, budget),
+            CertifiedSolutionSet::Partial {
+                roots,
+                unresolved_cofactor,
+            } => {
+                charge_roots(roots, budget)?;
+                budget.polynomial(unresolved_cofactor)
+            }
+            CertifiedSolutionSet::None | CertifiedSolutionSet::AllAdmissible => Ok(()),
+        }
+    }
+
+    fn charge_bound(bound: &RealBound, budget: &mut Budget) -> RecordResult<()> {
+        budget.consume(1)?;
+        if let RealBound::Finite(root) = bound {
+            charge_root(root, budget)?;
+        }
+        Ok(())
+    }
+
     fn push(
         records: &mut Vec<TeachingRecord>,
         rule: TeachingRule,
@@ -1081,6 +1182,7 @@ pub mod teaching {
                             },
                             &mut budget,
                         )?;
+                        charge_root_proof(&pattern.outer, &mut budget)?;
                         push(
                             &mut records,
                             Rule::OuterRoots,
@@ -1089,7 +1191,7 @@ pub mod teaching {
                             &mut budget,
                         )?;
                         for (index, lift) in pattern.lifts.iter().enumerate() {
-                            budget.polynomial(&lift.factor)?;
+                            charge_lift(lift, &mut budget)?;
                             if matches!(&lift.evidence, PolynomialLiftEvidence::FactorSearch(_)) {
                                 coverage = TeachingCoverage::PartialTrace;
                             }
@@ -1107,6 +1209,7 @@ pub mod teaching {
                     }
                     SchoolPolynomialResult::Factored(factored) => {
                         budget.polynomial(&factored.original)?;
+                        charge_scalar(&factored.unit, &mut budget)?;
                         for factor in &factored.factors {
                             budget.polynomial(factor)?;
                         }
@@ -1122,6 +1225,7 @@ pub mod teaching {
                             &mut budget,
                         )?;
                         for (index, proof) in factored.certificate.factors.iter().enumerate() {
+                            charge_root_proof(proof, &mut budget)?;
                             push(
                                 &mut records,
                                 Rule::FactorRoots,
@@ -1135,6 +1239,7 @@ pub mod teaching {
                 if matches!(result.solutions(), CertifiedSolutionSet::Partial { .. }) {
                     coverage = TeachingCoverage::PartialTrace;
                 }
+                charge_solution(result.solutions(), &mut budget)?;
                 push(
                     &mut records,
                     Rule::CollectRoots,
@@ -1191,6 +1296,7 @@ pub mod teaching {
                     &mut budget,
                 )?;
                 for (index, certificate) in result.iter().enumerate() {
+                    admit(&certificate.source, ScalarDomain::Real, &mut budget)?;
                     admit(&certificate.candidate, ScalarDomain::Real, &mut budget)?;
                     charge_function(&certificate.value, &mut budget)?;
                     push(
@@ -1237,6 +1343,7 @@ pub mod teaching {
                 )?;
                 let points = result.critical_points();
                 for (index, point) in points.iter().enumerate() {
+                    charge_root(point.root(), &mut budget)?;
                     push(
                         &mut records,
                         Rule::CriticalPoint,
@@ -1254,6 +1361,8 @@ pub mod teaching {
                     let upper = points.get(index).map_or(RealBound::PositiveInfinity, |p| {
                         RealBound::Finite(p.root().clone())
                     });
+                    charge_bound(&lower, &mut budget)?;
+                    charge_bound(&upper, &mut budget)?;
                     push(
                         &mut records,
                         Rule::OpenCell,
@@ -1267,6 +1376,7 @@ pub mod teaching {
                         &mut budget,
                     )?;
                     if let Some(point) = points.get(index) {
+                        charge_root(point.root(), &mut budget)?;
                         let point_sign = if point.is_excluded() {
                             None
                         } else if point.numerator_multiplicity() > 0 {
@@ -1286,6 +1396,11 @@ pub mod teaching {
                             &mut budget,
                         )?;
                     }
+                }
+                for interval in result.intervals() {
+                    budget.consume(1)?;
+                    charge_bound(&interval.lower, &mut budget)?;
+                    charge_bound(&interval.upper, &mut budget)?;
                 }
                 push(
                     &mut records,
@@ -1537,6 +1652,100 @@ pub mod teaching {
                 result: &result,
             };
             assert!(record_teaching_steps(wrong, limits).is_err());
+        }
+
+        #[test]
+        fn direct_factorization_preserves_factors_and_domain_classification() {
+            let context = EvaluationContext::default();
+            let x = Symbol::new("x").unwrap();
+            let left = polynomial(&[-5, 4, 5, 2, 1], &x);
+            let right = source(0.into());
+            let result = context
+                .solve_school_polynomial_equation(&left, &right, &x, ScalarDomain::Real)
+                .unwrap()
+                .unwrap();
+            let evidence = TeachingEvidence::Polynomial {
+                left: &left,
+                right: &right,
+                variable: &x,
+                domain: ScalarDomain::Real,
+                result: &result,
+            };
+            let limits = StepLimits::default();
+            let trace = record_teaching_steps(evidence, limits).unwrap();
+            assert_eq!(trace.coverage, TeachingCoverage::CompleteTrace);
+            assert_eq!(
+                trace.records[0].rule,
+                TeachingRule::Factorization(SchoolFactorRule::DifferenceOfSquares)
+            );
+            assert!(matches!(
+                &trace.records[0].claim,
+                TeachingClaim::Factorization { factors, .. }
+                if factors == &vec![p(&[-1, 1, 1]), p(&[5, 1, 1])]
+            ));
+            assert!(matches!(
+                &trace.records[3].claim,
+                TeachingClaim::PolynomialSolution(CertifiedSolutionSet::Finite(roots))
+                if roots.len() == 2 && roots.iter().all(|root|
+                    root.root().minimal_polynomial() == Some(&p(&[-1, 1, 1])))
+            ));
+            assert_eq!(verify_teaching_steps(evidence, &trace, limits), Ok(()));
+            let mut forged = trace.clone();
+            forged.records[2].premises.clear();
+            assert!(verify_teaching_steps(evidence, &forged, limits).is_err());
+            assert_eq!(
+                record_teaching_steps(
+                    evidence,
+                    StepLimits {
+                        max_nodes: 1,
+                        ..limits
+                    }
+                ),
+                Err(StepRecordError::ResourceLimit)
+            );
+        }
+
+        #[test]
+        fn inequality_hole_remains_open_and_unbound_source_is_refused() {
+            let context = EvaluationContext::default();
+            let x = Symbol::new("x").unwrap();
+            let left = polynomial(&[-1, 0, 1], &x)
+                .divide(polynomial(&[-1, 1], &x), 32)
+                .unwrap();
+            let right = source(0.into());
+            let comparison = ComparisonOperator::GreaterOrEqual;
+            let result = context
+                .solve_factored_expression_inequality(&left, &right, &x, comparison)
+                .unwrap();
+            let evidence = TeachingEvidence::Inequality {
+                left: &left,
+                right: &right,
+                variable: &x,
+                comparison,
+                result: &result,
+            };
+            let limits = StepLimits::default();
+            let trace = record_teaching_steps(evidence, limits).unwrap();
+            assert!(trace.records.iter().any(|record| matches!(
+                &record.claim,
+                TeachingClaim::Endpoint { root, sign: None, included: false }
+                if root.as_rational() == Some(&Rational::from(Integer::from(1)))
+            )));
+            assert_eq!(verify_teaching_steps(evidence, &trace, limits), Ok(()));
+            let unbound = DomainExpression::from_expr(0.into(), 2048).unwrap();
+            assert_eq!(
+                record_teaching_steps(
+                    TeachingEvidence::Inequality {
+                        left: &left,
+                        right: &unbound,
+                        variable: &x,
+                        comparison,
+                        result: &result,
+                    },
+                    limits
+                ),
+                Err(StepRecordError::UnsupportedDomain)
+            );
         }
     }
 }

@@ -59,7 +59,10 @@ fn wave3_independent_school_answers() {
             && first.stdout == second.stdout
             && first.stderr == second.stderr;
         let correct = if *mode == "refused" {
-            first.status.code() == Some(2) && stdout.is_empty() && stderr.starts_with("error: ")
+            first.status.code() == Some(2)
+                && stdout.is_empty()
+                && stderr.starts_with("error: ")
+                && (*evidence == "-" || stderr.contains(*evidence))
         } else if first.status.success() && stderr.is_empty() {
             let expected_status = format!("\"status\":\"{status}\"");
             let domain_key = format!("\"domain\":\"{domain}\"");
@@ -103,6 +106,7 @@ fn wave3_independent_school_answers() {
                 "complete" | "conditional" | "no_solutions" => "solved",
                 "partial" => "partial",
                 "undefined" => "undefined",
+                "refused" if *evidence != "-" => "resource_refused",
                 "refused" | "unsupported" => "refused",
                 _ => panic!("unrecognized status {status}"),
             }

@@ -1156,7 +1156,9 @@ pub mod teaching {
             } => {
                 check_name(variable)?;
                 admit(source, ScalarDomain::Real, &mut budget)?;
-                budget.context.verify_rational_domain_derivative(source, variable, result)
+                budget
+                    .context
+                    .verify_rational_domain_derivative(source, variable, result)
                     .map_err(calculus_error)?;
                 let normalization = certify_rational_calculus(
                     &budget.context,
@@ -1193,7 +1195,11 @@ pub mod teaching {
                     charge_function(&certificate.value, &mut budget)?;
                     push(
                         &mut records,
-                        if index == 0 { rule } else { Rule::SimplifyDerivative },
+                        if index == 0 {
+                            rule
+                        } else {
+                            Rule::SimplifyDerivative
+                        },
                         Evidence::Derivative(index),
                         Claim::RationalCalculus(Box::new(certificate.clone())),
                         &mut budget,
@@ -1214,7 +1220,9 @@ pub mod teaching {
                 check_name(variable)?;
                 admit(left, ScalarDomain::Real, &mut budget)?;
                 admit(right, ScalarDomain::Real, &mut budget)?;
-                if !budget.context.verify_expression_inequality(left, right, variable, comparison, result)
+                if !budget
+                    .context
+                    .verify_expression_inequality(left, right, variable, comparison, result)
                     .map_err(inequality_error)?
                 {
                     return Err(StepRecordError::InvalidEvidence);
@@ -1238,9 +1246,11 @@ pub mod teaching {
                     )?;
                 }
                 for (index, &sign) in result.segment_signs().iter().enumerate() {
-                    let lower = index.checked_sub(1).map_or(RealBound::NegativeInfinity, |i| {
-                        RealBound::Finite(points[i].root().clone())
-                    });
+                    let lower = index
+                        .checked_sub(1)
+                        .map_or(RealBound::NegativeInfinity, |i| {
+                            RealBound::Finite(points[i].root().clone())
+                        });
                     let upper = points.get(index).map_or(RealBound::PositiveInfinity, |p| {
                         RealBound::Finite(p.root().clone())
                     });
@@ -1324,13 +1334,15 @@ pub mod teaching {
 
         fn p(values: &[i64]) -> RationalPolynomial {
             RationalPolynomial::new(
-                values.iter().map(|&v| Rational::from(Integer::from(v))).collect(),
+                values
+                    .iter()
+                    .map(|&v| Rational::from(Integer::from(v)))
+                    .collect(),
             )
         }
 
         fn source(expression: Expr) -> DomainExpression {
-            DomainExpression::from_expr_in_domain(expression, ScalarDomain::Real, 2048, 32)
-                .unwrap()
+            DomainExpression::from_expr_in_domain(expression, ScalarDomain::Real, 2048, 32).unwrap()
         }
 
         fn polynomial(values: &[i64], variable: &Symbol) -> DomainExpression {
@@ -1348,7 +1360,10 @@ pub mod teaching {
                 .unwrap()
                 .unwrap();
             let evidence = TeachingEvidence::Polynomial {
-                left: &left, right: &right, variable: &x, domain: ScalarDomain::Real,
+                left: &left,
+                right: &right,
+                variable: &x,
+                domain: ScalarDomain::Real,
                 result: &result,
             };
             let limits = StepLimits::default();
@@ -1361,16 +1376,37 @@ pub mod teaching {
             assert_eq!(verify_teaching_steps(evidence, &trace, limits), Ok(()));
             let mut missing = trace.clone();
             missing.records.remove(1);
-            assert_eq!(verify_teaching_steps(evidence, &missing, limits), Err(StepRecordError::InvalidRecord));
+            assert_eq!(
+                verify_teaching_steps(evidence, &missing, limits),
+                Err(StepRecordError::InvalidRecord)
+            );
             let mut reordered = trace.clone();
             reordered.records.swap(1, 2);
             assert!(verify_teaching_steps(evidence, &reordered, limits).is_err());
             let wrong = polynomial(&[-15, 0, 0, 0, 1], &x);
-            assert!(record_teaching_steps(TeachingEvidence::Polynomial {
-                left: &wrong, right: &right, variable: &x, domain: ScalarDomain::Real,
-                result: &result,
-            }, limits).is_err());
-            assert!(record_teaching_steps(evidence, StepLimits { max_steps: 1, ..limits }).is_err());
+            assert!(
+                record_teaching_steps(
+                    TeachingEvidence::Polynomial {
+                        left: &wrong,
+                        right: &right,
+                        variable: &x,
+                        domain: ScalarDomain::Real,
+                        result: &result,
+                    },
+                    limits
+                )
+                .is_err()
+            );
+            assert!(
+                record_teaching_steps(
+                    evidence,
+                    StepLimits {
+                        max_steps: 1,
+                        ..limits
+                    }
+                )
+                .is_err()
+            );
         }
 
         #[test]
@@ -1384,7 +1420,10 @@ pub mod teaching {
                 .unwrap()
                 .unwrap();
             let evidence = TeachingEvidence::Polynomial {
-                left: &left, right: &right, variable: &x, domain: ScalarDomain::Real,
+                left: &left,
+                right: &right,
+                variable: &x,
+                domain: ScalarDomain::Real,
                 result: &result,
             };
             let limits = StepLimits::default();
@@ -1401,30 +1440,52 @@ pub mod teaching {
             let numerator = p(&[-1, 0, 1]).to_expr(&x);
             let denominator = p(&[-1, 1]).to_expr(&x);
             let input = source(Expr::mul([numerator, Expr::pow(denominator, (-1).into())]));
-            let result = context.differentiate_rational_domain_expression(&input, &x).unwrap();
+            let result = context
+                .differentiate_rational_domain_expression(&input, &x)
+                .unwrap();
             let evidence = TeachingEvidence::RationalDerivative {
-                source: &input, variable: &x, result: &result,
+                source: &input,
+                variable: &x,
+                result: &result,
             };
             let limits = StepLimits::default();
             let trace = record_teaching_steps(evidence, limits).unwrap();
             assert_eq!(trace.records.len(), 3);
             assert_eq!(trace.records[1].rule, TeachingRule::PolynomialDerivative);
             assert_eq!(trace.records[2].rule, TeachingRule::SimplifyDerivative);
-            assert!(matches!(&trace.records[0].claim, TeachingClaim::RationalNormalization(f) if !f.excluded_zero_sets().is_empty()));
+            assert!(
+                matches!(&trace.records[0].claim, TeachingClaim::RationalNormalization(f) if !f.excluded_zero_sets().is_empty())
+            );
             assert_eq!(verify_teaching_steps(evidence, &trace, limits), Ok(()));
             let mut forged = trace.clone();
             forged.records[1].rule = TeachingRule::QuotientRule;
             assert!(verify_teaching_steps(evidence, &forged, limits).is_err());
             let mut wrong = result.clone();
             wrong.swap(0, 1);
-            assert!(record_teaching_steps(TeachingEvidence::RationalDerivative {
-                source: &input, variable: &x, result: &wrong,
-            }, limits).is_err());
+            assert!(
+                record_teaching_steps(
+                    TeachingEvidence::RationalDerivative {
+                        source: &input,
+                        variable: &x,
+                        result: &wrong,
+                    },
+                    limits
+                )
+                .is_err()
+            );
             let reciprocal = source(Expr::pow(Expr::from(x.clone()), (-1).into()));
-            let result = context.differentiate_rational_domain_expression(&reciprocal, &x).unwrap();
-            let trace = record_teaching_steps(TeachingEvidence::RationalDerivative {
-                source: &reciprocal, variable: &x, result: &result,
-            }, limits).unwrap();
+            let result = context
+                .differentiate_rational_domain_expression(&reciprocal, &x)
+                .unwrap();
+            let trace = record_teaching_steps(
+                TeachingEvidence::RationalDerivative {
+                    source: &reciprocal,
+                    variable: &x,
+                    result: &result,
+                },
+                limits,
+            )
+            .unwrap();
             assert_eq!(trace.records[1].rule, TeachingRule::QuotientRule);
         }
 
@@ -1435,28 +1496,45 @@ pub mod teaching {
             let left = polynomial(&[6, -5, -2, 1], &x);
             let right = source(0.into());
             let comparison = ComparisonOperator::GreaterOrEqual;
-            let result = context.solve_factored_expression_inequality(&left, &right, &x, comparison).unwrap();
+            let result = context
+                .solve_factored_expression_inequality(&left, &right, &x, comparison)
+                .unwrap();
             let evidence = TeachingEvidence::Inequality {
-                left: &left, right: &right, variable: &x, comparison, result: &result,
+                left: &left,
+                right: &right,
+                variable: &x,
+                comparison,
+                result: &result,
             };
             let limits = StepLimits::default();
             let trace = record_teaching_steps(evidence, limits).unwrap();
             assert_eq!(trace.records.len(), 12);
             assert_eq!(verify_teaching_steps(evidence, &trace, limits), Ok(()));
-            let signs: Vec<_> = trace.records.iter().filter_map(|record| match &record.claim {
-                TeachingClaim::OpenCell { sign, .. } => Some(*sign),
-                _ => None,
-            }).collect();
+            let signs: Vec<_> = trace
+                .records
+                .iter()
+                .filter_map(|record| match &record.claim {
+                    TeachingClaim::OpenCell { sign, .. } => Some(*sign),
+                    _ => None,
+                })
+                .collect();
             assert_eq!(signs, vec![-1, 1, -1, 1]);
             let mut forged = trace.clone();
-            let endpoint = forged.records.iter_mut().find(|record| record.rule == TeachingRule::Endpoint).unwrap();
+            let endpoint = forged
+                .records
+                .iter_mut()
+                .find(|record| record.rule == TeachingRule::Endpoint)
+                .unwrap();
             if let TeachingClaim::Endpoint { included, .. } = &mut endpoint.claim {
                 *included = !*included;
             }
             assert!(verify_teaching_steps(evidence, &forged, limits).is_err());
             let wrong = TeachingEvidence::Inequality {
-                left: &left, right: &right, variable: &x,
-                comparison: ComparisonOperator::Greater, result: &result,
+                left: &left,
+                right: &right,
+                variable: &x,
+                comparison: ComparisonOperator::Greater,
+                result: &result,
             };
             assert!(record_teaching_steps(wrong, limits).is_err());
         }

@@ -780,7 +780,10 @@ fn add_real_requirement(
     requirement: RealAnalyticRequirement,
     assumptions: &Assumptions,
 ) -> Result<(), DomainPreconditionError> {
-    if !requirements.iter().any(|(existing, _)| existing == &requirement) {
+    if !requirements
+        .iter()
+        .any(|(existing, _)| existing == &requirement)
+    {
         if requirements.len() >= MAX_CONDITIONS {
             return Err(DefinednessError::ConditionLimitExceeded.into());
         }
@@ -824,11 +827,8 @@ fn operand_requirements(
 
     let mut requirements = Vec::new();
     for operand in operands {
-        let report = DomainPreconditionReport::check_bound(
-            operand,
-            ScalarDomain::Real,
-            assumptions,
-        )?;
+        let report =
+            DomainPreconditionReport::check_bound(operand, ScalarDomain::Real, assumptions)?;
         for (condition, _) in report.conditions() {
             add_real_requirement(
                 &mut requirements,
@@ -896,12 +896,7 @@ fn real_analytic_requirements(
                         )
                     }
                 }
-                _ => (
-                    Branch::PositiveBasePower,
-                    source,
-                    Some(positive()),
-                    None,
-                ),
+                _ => (Branch::PositiveBasePower, source, Some(positive()), None),
             }
         }
     };
@@ -980,7 +975,8 @@ mod real_analytic_domain_tests {
 
     fn claim(operation: &RealAnalyticOperation) -> RealAnalyticDomainClaim {
         let assumptions = Assumptions::new();
-        let claim = DomainPreconditionReport::real_analytic_domain(operation, &assumptions).unwrap();
+        let claim =
+            DomainPreconditionReport::real_analytic_domain(operation, &assumptions).unwrap();
         assert!(
             DomainPreconditionReport::verify_real_analytic_domain(operation, &assumptions, &claim)
                 .unwrap()
@@ -1075,7 +1071,10 @@ mod real_analytic_domain_tests {
         assert_eq!(result.source_status(), Blocked);
         assert_eq!(
             result.source_requirements,
-            vec![(RealAnalyticRequirement::NonNegative(x()), ConditionStatus::Unknown)]
+            vec![(
+                RealAnalyticRequirement::NonNegative(x()),
+                ConditionStatus::Unknown
+            )]
         );
         assert_eq!(result.derivative_requirements.len(), 2);
         let assumptions = Assumptions::from_conditions([Condition::Positive(x())]).unwrap();
@@ -1194,7 +1193,8 @@ mod real_analytic_domain_tests {
             DomainExpression::from_expr_in_domain(x(), ScalarDomain::Complex, 16, 16).unwrap();
         let operation = RealAnalyticOperation::LogAbs { argument: complex };
         assert!(
-            DomainPreconditionReport::real_analytic_domain(&operation, &Assumptions::new()).is_err()
+            DomainPreconditionReport::real_analytic_domain(&operation, &Assumptions::new())
+                .is_err()
         );
     }
 

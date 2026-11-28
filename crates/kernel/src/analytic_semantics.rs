@@ -672,3 +672,558 @@ mod principal_root_tests {
         );
     }
 }
+
+/// An opt-in real analytic operation on separately bound source operands.
+/// The integer-power expression grammar and existing rewrite APIs are unchanged.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum RealAnalyticOperation {
+    Power {
+        base: DomainExpression,
+        exponent: DomainExpression,
+    },
+    LogAbs {
+        argument: DomainExpression,
+    },
+}
+
+/// For a reduced literal rational exponent, the odd branch is the real odd
+/// root raised to the numerator; the even branch uses the principal root.
+/// Nonliteral exponents use only exp(v * log(u)) on positive bases.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum RealAnalyticBranch {
+    IntegerPower,
+    PositiveBasePower,
+    OddDenominatorPower,
+    EvenDenominatorPower,
+    LogAbs,
+}
+
+/// Nonnegativity is local to the operation contract, not an extension of the
+/// legacy assumption or proof-graph grammar.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum RealAnalyticRequirement {
+    Condition(Condition),
+    NonNegative(Expr),
+}
+
+/// A checked domain report, not a value, derivative or equivalence certificate.
+/// Derivative requirements include the source requirements and are sufficient
+/// for the local chain rule only when the operands are themselves differentiable.
+/// Refuted means the selected real branch or its premises cannot be used;
+/// in particular it does not rule out every interpretation of a variable power.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct RealAnalyticDomainClaim {
+    pub source: RealAnalyticOperation,
+    pub branch: RealAnalyticBranch,
+    pub source_requirements: Vec<(RealAnalyticRequirement, ConditionStatus)>,
+    pub derivative_requirements: Vec<(RealAnalyticRequirement, ConditionStatus)>,
+}
+
+impl RealAnalyticDomainClaim {
+    pub fn source_status(&self) -> DomainPreconditionStatus {
+        requirement_status(&self.source_requirements)
+    }
+
+    pub fn derivative_status(&self) -> DomainPreconditionStatus {
+        requirement_status(&self.derivative_requirements)
+    }
+}
+
+fn requirement_status(
+    requirements: &[(RealAnalyticRequirement, ConditionStatus)],
+) -> DomainPreconditionStatus {
+    let has = |status| requirements.iter().any(|(_, actual)| *actual == status);
+    if has(ConditionStatus::Refuted) {
+        DomainPreconditionStatus::Refuted
+    } else if has(ConditionStatus::Unknown) {
+        DomainPreconditionStatus::Blocked
+    } else if has(ConditionStatus::Assumed) {
+        DomainPreconditionStatus::Conditional
+    } else {
+        DomainPreconditionStatus::Proven
+    }
+}
+
+fn nonnegative_status(expression: &Expr, assumptions: &Assumptions) -> ConditionStatus {
+    if let Some(sign) = exact_sign(expression) {
+        return if sign == Ordering::Less {
+            ConditionStatus::Refuted
+        } else {
+            ConditionStatus::Proven
+        };
+    }
+    match expression.view() {
+        ExprView::Function { name, .. } if name.name() == "abs" => {
+            return ConditionStatus::Proven;
+        }
+        ExprView::Pow { exponent, .. } => {
+            if let ExprView::Integer(n) = exponent.view()
+                && n > &Integer::zero()
+                && n.modulo_u32(2) == Some(0)
+            {
+                return ConditionStatus::Proven;
+            }
+        }
+        _ => {}
+    }
+    match assess(&Condition::Positive(expression.clone()), assumptions) {
+        ConditionStatus::Proven => ConditionStatus::Proven,
+        ConditionStatus::Assumed => ConditionStatus::Assumed,
+        _ => ConditionStatus::Unknown,
+    }
+}
+
+type RealRequirements = Vec<(RealAnalyticRequirement, ConditionStatus)>;
+
+fn add_real_requirement(
+    requirements: &mut RealRequirements,
+    requirement: RealAnalyticRequirement,
+    assumptions: &Assumptions,
+) -> Result<(), DomainPreconditionError> {
+    if !requirements.iter().any(|(existing, _)| existing == &requirement) {
+        if requirements.len() >= MAX_CONDITIONS {
+            return Err(DefinednessError::ConditionLimitExceeded.into());
+        }
+        let status = match &requirement {
+            RealAnalyticRequirement::Condition(condition) => assess(condition, assumptions),
+            RealAnalyticRequirement::NonNegative(expression) => {
+                nonnegative_status(expression, assumptions)
+            }
+        };
+        requirements.push((requirement, status));
+    }
+    Ok(())
+}
+
+fn operand_requirements(
+    operands: &[&DomainExpression],
+    assumptions: &Assumptions,
+) -> Result<RealRequirements, DomainPreconditionError> {
+    let mut remaining = MAX_NODES;
+    let mut condition_count = assumptions.premises().len();
+    for operand in operands {
+        operand.check_construction_domain(ScalarDomain::Real)?;
+        if operand.construction_domain().is_none() || operand.has_external_history() {
+            return Err(DomainPreconditionError::UnboundSource);
+        }
+        condition_count = condition_count.saturating_add(operand.conditions().len());
+        if condition_count > MAX_CONDITIONS {
+            return Err(DefinednessError::ConditionLimitExceeded.into());
+        }
+        inspect(operand.expression(), &mut remaining, true)?;
+        for condition in operand.conditions() {
+            inspect(condition.expression(), &mut remaining, true)?;
+        }
+    }
+    if condition_count > MAX_CONDITIONS {
+        return Err(DefinednessError::ConditionLimitExceeded.into());
+    }
+    for premise in assumptions.premises() {
+        inspect(premise.expression(), &mut remaining, true)?;
+    }
+
+    let mut requirements = Vec::new();
+    for operand in operands {
+        let report = DomainPreconditionReport::check_bound(
+            operand,
+            ScalarDomain::Real,
+            assumptions,
+        )?;
+        for (condition, _) in report.conditions() {
+            add_real_requirement(
+                &mut requirements,
+                RealAnalyticRequirement::Condition(condition.clone()),
+                assumptions,
+            )?;
+        }
+    }
+    Ok(requirements)
+}
+
+fn real_analytic_requirements(
+    operation: &RealAnalyticOperation,
+    assumptions: &Assumptions,
+) -> Result<(RealAnalyticBranch, RealRequirements, RealRequirements), DomainPreconditionError> {
+    use RealAnalyticBranch as Branch;
+    use RealAnalyticRequirement as Requirement;
+
+    let (branch, mut source, source_guard, derivative_guard) = match operation {
+        RealAnalyticOperation::LogAbs { argument } => (
+            Branch::LogAbs,
+            operand_requirements(&[argument], assumptions)?,
+            Some(Requirement::Condition(Condition::NonZero(
+                argument.expression().clone(),
+            ))),
+            None,
+        ),
+        RealAnalyticOperation::Power { base, exponent } => {
+            let source = operand_requirements(&[base, exponent], assumptions)?;
+            let u = base.expression();
+            let nonzero = || Requirement::Condition(Condition::NonZero(u.clone()));
+            let positive = || Requirement::Condition(Condition::Positive(u.clone()));
+            match exponent.expression().view() {
+                ExprView::Integer(n) => (
+                    Branch::IntegerPower,
+                    source,
+                    (n <= &Integer::zero()).then(nonzero),
+                    None,
+                ),
+                ExprView::Rational(q) => {
+                    let p = q.numerator();
+                    let d = q.denominator();
+                    let limit = Integer::from(32);
+                    if p < &(-&limit) || p > &limit || d > &limit {
+                        return Err(DefinednessError::UnsupportedExponent.into());
+                    }
+                    let negative = p < &Integer::zero();
+                    if d.modulo_u32(2) == Some(0) {
+                        (
+                            Branch::EvenDenominatorPower,
+                            source,
+                            Some(if negative {
+                                positive()
+                            } else {
+                                Requirement::NonNegative(u.clone())
+                            }),
+                            Some(positive()),
+                        )
+                    } else {
+                        (
+                            Branch::OddDenominatorPower,
+                            source,
+                            negative.then(nonzero),
+                            Some(nonzero()),
+                        )
+                    }
+                }
+                _ => (
+                    Branch::PositiveBasePower,
+                    source,
+                    Some(positive()),
+                    None,
+                ),
+            }
+        }
+    };
+    if let Some(guard) = source_guard {
+        add_real_requirement(&mut source, guard, assumptions)?;
+    }
+    let mut derivative = source.clone();
+    if let Some(guard) = derivative_guard {
+        add_real_requirement(&mut derivative, guard, assumptions)?;
+    }
+    Ok((branch, source, derivative))
+}
+
+impl DomainPreconditionReport {
+    /// Check the bounded real branch of a typed operation, preserving both
+    /// operands' inherited restrictions and all explicit assumptions.
+    /// Literal reduced noninteger exponents are limited to |p|, q <= 32.
+    pub fn real_analytic_domain(
+        operation: &RealAnalyticOperation,
+        assumptions: &Assumptions,
+    ) -> Result<RealAnalyticDomainClaim, DomainPreconditionError> {
+        let (branch, source_requirements, derivative_requirements) =
+            real_analytic_requirements(operation, assumptions)?;
+        Ok(RealAnalyticDomainClaim {
+            source: operation.clone(),
+            branch,
+            source_requirements,
+            derivative_requirements,
+        })
+    }
+
+    /// Reconstruct the required branch and guards from the expected operation,
+    /// not the submitted report. No supplied status or source is trusted.
+    pub fn verify_real_analytic_domain(
+        operation: &RealAnalyticOperation,
+        assumptions: &Assumptions,
+        claim: &RealAnalyticDomainClaim,
+    ) -> Result<bool, DomainPreconditionError> {
+        let (branch, source, derivative) = real_analytic_requirements(operation, assumptions)?;
+        Ok(claim.source == *operation
+            && claim.branch == branch
+            && claim.source_requirements == source
+            && claim.derivative_requirements == derivative)
+    }
+}
+
+#[cfg(test)]
+mod real_analytic_domain_tests {
+    use super::*;
+    use mathema::Symbol;
+
+    fn bound(expression: Expr) -> DomainExpression {
+        DomainExpression::from_expr_in_domain(
+            expression,
+            ScalarDomain::Real,
+            MAX_NODES,
+            MAX_CONDITIONS,
+        )
+        .unwrap()
+    }
+
+    fn x() -> Expr {
+        Symbol::new("x").unwrap().into()
+    }
+
+    fn power(base: Expr, exponent: Expr) -> RealAnalyticOperation {
+        RealAnalyticOperation::Power {
+            base: bound(base),
+            exponent: bound(exponent),
+        }
+    }
+
+    fn ratio(p: i32, q: i32) -> Expr {
+        Rational::new(p.into(), q.into()).unwrap().into()
+    }
+
+    fn claim(operation: &RealAnalyticOperation) -> RealAnalyticDomainClaim {
+        let assumptions = Assumptions::new();
+        let claim = DomainPreconditionReport::real_analytic_domain(operation, &assumptions).unwrap();
+        assert!(
+            DomainPreconditionReport::verify_real_analytic_domain(operation, &assumptions, &claim)
+                .unwrap()
+        );
+        claim
+    }
+
+    #[test]
+    fn variable_power_admits_only_the_positive_base_branch() {
+        use DomainPreconditionStatus::{Blocked, Conditional, Proven, Refuted};
+        for (base, status) in [(2, Proven), (0, Refuted), (-2, Refuted)] {
+            let result = claim(&power(base.into(), x()));
+            assert_eq!(result.branch, RealAnalyticBranch::PositiveBasePower);
+            assert_eq!(result.source_status(), status);
+            assert_eq!(result.derivative_status(), status);
+        }
+        let operation = power(x(), x());
+        assert_eq!(claim(&operation).source_status(), Blocked);
+        let assumptions = Assumptions::from_conditions([Condition::Positive(x())]).unwrap();
+        let result =
+            DomainPreconditionReport::real_analytic_domain(&operation, &assumptions).unwrap();
+        assert_eq!(result.source_status(), Conditional);
+        assert_eq!(result.derivative_status(), Conditional);
+        assert!(
+            !DomainPreconditionReport::verify_real_analytic_domain(
+                &operation,
+                &Assumptions::new(),
+                &result,
+            )
+            .unwrap()
+        );
+    }
+
+    #[test]
+    fn integer_convention_is_unchanged_including_zero_to_zero() {
+        use DomainPreconditionStatus::{Proven, Refuted};
+        for (base, exponent, status) in [
+            (-2, -1, Proven),
+            (-2, 0, Proven),
+            (0, 0, Refuted),
+            (0, -1, Refuted),
+            (0, 1, Proven),
+            (0, 2, Proven),
+        ] {
+            let result = claim(&power(base.into(), exponent.into()));
+            assert_eq!(result.branch, RealAnalyticBranch::IntegerPower);
+            assert_eq!(result.source_status(), status);
+            assert_eq!(result.derivative_status(), status);
+        }
+        assert_eq!(
+            bound(x()).pow(bound(ratio(1, 2)), 16),
+            Err(DefinednessError::UnsupportedExponent)
+        );
+    }
+
+    #[test]
+    fn rational_power_real_branches_and_zero_boundaries() {
+        use DomainPreconditionStatus::{Proven, Refuted};
+        for (base, p, q, source, derivative) in [
+            (-8, 1, 3, Proven, Proven),
+            (-8, 2, 3, Proven, Proven),
+            (-8, -1, 3, Proven, Proven),
+            (0, 1, 3, Proven, Refuted),
+            (0, 4, 3, Proven, Refuted),
+            (0, -1, 3, Refuted, Refuted),
+            (-4, 1, 2, Refuted, Refuted),
+            (0, 1, 2, Proven, Refuted),
+            (0, -1, 2, Refuted, Refuted),
+            (4, -1, 2, Proven, Proven),
+        ] {
+            let result = claim(&power(base.into(), ratio(p, q)));
+            assert_eq!(result.source_status(), source);
+            assert_eq!(result.derivative_status(), derivative);
+            assert_eq!(
+                result.branch,
+                if q % 2 == 0 {
+                    RealAnalyticBranch::EvenDenominatorPower
+                } else {
+                    RealAnalyticBranch::OddDenominatorPower
+                }
+            );
+        }
+        let reduced = claim(&power((-8).into(), ratio(2, 6)));
+        assert_eq!(reduced.branch, RealAnalyticBranch::OddDenominatorPower);
+    }
+
+    #[test]
+    fn nonnegative_is_distinct_from_positive_and_never_guessed() {
+        use DomainPreconditionStatus::{Blocked, Conditional, Proven};
+        let operation = power(x(), ratio(1, 2));
+        let result = claim(&operation);
+        assert_eq!(result.source_status(), Blocked);
+        assert_eq!(
+            result.source_requirements,
+            vec![(RealAnalyticRequirement::NonNegative(x()), ConditionStatus::Unknown)]
+        );
+        assert_eq!(result.derivative_requirements.len(), 2);
+        let assumptions = Assumptions::from_conditions([Condition::Positive(x())]).unwrap();
+        let result =
+            DomainPreconditionReport::real_analytic_domain(&operation, &assumptions).unwrap();
+        assert_eq!(result.source_status(), Conditional);
+        assert_eq!(result.derivative_status(), Conditional);
+        let square = claim(&power(Expr::pow(x(), 2.into()), ratio(1, 2)));
+        assert_eq!(square.source_status(), Proven);
+        assert_eq!(square.derivative_status(), Blocked);
+    }
+
+    #[test]
+    fn normalized_operands_keep_both_histories() {
+        let y: Expr = Symbol::new("y").unwrap().into();
+        let cancelled = |denominator: Expr, value: Expr| {
+            let erased = bound(0.into()).divide(bound(denominator), 16).unwrap();
+            DomainExpression::add([erased, bound(value)], 16).unwrap()
+        };
+        let operation = RealAnalyticOperation::Power {
+            base: cancelled(x(), 4.into()),
+            exponent: cancelled(y.clone(), ratio(1, 2)),
+        };
+        let result = claim(&operation);
+        assert_eq!(result.source_status(), DomainPreconditionStatus::Blocked);
+        for expr in [x(), y] {
+            let required = (
+                RealAnalyticRequirement::Condition(Condition::NonZero(expr)),
+                ConditionStatus::Unknown,
+            );
+            assert!(result.source_requirements.contains(&required));
+            assert!(result.derivative_requirements.contains(&required));
+        }
+        assert!(
+            !DomainPreconditionReport::verify_real_analytic_domain(
+                &power(4.into(), ratio(1, 2)),
+                &Assumptions::new(),
+                &result,
+            )
+            .unwrap()
+        );
+    }
+
+    #[test]
+    fn log_abs_accepts_negative_arguments_but_not_zero() {
+        for (argument, status) in [
+            (-1, DomainPreconditionStatus::Proven),
+            (0, DomainPreconditionStatus::Refuted),
+            (1, DomainPreconditionStatus::Proven),
+        ] {
+            let result = claim(&RealAnalyticOperation::LogAbs {
+                argument: bound(argument.into()),
+            });
+            assert_eq!(result.branch, RealAnalyticBranch::LogAbs);
+            assert_eq!(result.source_status(), status);
+            assert_eq!(result.source_requirements, result.derivative_requirements);
+        }
+        let result = claim(&RealAnalyticOperation::LogAbs {
+            argument: bound(x()),
+        });
+        assert_eq!(
+            result.source_requirements,
+            vec![(
+                RealAnalyticRequirement::Condition(Condition::NonZero(x())),
+                ConditionStatus::Unknown,
+            )]
+        );
+    }
+
+    #[test]
+    fn verification_rejects_forged_branch_guards_and_status() {
+        let operation = power(x(), ratio(1, 2));
+        let original = claim(&operation);
+        let verify = |candidate: &RealAnalyticDomainClaim| {
+            DomainPreconditionReport::verify_real_analytic_domain(
+                &operation,
+                &Assumptions::new(),
+                candidate,
+            )
+            .unwrap()
+        };
+        let mut forged = original.clone();
+        forged.branch = RealAnalyticBranch::OddDenominatorPower;
+        assert!(!verify(&forged));
+        let mut forged = original.clone();
+        forged.derivative_requirements.pop();
+        assert!(!verify(&forged));
+        let mut forged = original.clone();
+        forged.source_requirements[0].1 = ConditionStatus::Proven;
+        assert!(!verify(&forged));
+        let mut forged = original;
+        forged.source = power(x(), ratio(1, 3));
+        assert!(!verify(&forged));
+    }
+
+    #[test]
+    fn strict_admission_refuses_external_history_and_other_domains() {
+        let external =
+            DomainExpression::with_conditions(x(), [Condition::NonZero(x())], 16, 16).unwrap();
+        let rebound = DomainExpression::add([external, bound(0.into())], 16).unwrap();
+        let operation = RealAnalyticOperation::LogAbs { argument: rebound };
+        assert_eq!(
+            DomainPreconditionReport::real_analytic_domain(&operation, &Assumptions::new()),
+            Err(DomainPreconditionError::UnboundSource)
+        );
+        let unbound = DomainExpression::from_expr(x(), 16).unwrap();
+        let operation = RealAnalyticOperation::Power {
+            base: bound(2.into()),
+            exponent: unbound,
+        };
+        assert_eq!(
+            DomainPreconditionReport::real_analytic_domain(&operation, &Assumptions::new()),
+            Err(DomainPreconditionError::UnboundSource)
+        );
+        let complex =
+            DomainExpression::from_expr_in_domain(x(), ScalarDomain::Complex, 16, 16).unwrap();
+        let operation = RealAnalyticOperation::LogAbs { argument: complex };
+        assert!(
+            DomainPreconditionReport::real_analytic_domain(&operation, &Assumptions::new()).is_err()
+        );
+    }
+
+    #[test]
+    fn contradicted_nested_premise_cannot_prove_a_branch() {
+        let invalid = Expr::pow(0.into(), (-1).into());
+        let assumptions = Assumptions::from_conditions([Condition::Positive(invalid)]).unwrap();
+        let operation = power(2.into(), x());
+        let result =
+            DomainPreconditionReport::real_analytic_domain(&operation, &assumptions).unwrap();
+        assert_eq!(result.source_status(), DomainPreconditionStatus::Refuted);
+    }
+
+    #[test]
+    fn bounds_refuse_large_rational_exponents_and_combined_trees() {
+        for exponent in [ratio(33, 2), ratio(-33, 2), ratio(1, 33)] {
+            assert_eq!(
+                DomainPreconditionReport::real_analytic_domain(
+                    &power(2.into(), exponent),
+                    &Assumptions::new(),
+                ),
+                Err(DefinednessError::UnsupportedExponent.into())
+            );
+        }
+        let wide = Expr::add((0..1_100).map(|_| x()));
+        let operation = power(wide.clone(), wide);
+        assert_eq!(
+            DomainPreconditionReport::real_analytic_domain(&operation, &Assumptions::new()),
+            Err(DefinednessError::NodeLimitExceeded.into())
+        );
+    }
+}

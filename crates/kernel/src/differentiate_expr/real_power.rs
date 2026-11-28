@@ -17,9 +17,9 @@ use crate::{
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum RealPowerDerivativeBranch {
-    PositiveBasePower,
-    OddDenominatorPower,
-    EvenDenominatorPower,
+    PositiveBase,
+    OddDenominator,
+    EvenDenominator,
 }
 
 /// Requirements of the selected branch, not unconditional facts.
@@ -283,7 +283,7 @@ fn power_contract(
                 let negative = p < &Integer::zero();
                 if d.modulo_u32(2) == Some(0) {
                     (
-                        Branch::EvenDenominatorPower,
+                        Branch::EvenDenominator,
                         Some(if negative {
                             positive()
                         } else {
@@ -294,7 +294,7 @@ fn power_contract(
                     )
                 } else {
                     (
-                        Branch::OddDenominatorPower,
+                        Branch::OddDenominator,
                         negative.then(nonzero),
                         nonzero(),
                         false,
@@ -302,7 +302,7 @@ fn power_contract(
                 }
             }
             _ => (
-                Branch::PositiveBasePower,
+                Branch::PositiveBase,
                 Some(positive()),
                 positive(),
                 true,
@@ -519,7 +519,7 @@ impl EvaluationContext {
                     cancelled_self_power,
                 },
                 _,
-            ) if contract.branch == RealPowerDerivativeBranch::PositiveBasePower => {
+            ) if contract.branch == RealPowerDerivativeBranch::PositiveBase => {
                 let source = expansion_source(self, base, exponent)?;
                 check_trace(self, &source, variable, expansion, &mut meter)?;
                 let gradient = exponential_inner_derivative(expansion)?;
@@ -587,7 +587,7 @@ mod tests {
             ])
         );
         let positive = PowerDerivativeRequirement::Condition(Condition::Positive(x()));
-        assert_eq!(result.source_requirements(), &[positive.clone()]);
+        assert_eq!(result.source_requirements(), std::slice::from_ref(&positive));
         assert_eq!(result.derivative_requirements(), &[positive]);
         assert!(matches!(
             result.evidence(),
@@ -639,7 +639,7 @@ mod tests {
             .unwrap();
         assert_eq!(
             result.branch(),
-            RealPowerDerivativeBranch::EvenDenominatorPower
+            RealPowerDerivativeBranch::EvenDenominator
         );
         assert_eq!(
             result.derivative(),
@@ -664,7 +664,7 @@ mod tests {
             .unwrap();
         assert_eq!(
             result.branch(),
-            RealPowerDerivativeBranch::OddDenominatorPower
+            RealPowerDerivativeBranch::OddDenominator
         );
         assert!(result.source_requirements().is_empty());
         assert_eq!(

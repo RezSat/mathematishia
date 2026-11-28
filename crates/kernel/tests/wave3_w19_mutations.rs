@@ -1,7 +1,8 @@
-use mathema::{DomainExpression, Expr, Integer, Rational, ScalarDomain, Symbol};
+use mathema::{Condition, DomainExpression, Expr, Integer, Rational, ScalarDomain, Symbol};
 use mathematishia_kernel::{
-    Assumptions, DomainPreconditionReport, EvaluationContext, ExactQuadraticRoot, PiMultiple,
-    PrincipalSquareRootValue, QuadraticBranch, TrigFunction, TrigLimits,
+    Assumptions, CertifiedSolutionSet, DomainPreconditionReport, DomainPreconditionStatus,
+    EvaluationContext, ExactQuadraticRoot, PiMultiple, PrincipalSquareRootValue, QuadraticBranch,
+    ResourceLimits, TrigFunction, TrigLimits,
 };
 
 fn r(n: i64) -> Rational {
@@ -101,6 +102,65 @@ fn wave3_derivative_trace_cannot_fill_holes_or_reorder_steps() {
     assert!(
         context
             .verify_rational_domain_derivative(&source, &variable, &swapped)
+            .is_err()
+    );
+}
+
+#[test]
+fn wave3_log_absolute_value_preserves_its_pole() {
+    let assumptions = Assumptions::new();
+    for (value, expected) in [
+        (-17, DomainPreconditionStatus::Proven),
+        (0, DomainPreconditionStatus::Refuted),
+        (17, DomainPreconditionStatus::Proven),
+    ] {
+        let argument = Expr::from(value);
+        let source = bound(Expr::log(Expr::abs(argument.clone())));
+        assert_eq!(source.conditions(), &[Condition::NonZero(argument)]);
+        let report = DomainPreconditionReport::check_bound(
+            &source,
+            ScalarDomain::Real,
+            &assumptions,
+        )
+        .unwrap();
+        assert_eq!(report.status(), expected);
+    }
+}
+
+#[test]
+fn wave3_partial_roots_cannot_be_relabelled_as_empty_or_verified_under_zero_budget() {
+    let context = EvaluationContext::default();
+    let variable = Symbol::new("x").unwrap();
+    let domain = ScalarDomain::Real;
+    let left = bound(Expr::add([
+        Expr::pow(Expr::from(variable.clone()), Expr::from(4)),
+        Expr::from(-11),
+    ]));
+    let right = bound(Expr::from(0));
+    let good = context
+        .solve_pattern_polynomial_equation(&left, &right, &variable, domain)
+        .unwrap()
+        .unwrap();
+    assert!(matches!(good.solutions, CertifiedSolutionSet::Partial { .. }));
+    assert!(
+        context
+            .verify_pattern_polynomial_equation(&left, &right, &variable, domain, &good)
+            .unwrap()
+    );
+    let mut false_empty = good.clone();
+    false_empty.solutions = CertifiedSolutionSet::None;
+    assert!(
+        !context
+            .verify_pattern_polynomial_equation(&left, &right, &variable, domain, &false_empty)
+            .unwrap()
+    );
+    let limited = EvaluationContext::new(ResourceLimits {
+        max_work_units: 0,
+        ..ResourceLimits::default()
+    });
+    assert!(
+        limited
+            .verify_pattern_polynomial_equation(&left, &right, &variable, domain, &good)
             .is_err()
     );
 }

@@ -301,12 +301,7 @@ fn power_contract(
                     )
                 }
             }
-            _ => (
-                Branch::PositiveBase,
-                Some(positive()),
-                positive(),
-                true,
-            ),
+            _ => (Branch::PositiveBase, Some(positive()), positive(), true),
         };
 
     let status = guard_status(context, base, needs_positive, meter)?;
@@ -587,7 +582,10 @@ mod tests {
             ])
         );
         let positive = PowerDerivativeRequirement::Condition(Condition::Positive(x()));
-        assert_eq!(result.source_requirements(), std::slice::from_ref(&positive));
+        assert_eq!(
+            result.source_requirements(),
+            std::slice::from_ref(&positive)
+        );
         assert_eq!(result.derivative_requirements(), &[positive]);
         assert!(matches!(
             result.evidence(),
@@ -637,10 +635,7 @@ mod tests {
         let result = context
             .differentiate_real_power(&base, &half, &variable())
             .unwrap();
-        assert_eq!(
-            result.branch(),
-            RealPowerDerivativeBranch::EvenDenominator
-        );
+        assert_eq!(result.branch(), RealPowerDerivativeBranch::EvenDenominator);
         assert_eq!(
             result.derivative(),
             &Expr::mul([ratio(1, 2), Expr::pow(x(), ratio(-1, 2))])
@@ -662,10 +657,7 @@ mod tests {
         let result = context
             .differentiate_real_power(&base, &odd, &variable())
             .unwrap();
-        assert_eq!(
-            result.branch(),
-            RealPowerDerivativeBranch::OddDenominator
-        );
+        assert_eq!(result.branch(), RealPowerDerivativeBranch::OddDenominator);
         assert!(result.source_requirements().is_empty());
         assert_eq!(
             result.derivative_requirements(),

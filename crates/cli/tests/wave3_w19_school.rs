@@ -42,8 +42,8 @@ fn wave3_independent_school_answers() {
         let [id, route, domain, status, mode, args, answer, evidence] = columns.as_slice() else {
             panic!("invalid fixture: {line}");
         };
-        assert!(ids.insert(id));
-        assert!(commands.insert(args));
+        assert!(ids.insert(*id));
+        assert!(commands.insert(*args));
         assert!(!public.contains(args), "{id} overlaps W18");
         let invoke = || {
             Command::new(env!("CARGO_BIN_EXE_mathematishia"))

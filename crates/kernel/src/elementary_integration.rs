@@ -1201,8 +1201,7 @@ pub mod logarithmic {
         variable: &Symbol,
         work: &mut WorkBudget,
     ) -> Result<Input<'a>, Failure> {
-        if source.construction_domain() != Some(ScalarDomain::Real)
-            || source.has_external_history()
+        if source.construction_domain() != Some(ScalarDomain::Real) || source.has_external_history()
         {
             return Err(Failure::SourceMismatch);
         }
@@ -1236,7 +1235,10 @@ pub mod logarithmic {
             numerator = work.multiply(&numerator, &polynomial)?;
         }
         let argument = argument.ok_or(Failure::UnsupportedForm)?;
-        if !source.conditions().contains(&Condition::NonZero(argument.clone())) {
+        if !source
+            .conditions()
+            .contains(&Condition::NonZero(argument.clone()))
+        {
             return Err(Failure::MissingDomainCondition);
         }
         let denominator = work.convert(argument, variable).map_err(map_conversion)?;
@@ -1300,14 +1302,19 @@ pub mod logarithmic {
                 return Err(Failure::UnsupportedForm);
             }
             let scale = work.quotient(
-                remainder.coefficients().last().ok_or(Failure::UnsupportedForm)?,
-                derivative.coefficients().last().ok_or(Failure::UnsupportedForm)?,
+                remainder
+                    .coefficients()
+                    .last()
+                    .ok_or(Failure::UnsupportedForm)?,
+                derivative
+                    .coefficients()
+                    .last()
+                    .ok_or(Failure::UnsupportedForm)?,
             )?;
             let mut coefficients = vec![Rational::from(Integer::zero())];
             for (degree, coefficient) in quotient.coefficients().iter().enumerate() {
-                coefficients.push(
-                    work.quotient(coefficient, &Rational::from(Integer::from(degree + 1)))?,
-                );
+                coefficients
+                    .push(work.quotient(coefficient, &Rational::from(Integer::from(degree + 1)))?);
             }
             let polynomial_part = RationalPolynomial::new(coefficients);
             let primitive = candidate(
@@ -1420,17 +1427,22 @@ pub mod logarithmic {
         }
 
         fn source(expression: Expr) -> DomainExpression {
-            DomainExpression::from_expr_in_domain(expression, ScalarDomain::Real, 256, 32)
-                .unwrap()
+            DomainExpression::from_expr_in_domain(expression, ScalarDomain::Real, 256, 32).unwrap()
         }
 
         fn checked(numerator: Expr, denominator: Expr, scale: Rational) -> LogarithmicPrimitive {
             let context = EvaluationContext::default();
             let input = source(ratio(numerator, denominator.clone()));
-            let claim = context.integrate_real_logarithmic(&input, &variable()).unwrap();
+            let claim = context
+                .integrate_real_logarithmic(&input, &variable())
+                .unwrap();
             assert_eq!(claim.log_scale(), &scale);
             assert_eq!(claim.conditions(), input.conditions());
-            assert!(claim.conditions().contains(&Condition::NonZero(denominator)));
+            assert!(
+                claim
+                    .conditions()
+                    .contains(&Condition::NonZero(denominator))
+            );
             context
                 .verify_real_logarithmic_primitive(&input, &variable(), &claim)
                 .unwrap();
@@ -1478,21 +1490,31 @@ pub mod logarithmic {
         fn retains_historical_hole() {
             let context = EvaluationContext::default();
             let hole = DomainExpression::multiply(
-                [source(Expr::from(0)), source(Expr::pow(x(), Expr::from(-1)))],
+                [
+                    source(Expr::from(0)),
+                    source(Expr::pow(x(), Expr::from(-1))),
+                ],
                 32,
             )
             .unwrap();
             let input = DomainExpression::add(
-                [hole, source(ratio(Expr::from(1), Expr::add([x(), Expr::from(1)])))],
+                [
+                    hole,
+                    source(ratio(Expr::from(1), Expr::add([x(), Expr::from(1)]))),
+                ],
                 32,
             )
             .unwrap();
-            let result = context.integrate_real_logarithmic(&input, &variable()).unwrap();
+            let result = context
+                .integrate_real_logarithmic(&input, &variable())
+                .unwrap();
             assert_eq!(result.conditions(), input.conditions());
             assert!(result.conditions().contains(&Condition::NonZero(x())));
             assert_eq!(
                 result,
-                context.integrate_real_logarithmic(&input, &variable()).unwrap()
+                context
+                    .integrate_real_logarithmic(&input, &variable())
+                    .unwrap()
             );
         }
 
@@ -1500,15 +1522,25 @@ pub mod logarithmic {
         fn refuses_unsupported_ratios() {
             let context = EvaluationContext::default();
             for expression in [
-                ratio(Expr::from(1), Expr::add([Expr::pow(x(), Expr::from(2)), Expr::from(1)])),
+                ratio(
+                    Expr::from(1),
+                    Expr::add([Expr::pow(x(), Expr::from(2)), Expr::from(1)]),
+                ),
                 Expr::pow(x(), Expr::from(-2)),
                 ratio(Expr::from(1), Expr::sin(x())),
                 ratio(Expr::from(1), Expr::from(Symbol::new("y").unwrap())),
                 Expr::from(3),
-                ratio(Expr::add([x(), Expr::from(1)]), Expr::add([x(), Expr::from(1)])),
+                ratio(
+                    Expr::add([x(), Expr::from(1)]),
+                    Expr::add([x(), Expr::from(1)]),
+                ),
             ] {
                 let input = source(expression);
-                assert!(context.integrate_real_logarithmic(&input, &variable()).is_err());
+                assert!(
+                    context
+                        .integrate_real_logarithmic(&input, &variable())
+                        .is_err()
+                );
             }
         }
 
@@ -1520,13 +1552,9 @@ pub mod logarithmic {
             let complex =
                 DomainExpression::from_expr_in_domain(expr.clone(), ScalarDomain::Complex, 256, 32)
                     .unwrap();
-            let external = DomainExpression::with_conditions(
-                expr,
-                [Condition::NonZero(x())],
-                256,
-                32,
-            )
-            .unwrap();
+            let external =
+                DomainExpression::with_conditions(expr, [Condition::NonZero(x())], 256, 32)
+                    .unwrap();
             for input in [unbound, complex, external] {
                 assert_eq!(
                     context.integrate_real_logarithmic(&input, &variable()),
@@ -1541,23 +1569,32 @@ pub mod logarithmic {
                 Expr::from(1),
                 Expr::add([Expr::pow(x(), Expr::from(17)), Expr::from(1)]),
             );
-            assert!(EvaluationContext::default()
-                .integrate_real_logarithmic(&source(expression), &variable())
-                .is_err());
+            assert!(
+                EvaluationContext::default()
+                    .integrate_real_logarithmic(&source(expression), &variable())
+                    .is_err()
+            );
             let context = EvaluationContext::new(ResourceLimits {
                 max_work_units: 0,
                 ..ResourceLimits::default()
             });
-            assert!(context
-                .integrate_real_logarithmic(&source(Expr::pow(x(), Expr::from(-1))), &variable())
-                .is_err());
+            assert!(
+                context
+                    .integrate_real_logarithmic(
+                        &source(Expr::pow(x(), Expr::from(-1))),
+                        &variable()
+                    )
+                    .is_err()
+            );
         }
 
         #[test]
         fn rejects_forged_scale_and_polynomial() {
             let context = EvaluationContext::default();
             let input = source(Expr::pow(x(), Expr::from(-1)));
-            let claim = context.integrate_real_logarithmic(&input, &variable()).unwrap();
+            let claim = context
+                .integrate_real_logarithmic(&input, &variable())
+                .unwrap();
             let mut forged = claim.clone();
             forged.log_scale = q(2, 1);
             assert_eq!(
@@ -1576,7 +1613,9 @@ pub mod logarithmic {
         fn rejects_forged_conditions_and_source() {
             let context = EvaluationContext::default();
             let input = source(Expr::pow(x(), Expr::from(-1)));
-            let claim = context.integrate_real_logarithmic(&input, &variable()).unwrap();
+            let claim = context
+                .integrate_real_logarithmic(&input, &variable())
+                .unwrap();
             let mut forged = claim.clone();
             forged.primitive = source(Expr::log(x()));
             assert_eq!(

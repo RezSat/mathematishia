@@ -3,7 +3,10 @@
 
 use std::{error::Error, fmt};
 
-use mathema::{Condition, DefinednessError, DomainExpression, Expr, ExprView, Integer, Rational, ScalarDomain, Symbol};
+use mathema::{
+    Condition, DefinednessError, DomainExpression, Expr, ExprView, Integer, Rational, ScalarDomain,
+    Symbol,
+};
 
 use super::{DerivativeRuleId, SymbolicDerivative, trusted_real_source};
 use crate::{
@@ -41,7 +44,9 @@ impl fmt::Display for RealPowerDerivativeError {
         match self {
             Self::UnsupportedExponent => f.write_str("unsupported real power exponent"),
             Self::OutsideSourceDomain => f.write_str("outside the selected real power branch"),
-            Self::OutsideDerivativeDomain => f.write_str("outside the supported local derivative domain"),
+            Self::OutsideDerivativeDomain => {
+                f.write_str("outside the supported local derivative domain")
+            }
             Self::InvalidEvidence => f.write_str("invalid real power derivative evidence"),
             Self::Domain(error) => error.fmt(f),
             Self::Evaluation(error) => error.fmt(f),
@@ -204,11 +209,8 @@ fn bound_report(
     for condition in source.conditions() {
         inspect_expression(context, condition.expression(), meter)?;
     }
-    let report = DomainPreconditionReport::check_bound(
-        source,
-        ScalarDomain::Real,
-        &Assumptions::new(),
-    )?;
+    let report =
+        DomainPreconditionReport::check_bound(source, ScalarDomain::Real, &Assumptions::new())?;
     for (condition, _) in report.conditions() {
         inspect_expression(context, condition.expression(), meter)?;
     }
@@ -257,36 +259,55 @@ fn power_contract(
             return Err(E::OutsideSourceDomain);
         }
         for (condition, _) in report.conditions() {
-            add_requirement(&mut source, Requirement::Condition(condition.clone()), limit)?;
+            add_requirement(
+                &mut source,
+                Requirement::Condition(condition.clone()),
+                limit,
+            )?;
         }
     }
 
     let u = base.expression();
     let positive = || Requirement::Condition(Condition::Positive(u.clone()));
     let nonzero = || Requirement::Condition(Condition::NonZero(u.clone()));
-    let (branch, source_guard, derivative_guard, needs_positive) = match exponent.expression().view() {
-        ExprView::Integer(_) => return Err(E::UnsupportedExponent),
-        ExprView::Rational(q) => {
-            let p = q.numerator();
-            let d = q.denominator();
-            let bound = Integer::from(32);
-            if p < &(-&bound) || p > &bound || d > &bound || d <= &Integer::one() {
-                return Err(E::UnsupportedExponent);
+    let (branch, source_guard, derivative_guard, needs_positive) =
+        match exponent.expression().view() {
+            ExprView::Integer(_) => return Err(E::UnsupportedExponent),
+            ExprView::Rational(q) => {
+                let p = q.numerator();
+                let d = q.denominator();
+                let bound = Integer::from(32);
+                if p < &(-&bound) || p > &bound || d > &bound || d <= &Integer::one() {
+                    return Err(E::UnsupportedExponent);
+                }
+                let negative = p < &Integer::zero();
+                if d.modulo_u32(2) == Some(0) {
+                    (
+                        Branch::EvenDenominatorPower,
+                        Some(if negative {
+                            positive()
+                        } else {
+                            Requirement::NonNegative(u.clone())
+                        }),
+                        positive(),
+                        true,
+                    )
+                } else {
+                    (
+                        Branch::OddDenominatorPower,
+                        negative.then(nonzero),
+                        nonzero(),
+                        false,
+                    )
+                }
             }
-            let negative = p < &Integer::zero();
-            if d.modulo_u32(2) == Some(0) {
-                (
-                    Branch::EvenDenominatorPower,
-                    Some(if negative { positive() } else { Requirement::NonNegative(u.clone()) }),
-                    positive(),
-                    true,
-                )
-            } else {
-                (Branch::OddDenominatorPower, negative.then(nonzero), nonzero(), false)
-            }
-        }
-        _ => (Branch::PositiveBasePower, Some(positive()), positive(), true),
-    };
+            _ => (
+                Branch::PositiveBasePower,
+                Some(positive()),
+                positive(),
+                true,
+            ),
+        };
 
     let status = guard_status(context, base, needs_positive, meter)?;
     if let Some(guard) = source_guard {
@@ -307,7 +328,11 @@ fn power_contract(
     }
     let mut derivative = source.clone();
     add_requirement(&mut derivative, derivative_guard, limit)?;
-    Ok(Contract { branch, source, derivative })
+    Ok(Contract {
+        branch,
+        source,
+        derivative,
+    })
 }
 
 fn expansion_source(
@@ -330,7 +355,12 @@ fn exponential_inner_derivative(proof: &SymbolicDerivative) -> PowerResult<&Expr
     if name.name() != "exp" {
         return Err(RealPowerDerivativeError::InvalidEvidence);
     }
-    let inner = proof.steps().iter().rev().nth(1).ok_or(RealPowerDerivativeError::InvalidEvidence)?;
+    let inner = proof
+        .steps()
+        .iter()
+        .rev()
+        .nth(1)
+        .ok_or(RealPowerDerivativeError::InvalidEvidence)?;
     if inner.before() != argument
         || proof.steps().last().map(|step| step.rule()) != Some(DerivativeRuleId::ExponentialChain)
     {
@@ -346,7 +376,10 @@ fn is_selected_self_power(base: &Expr, exponent: &Expr, variable: &Symbol) -> bo
 fn rational_chain(base: &Expr, power: &Rational, inner: &Expr) -> Expr {
     Expr::mul([
         Expr::from(power.clone()),
-        Expr::pow(base.clone(), Expr::from(power - &Rational::from(Integer::one()))),
+        Expr::pow(
+            base.clone(),
+            Expr::from(power - &Rational::from(Integer::one())),
+        ),
         inner.clone(),
     ])
 }
@@ -373,7 +406,8 @@ fn check_trace(
             return Err(EvaluationError::Limit(ResourceLimitKind::SymbolicPower).into());
         }
     }
-    proof.verify_against_source(source, variable, ScalarDomain::Real)
+    proof
+        .verify_against_source(source, variable, ScalarDomain::Real)
         .map_err(EvaluationError::from)?;
     Ok(())
 }
@@ -398,15 +432,19 @@ impl EvaluationContext {
         let v = exponent.expression();
         let (derivative, evidence) = match v.view() {
             ExprView::Rational(q) => {
-                let proof = self.differentiate_domain_expression(base, variable, ScalarDomain::Real)?;
+                let proof =
+                    self.differentiate_domain_expression(base, variable, ScalarDomain::Real)?;
                 (
                     rational_chain(u, q, proof.derivative()),
-                    RealPowerDerivativeEvidence::Rational { base_derivative: proof },
+                    RealPowerDerivativeEvidence::Rational {
+                        base_derivative: proof,
+                    },
                 )
             }
             _ => {
                 let source = expansion_source(self, base, exponent)?;
-                let proof = self.differentiate_domain_expression(&source, variable, ScalarDomain::Real)?;
+                let proof =
+                    self.differentiate_domain_expression(&source, variable, ScalarDomain::Real)?;
                 let cancelled_self_power = is_selected_self_power(u, v, variable);
                 let gradient = if cancelled_self_power {
                     Expr::add([Expr::log(u.clone()), Expr::from(1)])
@@ -415,7 +453,10 @@ impl EvaluationContext {
                 };
                 (
                     Expr::mul([Expr::pow(u.clone(), v.clone()), gradient]),
-                    RealPowerDerivativeEvidence::Logarithmic { expansion: proof, cancelled_self_power },
+                    RealPowerDerivativeEvidence::Logarithmic {
+                        expansion: proof,
+                        cancelled_self_power,
+                    },
                 )
             }
         };
@@ -473,7 +514,10 @@ impl EvaluationContext {
                 ])
             }
             (
-                RealPowerDerivativeEvidence::Logarithmic { expansion, cancelled_self_power },
+                RealPowerDerivativeEvidence::Logarithmic {
+                    expansion,
+                    cancelled_self_power,
+                },
                 _,
             ) if contract.branch == RealPowerDerivativeBranch::PositiveBasePower => {
                 let source = expansion_source(self, base, exponent)?;
@@ -482,10 +526,11 @@ impl EvaluationContext {
                 let expected_gradient = if *cancelled_self_power {
                     // On the positive branch x * (1/x) is exactly one.
                     if !is_selected_self_power(u, v, variable)
-                        || gradient != &Expr::add([
-                            Expr::log(u.clone()),
-                            Expr::mul([u.clone(), Expr::pow(u.clone(), Expr::from(-1))]),
-                        ])
+                        || gradient
+                            != &Expr::add([
+                                Expr::log(u.clone()),
+                                Expr::mul([u.clone(), Expr::pow(u.clone(), Expr::from(-1))]),
+                            ])
                     {
                         return Err(E::InvalidEvidence);
                     }
@@ -531,22 +576,38 @@ mod tests {
     fn positive_base_self_and_composite_powers() {
         let context = EvaluationContext::default();
         let source = real(x());
-        let result = context.differentiate_real_power(&source, &source, &variable()).unwrap();
+        let result = context
+            .differentiate_real_power(&source, &source, &variable())
+            .unwrap();
         assert_eq!(
             result.derivative(),
-            &Expr::mul([Expr::pow(x(), x()), Expr::add([Expr::log(x()), Expr::from(1)])])
+            &Expr::mul([
+                Expr::pow(x(), x()),
+                Expr::add([Expr::log(x()), Expr::from(1)])
+            ])
         );
         let positive = PowerDerivativeRequirement::Condition(Condition::Positive(x()));
         assert_eq!(result.source_requirements(), &[positive.clone()]);
         assert_eq!(result.derivative_requirements(), &[positive]);
-        assert!(matches!(result.evidence(), RealPowerDerivativeEvidence::Logarithmic { cancelled_self_power: true, .. }));
-        assert_eq!(context.verify_real_power_derivative(&source, &source, &variable(), &result), Ok(()));
+        assert!(matches!(
+            result.evidence(),
+            RealPowerDerivativeEvidence::Logarithmic {
+                cancelled_self_power: true,
+                ..
+            }
+        ));
+        assert_eq!(
+            context.verify_real_power_derivative(&source, &source, &variable(), &result),
+            Ok(())
+        );
 
         let u = Expr::add([x(), Expr::from(1)]);
         let v = Expr::pow(x(), Expr::from(2));
         let base = real(u.clone());
         let exponent = real(v.clone());
-        let result = context.differentiate_real_power(&base, &exponent, &variable()).unwrap();
+        let result = context
+            .differentiate_real_power(&base, &exponent, &variable())
+            .unwrap();
         let gradient = Expr::add([
             Expr::mul([Expr::from(2), x(), Expr::log(u.clone())]),
             Expr::mul([v.clone(), Expr::pow(u.clone(), Expr::from(-1))]),
@@ -555,8 +616,16 @@ mod tests {
         let RealPowerDerivativeEvidence::Logarithmic { expansion, .. } = result.evidence() else {
             panic!("missing logarithmic evidence");
         };
-        assert!(expansion.steps().iter().any(|step| step.rule() == DerivativeRuleId::Product));
-        assert_eq!(expansion.steps().last().unwrap().rule(), DerivativeRuleId::ExponentialChain);
+        assert!(
+            expansion
+                .steps()
+                .iter()
+                .any(|step| step.rule() == DerivativeRuleId::Product)
+        );
+        assert_eq!(
+            expansion.steps().last().unwrap().rule(),
+            DerivativeRuleId::ExponentialChain
+        );
     }
 
     #[test]
@@ -565,11 +634,22 @@ mod tests {
         let context = EvaluationContext::default();
         let base = real(x());
         let half = real(ratio(1, 2));
-        let result = context.differentiate_real_power(&base, &half, &variable()).unwrap();
-        assert_eq!(result.branch(), RealPowerDerivativeBranch::EvenDenominatorPower);
-        assert_eq!(result.derivative(), &Expr::mul([ratio(1, 2), Expr::pow(x(), ratio(-1, 2))]));
+        let result = context
+            .differentiate_real_power(&base, &half, &variable())
+            .unwrap();
+        assert_eq!(
+            result.branch(),
+            RealPowerDerivativeBranch::EvenDenominatorPower
+        );
+        assert_eq!(
+            result.derivative(),
+            &Expr::mul([ratio(1, 2), Expr::pow(x(), ratio(-1, 2))])
+        );
         assert_eq!(result.source_requirements(), &[R::NonNegative(x())]);
-        assert_eq!(result.derivative_requirements(), &[R::NonNegative(x()), R::Condition(Condition::Positive(x()))]);
+        assert_eq!(
+            result.derivative_requirements(),
+            &[R::NonNegative(x()), R::Condition(Condition::Positive(x()))]
+        );
         assert_eq!(
             context.differentiate_real_power(&real(Expr::from(0)), &half, &variable()),
             Err(RealPowerDerivativeError::OutsideDerivativeDomain)
@@ -579,17 +659,43 @@ mod tests {
             Err(RealPowerDerivativeError::OutsideSourceDomain)
         );
         let odd = real(ratio(2, 3));
-        let result = context.differentiate_real_power(&base, &odd, &variable()).unwrap();
-        assert_eq!(result.branch(), RealPowerDerivativeBranch::OddDenominatorPower);
+        let result = context
+            .differentiate_real_power(&base, &odd, &variable())
+            .unwrap();
+        assert_eq!(
+            result.branch(),
+            RealPowerDerivativeBranch::OddDenominatorPower
+        );
         assert!(result.source_requirements().is_empty());
-        assert_eq!(result.derivative_requirements(), &[R::Condition(Condition::NonZero(x()))]);
-        assert_eq!(result.derivative(), &Expr::mul([ratio(2, 3), Expr::pow(x(), ratio(-1, 3))]));
-        assert!(context.differentiate_real_power(&real(Expr::from(-8)), &odd, &variable()).is_ok());
+        assert_eq!(
+            result.derivative_requirements(),
+            &[R::Condition(Condition::NonZero(x()))]
+        );
+        assert_eq!(
+            result.derivative(),
+            &Expr::mul([ratio(2, 3), Expr::pow(x(), ratio(-1, 3))])
+        );
+        assert!(
+            context
+                .differentiate_real_power(&real(Expr::from(-8)), &odd, &variable())
+                .is_ok()
+        );
         let negative = real(ratio(-1, 3));
-        let result = context.differentiate_real_power(&base, &negative, &variable()).unwrap();
-        assert_eq!(result.source_requirements(), &[R::Condition(Condition::NonZero(x()))]);
-        assert_eq!(result.derivative_requirements(), result.source_requirements());
-        assert_eq!(result.derivative(), &Expr::mul([ratio(-1, 3), Expr::pow(x(), ratio(-4, 3))]));
+        let result = context
+            .differentiate_real_power(&base, &negative, &variable())
+            .unwrap();
+        assert_eq!(
+            result.source_requirements(),
+            &[R::Condition(Condition::NonZero(x()))]
+        );
+        assert_eq!(
+            result.derivative_requirements(),
+            result.source_requirements()
+        );
+        assert_eq!(
+            result.derivative(),
+            &Expr::mul([ratio(-1, 3), Expr::pow(x(), ratio(-4, 3))])
+        );
     }
 
     #[test]
@@ -600,8 +706,14 @@ mod tests {
         let zero = real(Expr::from(0)).divide(real(hole.clone()), 16).unwrap();
         let base = DomainExpression::add([real(x()), zero], 16).unwrap();
         let exponent = real(x());
-        let valid = context.differentiate_real_power(&base, &exponent, &variable()).unwrap();
-        assert!(valid.source_requirements().contains(&R::Condition(Condition::NonZero(hole))));
+        let valid = context
+            .differentiate_real_power(&base, &exponent, &variable())
+            .unwrap();
+        assert!(
+            valid
+                .source_requirements()
+                .contains(&R::Condition(Condition::NonZero(hole)))
+        );
         let mut forged = valid.clone();
         forged.source_requirements.clear();
         assert_eq!(
@@ -610,35 +722,85 @@ mod tests {
         );
         let mut forged = valid.clone();
         forged.derivative_requirements.clear();
-        assert!(context.verify_real_power_derivative(&base, &exponent, &variable(), &forged).is_err());
+        assert!(
+            context
+                .verify_real_power_derivative(&base, &exponent, &variable(), &forged)
+                .is_err()
+        );
         let mut forged = valid.clone();
         forged.derivative = Expr::from(1);
-        assert!(context.verify_real_power_derivative(&base, &exponent, &variable(), &forged).is_err());
-        assert!(context.verify_real_power_derivative(&real(x()), &exponent, &variable(), &valid).is_err());
+        assert!(
+            context
+                .verify_real_power_derivative(&base, &exponent, &variable(), &forged)
+                .is_err()
+        );
+        assert!(
+            context
+                .verify_real_power_derivative(&real(x()), &exponent, &variable(), &valid)
+                .is_err()
+        );
         let mut forged = valid;
-        if let RealPowerDerivativeEvidence::Logarithmic { cancelled_self_power, .. } = &mut forged.evidence {
+        if let RealPowerDerivativeEvidence::Logarithmic {
+            cancelled_self_power,
+            ..
+        } = &mut forged.evidence
+        {
             *cancelled_self_power = false;
         }
-        assert!(context.verify_real_power_derivative(&base, &exponent, &variable(), &forged).is_err());
+        assert!(
+            context
+                .verify_real_power_derivative(&base, &exponent, &variable(), &forged)
+                .is_err()
+        );
     }
 
     #[test]
     fn power_refusals_are_bounded_and_do_not_extend_legacy_grammar() {
         let context = EvaluationContext::default();
         let base = real(x());
-        assert!(context.differentiate_real_power(&base, &real(ratio(1, 33)), &variable()).is_err());
-        assert!(context.differentiate_real_power(&base, &real(Expr::from(2)), &variable()).is_err());
-        assert!(context.differentiate_real_power(&real(Expr::from(-2)), &base, &variable()).is_err());
+        assert!(
+            context
+                .differentiate_real_power(&base, &real(ratio(1, 33)), &variable())
+                .is_err()
+        );
+        assert!(
+            context
+                .differentiate_real_power(&base, &real(Expr::from(2)), &variable())
+                .is_err()
+        );
+        assert!(
+            context
+                .differentiate_real_power(&real(Expr::from(-2)), &base, &variable())
+                .is_err()
+        );
         let unbound = DomainExpression::from_expr(x(), 128).unwrap();
-        assert!(context.differentiate_real_power(&unbound, &base, &variable()).is_err());
-        let external = DomainExpression::with_conditions(Expr::from(0), [Condition::NonZero(x())], 128, 16).unwrap();
+        assert!(
+            context
+                .differentiate_real_power(&unbound, &base, &variable())
+                .is_err()
+        );
+        let external =
+            DomainExpression::with_conditions(Expr::from(0), [Condition::NonZero(x())], 128, 16)
+                .unwrap();
         let external = DomainExpression::add([base.clone(), external], 16).unwrap();
-        assert!(context.differentiate_real_power(&external, &base, &variable()).is_err());
-        assert!(DomainExpression::from_expr_in_domain(Expr::pow(x(), x()), ScalarDomain::Real, 128, 16).is_err());
-        let limits = crate::ResourceLimits { max_work_units: 1, ..context.limits() };
+        assert!(
+            context
+                .differentiate_real_power(&external, &base, &variable())
+                .is_err()
+        );
+        assert!(
+            DomainExpression::from_expr_in_domain(Expr::pow(x(), x()), ScalarDomain::Real, 128, 16)
+                .is_err()
+        );
+        let limits = crate::ResourceLimits {
+            max_work_units: 1,
+            ..context.limits()
+        };
         assert!(matches!(
             EvaluationContext::new(limits).differentiate_real_power(&base, &base, &variable()),
-            Err(RealPowerDerivativeError::Evaluation(EvaluationError::Limit(ResourceLimitKind::WorkUnits)))
+            Err(RealPowerDerivativeError::Evaluation(
+                EvaluationError::Limit(ResourceLimitKind::WorkUnits)
+            ))
         ));
     }
 }

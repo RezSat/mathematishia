@@ -763,3 +763,702 @@ pub fn verify_step_records(
         Err(StepRecordError::InvalidRecord)
     }
 }
+
+pub mod teaching {
+    //! Source-bound teaching records for checked school strategies.
+    //!
+    //! Completeness describes the stated strategy, not the internal arithmetic
+    //! or factor-search algorithm. No record is a standalone certificate.
+
+    use mathema::{DomainExpression, Rational, ScalarDomain, Symbol};
+
+    use super::{Budget, RecordResult, StepLimits, StepRecordError, check_name, previous};
+    use crate::polynomial_equation_dispatch::PolynomialEquationError;
+    use crate::{
+        AlgebraicRootResult, CertifiedSolutionSet, ComparisonOperator, ExactQuadraticRoot,
+        InequalityCriticalPoint, InequalityError, InequalityResult, PolynomialLift,
+        PolynomialLiftEvidence, RationalCalculusCertificate, RationalCalculusError,
+        RationalCalculusRelation, RationalFunction, RationalPolynomial, RealBound, RealInterval,
+        SchoolFactorRule, SchoolPolynomialResult, certify_rational_calculus,
+        verify_rational_calculus,
+    };
+
+    #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+    pub enum TeachingCoverage {
+        CheckedFinalAnswer,
+        LocalEvidence,
+        PartialTrace,
+        CompleteTrace,
+    }
+
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    pub enum TeachingSource {
+        Polynomial {
+            left: DomainExpression,
+            right: DomainExpression,
+            variable: Symbol,
+            domain: ScalarDomain,
+        },
+        RationalDerivative {
+            source: DomainExpression,
+            variable: Symbol,
+        },
+        Inequality {
+            left: DomainExpression,
+            right: DomainExpression,
+            variable: Symbol,
+            comparison: ComparisonOperator,
+        },
+    }
+
+    #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+    pub enum TeachingRule {
+        PowerSubstitution,
+        OuterRoots,
+        Lift,
+        Factorization(SchoolFactorRule),
+        FactorRoots,
+        CollectRoots,
+        NormalizeRational,
+        QuotientRule,
+        PolynomialDerivative,
+        SimplifyDerivative,
+        ComparisonResidual,
+        CriticalPoint,
+        OpenCell,
+        Endpoint,
+        IntervalUnion,
+    }
+
+    impl TeachingRule {
+        pub const fn stable_id(self) -> &'static str {
+            match self {
+                Self::PowerSubstitution => "polynomial.power_substitution",
+                Self::OuterRoots => "polynomial.outer_roots",
+                Self::Lift => "polynomial.power_lift",
+                Self::Factorization(rule) => rule.stable_id(),
+                Self::FactorRoots => "polynomial.factor_roots",
+                Self::CollectRoots => "polynomial.collect_domain_roots",
+                Self::NormalizeRational => "calculus.normalize_rational",
+                Self::QuotientRule => "calculus.rational_quotient_rule",
+                Self::PolynomialDerivative => "calculus.normalized_polynomial_derivative",
+                Self::SimplifyDerivative => "calculus.rational_derivative_reduction",
+                Self::ComparisonResidual => "inequality.comparison_residual",
+                Self::CriticalPoint => "inequality.critical_point",
+                Self::OpenCell => "inequality.open_cell_sign",
+                Self::Endpoint => "inequality.endpoint_admission",
+                Self::IntervalUnion => "inequality.interval_union",
+            }
+        }
+    }
+
+    #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+    pub enum TeachingEvidenceIndex {
+        Pattern,
+        OuterRoots,
+        Lift(usize),
+        Factorization,
+        FactorRoots(usize),
+        SolutionSet,
+        RationalNormalization,
+        Derivative(usize),
+        InequalityResidual,
+        CriticalPoint(usize),
+        OpenCell(usize),
+        Endpoint(usize),
+        IntervalUnion,
+    }
+
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    pub enum TeachingClaim {
+        /// P(x) = Q(x^power); solve Q(t) = 0 with t = x^power.
+        PowerSubstitution {
+            original: RationalPolynomial,
+            power: usize,
+            reduced: RationalPolynomial,
+        },
+        Roots(Box<AlgebraicRootResult>),
+        Lift {
+            power: usize,
+            lift: Box<PolynomialLift>,
+        },
+        Factorization {
+            original: RationalPolynomial,
+            unit: Rational,
+            factors: Vec<RationalPolynomial>,
+        },
+        PolynomialSolution(CertifiedSolutionSet),
+        /// Exact normalized source, including historical nonzero restrictions.
+        RationalNormalization(Box<RationalFunction>),
+        RationalCalculus(Box<RationalCalculusCertificate>),
+        ComparisonResidual(Box<RationalFunction>),
+        CriticalPoint(InequalityCriticalPoint),
+        OpenCell {
+            lower: RealBound,
+            upper: RealBound,
+            sign: i8,
+            included: bool,
+        },
+        Endpoint {
+            root: ExactQuadraticRoot,
+            sign: Option<i8>,
+            included: bool,
+        },
+        IntervalUnion(Vec<RealInterval>),
+    }
+
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    pub struct TeachingRecord {
+        pub index: usize,
+        pub rule: TeachingRule,
+        /// The preceding record denotes the accumulated checked prefix.
+        pub premises: Vec<usize>,
+        pub evidence: TeachingEvidenceIndex,
+        /// Interpreted against the trace's original source and domain.
+        pub claim: TeachingClaim,
+    }
+
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    pub struct TeachingTrace {
+        pub source: TeachingSource,
+        pub coverage: TeachingCoverage,
+        pub records: Vec<TeachingRecord>,
+    }
+
+    #[derive(Clone, Copy, Debug)]
+    pub enum TeachingEvidence<'a> {
+        Polynomial {
+            left: &'a DomainExpression,
+            right: &'a DomainExpression,
+            variable: &'a Symbol,
+            domain: ScalarDomain,
+            result: &'a SchoolPolynomialResult,
+        },
+        RationalDerivative {
+            source: &'a DomainExpression,
+            variable: &'a Symbol,
+            result: &'a [RationalCalculusCertificate; 2],
+        },
+        Inequality {
+            left: &'a DomainExpression,
+            right: &'a DomainExpression,
+            variable: &'a Symbol,
+            comparison: ComparisonOperator,
+            result: &'a InequalityResult,
+        },
+    }
+
+    fn admit(
+        source: &DomainExpression,
+        domain: ScalarDomain,
+        budget: &mut Budget,
+    ) -> RecordResult<()> {
+        if source.construction_domain() != Some(domain) || source.has_external_history() {
+            return Err(StepRecordError::UnsupportedDomain);
+        }
+        if source.conditions().len() > super::MAX_CONDITIONS {
+            return Err(StepRecordError::ResourceLimit);
+        }
+        budget.expression(source.expression())?;
+        for condition in source.conditions() {
+            budget.expression(condition.expression())?;
+        }
+        Ok(())
+    }
+
+    fn calculus_error(error: RationalCalculusError) -> StepRecordError {
+        match error {
+            RationalCalculusError::Evaluation(error) => error.into(),
+            RationalCalculusError::DomainMismatch => StepRecordError::UnsupportedDomain,
+            RationalCalculusError::NameLimit => StepRecordError::ResourceLimit,
+            _ => StepRecordError::InvalidEvidence,
+        }
+    }
+
+    fn polynomial_error(error: PolynomialEquationError) -> StepRecordError {
+        match error {
+            PolynomialEquationError::Evaluation(error) => error.into(),
+            PolynomialEquationError::UnsupportedDomain => StepRecordError::UnsupportedDomain,
+            _ => StepRecordError::InvalidEvidence,
+        }
+    }
+
+    fn inequality_error(error: InequalityError) -> StepRecordError {
+        match error {
+            InequalityError::Evaluation(error)
+            | InequalityError::Conversion(crate::RationalExpressionError::Evaluation(error)) => {
+                error.into()
+            }
+            InequalityError::UnsupportedDegree => StepRecordError::UnsupportedDomain,
+            _ => StepRecordError::InvalidEvidence,
+        }
+    }
+
+    fn charge_function(value: &RationalFunction, budget: &mut Budget) -> RecordResult<()> {
+        budget.polynomial(value.numerator())?;
+        budget.polynomial(value.denominator())?;
+        if value.excluded_zero_sets().len() > super::MAX_CONDITIONS {
+            return Err(StepRecordError::ResourceLimit);
+        }
+        for polynomial in value.excluded_zero_sets() {
+            budget.polynomial(polynomial)?;
+        }
+        Ok(())
+    }
+
+    fn push(
+        records: &mut Vec<TeachingRecord>,
+        rule: TeachingRule,
+        evidence: TeachingEvidenceIndex,
+        claim: TeachingClaim,
+        budget: &mut Budget,
+    ) -> RecordResult<()> {
+        let index = records.len();
+        budget.check_steps(index + 1)?;
+        budget.consume(1)?;
+        records.push(TeachingRecord {
+            index,
+            rule,
+            premises: previous(index),
+            evidence,
+            claim,
+        });
+        Ok(())
+    }
+
+    fn accepts(comparison: ComparisonOperator, sign: i8) -> bool {
+        match comparison {
+            ComparisonOperator::Less => sign < 0,
+            ComparisonOperator::LessOrEqual => sign <= 0,
+            ComparisonOperator::Greater => sign > 0,
+            ComparisonOperator::GreaterOrEqual => sign >= 0,
+        }
+    }
+
+    /// Verify the native evidence, then project its checked mathematical
+    /// statements. Unsupported or partial evidence is never upgraded.
+    pub fn record_teaching_steps(
+        evidence: TeachingEvidence<'_>,
+        limits: StepLimits,
+    ) -> Result<TeachingTrace, StepRecordError> {
+        use TeachingClaim as Claim;
+        use TeachingEvidenceIndex as Evidence;
+        use TeachingRule as Rule;
+
+        let mut budget = Budget::new(limits);
+        let mut records = Vec::new();
+        let mut coverage = TeachingCoverage::CompleteTrace;
+        let source = match evidence {
+            TeachingEvidence::Polynomial {
+                left,
+                right,
+                variable,
+                domain,
+                result,
+            } => {
+                check_name(variable)?;
+                admit(left, domain, &mut budget)?;
+                admit(right, domain, &mut budget)?;
+                if !budget
+                    .context
+                    .verify_school_polynomial_equation(left, right, variable, domain, result)
+                    .map_err(polynomial_error)?
+                {
+                    return Err(StepRecordError::InvalidEvidence);
+                }
+                match result {
+                    SchoolPolynomialResult::Substitution(pattern) => {
+                        budget.polynomial(&pattern.original)?;
+                        budget.polynomial(pattern.outer.original())?;
+                        push(
+                            &mut records,
+                            Rule::PowerSubstitution,
+                            Evidence::Pattern,
+                            Claim::PowerSubstitution {
+                                original: pattern.original.clone(),
+                                power: pattern.power,
+                                reduced: pattern.outer.original().clone(),
+                            },
+                            &mut budget,
+                        )?;
+                        push(
+                            &mut records,
+                            Rule::OuterRoots,
+                            Evidence::OuterRoots,
+                            Claim::Roots(Box::new(pattern.outer.clone())),
+                            &mut budget,
+                        )?;
+                        for (index, lift) in pattern.lifts.iter().enumerate() {
+                            budget.polynomial(&lift.factor)?;
+                            if matches!(&lift.evidence, PolynomialLiftEvidence::FactorSearch(_)) {
+                                coverage = TeachingCoverage::PartialTrace;
+                            }
+                            push(
+                                &mut records,
+                                Rule::Lift,
+                                Evidence::Lift(index),
+                                Claim::Lift {
+                                    power: pattern.power,
+                                    lift: Box::new(lift.clone()),
+                                },
+                                &mut budget,
+                            )?;
+                        }
+                    }
+                    SchoolPolynomialResult::Factored(factored) => {
+                        budget.polynomial(&factored.original)?;
+                        for factor in &factored.factors {
+                            budget.polynomial(factor)?;
+                        }
+                        push(
+                            &mut records,
+                            Rule::Factorization(factored.rule),
+                            Evidence::Factorization,
+                            Claim::Factorization {
+                                original: factored.original.clone(),
+                                unit: factored.unit.clone(),
+                                factors: factored.factors.clone(),
+                            },
+                            &mut budget,
+                        )?;
+                        for (index, proof) in factored.certificate.factors.iter().enumerate() {
+                            push(
+                                &mut records,
+                                Rule::FactorRoots,
+                                Evidence::FactorRoots(index),
+                                Claim::Roots(Box::new(proof.clone())),
+                                &mut budget,
+                            )?;
+                        }
+                    }
+                }
+                if matches!(result.solutions(), CertifiedSolutionSet::Partial { .. }) {
+                    coverage = TeachingCoverage::PartialTrace;
+                }
+                push(
+                    &mut records,
+                    Rule::CollectRoots,
+                    Evidence::SolutionSet,
+                    Claim::PolynomialSolution(result.solutions().clone()),
+                    &mut budget,
+                )?;
+                TeachingSource::Polynomial {
+                    left: left.clone(),
+                    right: right.clone(),
+                    variable: variable.clone(),
+                    domain,
+                }
+            }
+            TeachingEvidence::RationalDerivative {
+                source,
+                variable,
+                result,
+            } => {
+                check_name(variable)?;
+                admit(source, ScalarDomain::Real, &mut budget)?;
+                budget.context.verify_rational_domain_derivative(source, variable, result)
+                    .map_err(calculus_error)?;
+                let normalization = certify_rational_calculus(
+                    &budget.context,
+                    source,
+                    source,
+                    variable,
+                    RationalCalculusRelation::Identity,
+                )
+                .map_err(calculus_error)?;
+                verify_rational_calculus(
+                    &budget.context,
+                    source,
+                    source,
+                    variable,
+                    RationalCalculusRelation::Identity,
+                    &normalization,
+                )
+                .map_err(calculus_error)?;
+                charge_function(&normalization.value, &mut budget)?;
+                let rule = if normalization.value.denominator().degree() == Some(0) {
+                    Rule::PolynomialDerivative
+                } else {
+                    Rule::QuotientRule
+                };
+                push(
+                    &mut records,
+                    Rule::NormalizeRational,
+                    Evidence::RationalNormalization,
+                    Claim::RationalNormalization(Box::new(normalization.value)),
+                    &mut budget,
+                )?;
+                for (index, certificate) in result.iter().enumerate() {
+                    admit(&certificate.candidate, ScalarDomain::Real, &mut budget)?;
+                    charge_function(&certificate.value, &mut budget)?;
+                    push(
+                        &mut records,
+                        if index == 0 { rule } else { Rule::SimplifyDerivative },
+                        Evidence::Derivative(index),
+                        Claim::RationalCalculus(Box::new(certificate.clone())),
+                        &mut budget,
+                    )?;
+                }
+                TeachingSource::RationalDerivative {
+                    source: source.clone(),
+                    variable: variable.clone(),
+                }
+            }
+            TeachingEvidence::Inequality {
+                left,
+                right,
+                variable,
+                comparison,
+                result,
+            } => {
+                check_name(variable)?;
+                admit(left, ScalarDomain::Real, &mut budget)?;
+                admit(right, ScalarDomain::Real, &mut budget)?;
+                if !budget.context.verify_expression_inequality(left, right, variable, comparison, result)
+                    .map_err(inequality_error)?
+                {
+                    return Err(StepRecordError::InvalidEvidence);
+                }
+                charge_function(result.function(), &mut budget)?;
+                push(
+                    &mut records,
+                    Rule::ComparisonResidual,
+                    Evidence::InequalityResidual,
+                    Claim::ComparisonResidual(Box::new(result.function().clone())),
+                    &mut budget,
+                )?;
+                let points = result.critical_points();
+                for (index, point) in points.iter().enumerate() {
+                    push(
+                        &mut records,
+                        Rule::CriticalPoint,
+                        Evidence::CriticalPoint(index),
+                        Claim::CriticalPoint(point.clone()),
+                        &mut budget,
+                    )?;
+                }
+                for (index, &sign) in result.segment_signs().iter().enumerate() {
+                    let lower = index.checked_sub(1).map_or(RealBound::NegativeInfinity, |i| {
+                        RealBound::Finite(points[i].root().clone())
+                    });
+                    let upper = points.get(index).map_or(RealBound::PositiveInfinity, |p| {
+                        RealBound::Finite(p.root().clone())
+                    });
+                    push(
+                        &mut records,
+                        Rule::OpenCell,
+                        Evidence::OpenCell(index),
+                        Claim::OpenCell {
+                            lower,
+                            upper,
+                            sign,
+                            included: accepts(comparison, sign),
+                        },
+                        &mut budget,
+                    )?;
+                    if let Some(point) = points.get(index) {
+                        let point_sign = if point.is_excluded() {
+                            None
+                        } else if point.numerator_multiplicity() > 0 {
+                            Some(0)
+                        } else {
+                            Some(sign)
+                        };
+                        push(
+                            &mut records,
+                            Rule::Endpoint,
+                            Evidence::Endpoint(index),
+                            Claim::Endpoint {
+                                root: point.root().clone(),
+                                sign: point_sign,
+                                included: point_sign.is_some_and(|s| accepts(comparison, s)),
+                            },
+                            &mut budget,
+                        )?;
+                    }
+                }
+                push(
+                    &mut records,
+                    Rule::IntervalUnion,
+                    Evidence::IntervalUnion,
+                    Claim::IntervalUnion(result.intervals().to_vec()),
+                    &mut budget,
+                )?;
+                TeachingSource::Inequality {
+                    left: left.clone(),
+                    right: right.clone(),
+                    variable: variable.clone(),
+                    comparison,
+                }
+            }
+        };
+        Ok(TeachingTrace {
+            source,
+            coverage,
+            records,
+        })
+    }
+
+    /// Recheck the independently supplied source and native evidence, then
+    /// reject changes to any claim, order, premise, rule or completeness label.
+    pub fn verify_teaching_steps(
+        evidence: TeachingEvidence<'_>,
+        claimed: &TeachingTrace,
+        limits: StepLimits,
+    ) -> Result<(), StepRecordError> {
+        if claimed.records.len() > limits.max_steps.min(super::MAX_STEPS) {
+            return Err(StepRecordError::ResourceLimit);
+        }
+        let expected = record_teaching_steps(evidence, limits)?;
+        if &expected != claimed {
+            return Err(StepRecordError::InvalidRecord);
+        }
+        Ok(())
+    }
+
+    #[cfg(test)]
+    mod tests {
+        use super::*;
+        use crate::EvaluationContext;
+        use mathema::{Expr, Integer};
+
+        fn p(values: &[i64]) -> RationalPolynomial {
+            RationalPolynomial::new(
+                values.iter().map(|&v| Rational::from(Integer::from(v))).collect(),
+            )
+        }
+
+        fn source(expression: Expr) -> DomainExpression {
+            DomainExpression::from_expr_in_domain(expression, ScalarDomain::Real, 2048, 32)
+                .unwrap()
+        }
+
+        fn polynomial(values: &[i64], variable: &Symbol) -> DomainExpression {
+            source(p(values).to_expr(variable))
+        }
+
+        #[test]
+        fn power_lifts_and_exclusions_are_checked() {
+            let context = EvaluationContext::default();
+            let x = Symbol::new("x").unwrap();
+            let left = polynomial(&[-16, 0, 0, 0, 1], &x);
+            let right = source(0.into());
+            let result = context
+                .solve_school_polynomial_equation(&left, &right, &x, ScalarDomain::Real)
+                .unwrap()
+                .unwrap();
+            let evidence = TeachingEvidence::Polynomial {
+                left: &left, right: &right, variable: &x, domain: ScalarDomain::Real,
+                result: &result,
+            };
+            let limits = StepLimits::default();
+            let trace = record_teaching_steps(evidence, limits).unwrap();
+            assert_eq!(trace.coverage, TeachingCoverage::CompleteTrace);
+            assert!(trace.records.iter().any(|record| matches!(
+                &record.claim, TeachingClaim::Lift { lift, .. }
+                if matches!(lift.evidence, PolynomialLiftEvidence::Excluded(_))
+            )));
+            assert_eq!(verify_teaching_steps(evidence, &trace, limits), Ok(()));
+            let mut missing = trace.clone();
+            missing.records.remove(1);
+            assert_eq!(verify_teaching_steps(evidence, &missing, limits), Err(StepRecordError::InvalidRecord));
+            let mut reordered = trace.clone();
+            reordered.records.swap(1, 2);
+            assert!(verify_teaching_steps(evidence, &reordered, limits).is_err());
+            let wrong = polynomial(&[-15, 0, 0, 0, 1], &x);
+            assert!(record_teaching_steps(TeachingEvidence::Polynomial {
+                left: &wrong, right: &right, variable: &x, domain: ScalarDomain::Real,
+                result: &result,
+            }, limits).is_err());
+            assert!(record_teaching_steps(evidence, StepLimits { max_steps: 1, ..limits }).is_err());
+        }
+
+        #[test]
+        fn partial_lifts_cannot_claim_complete_teaching() {
+            let context = EvaluationContext::default();
+            let x = Symbol::new("x").unwrap();
+            let left = polynomial(&[-2, 0, 0, 1], &x);
+            let right = source(0.into());
+            let result = context
+                .solve_school_polynomial_equation(&left, &right, &x, ScalarDomain::Real)
+                .unwrap()
+                .unwrap();
+            let evidence = TeachingEvidence::Polynomial {
+                left: &left, right: &right, variable: &x, domain: ScalarDomain::Real,
+                result: &result,
+            };
+            let limits = StepLimits::default();
+            let mut trace = record_teaching_steps(evidence, limits).unwrap();
+            assert_eq!(trace.coverage, TeachingCoverage::PartialTrace);
+            trace.coverage = TeachingCoverage::CompleteTrace;
+            assert!(verify_teaching_steps(evidence, &trace, limits).is_err());
+        }
+
+        #[test]
+        fn quotient_rule_reduction_and_historical_hole() {
+            let context = EvaluationContext::default();
+            let x = Symbol::new("x").unwrap();
+            let numerator = p(&[-1, 0, 1]).to_expr(&x);
+            let denominator = p(&[-1, 1]).to_expr(&x);
+            let input = source(Expr::mul([numerator, Expr::pow(denominator, (-1).into())]));
+            let result = context.differentiate_rational_domain_expression(&input, &x).unwrap();
+            let evidence = TeachingEvidence::RationalDerivative {
+                source: &input, variable: &x, result: &result,
+            };
+            let limits = StepLimits::default();
+            let trace = record_teaching_steps(evidence, limits).unwrap();
+            assert_eq!(trace.records.len(), 3);
+            assert_eq!(trace.records[1].rule, TeachingRule::PolynomialDerivative);
+            assert_eq!(trace.records[2].rule, TeachingRule::SimplifyDerivative);
+            assert!(matches!(&trace.records[0].claim, TeachingClaim::RationalNormalization(f) if !f.excluded_zero_sets().is_empty()));
+            assert_eq!(verify_teaching_steps(evidence, &trace, limits), Ok(()));
+            let mut forged = trace.clone();
+            forged.records[1].rule = TeachingRule::QuotientRule;
+            assert!(verify_teaching_steps(evidence, &forged, limits).is_err());
+            let mut wrong = result.clone();
+            wrong.swap(0, 1);
+            assert!(record_teaching_steps(TeachingEvidence::RationalDerivative {
+                source: &input, variable: &x, result: &wrong,
+            }, limits).is_err());
+            let reciprocal = source(Expr::pow(Expr::from(x.clone()), (-1).into()));
+            let result = context.differentiate_rational_domain_expression(&reciprocal, &x).unwrap();
+            let trace = record_teaching_steps(TeachingEvidence::RationalDerivative {
+                source: &reciprocal, variable: &x, result: &result,
+            }, limits).unwrap();
+            assert_eq!(trace.records[1].rule, TeachingRule::QuotientRule);
+        }
+
+        #[test]
+        fn sign_chart_checks_every_cell_and_endpoint() {
+            let context = EvaluationContext::default();
+            let x = Symbol::new("x").unwrap();
+            let left = polynomial(&[6, -5, -2, 1], &x);
+            let right = source(0.into());
+            let comparison = ComparisonOperator::GreaterOrEqual;
+            let result = context.solve_factored_expression_inequality(&left, &right, &x, comparison).unwrap();
+            let evidence = TeachingEvidence::Inequality {
+                left: &left, right: &right, variable: &x, comparison, result: &result,
+            };
+            let limits = StepLimits::default();
+            let trace = record_teaching_steps(evidence, limits).unwrap();
+            assert_eq!(trace.records.len(), 12);
+            assert_eq!(verify_teaching_steps(evidence, &trace, limits), Ok(()));
+            let signs: Vec<_> = trace.records.iter().filter_map(|record| match &record.claim {
+                TeachingClaim::OpenCell { sign, .. } => Some(*sign),
+                _ => None,
+            }).collect();
+            assert_eq!(signs, vec![-1, 1, -1, 1]);
+            let mut forged = trace.clone();
+            let endpoint = forged.records.iter_mut().find(|record| record.rule == TeachingRule::Endpoint).unwrap();
+            if let TeachingClaim::Endpoint { included, .. } = &mut endpoint.claim {
+                *included = !*included;
+            }
+            assert!(verify_teaching_steps(evidence, &forged, limits).is_err());
+            let wrong = TeachingEvidence::Inequality {
+                left: &left, right: &right, variable: &x,
+                comparison: ComparisonOperator::Greater, result: &result,
+            };
+            assert!(record_teaching_steps(wrong, limits).is_err());
+        }
+    }
+}

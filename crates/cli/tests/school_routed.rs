@@ -4,9 +4,10 @@ use std::process::{Command, Stdio};
 use std::thread;
 use std::time::{Duration, Instant};
 
-use mathema_frontend::problem;
+use mathema::ScalarDomain;
+use mathema_frontend::{parse_bound_domain_expression, problem};
 use mathematishia_cli::{CliErrorKind, run};
-use mathematishia_kernel::EvaluationContext;
+use mathematishia_kernel::{EvaluationContext, ProblemOperation, ProblemRequest, ProblemStatement};
 
 const FIXTURES: &str = include_str!("../../../tests/problem_corpus/school_routed.tsv");
 const OLD: &str = include_str!("../../../tests/problem_corpus/user_questions.tsv");
@@ -108,10 +109,10 @@ fn answer<'a>(input: &'a str, route: &str, status: &str) -> Option<&'a str> {
         return Some(value);
     }
     if status == "\"no_solutions\"" {
-        return Some("[]");
+        return field(input, "outcome/answer").is_none().then_some("[]");
     }
     if status == "\"all_admissible\"" {
-        return Some("null");
+        return field(input, "outcome/answer").is_none().then_some("null");
     }
     let value = field(input, "outcome/answer")?;
     let name = match route {
@@ -125,12 +126,23 @@ fn answer<'a>(input: &'a str, route: &str, status: &str) -> Option<&'a str> {
 }
 
 fn projected_key(text: &str, key: &str) -> Option<String> {
-    let request = problem::request(&EvaluationContext::default(), &["diffreal", text, "x"]).ok()?;
+    let context = EvaluationContext::default();
+    let request = ProblemRequest {
+        operation: ProblemOperation::Differentiate,
+        statement: ProblemStatement::Expression(
+            parse_bound_domain_expression(text, ScalarDomain::Real).ok()?,
+        ),
+        variables: vec![problem::variable(&context, "x").ok()?],
+        domain: ScalarDomain::Real,
+    };
     let json = request.to_json().ok()?;
     field(&json, key).map(str::to_owned)
 }
 
 fn equal_set(actual: &str, expected: &str) -> bool {
+    if !actual.starts_with('[') || !expected.starts_with('[') {
+        return false;
+    }
     let Some(mut a) = members(actual) else {
         return false;
     };
@@ -145,8 +157,10 @@ fn equal_set(actual: &str, expected: &str) -> bool {
 fn matches_key(actual: &str, expected: &str, route: &str, path: &str) -> bool {
     if let Some(expr) = expected.strip_prefix("@expr:") {
         let actual = field(actual, "expression").unwrap_or(actual);
-        return projected_key(expr, "request/statement/source/expression")
-            .is_some_and(|key| key == actual);
+        return expr.split('~').any(|form| {
+            projected_key(form, "request/statement/source/expression")
+                .is_some_and(|key| key == actual)
+        });
     }
     if let Some(expr) = expected.strip_prefix("@conditions:") {
         return projected_key(expr, "request/statement/source/conditions")
@@ -167,6 +181,10 @@ fn envelope(input: &str) -> Option<(&str, &str)> {
         return None;
     }
     let request = *fields.get("request")?;
+    let evidence = *fields.get("evidence")?;
+    if evidence != "null" && object(evidence).is_none() && !evidence.starts_with('[') {
+        return None;
+    }
     if fields.get("kind") == Some(&"\"checked_school_result\"") {
         let method = *fields.get("method")?;
         if !method.starts_with('"')
@@ -261,6 +279,31 @@ fn refusal(args: &[&str], out: &Execution) -> &'static str {
     }
 }
 
+fn unevaluated_radical(actual: &str, expected: &str) -> bool {
+    if field(expected, "kind") != Some("\"rational\"")
+        || field(actual, "expression/kind") != Some("\"function\"")
+        || field(actual, "expression/name") != Some("\"abs\"")
+        || field(actual, "conditions") != Some("[]")
+    {
+        return false;
+    }
+    let Some(arg) = field(actual, "expression/argument") else {
+        return false;
+    };
+    let (numerator, denominator) = match field(arg, "kind") {
+        Some("\"integer\"") => (field(arg, "value"), Some("\"1\"")),
+        Some("\"rational\"") => (field(arg, "value/numerator"), field(arg, "value/denominator")),
+        _ => return false,
+    };
+    let Some(n) = numerator.and_then(|n| n.strip_prefix('"')?.strip_suffix('"')) else {
+        return false;
+    };
+    let expected_n = field(expected, "value/numerator")
+        .and_then(|n| n.strip_prefix('"')?.strip_suffix('"'));
+    Some(n.trim_start_matches('-')) == expected_n
+        && denominator == field(expected, "value/denominator")
+}
+
 fn classify(args: &[&str], out: &Execution, status: &str, checks: &str) -> &'static str {
     if out.code != 0 {
         return refusal(args, out);
@@ -295,6 +338,7 @@ fn classify(args: &[&str], out: &Execution, status: &str, checks: &str) -> &'sta
         return "wrong_status";
     }
     let route = args[1];
+    let mut unevaluated = false;
     for check in checks.split('¦') {
         let (path, key) = check.split_once('=').expect("key path and value");
         if key.starts_with("@manual:") {
@@ -309,6 +353,10 @@ fn classify(args: &[&str], out: &Execution, status: &str, checks: &str) -> &'sta
             return "missing_key_field";
         };
         if !matches_key(value, key, route, path) {
+            if route == "sqrt" && path == "answer" && unevaluated_radical(value, key) {
+                unevaluated = true;
+                continue;
+            }
             return if key.starts_with("@expr:") {
                 "expression_key_mismatch"
             } else {
@@ -316,10 +364,12 @@ fn classify(args: &[&str], out: &Execution, status: &str, checks: &str) -> &'sta
             };
         }
     }
-    // V1 evidence can be independently checked by the producing operation,
-    // but it is not a versioned, source-bound full teaching trace.
+    if unevaluated {
+        return "partial_unevaluated";
+    }
+    // Native certificates are not independently replayed teaching traces.
     if schema == "school" && field(wire, "evidence") != Some("null") {
-        "complete_local_evidence"
+        "complete_with_native_evidence"
     } else {
         "complete_final_answer"
     }
@@ -390,6 +440,8 @@ fn routed_school_benchmark() {
                 if matches!(
                     result,
                     "wrong_answer_or_domain"
+                        | "wrong_answer"
+                        | "partial_unevaluated"
                         | "wrong_status"
                         | "missing_key_field"
                         | "expression_key_mismatch"

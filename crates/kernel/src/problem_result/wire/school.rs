@@ -127,9 +127,9 @@ impl Projection {
     ) -> Result<String, SchoolError> {
         match self {
             Self::V1 => Ok(dispatch_problem(context, request)?.to_json()?),
-            Self::Unified { include_alternative } => {
-                ProblemResult::dispatch_solution_json(context, request, include_alternative)
-            }
+            Self::Unified {
+                include_alternative,
+            } => ProblemResult::dispatch_solution_json(context, request, include_alternative),
         }
     }
 }
@@ -153,7 +153,9 @@ fn school_envelope(
 ) -> Result<String, SchoolError> {
     match projection {
         Projection::V1 => envelope(header.status, header.method, request, answer, evidence),
-        Projection::Unified { include_alternative } => Ok(solution_envelope(
+        Projection::Unified {
+            include_alternative,
+        } => Ok(solution_envelope(
             SolutionHeader {
                 operation: header.operation,
                 method: Some(header.method),
@@ -162,18 +164,22 @@ fn school_envelope(
             },
             request,
             restrictions,
-            |w| object!(w,
-                "status" => |w| w.string(header.status),
-                "answer" => answer,
-            ),
+            |w| {
+                object!(w,
+                    "status" => |w| w.string(header.status),
+                    "answer" => answer,
+                )
+            },
             evidence,
-            |w| object!(w,
-                "status" => |w| w.string(if include_alternative {
-                    "not_available"
-                } else {
-                    "not_requested"
-                }),
-            ),
+            |w| {
+                object!(w,
+                    "status" => |w| w.string(if include_alternative {
+                        "not_available"
+                    } else {
+                        "not_requested"
+                    }),
+                )
+            },
             steps,
         )?),
     }
@@ -547,7 +553,9 @@ impl ProblemResult {
         request: &ProblemRequest,
         include_alternative: bool,
     ) -> Result<String, SchoolError> {
-        let projection = Projection::Unified { include_alternative };
+        let projection = Projection::Unified {
+            include_alternative,
+        };
         match school_json(projection, context, request) {
             Ok(json) => Ok(json),
             Err(error) => {
@@ -570,18 +578,22 @@ impl ProblemResult {
                     },
                     |w| w.solution_request(request),
                     |w| w.array(&conditions, Encoder::restriction),
-                    |w| object!(w,
-                        "status" => |w| w.string(status),
-                        "reason" => |w| w.string(reason),
-                    ),
+                    |w| {
+                        object!(w,
+                            "status" => |w| w.string(status),
+                            "reason" => |w| w.string(reason),
+                        )
+                    },
                     |w| w.raw("null"),
-                    |w| object!(w,
-                        "status" => |w| w.string(if include_alternative {
-                            "primary_not_complete"
-                        } else {
-                            "not_requested"
-                        }),
-                    ),
+                    |w| {
+                        object!(w,
+                            "status" => |w| w.string(if include_alternative {
+                                "primary_not_complete"
+                            } else {
+                                "not_requested"
+                            }),
+                        )
+                    },
                     |w| w.raw("[]"),
                 )?)
             }
@@ -1219,7 +1231,7 @@ mod solution_tests {
         let pattern = request(
             ProblemOperation::SolveSourceEquation,
             ProblemStatement::SourceEquation {
-                left: left.clone(),
+                left,
                 right: zero.clone(),
             },
         );
@@ -1272,7 +1284,8 @@ mod solution_tests {
             ProblemStatement::Expression(unbound),
         );
         assert!(checked_school_json(&context, &unbound_request).is_err());
-        let unified = ProblemResult::school_solution_json(&context, &unbound_request, true).unwrap();
+        let unified =
+            ProblemResult::school_solution_json(&context, &unbound_request, true).unwrap();
         assert!(unified.contains("\"status\":\"unsupported\""));
         assert!(unified.contains("\"coverage\":\"none\""));
         assert!(unified.contains("\"evidence\":null"));
@@ -1280,7 +1293,10 @@ mod solution_tests {
             max_work_units: 1,
             ..crate::ResourceLimits::default()
         });
-        let source = bound_source(Expr::pow(Expr::from(Symbol::new("x").unwrap()), (-1).into()));
+        let source = bound_source(Expr::pow(
+            Expr::from(Symbol::new("x").unwrap()),
+            (-1).into(),
+        ));
         let request = request(
             ProblemOperation::Differentiate,
             ProblemStatement::Expression(source),

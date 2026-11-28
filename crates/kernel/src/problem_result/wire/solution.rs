@@ -50,11 +50,10 @@ impl Encoder {
     // The typed statement retains conditions; record original history flags too.
     fn source_history(&mut self, statement: &ProblemStatement) -> WireResult {
         match statement {
-            ProblemStatement::Expression(source) | ProblemStatement::Limit { source, .. } => {
-                self.array(std::slice::from_ref(source), |w, s| {
+            ProblemStatement::Expression(source) | ProblemStatement::Limit { source, .. } => self
+                .array(std::slice::from_ref(source), |w, s| {
                     w.boolean(s.has_external_history())
-                })
-            }
+                }),
             ProblemStatement::Comparison { left, right, .. }
             | ProblemStatement::SourceEquation { left, right } => {
                 self.array(&[left, right], |w, s| w.boolean(s.has_external_history()))
@@ -74,10 +73,12 @@ impl Encoder {
     }
 
     pub(super) fn condition_restrictions(&mut self, conditions: &[Condition]) -> WireResult {
-        self.array(conditions, |w, condition| object!(w,
-            "kind" => |w| w.string("condition"),
-            "condition" => |w| w.condition(condition),
-        ))
+        self.array(conditions, |w, condition| {
+            object!(w,
+                "kind" => |w| w.string("condition"),
+                "condition" => |w| w.condition(condition),
+            )
+        })
     }
 
     pub(super) fn solution_request(&mut self, request: &ProblemRequest) -> WireResult {
@@ -131,7 +132,10 @@ impl ProblemResult {
         request: &ProblemRequest,
         include_alternative: bool,
     ) -> Result<String, SchoolError> {
-        Ok(Self::dispatch_with_methods(context, request, include_alternative)?.to_solution_json()?)
+        Ok(
+            Self::dispatch_with_methods(context, request, include_alternative)?
+                .to_solution_json()?,
+        )
     }
 
     /// Bind a legacy derivative and its structural records to the original
@@ -143,9 +147,11 @@ impl ProblemResult {
         records: &StepRecords,
         limits: StepLimits,
     ) -> Result<String, SchoolError> {
-        let (ProblemOperation::Differentiate, ProblemStatement::Expression(source), [variable]) =
-            (&request.operation, &request.statement, request.variables.as_slice())
-        else {
+        let (ProblemOperation::Differentiate, ProblemStatement::Expression(source), [variable]) = (
+            &request.operation,
+            &request.statement,
+            request.variables.as_slice(),
+        ) else {
             return Err(ProblemError::StatementMismatch.into());
         };
         let primary = adapt_verified_problem(context, request, ProblemEvidence::Derivative(proof))?;
@@ -215,7 +221,9 @@ mod tests {
         assert!(json.contains("\"method\":\"equation.direct_quadratic\""));
         assert!(json.contains("\"coverage\":\"checked_final_answer\",\"steps\":[]"));
         assert!(
-            json.contains("\"status\":\"verified\",\"method\":\"equation.square_free_linear_factor\"")
+            json.contains(
+                "\"status\":\"verified\",\"method\":\"equation.square_free_linear_factor\""
+            )
         );
         assert!(!json.contains("complete_teaching_trace"));
         assert_eq!(json, methods.to_solution_json().unwrap());
@@ -232,6 +240,81 @@ mod tests {
         assert!(json.contains("\"coverage\":\"none\",\"steps\":[]"));
         assert!(json.contains("\"alternative\":{\"status\":\"primary_not_complete\"}"));
         assert!(json.contains("\"evidence\":null"));
+    }
+
+    #[test]
+    fn supplied_derivative_records_are_rechecked_against_the_request() {
+        let context = EvaluationContext::default();
+        let variable = Symbol::new("x").unwrap();
+        let source = DomainExpression::from_expr_in_domain(
+            Expr::pow(variable.clone().into(), 2.into()),
+            ScalarDomain::Real,
+            128,
+            16,
+        )
+        .unwrap();
+        let request = ProblemRequest {
+            operation: ProblemOperation::Differentiate,
+            statement: ProblemStatement::Expression(source.clone()),
+            variables: vec![variable.clone()],
+            domain: ScalarDomain::Real,
+        };
+        let proof = context
+            .differentiate_domain_expression(&source, &variable, request.domain)
+            .unwrap();
+        let limits = StepLimits::default();
+        let records = crate::step_records::record_steps(
+            StepEvidence::Derivative {
+                source: &source,
+                domain: request.domain,
+                variable: &variable,
+                result: &proof,
+            },
+            limits,
+        )
+        .unwrap();
+        let checked = |request: &ProblemRequest, records: &StepRecords, limits| {
+            ProblemResult::checked_derivative_solution_json(
+                &context, request, &proof, records, limits,
+            )
+        };
+        let json = checked(&request, &records, limits).unwrap();
+        assert!(json.contains("\"coverage\":\"partial_trace\""));
+        assert!(json.contains("\"kind\":\"derivative_of\""));
+        assert_eq!(json, checked(&request, &records, limits).unwrap());
+        let mut forged = records.clone();
+        forged.steps.pop();
+        assert!(checked(&request, &forged, limits).is_err());
+        let mut wrong_request = request.clone();
+        wrong_request.statement = ProblemStatement::Expression(
+            DomainExpression::from_expr_in_domain(1.into(), ScalarDomain::Real, 128, 16).unwrap(),
+        );
+        assert!(checked(&wrong_request, &records, limits).is_err());
+        assert!(
+            checked(
+                &request,
+                &records,
+                StepLimits {
+                    max_steps: 0,
+                    ..limits
+                }
+            )
+            .is_err()
+        );
+    }
+
+    #[test]
+    fn failed_alternative_is_explicit_and_never_a_solution() {
+        let mut writer = Encoder::default();
+        writer
+            .alternative(&super::super::super::methods::AlternativeStatus::Failed(
+                super::super::super::methods::AlternativeError::DifferentResult,
+            ))
+            .unwrap();
+        assert_eq!(
+            writer.text,
+            "{\"status\":\"failed\",\"reason\":\"different_result\",\"resource\":null}"
+        );
     }
 
     #[test]

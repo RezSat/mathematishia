@@ -777,9 +777,8 @@ pub mod teaching {
     use crate::{
         AlgebraicRootEvidence, AlgebraicRootResult, AlgebraicRootSet, CertifiedSolutionSet,
         ComparisonOperator, ExactQuadraticRoot, InequalityCriticalPoint, InequalityError,
-        InequalityResult, PolynomialLift,
-        PolynomialLiftEvidence, PolynomialRootMultiplicity, PolynomialZeroSet,
-        RationalCalculusCertificate, RationalCalculusError,
+        InequalityResult, PolynomialLift, PolynomialLiftEvidence, PolynomialRootMultiplicity,
+        PolynomialZeroSet, RationalCalculusCertificate, RationalCalculusError,
         RationalCalculusRelation, RationalFunction, RationalPolynomial, RealBound, RealInterval,
         SchoolFactorRule, SchoolPolynomialResult, certify_rational_calculus,
         verify_rational_calculus,
@@ -1070,7 +1069,11 @@ pub mod teaching {
                 }
                 if let Some(factorization) = search.factorization() {
                     charge_scalar(factorization.unit(), budget)?;
-                    for factor in factorization.factors().iter().chain(factorization.unresolved()) {
+                    for factor in factorization
+                        .factors()
+                        .iter()
+                        .chain(factorization.unresolved())
+                    {
                         budget.consume(1)?;
                         budget.polynomial(factor.polynomial())?;
                     }

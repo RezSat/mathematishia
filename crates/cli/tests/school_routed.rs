@@ -524,3 +524,70 @@ fn wire_comparator_rejects_forged_answers_and_missing_fields() {
     assert!(envelope(r#"{"schema_version":1,"verified":true}"#).is_none());
     assert!(!matches_key("[]", "[1]", "inequality", "answer"));
 }
+
+#[test]
+fn unified_priority_exact_answers_and_teaching_records() {
+    let ids = [
+        "R046", "R047", "R049", "R050", "R080", "R081", "R090", "R095",
+        "R165", "R168", "R182", "R183", "R184",
+    ];
+    let mut checked = 0;
+    for row in rows(FIXTURES).filter(|row| ids.contains(&row[0])) {
+        let [id, _, _, _, command, status, checks] =
+            <[&str; 7]>::try_from(row).expect("fixture");
+        let mut args: Vec<_> = command.split('¦').collect();
+        args[0] = "solution";
+        let out = execute(&args).expect("execute solution");
+        assert_eq!(out.code, 0, "{id}: {}", out.stderr);
+        let wire = out.stdout.trim();
+        assert_eq!(field(wire, "schema_version"), Some("2"), "{id}");
+        assert_eq!(
+            field(wire, "outcome/status"),
+            Some(format!("\"{status}\"").as_str()),
+            "{id}"
+        );
+        for check in checks.split('¦') {
+            let (path, expected) = check.split_once('=').unwrap();
+            let actual = if path == "answer" {
+                field(wire, "outcome/answer")
+            } else {
+                field(wire, path)
+            };
+            assert!(
+                matches_key(actual.unwrap_or(""), expected, args[1], path),
+                "{id}: {path}: {actual:?} != {expected}"
+            );
+        }
+        assert_eq!(
+            field(wire, "teaching/coverage"),
+            Some("\"complete_trace\""),
+            "{id}"
+        );
+        let steps = members(field(wire, "teaching/steps").unwrap()).unwrap();
+        assert!(!steps.is_empty(), "{id}");
+        for (i, step) in steps.iter().enumerate() {
+            assert_eq!(field(step, "index"), Some(i.to_string().as_str()));
+            let premise = if i == 0 {
+                "[]".to_owned()
+            } else {
+                format!("[{}]", i - 1)
+            };
+            assert_eq!(field(step, "premises"), Some(premise.as_str()), "{id}");
+            assert!(field(step, "evidence/kind").is_some());
+        }
+        let claim = match args[1] {
+            "solve" => "claim/solutions",
+            "inequality" => "claim/intervals",
+            "differentiate" => "claim/after",
+            _ => unreachable!(),
+        };
+        assert_eq!(
+            field(steps.last().unwrap(), claim),
+            field(wire, "outcome/answer"),
+            "{id}: last claim"
+        );
+        checked += 1;
+    }
+    assert_eq!(checked, ids.len());
+    println!("unified_priority_exact_answers_and_checked_teaching_records={checked}");
+}

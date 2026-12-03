@@ -2,6 +2,9 @@
 
 use super::solution::{SolutionHeader, solution_envelope};
 use super::*;
+use crate::step_records::teaching::{TeachingCoverage, TeachingEvidence, TeachingTrace};
+mod teaching;
+use teaching::{checked_trace, teaching_record};
 use crate::absolute_equations::{
     PiecewiseAffine, PiecewiseBranch, PiecewiseEquation, PiecewiseEquationError, PiecewiseInterval,
 };
@@ -193,6 +196,18 @@ fn school_response(
     answer: impl FnOnce(&mut Encoder) -> WireResult,
     evidence: impl FnOnce(&mut Encoder) -> WireResult,
 ) -> Result<String, SchoolError> {
+    school_response_with_trace(projection, request, status, method, answer, evidence, None)
+}
+
+fn school_response_with_trace(
+    projection: Projection,
+    request: &ProblemRequest,
+    status: &str,
+    method: &str,
+    answer: impl FnOnce(&mut Encoder) -> WireResult,
+    evidence: impl FnOnce(&mut Encoder) -> WireResult,
+    trace: Option<&TeachingTrace>,
+) -> Result<String, SchoolError> {
     school_envelope(
         projection,
         SchoolHeader {
@@ -200,7 +215,12 @@ fn school_response(
             domain: request.domain,
             status,
             method,
-            coverage: "local_evidence",
+            coverage: trace.map_or("local_evidence", |trace| match trace.coverage {
+                TeachingCoverage::CheckedFinalAnswer => "checked_final_answer",
+                TeachingCoverage::LocalEvidence => "local_evidence",
+                TeachingCoverage::PartialTrace => "partial_trace",
+                TeachingCoverage::CompleteTrace => "complete_trace",
+            }),
         },
         |w| match projection {
             Projection::V1 => w.request(request),
@@ -209,7 +229,7 @@ fn school_response(
         |w| w.array(&restrictions(&request.statement), Encoder::restriction),
         answer,
         evidence,
-        |w| w.raw("[]"),
+        |w| match trace { Some(trace) => w.array(&trace.records, teaching_record), None => w.raw("[]") },
     )
 }
 
@@ -324,7 +344,8 @@ fn pattern_json(
             .verify_school_polynomial_equation(left, right, variable, request.domain, &proof)
             .map_err(polynomial_error)?,
     )?;
-    Ok(Some(school_response(
+    let teaching = checked_trace(projection, context, TeachingEvidence::Polynomial { left, right, variable, domain: request.domain, result: &proof })?;
+    Ok(Some(school_response_with_trace(
         projection,
         request,
         solution_status(proof.solutions()),
@@ -351,6 +372,7 @@ fn pattern_json(
                 "factors" => |w| w.array(&value.factors, Encoder::polynomial),
             ),
         },
+        teaching.as_ref(),
     )?))
 }
 
@@ -374,20 +396,9 @@ fn rational_derivative_json(
     context
         .verify_rational_domain_derivative(source, variable, &trace)
         .map_err(calculus_error)?;
-    Ok(Some(school_envelope(
-        projection,
-        SchoolHeader {
-            operation: request.operation.stable_id(),
-            domain: request.domain,
-            status: conditional(source),
-            method: "calculus.rational_quotient_rule",
-            coverage: "partial_trace",
-        },
-        |w| match projection {
-            Projection::V1 => w.request(request),
-            Projection::Unified { .. } => w.solution_request(request),
-        },
-        |w| w.condition_restrictions(source.conditions()),
+    let teaching = checked_trace(projection, context, TeachingEvidence::RationalDerivative { source, variable, result: &trace })?;
+    Ok(Some(school_response_with_trace(
+        projection, request, conditional(source), "calculus.rational_quotient_rule",
         |w| w.domain_expression(&trace[1].candidate),
         |w| {
             w.array(&trace, |w, step| object!(w,
@@ -400,36 +411,7 @@ fn rational_derivative_json(
             "rational_value" => |w| w.rational_function(&step.value),
         ))
         },
-        |w| {
-            w.raw("[")?;
-            for (index, step) in trace.iter().enumerate() {
-                if index != 0 {
-                    w.raw(",")?;
-                }
-                object!(w,
-                    "index" => |w| w.count(index),
-                    "rule_id" => |w| w.string(match step.relation {
-                        crate::RationalCalculusRelation::Derivative => "calculus.quotient_rule",
-                        crate::RationalCalculusRelation::Identity => "algebra.rational_simplification",
-                    }),
-                    "premises" => |w| if index == 0 { w.raw("[]") } else { w.raw("[0]") },
-                    "evidence" => |w| object!(w,
-                        "kind" => |w| w.string("rational_calculus"),
-                        "index" => |w| w.count(index),
-                    ),
-                    "claim" => |w| object!(w,
-                        "kind" => |w| w.string(match step.relation {
-                            crate::RationalCalculusRelation::Derivative => "derivative_of",
-                            crate::RationalCalculusRelation::Identity => "equal",
-                        }),
-                        "before" => |w| w.domain_expression(&step.source),
-                        "after" => |w| w.domain_expression(&step.candidate),
-                        "variable" => |w| w.string(variable.name()),
-                    ),
-                )?;
-            }
-            w.raw("]")
-        },
+        teaching.as_ref(),
     )?))
 }
 
@@ -661,7 +643,8 @@ fn school_json(
                     .verify_expression_inequality(left, right, variable, *operator, &proof)
                     .map_err(inequality_error)?,
             )?;
-            return school_response(
+            let teaching = checked_trace(projection, context, TeachingEvidence::Inequality { left, right, variable, comparison: *operator, result: &proof })?;
+            return school_response_with_trace(
                 projection,
                 request,
                 if proof.intervals().is_empty() {
@@ -683,6 +666,7 @@ fn school_json(
                         "segment_signs" => |w| w.array(proof.segment_signs(), |w, sign| w.raw(&sign.to_string())),
                     )
                 },
+                teaching.as_ref(),
             );
         }
         (
@@ -1240,7 +1224,8 @@ mod solution_tests {
         assert!(legacy.contains("\"schema_version\":1"));
         assert!(legacy.contains("\"kind\":\"checked_school_result\""));
         assert!(unified.contains("\"method\":\"polynomial.power_substitution\""));
-        assert!(unified.contains("\"coverage\":\"local_evidence\",\"steps\":[]"));
+        assert!(unified.contains("\"coverage\":\"complete_trace\""));
+        assert!(unified.contains("\"kind\":\"power_substitution\""));
         assert!(unified.contains("\"status\":\"not_available\""));
         assert_eq!(legacy, checked_school_json(&context, &pattern).unwrap());
 
@@ -1256,7 +1241,7 @@ mod solution_tests {
         assert!(unified.contains("\"method\":\"inequality.factored_sign_chart\""));
         assert!(unified.contains("\"critical_points\""));
         assert!(unified.contains("\"segment_signs\""));
-        assert!(unified.contains("\"coverage\":\"local_evidence\""));
+        assert!(unified.contains("\"coverage\":\"complete_trace\""));
 
         let derivative = request(
             ProblemOperation::Differentiate,
@@ -1265,10 +1250,10 @@ mod solution_tests {
         let unified = ProblemResult::school_solution_json(&context, &derivative, false).unwrap();
         assert!(unified.contains("\"status\":\"conditional\""));
         assert!(unified.contains("\"kind\":\"nonzero\""));
-        assert!(unified.contains("\"coverage\":\"partial_trace\""));
-        assert!(unified.contains("\"rule_id\":\"calculus.quotient_rule\""));
-        assert!(unified.contains("\"rule_id\":\"algebra.rational_simplification\""));
-        assert!(!unified.contains("complete_trace"));
+        assert!(unified.contains("\"coverage\":\"complete_trace\""));
+        assert!(unified.contains("\"rule_id\":\"calculus.rational_quotient_rule\""));
+        assert!(unified.contains("\"rule_id\":\"calculus.rational_derivative_reduction\""));
+        assert!(unified.contains("\"kind\":\"rational_normalization\""));
         assert_eq!(
             unified,
             ProblemResult::school_solution_json(&context, &derivative, false).unwrap()

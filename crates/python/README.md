@@ -514,3 +514,25 @@ legacy = m.problem("naturalv2", "solve: 2x+3=7")
 ```
 
 `school` decodes the verified JSON to ordinary Python data; `school_json` returns the native JSON string. The school envelope, legacy fallback envelope and optional methods envelope are distinct; see the [CLI guide](../cli/USER_GUIDE.md) for all signatures and supported domains. Existing typed functions and `problem` remain unchanged. Not every mathematical input or educational derivation is supported.
+
+### Unified solution API (v2)
+
+```python
+import mathematishia as m
+
+result = m.solution("natural", "solve x^4-5x^2+4=0")
+print(result["outcome"])
+print(result["teaching"]["coverage"])
+print(result["teaching"]["steps"])
+power = m.solution("natural", "differentiate sqrt(x)")
+print(power["restrictions"])
+primitive = m.solution("integrate", "1/x", "x")
+```
+
+`solution_json(*args, alternatives=False)` returns the JSON string;
+`solution(*args, alternatives=False)` returns its decoded dictionary.
+The opt-in version 2 response distinguishes independently checked
+strategy-level traces, partial traces, local evidence and checked final
+answers. Exact values are structured, not floats. Existing v1 APIs are
+unchanged. Real-power restrictions distinguish source and derivative
+obligations; logarithmic integration retains component-specific constants.

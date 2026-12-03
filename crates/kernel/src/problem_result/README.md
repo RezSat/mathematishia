@@ -204,20 +204,25 @@ rational/algebraic/expression values use existing exact wire types. No parsing
 of rendered strings is necessary. Unknown method is null, not a guessed
 algorithm. Evidence may contain native references rather than full proofs.
 
-This first increment distinguishes `none`, `checked_final_answer`,
-`local_evidence` and `partial_trace`. Native school polynomial substitution/factorization,
-rational derivatives and sign charts retain their actual checked evidence.
-The two actual rational-calculus certificates are independently verified
-against the source and projected as ordered structured steps, marked
-`partial_trace` with a `teaching_trace_partial` warning. Legacy symbolic
-derivatives can use `checked_derivative_solution_json` with native evidence
-and independently checked StepRecords bound to the same request. A record
-list does not claim an exhaustive pedagogical derivation. Other evidence has
-an empty steps array and a `teaching_trace_unavailable` warning. W5's
-independently verified typed teaching record API is an integration dependency
-for the full polynomial and inequality teaching traces and complete strategy
-coverage. No full teaching completeness is inferred. W1/W3/W12 new contracts
-remain gated; no new math or public routing is introduced here.
+Teaching coverage distinguishes `none`, `checked_final_answer`,
+`local_evidence`, `partial_trace` and `complete_trace`. The native
+polynomial, rational-calculus and inequality strategies independently
+verify their source-bound teaching records before encoding. Complete means
+complete at the supported strategy granularity, not every elementary
+algebraic manipulation. Partial factor searches and resource-limited
+record generation cannot be promoted to complete. Other evidence has an
+empty steps array and a teaching warning where appropriate. Legacy
+symbolic derivative records are checked against their original source
+and operand dependencies.
+
+The real-power derivative endpoint independently checks both domain and
+calculus contracts and requires agreement on the selected real branch and
+source/derivative obligations. Its restrictions object separates these two
+sets; it does not claim a maximal derivative domain. Supported logarithmic
+primitives carry a checked polynomial identity and a per-connected-component
+constant scope. They are local evidence, not complete teaching traces.
+The natural-v3 frontend admits typed operands without reconstructing
+their provenance from rendered expressions.
 
 Optional legacy alternatives use the existing independent verification and
 same-result checks. Alternative failure cannot modify the primary. School

@@ -230,3 +230,26 @@ mathematishia school methods rootsfield '(x-1)^2' x C
 The solve domain defaults to R; Q and C are explicit choices. The periodic operation means f(a*x+b*pi)=target, with nonzero rational a, rational b and exact rational or supported special-angle target. The trig identity coefficients multiply sin²(t), cos²(t), cos(2t) and 1 respectively; the expression must equal zero. Piecewise rows specify lower, upper, lower-closed, upper-closed, slope and constant; closure is 0/1 and the guards must cover the real line without overlap. The natural grammar is deliberately bounded; use explicit routes for roots, periodic equations, and affine absolute sums. Integral and limit methods are restricted to the certified forms in the capability index.
 
 New strategies return a `checked_school_result` envelope with `status`, `method`, `request`, `answer`, and `evidence`. Fallback to a legacy native operation returns its normal problem-result JSON. `school methods` returns a separate `checked_method_results` envelope. Interpret partial, conditional, undefined, unsupported and resource failures as such; evidence is not necessarily a full teaching trace. Python accepts the same argument strings via `school(*args)`.
+
+## Unified student solutions (opt-in v2)
+
+```sh
+mathematishia solution natural 'solve x^4-5x^2+4=0'
+mathematishia solution natural 'solve sin(2x)=1/2'
+mathematishia solution natural 'differentiate x^x'
+mathematishia solution natural 'differentiate sqrt(x)'
+mathematishia solution natural 'differentiate ln(abs(x))'
+mathematishia solution integrate '(5*x+3)/(x-7)' x
+mathematishia solution power_domain x 1/2
+mathematishia solution power_derivative x 2/3 x
+mathematishia solution inequality '(x-2)^2/(x+3)<=0' x
+```
+
+The JSON response contains the admitted request, restrictions, outcome,
+evidence, teaching coverage/steps, warnings and alternative availability.
+`complete_trace` denotes a checked strategy-level derivation, not a
+guarantee of every intermediate classroom manipulation. Unsupported inputs
+and partial results are not successful complete solutions. Use
+`solution --alternatives ...` to request available legacy alternatives.
+Natural-v3 is bounded notation, not unrestricted natural-language parsing.
+The existing v1 commands remain available.

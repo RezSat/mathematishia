@@ -68,4 +68,11 @@ Keep Mathematishia a general-purpose, fully native Rust CAS. Prioritize broader 
 
 Bounded school strategies are now available through the additive `school` interface, with exact checked evidence for radicals, rational derivatives, polynomial-trigonometric integration and substitution, factorable inequalities, selected analytic and infinite limits, affine periodic equations, piecewise-affine equations, polynomial strategy selection and a distinct quadratic alternative. Legacy entrypoints remain unchanged; see the capability index for exact limits. The public and held-out benchmarks are established, with 292 and 126 cases respectively. Broader proof traces and 1,000 representative valid public cases remain targets, not claims of current coverage.
 
-Next: complete outstanding source-provenance adoption, broader natural radical/logarithmic input and variable-power calculus; checked logarithmic primitives and wider integration; expand sequences, series, vector/coordinate geometry, statistics and mechanics beyond formula-only arithmetic; extend independent benchmarks and actual teaching-step coverage. Keep refusal and partial outcomes explicit.
+Next: complete outstanding source-provenance adoption, broaden the bounded natural-v3 grammar and real-power calculus; extend the checked logarithmic primitives to wider integration; expand sequences, series, vector/coordinate geometry, statistics and mechanics beyond formula-only arithmetic; extend independent benchmarks and actual teaching-step coverage. Keep refusal and partial outcomes explicit.
+
+The unified v2 student solution interface now exposes verified native
+strategy traces for supported polynomial strategies, rational derivatives
+and sign charts. Extend teaching coverage to other calculus, equation
+and algebraic strategies; add independently checked alternatives rather
+than inferred explanatory steps. Keep the original-source restrictions
+and explicit coverage/refusal contracts when adding broader mathematics.

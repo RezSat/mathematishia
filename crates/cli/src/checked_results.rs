@@ -27,6 +27,11 @@ pub(super) fn request_error(error: RequestError) -> CliError {
 pub(super) fn json(args: &[&str]) -> Result<String, CliError> {
     let context = EvaluationContext::default();
     match args {
+        ["solution", rest @ ..] => mathema_frontend::school::evaluate_solution_json(&context, rest).map_err(request_error),
+        ["naturalv3", rest @ ..] => {
+            let args = std::iter::once("naturalv3").chain(rest.iter().copied()).collect::<Vec<_>>();
+            mathema_frontend::school::evaluate_json(&context, &args).map_err(request_error)
+        }
         ["school", rest @ ..] => {
             mathema_frontend::school::evaluate_json(&context, rest).map_err(request_error)
         }

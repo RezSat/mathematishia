@@ -528,13 +528,12 @@ fn wire_comparator_rejects_forged_answers_and_missing_fields() {
 #[test]
 fn unified_priority_exact_answers_and_teaching_records() {
     let ids = [
-        "R046", "R047", "R049", "R050", "R080", "R081", "R090", "R095",
-        "R165", "R168", "R182", "R183", "R184",
+        "R046", "R047", "R049", "R050", "R080", "R081", "R090", "R095", "R165", "R168", "R182",
+        "R183", "R184",
     ];
     let mut checked = 0;
     for row in rows(FIXTURES).filter(|row| ids.contains(&row[0])) {
-        let [id, _, _, _, command, status, checks] =
-            <[&str; 7]>::try_from(row).expect("fixture");
+        let [id, _, _, _, command, status, checks] = <[&str; 7]>::try_from(row).expect("fixture");
         let mut args: Vec<_> = command.split('¦').collect();
         args[0] = "solution";
         let out = execute(&args).expect("execute solution");

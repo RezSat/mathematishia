@@ -750,6 +750,20 @@ pub fn parse_bound_domain_statement(
     }
 }
 
+/// Admit only the two original operands of a top-level power. The caller must
+/// use the typed real-power contract instead of constructing a legacy power.
+pub(crate) fn bound_power_operands(
+    input: &str,
+) -> Result<Option<(DomainExpression, DomainExpression)>, DomainParseError> {
+    match parse_syntax_mode(input, true)? {
+        SyntaxStatement::Expression(Syntax::Power(base, exponent)) => Ok(Some((
+            lower_domain_mode(*base, ScalarDomain::Real, true)?,
+            lower_domain_mode(*exponent, ScalarDomain::Real, true)?,
+        ))),
+        _ => Ok(None),
+    }
+}
+
 pub fn parse_bound_domain_expression(
     input: &str,
     domain: ScalarDomain,

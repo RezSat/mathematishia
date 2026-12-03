@@ -2,8 +2,12 @@
 //!
 //! A derivative step is NOT an equality: it asserts a derivative relationship
 //! with respect to one selected symbol. We support commutative sums, products,
-//! and strictly positive integer powers, with no undefined negative-power
-//! domains, function calls, implicit assumptions or general simplifier.
+//! and strictly positive integer powers, plus checked analytic chain rules.
+//! Real log(abs(u)) is admitted on the original source domain where u != 0
+//! and the inner derivative is supported. Standalone abs and general powers
+//! remain unsupported.
+
+pub mod real_power;
 
 use std::error::Error;
 use std::fmt;
@@ -138,6 +142,50 @@ impl SymbolicDerivative {
     pub const fn domain(&self) -> Option<ScalarDomain> {
         self.domain
     }
+
+    /// Checks the proof against the caller's original source, not just the
+    /// normalized expression and the conditions stored in the proof itself.
+    pub fn verify_against_source(
+        &self,
+        source: &DomainExpression,
+        variable: &Symbol,
+        domain: ScalarDomain,
+    ) -> Result<(), DerivativeVerificationError> {
+        if self.source.as_ref() != Some(source)
+            || &self.variable != variable
+            || self.domain != Some(domain)
+        {
+            return Err(DerivativeVerificationError::UnexpectedStep);
+        }
+        verify_symbolic_derivative(self)
+    }
+}
+
+fn log_abs_inner(expression: &Expr) -> Option<&Expr> {
+    if let ExprView::Function { name, argument } = expression.view()
+        && name.name() == "log"
+        && let ExprView::Function {
+            name,
+            argument: inner,
+        } = argument.view()
+        && name.name() == "abs"
+    {
+        Some(inner)
+    } else {
+        None
+    }
+}
+
+fn has_log_abs_step(steps: &[DifferentiationStep]) -> bool {
+    steps
+        .iter()
+        .any(|step| log_abs_inner(&step.before).is_some())
+}
+
+fn trusted_real_source(source: &DomainExpression, domain: ScalarDomain) -> bool {
+    domain == ScalarDomain::Real
+        && source.construction_domain() == Some(ScalarDomain::Real)
+        && !source.has_external_history()
 }
 
 fn positive_power(exponent: &Expr) -> Result<usize, SymbolicDifferentiationError> {
@@ -176,7 +224,19 @@ fn produce(
                 "log" if domain == Some(ScalarDomain::Real) => {}
                 _ => return Err(SymbolicDifferentiationError::UnsupportedFunction.into()),
             }
-            let inner = produce(argument, selected, power_limit, domain, meter, steps, check)?;
+            let inner_argument = log_abs_inner(original).unwrap_or(argument);
+            if log_abs_inner(original).is_some() && inner_argument == &Expr::from(0) {
+                return Err(SymbolicDifferentiationError::MissingDomainCondition.into());
+            }
+            let inner = produce(
+                inner_argument,
+                selected,
+                power_limit,
+                domain,
+                meter,
+                steps,
+                check,
+            )?;
             meter.charge(4)?;
             match name.name() {
                 "sin" => (
@@ -200,7 +260,7 @@ fn produce(
                 ),
                 "log" => (
                     DerivativeRuleId::LogarithmChain,
-                    Expr::mul([Expr::pow(argument.clone(), Expr::from(-1)), inner]),
+                    Expr::mul([Expr::pow(inner_argument.clone(), Expr::from(-1)), inner]),
                 ),
                 _ => return Err(SymbolicDifferentiationError::UnsupportedFunction.into()),
             }
@@ -299,6 +359,18 @@ pub(crate) fn generate_symbolic_derivative(
         &mut steps,
         &mut check,
     )?;
+    if has_log_abs_step(&steps) {
+        let Some((source, domain)) = source else {
+            return Err(SymbolicDifferentiationError::MissingDomainCondition.into());
+        };
+        if !trusted_real_source(source, domain) {
+            return Err(SymbolicDifferentiationError::MissingDomainCondition.into());
+        }
+        for condition in source.conditions() {
+            meter.charge(1)?;
+            check(condition.expression())?;
+        }
+    }
     Ok(SymbolicDerivative {
         original: original.clone(),
         variable: variable.clone(),
@@ -368,7 +440,19 @@ fn verify_node<'a>(
                 "log" if domain == Some(ScalarDomain::Real) => {}
                 _ => return Err(E::UnsupportedFunction),
             }
-            let inner = verify_node(argument, variable, steps, depth + 1, domain)?;
+            let inner_argument = match argument.view() {
+                ExprView::Function {
+                    name: inner_name,
+                    argument: inner,
+                } if name.name() == "log" && inner_name.name() == "abs" => {
+                    if inner == &Expr::from(0) {
+                        return Err(E::MissingDomainCondition);
+                    }
+                    inner
+                }
+                _ => argument,
+            };
+            let inner = verify_node(inner_argument, variable, steps, depth + 1, domain)?;
             match name.name() {
                 "sin" => (
                     DerivativeRuleId::SineChain,
@@ -391,7 +475,7 @@ fn verify_node<'a>(
                 ),
                 "log" => (
                     DerivativeRuleId::LogarithmChain,
-                    Expr::mul([Expr::pow(argument.clone(), Expr::from(-1)), inner]),
+                    Expr::mul([Expr::pow(inner_argument.clone(), Expr::from(-1)), inner]),
                 ),
                 _ => return Err(E::UnsupportedFunction),
             }
@@ -461,7 +545,9 @@ pub fn verify_symbolic_derivative(
     match (&result.source, result.domain) {
         (None, None) => {}
         (Some(source), Some(domain)) => {
-            if source.expression() != &result.original {
+            if source.expression() != &result.original
+                || (has_log_abs_step(&result.steps) && !trusted_real_source(source, domain))
+            {
                 return Err(E::MissingDomainCondition);
             }
             let required = definedness_obligations_in_domain(&result.original, 100_000, domain)
@@ -594,5 +680,171 @@ mod analytic_adversarial {
             verify_symbolic_derivative(&changed),
             Err(DerivativeVerificationError::MissingDomainCondition)
         );
+    }
+}
+
+#[cfg(test)]
+mod log_abs_tests {
+    use super::*;
+    use crate::EvaluationContext;
+
+    fn x() -> Symbol {
+        Symbol::new("x").unwrap()
+    }
+
+    fn real(expression: Expr) -> DomainExpression {
+        DomainExpression::from_expr_in_domain(expression, ScalarDomain::Real, 128, 16).unwrap()
+    }
+
+    fn log_abs(argument: DomainExpression) -> DomainExpression {
+        let absolute = DomainExpression::function(
+            Symbol::new("abs").unwrap(),
+            argument,
+            ScalarDomain::Real,
+            16,
+        )
+        .unwrap();
+        DomainExpression::function(
+            Symbol::new("log").unwrap(),
+            absolute,
+            ScalarDomain::Real,
+            16,
+        )
+        .unwrap()
+    }
+
+    #[test]
+    fn logarithm_of_absolute_value_has_checked_inner_derivative() {
+        let variable = x();
+        let x_expr = Expr::from(variable.clone());
+        let context = EvaluationContext::default();
+        let source = log_abs(real(x_expr.clone()));
+        let proof = context
+            .differentiate_domain_expression(&source, &variable, ScalarDomain::Real)
+            .unwrap();
+        assert_eq!(
+            proof.derivative(),
+            &Expr::pow(x_expr.clone(), Expr::from(-1))
+        );
+        assert_eq!(proof.conditions(), &[Condition::NonZero(x_expr.clone())]);
+        assert_eq!(proof.steps().len(), 2);
+        assert_eq!(proof.steps()[0].before(), &x_expr);
+        assert_eq!(proof.steps()[1].rule(), DerivativeRuleId::LogarithmChain);
+        assert_eq!(
+            proof.verify_against_source(&source, &variable, ScalarDomain::Real),
+            Ok(())
+        );
+
+        let inner = Expr::add([Expr::pow(x_expr.clone(), Expr::from(2)), Expr::from(-1)]);
+        let source = log_abs(real(inner.clone()));
+        let proof = context
+            .differentiate_domain_expression(&source, &variable, ScalarDomain::Real)
+            .unwrap();
+        assert_eq!(
+            proof.derivative(),
+            &Expr::mul([
+                Expr::from(2),
+                x_expr,
+                Expr::pow(inner.clone(), Expr::from(-1))
+            ])
+        );
+        assert_eq!(proof.conditions(), &[Condition::NonZero(inner)]);
+        assert_eq!(verify_symbolic_derivative(&proof), Ok(()));
+    }
+
+    #[test]
+    fn retains_erased_source_holes_and_rejects_forged_source() {
+        let variable = x();
+        let x_expr = Expr::from(variable.clone());
+        let hole = Expr::add([x_expr.clone(), Expr::from(-1)]);
+        let erased = real(Expr::from(0)).divide(real(hole.clone()), 16).unwrap();
+        let argument = DomainExpression::add([erased, real(x_expr.clone())], 16).unwrap();
+        let source = log_abs(argument);
+        let context = EvaluationContext::default();
+        let proof = context
+            .differentiate_domain_expression(&source, &variable, ScalarDomain::Real)
+            .unwrap();
+        assert_eq!(
+            proof.derivative(),
+            &Expr::pow(x_expr.clone(), Expr::from(-1))
+        );
+        assert!(
+            proof
+                .conditions()
+                .contains(&Condition::NonZero(hole.clone()))
+        );
+        assert!(proof.conditions().contains(&Condition::NonZero(x_expr)));
+        assert_eq!(
+            proof.verify_against_source(&source, &variable, ScalarDomain::Real),
+            Ok(())
+        );
+        let mut forged = proof.clone();
+        forged.source = Some(real(source.expression().clone()));
+        assert_eq!(
+            forged.verify_against_source(&source, &variable, ScalarDomain::Real),
+            Err(DerivativeVerificationError::UnexpectedStep)
+        );
+
+        let external =
+            DomainExpression::with_conditions(Expr::from(0), [Condition::NonZero(hole)], 128, 16)
+                .unwrap();
+        let external = DomainExpression::add([external, source], 16).unwrap();
+        assert!(
+            context
+                .differentiate_domain_expression(&external, &variable, ScalarDomain::Real)
+                .is_err()
+        );
+        forged.source = Some(external);
+        assert_eq!(
+            verify_symbolic_derivative(&forged),
+            Err(DerivativeVerificationError::MissingDomainCondition)
+        );
+    }
+
+    #[test]
+    fn logarithmic_rule_is_checked_and_unsupported_inputs_are_refused() {
+        let variable = x();
+        let x_expr = Expr::from(variable.clone());
+        let context = EvaluationContext::default();
+        let source = log_abs(real(x_expr.clone()));
+        let proof = context
+            .differentiate_domain_expression(&source, &variable, ScalarDomain::Real)
+            .unwrap();
+        let mut forged = proof.clone();
+        forged.steps.last_mut().unwrap().derivative = Expr::from(7);
+        forged.derivative = Expr::from(7);
+        assert_eq!(
+            verify_symbolic_derivative(&forged),
+            Err(DerivativeVerificationError::IncorrectDerivative)
+        );
+        let mut forged = proof;
+        forged.steps.remove(0);
+        assert_eq!(
+            verify_symbolic_derivative(&forged),
+            Err(DerivativeVerificationError::UnexpectedStep)
+        );
+
+        assert!(
+            context
+                .differentiate_expression(source.expression(), &variable)
+                .is_err()
+        );
+        assert!(
+            context
+                .differentiate_domain_expression(&source, &variable, ScalarDomain::Complex)
+                .is_err()
+        );
+        for unsupported in [
+            real(Expr::abs(x_expr.clone())),
+            log_abs(real(Expr::from(0))),
+            log_abs(real(Expr::abs(x_expr.clone()))),
+            log_abs(real(Expr::pow(x_expr, Expr::from(-1)))),
+        ] {
+            assert!(
+                context
+                    .differentiate_domain_expression(&unsupported, &variable, ScalarDomain::Real)
+                    .is_err()
+            );
+        }
     }
 }

@@ -179,3 +179,58 @@ changes to shared module registration.
 ## Checked school result envelope (v1)
 
 The opt-in native school projection uses the same bounded canonical encoder and verifies native certificates before serialization. It has `schema_version: 1`, `kind: "checked_school_result"`, `status`, `method`, `request`, `answer`, and `evidence`. Exact rationals and algebraic roots use the existing wire shapes. Source-bound expressions retain conditions; infinity and periodic arguments are explicit typed inputs. Evidence is specific to the method and may be absent (for example an exact principal square root). A method name alone is not a proof or full teaching trace. Unsupported/refused operations may return typed errors; a fallback native operation uses the unchanged problem-result envelope. `school methods` uses the independent methods envelope above. This is an output-only projection, never an admission authority for untrusted JSON.
+
+## Unified checked solution (v2, opt-in)
+
+`ProblemResult::dispatch_solution_json(context, request, include_alternative)`
+uses legacy dispatch and `ProblemResult::school_solution_json` selects the
+source-checked school routes first. Existing v1 methods are unchanged. A
+`MethodEnvelope` can also be projected with `to_solution_json`; it is
+immutable and already checked. The five standalone school operations have
+corresponding `school_*_solution_json` associated functions. These functions
+return typed errors for verification failures and standalone refusals; standard
+school request scope/domain/resource refusals use explicit outcome statuses.
+
+The stable v2 kind is `checked_solution`. Fields: operation, nullable method,
+typed request (including source domain, construction conditions and external
+history flags in operand order for standard requests), result_domain,
+restrictions, outcome (status and optional answer/reason/unresolved data),
+method-specific checked evidence, teaching (coverage and steps), warnings,
+and alternative. Source is the admitted typed statement, not recovered raw
+text. Standalone school requests retain their existing typed inputs; their
+source conditions and periodic pole families are explicitly projected where
+applicable. Structured
+rational/algebraic/expression values use existing exact wire types. No parsing
+of rendered strings is necessary. Unknown method is null, not a guessed
+algorithm. Evidence may contain native references rather than full proofs.
+
+Teaching coverage distinguishes `none`, `checked_final_answer`,
+`local_evidence`, `partial_trace` and `complete_trace`. The native
+polynomial, rational-calculus and inequality strategies independently
+verify their source-bound teaching records before encoding. Complete means
+complete at the supported strategy granularity, not every elementary
+algebraic manipulation. Partial factor searches and resource-limited
+record generation cannot be promoted to complete. Other evidence has an
+empty steps array and a teaching warning where appropriate. Legacy
+symbolic derivative records are checked against their original source
+and operand dependencies.
+
+The real-power derivative endpoint independently checks both domain and
+calculus contracts and requires agreement on the selected real branch and
+source/derivative obligations. Its restrictions object separates these two
+sets; it does not claim a maximal derivative domain. Supported logarithmic
+primitives carry a checked polynomial identity and a per-connected-component
+constant scope. They are local evidence, not complete teaching traces.
+The natural-v3 frontend admits typed operands without reconstructing
+their provenance from rendered expressions.
+
+Optional legacy alternatives use the existing independent verification and
+same-result checks. Alternative failure cannot modify the primary. School
+alternative exploration is not implemented in this increment; requesting it
+on a school-specific route returns `not_available`, not a fake alternative
+or a claim of inapplicability. The standard fallback retains the existing
+legacy optional search. The same 2 MiB aggregate encoder, depth and scalar
+limits apply to all output; the native call count is bounded by the fixed
+school selection and at most one legacy alternative attempt. Native budgets
+are per call, not a cumulative time guarantee. A failed encoding returns an
+error, never a truncated success. This is output-only, not a trusted decoder.

@@ -39,7 +39,7 @@ use crate::{
     SymbolicDifferentiationError, expand_polynomial, rewrite_analytic_constant_once,
     verify_analytic_constant_rewrite, verify_linear_solution, verify_partial_polynomial_roots,
     verify_polynomial_expansion, verify_quadratic_roots, verify_rational_equation,
-    verify_rational_limit, verify_rational_quadratic_equation, verify_symbolic_derivative,
+    verify_rational_limit, verify_rational_quadratic_equation,
 };
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -1079,7 +1079,13 @@ pub fn adapt_verified_problem(
                 || candidate.domain() != Some(request.domain)
                 || candidate.conditions() != source.conditions()
                 || candidate.steps().len() > limits.max_expression_nodes
-                || verify_symbolic_derivative(candidate).is_err()
+                || candidate
+                    .verify_against_source(
+                        source,
+                        variable.expect("validated variable"),
+                        request.domain,
+                    )
+                    .is_err()
             {
                 return Err(ProblemError::InvalidEvidence);
             }

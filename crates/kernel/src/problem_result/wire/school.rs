@@ -1,6 +1,10 @@
 //! Source-checked projections for the opt-in school mathematics strategies.
 
+use super::solution::{SolutionHeader, solution_envelope};
 use super::*;
+use crate::step_records::teaching::{TeachingCoverage, TeachingEvidence, TeachingTrace};
+mod analytic;
+mod teaching;
 use crate::absolute_equations::{
     PiecewiseAffine, PiecewiseBranch, PiecewiseEquation, PiecewiseEquationError, PiecewiseInterval,
 };
@@ -17,6 +21,7 @@ use crate::polynomial_equation_dispatch::{
 };
 use crate::trigonometry::{PeriodicFamily, PeriodicTrigEquation, TrigError, TrigLimits};
 use crate::{CertifiedSolutionSet, PolynomialConversionError};
+use teaching::{checked_trace, teaching_record};
 
 #[derive(Debug)]
 pub enum SchoolError {
@@ -112,18 +117,124 @@ fn envelope(
     Ok(writer.text)
 }
 
+#[derive(Clone, Copy)]
+enum Projection {
+    V1,
+    Unified { include_alternative: bool },
+}
+
+impl Projection {
+    fn legacy(
+        self,
+        context: &EvaluationContext,
+        request: &ProblemRequest,
+    ) -> Result<String, SchoolError> {
+        match self {
+            Self::V1 => Ok(dispatch_problem(context, request)?.to_json()?),
+            Self::Unified {
+                include_alternative,
+            } => ProblemResult::dispatch_solution_json(context, request, include_alternative),
+        }
+    }
+}
+
+struct SchoolHeader<'a> {
+    operation: &'a str,
+    domain: ScalarDomain,
+    status: &'a str,
+    method: &'a str,
+    coverage: &'static str,
+}
+
+fn school_envelope(
+    projection: Projection,
+    header: SchoolHeader<'_>,
+    request: impl FnOnce(&mut Encoder) -> WireResult,
+    restrictions: impl FnOnce(&mut Encoder) -> WireResult,
+    answer: impl FnOnce(&mut Encoder) -> WireResult,
+    evidence: impl FnOnce(&mut Encoder) -> WireResult,
+    steps: impl FnOnce(&mut Encoder) -> WireResult,
+) -> Result<String, SchoolError> {
+    match projection {
+        Projection::V1 => envelope(header.status, header.method, request, answer, evidence),
+        Projection::Unified {
+            include_alternative,
+        } => Ok(solution_envelope(
+            SolutionHeader {
+                operation: header.operation,
+                method: Some(header.method),
+                domain: header.domain,
+                coverage: header.coverage,
+            },
+            request,
+            restrictions,
+            |w| {
+                object!(w,
+                    "status" => |w| w.string(header.status),
+                    "answer" => answer,
+                )
+            },
+            evidence,
+            |w| {
+                object!(w,
+                    "status" => |w| w.string(if include_alternative {
+                        "not_available"
+                    } else {
+                        "not_requested"
+                    }),
+                )
+            },
+            steps,
+        )?),
+    }
+}
+
 fn school_response(
+    projection: Projection,
     request: &ProblemRequest,
     status: &str,
     method: &str,
     answer: impl FnOnce(&mut Encoder) -> WireResult,
     evidence: impl FnOnce(&mut Encoder) -> WireResult,
 ) -> Result<String, SchoolError> {
-    envelope(status, method, |w| w.request(request), answer, evidence)
+    school_response_with_trace(projection, request, status, method, answer, evidence, None)
 }
 
-fn legacy(context: &EvaluationContext, request: &ProblemRequest) -> Result<String, SchoolError> {
-    Ok(dispatch_problem(context, request)?.to_json()?)
+fn school_response_with_trace(
+    projection: Projection,
+    request: &ProblemRequest,
+    status: &str,
+    method: &str,
+    answer: impl FnOnce(&mut Encoder) -> WireResult,
+    evidence: impl FnOnce(&mut Encoder) -> WireResult,
+    trace: Option<&TeachingTrace>,
+) -> Result<String, SchoolError> {
+    school_envelope(
+        projection,
+        SchoolHeader {
+            operation: request.operation.stable_id(),
+            domain: request.domain,
+            status,
+            method,
+            coverage: trace.map_or("local_evidence", |trace| match trace.coverage {
+                TeachingCoverage::CheckedFinalAnswer => "checked_final_answer",
+                TeachingCoverage::LocalEvidence => "local_evidence",
+                TeachingCoverage::PartialTrace => "partial_trace",
+                TeachingCoverage::CompleteTrace => "complete_trace",
+            }),
+        },
+        |w| match projection {
+            Projection::V1 => w.request(request),
+            Projection::Unified { .. } => w.solution_request(request),
+        },
+        |w| w.array(&restrictions(&request.statement), Encoder::restriction),
+        answer,
+        evidence,
+        |w| match trace {
+            Some(trace) => w.array(&trace.records, teaching_record),
+            None => w.raw("[]"),
+        },
+    )
 }
 
 fn conditional(source: &DomainExpression) -> &'static str {
@@ -211,6 +322,7 @@ fn solution_set(w: &mut Encoder, value: &CertifiedSolutionSet) -> WireResult {
 }
 
 fn pattern_json(
+    projection: Projection,
     context: &EvaluationContext,
     request: &ProblemRequest,
     left: &DomainExpression,
@@ -236,7 +348,19 @@ fn pattern_json(
             .verify_school_polynomial_equation(left, right, variable, request.domain, &proof)
             .map_err(polynomial_error)?,
     )?;
-    Ok(Some(school_response(
+    let teaching = checked_trace(
+        projection,
+        context,
+        TeachingEvidence::Polynomial {
+            left,
+            right,
+            variable,
+            domain: request.domain,
+            result: &proof,
+        },
+    )?;
+    Ok(Some(school_response_with_trace(
+        projection,
         request,
         solution_status(proof.solutions()),
         proof.method_id(),
@@ -262,10 +386,12 @@ fn pattern_json(
                 "factors" => |w| w.array(&value.factors, Encoder::polynomial),
             ),
         },
+        teaching.as_ref(),
     )?))
 }
 
 fn rational_derivative_json(
+    projection: Projection,
     context: &EvaluationContext,
     request: &ProblemRequest,
     source: &DomainExpression,
@@ -284,7 +410,17 @@ fn rational_derivative_json(
     context
         .verify_rational_domain_derivative(source, variable, &trace)
         .map_err(calculus_error)?;
-    Ok(Some(school_response(
+    let teaching = checked_trace(
+        projection,
+        context,
+        TeachingEvidence::RationalDerivative {
+            source,
+            variable,
+            result: &trace,
+        },
+    )?;
+    Ok(Some(school_response_with_trace(
+        projection,
         request,
         conditional(source),
         "calculus.rational_quotient_rule",
@@ -300,14 +436,17 @@ fn rational_derivative_json(
             "rational_value" => |w| w.rational_function(&step.value),
         ))
         },
+        teaching.as_ref(),
     )?))
 }
 
 fn parts_json(
+    projection: Projection,
     request: &ProblemRequest,
     proof: &PolynomialTrigonometricPrimitive,
 ) -> Result<String, SchoolError> {
     school_response(
+        projection,
         request,
         conditional(proof.source()),
         "calculus.polynomial_trigonometric_parts",
@@ -330,10 +469,12 @@ fn parts_json(
 }
 
 fn substitution_json(
+    projection: Projection,
     request: &ProblemRequest,
     proof: &PolynomialSubstitutionPrimitive,
 ) -> Result<String, SchoolError> {
     school_response(
+        projection,
         request,
         conditional(proof.source()),
         "calculus.polynomial_substitution",
@@ -350,17 +491,47 @@ fn substitution_json(
 }
 
 fn integral_json(
+    projection: Projection,
     context: &EvaluationContext,
     request: &ProblemRequest,
     source: &DomainExpression,
     variable: &Symbol,
 ) -> Result<Option<String>, SchoolError> {
+    if matches!(projection, Projection::Unified { .. }) && request.domain == ScalarDomain::Real {
+        match context.integrate_real_logarithmic(source, variable) {
+            Ok(proof) => {
+                context
+                    .verify_real_logarithmic_primitive(source, variable, &proof)
+                    .map_err(integration_error)?;
+                return Ok(Some(school_response(
+                    projection,
+                    request,
+                    conditional(source),
+                    proof.stable_id(),
+                    |w| w.domain_expression(proof.primitive()),
+                    |w| {
+                        object!(w,
+                            "numerator" => |w| w.polynomial(proof.numerator()),
+                            "denominator" => |w| w.polynomial(proof.denominator()),
+                            "polynomial_part" => |w| w.polynomial(proof.polynomial_part()),
+                            "log_scale" => |w| w.rational(proof.log_scale()),
+                            "constant_scope" => |w| w.string("one_arbitrary_constant_per_connected_component"),
+                        )
+                    },
+                )?));
+            }
+            Err(error) => match integration_error(error) {
+                SchoolError::Unsupported(_) => {}
+                other => return Err(other),
+            },
+        }
+    }
     match context.integrate_polynomial_substitution(source, variable, request.domain) {
         Ok(proof) => {
             context
                 .verify_polynomial_substitution_primitive(source, variable, request.domain, &proof)
                 .map_err(integration_error)?;
-            return Ok(Some(substitution_json(request, &proof)?));
+            return Ok(Some(substitution_json(projection, request, &proof)?));
         }
         Err(error) => match integration_error(error) {
             SchoolError::Unsupported(_) => {}
@@ -372,7 +543,7 @@ fn integral_json(
             context
                 .verify_polynomial_trigonometric_primitive(source, variable, request.domain, &proof)
                 .map_err(integration_error)?;
-            Ok(Some(parts_json(request, &proof)?))
+            Ok(Some(parts_json(projection, request, &proof)?))
         }
         Err(error) => match integration_error(error) {
             SchoolError::Unsupported(_) => Ok(None),
@@ -408,12 +579,78 @@ pub fn checked_school_json(
     context: &EvaluationContext,
     request: &ProblemRequest,
 ) -> Result<String, SchoolError> {
+    school_json(Projection::V1, context, request)
+}
+
+impl ProblemResult {
+    /// Select the existing source-checked school routes before legacy fallback.
+    pub fn school_solution_json(
+        context: &EvaluationContext,
+        request: &ProblemRequest,
+        include_alternative: bool,
+    ) -> Result<String, SchoolError> {
+        let projection = Projection::Unified {
+            include_alternative,
+        };
+        match school_json(projection, context, request) {
+            Ok(json) => Ok(json),
+            Err(error) => {
+                let (status, reason) = match &error {
+                    SchoolError::Unsupported(_) => ("unsupported", "school_scope"),
+                    SchoolError::Domain(_) => ("refused", "source_domain"),
+                    SchoolError::Resource(_) => ("resource_refusal", "school_limit"),
+                    SchoolError::Evaluation(EvaluationError::Limit(kind)) => {
+                        ("resource_refusal", resource_id(*kind))
+                    }
+                    _ => return Err(error),
+                };
+                let conditions = restrictions(&request.statement);
+                Ok(solution_envelope(
+                    SolutionHeader {
+                        operation: request.operation.stable_id(),
+                        method: None,
+                        domain: request.domain,
+                        coverage: "none",
+                    },
+                    |w| w.solution_request(request),
+                    |w| w.array(&conditions, Encoder::restriction),
+                    |w| {
+                        object!(w,
+                            "status" => |w| w.string(status),
+                            "reason" => |w| w.string(reason),
+                        )
+                    },
+                    |w| w.raw("null"),
+                    |w| {
+                        object!(w,
+                            "status" => |w| w.string(if include_alternative {
+                                "primary_not_complete"
+                            } else {
+                                "not_requested"
+                            }),
+                        )
+                    },
+                    |w| w.raw("[]"),
+                )?)
+            }
+        }
+    }
+}
+
+fn school_json(
+    projection: Projection,
+    context: &EvaluationContext,
+    request: &ProblemRequest,
+) -> Result<String, SchoolError> {
     admit_request(context, request)?;
     if let Some(rejection) = validate_request(request)? {
-        return Ok(rejection.to_json()?);
+        return match projection {
+            Projection::V1 => Ok(rejection.to_json()?),
+            Projection::Unified { .. } => projection.legacy(context, request),
+        };
     }
     let Some(variable) = request.variables.first() else {
-        return legacy(context, request);
+        return projection.legacy(context, request);
     };
     match (&request.operation, &request.statement) {
         (
@@ -422,7 +659,7 @@ pub fn checked_school_json(
         ) => {
             bound(context, left, request.domain)?;
             bound(context, right, request.domain)?;
-            if let Some(json) = pattern_json(context, request, left, right, variable)? {
+            if let Some(json) = pattern_json(projection, context, request, left, right, variable)? {
                 return Ok(json);
             }
         }
@@ -430,13 +667,40 @@ pub fn checked_school_json(
             if request.domain == ScalarDomain::Real =>
         {
             bound(context, source, request.domain)?;
-            if let Some(json) = rational_derivative_json(context, request, source, variable)? {
+            if let Some(json) =
+                rational_derivative_json(projection, context, request, source, variable)?
+            {
                 return Ok(json);
+            }
+            if matches!(projection, Projection::Unified { .. })
+                && let Ok(proof) =
+                    context.differentiate_domain_expression(source, variable, request.domain)
+            {
+                let mut limits = StepLimits::default();
+                limits.max_work_units = limits.max_work_units.min(context.limits().max_work_units);
+                let evidence = StepEvidence::Derivative {
+                    source,
+                    domain: request.domain,
+                    variable,
+                    result: &proof,
+                };
+                match crate::step_records::record_steps(evidence, limits) {
+                    Ok(records) => {
+                        return ProblemResult::checked_derivative_solution_json(
+                            context, request, &proof, &records, limits,
+                        );
+                    }
+                    Err(
+                        StepRecordError::ResourceLimit
+                        | StepRecordError::Evaluation(EvaluationError::Limit(_)),
+                    ) => {}
+                    Err(error) => return Err(ProblemWireError::StepVerification(error).into()),
+                }
             }
         }
         (ProblemOperation::Integrate, ProblemStatement::Expression(source)) => {
             bound(context, source, request.domain)?;
-            if let Some(json) = integral_json(context, request, source, variable)? {
+            if let Some(json) = integral_json(projection, context, request, source, variable)? {
                 return Ok(json);
             }
         }
@@ -458,7 +722,19 @@ pub fn checked_school_json(
                     .verify_expression_inequality(left, right, variable, *operator, &proof)
                     .map_err(inequality_error)?,
             )?;
-            return school_response(
+            let teaching = checked_trace(
+                projection,
+                context,
+                TeachingEvidence::Inequality {
+                    left,
+                    right,
+                    variable,
+                    comparison: *operator,
+                    result: &proof,
+                },
+            )?;
+            return school_response_with_trace(
+                projection,
                 request,
                 if proof.intervals().is_empty() {
                     "no_solutions"
@@ -479,6 +755,7 @@ pub fn checked_school_json(
                         "segment_signs" => |w| w.array(proof.segment_signs(), |w, sign| w.raw(&sign.to_string())),
                     )
                 },
+                teaching.as_ref(),
             );
         }
         (
@@ -496,6 +773,7 @@ pub fn checked_school_json(
                         .verify(context, source, variable, *direction)
                         .map_err(analytic_error)?;
                     return school_response(
+                        projection,
                         request,
                         "complete",
                         "calculus.standard_limit",
@@ -521,7 +799,7 @@ pub fn checked_school_json(
         }
         _ => {}
     }
-    legacy(context, request)
+    projection.legacy(context, request)
 }
 
 fn semantic_error(error: DomainPreconditionError) -> SchoolError {
@@ -540,6 +818,29 @@ pub fn checked_sqrt_json(
     context: &EvaluationContext,
     source: &DomainExpression,
 ) -> Result<String, SchoolError> {
+    sqrt_json(Projection::V1, context, source)
+}
+
+impl ProblemResult {
+    pub fn school_sqrt_solution_json(
+        context: &EvaluationContext,
+        source: &DomainExpression,
+    ) -> Result<String, SchoolError> {
+        sqrt_json(
+            Projection::Unified {
+                include_alternative: false,
+            },
+            context,
+            source,
+        )
+    }
+}
+
+fn sqrt_json(
+    projection: Projection,
+    context: &EvaluationContext,
+    source: &DomainExpression,
+) -> Result<String, SchoolError> {
     admit_source(context, source)?;
     let assumptions = Assumptions::new();
     let proof = DomainPreconditionReport::principal_square_root(source, &assumptions)
@@ -553,16 +854,28 @@ pub fn checked_sqrt_json(
         PrincipalSquareRootValue::Unsupported => "unsupported",
         _ => conditional(source),
     };
-    envelope(
-        status,
-        "radical.principal_real_square_root",
+    school_envelope(
+        projection,
+        SchoolHeader {
+            operation: "radical.principal_square_root",
+            domain: ScalarDomain::Real,
+            status,
+            method: "radical.principal_real_square_root",
+            coverage: if status == "unsupported" {
+                "none"
+            } else {
+                "checked_final_answer"
+            },
+        },
         |w| w.domain_expression(source),
+        |w| w.condition_restrictions(source.conditions()),
         |w| match &proof.value {
             PrincipalSquareRootValue::Exact(root) => w.root(root),
             PrincipalSquareRootValue::Symbolic(value) => w.domain_expression(value),
             _ => w.raw("null"),
         },
         |w| w.raw("null"),
+        |w| w.raw("[]"),
     )
 }
 
@@ -607,16 +920,48 @@ pub fn checked_periodic_json(
     equation: &PeriodicTrigEquation,
     variable: &Symbol,
 ) -> Result<String, SchoolError> {
+    periodic_json(Projection::V1, context, equation, variable)
+}
+
+impl ProblemResult {
+    pub fn school_periodic_solution_json(
+        context: &EvaluationContext,
+        equation: &PeriodicTrigEquation,
+        variable: &Symbol,
+    ) -> Result<String, SchoolError> {
+        periodic_json(
+            Projection::Unified {
+                include_alternative: false,
+            },
+            context,
+            equation,
+            variable,
+        )
+    }
+}
+
+fn periodic_json(
+    projection: Projection,
+    context: &EvaluationContext,
+    equation: &PeriodicTrigEquation,
+    variable: &Symbol,
+) -> Result<String, SchoolError> {
     let limits = periodic_limits(context)?;
     let proof = equation.solve(limits).map_err(trig_error)?;
     verified(equation.verify(&proof, limits).map_err(trig_error)?)?;
-    envelope(
-        if proof.families.is_empty() {
-            "no_solutions"
-        } else {
-            "complete"
+    school_envelope(
+        projection,
+        SchoolHeader {
+            operation: "trig.periodic_equation",
+            domain: equation.domain,
+            status: if proof.families.is_empty() {
+                "no_solutions"
+            } else {
+                "complete"
+            },
+            method: "trig.periodic_families",
+            coverage: "local_evidence",
         },
-        "trig.periodic_families",
         |w| {
             object!(w,
                 "function" => |w| w.string(trig_id(equation.function)),
@@ -627,6 +972,17 @@ pub fn checked_periodic_json(
                 "target" => |w| w.root(&equation.target),
             )
         },
+        |w| match &proof.excluded_poles {
+            Some(poles) => {
+                w.raw("[")?;
+                object!(w,
+                    "kind" => |w| w.string("periodic_poles"),
+                    "family" => |w| periodic_family(w, poles),
+                )?;
+                w.raw("]")
+            }
+            None => w.raw("[]"),
+        },
         |w| w.array(&proof.families, periodic_family),
         |w| {
             object!(w,
@@ -635,10 +991,34 @@ pub fn checked_periodic_json(
                 "excluded_poles" => |w| match &proof.excluded_poles { Some(value) => periodic_family(w, value), None => w.raw("null") },
             )
         },
+        |w| w.raw("[]"),
     )
 }
 
 pub fn checked_trig_identity_json(
+    context: &EvaluationContext,
+    coefficients: &[Rational; 4],
+) -> Result<String, SchoolError> {
+    trig_identity_json(Projection::V1, context, coefficients)
+}
+
+impl ProblemResult {
+    pub fn school_trig_identity_solution_json(
+        context: &EvaluationContext,
+        coefficients: &[Rational; 4],
+    ) -> Result<String, SchoolError> {
+        trig_identity_json(
+            Projection::Unified {
+                include_alternative: false,
+            },
+            context,
+            coefficients,
+        )
+    }
+}
+
+fn trig_identity_json(
+    projection: Projection,
     context: &EvaluationContext,
     coefficients: &[Rational; 4],
 ) -> Result<String, SchoolError> {
@@ -650,10 +1030,17 @@ pub fn checked_trig_identity_json(
             .verify(coefficients, ScalarDomain::Real, limits)
             .map_err(trig_error)?,
     )?;
-    envelope(
-        "complete",
-        "trig.squared_identity",
+    school_envelope(
+        projection,
+        SchoolHeader {
+            operation: "trig.identity",
+            domain: ScalarDomain::Real,
+            status: "complete",
+            method: "trig.squared_identity",
+            coverage: "local_evidence",
+        },
         |w| w.array(coefficients, Encoder::rational),
+        |w| w.raw("[]"),
         |w| w.boolean(true),
         |w| {
             object!(w,
@@ -661,6 +1048,7 @@ pub fn checked_trig_identity_json(
                 "addition_multiplier" => |w| w.rational(&proof.addition_multiplier),
             )
         },
+        |w| w.raw("[]"),
     )
 }
 
@@ -688,6 +1076,35 @@ pub fn checked_infinity_json(
     variable: &Symbol,
     end: InfinityEnd,
 ) -> Result<String, SchoolError> {
+    infinity_json(Projection::V1, context, source, variable, end)
+}
+
+impl ProblemResult {
+    pub fn school_infinity_solution_json(
+        context: &EvaluationContext,
+        source: &DomainExpression,
+        variable: &Symbol,
+        end: InfinityEnd,
+    ) -> Result<String, SchoolError> {
+        infinity_json(
+            Projection::Unified {
+                include_alternative: false,
+            },
+            context,
+            source,
+            variable,
+            end,
+        )
+    }
+}
+
+fn infinity_json(
+    projection: Projection,
+    context: &EvaluationContext,
+    source: &DomainExpression,
+    variable: &Symbol,
+    end: InfinityEnd,
+) -> Result<String, SchoolError> {
     bound(context, source, ScalarDomain::Real)?;
     let function = context
         .rational_expression(source, variable)
@@ -698,9 +1115,15 @@ pub fn checked_infinity_json(
     proof
         .verify(context, &function, end)
         .map_err(|error| limit_error(LimitError::Verification(error)))?;
-    envelope(
-        "complete",
-        "calculus.rational_infinity_limit",
+    school_envelope(
+        projection,
+        SchoolHeader {
+            operation: "calculus.rational_infinity_limit",
+            domain: ScalarDomain::Real,
+            status: "complete",
+            method: "calculus.rational_infinity_limit",
+            coverage: "local_evidence",
+        },
         |w| {
             object!(w,
                 "source" => |w| w.domain_expression(source),
@@ -708,6 +1131,7 @@ pub fn checked_infinity_json(
                 "end" => |w| w.string(match end { InfinityEnd::Positive => "+infinity", InfinityEnd::Negative => "-infinity" }),
             )
         },
+        |w| w.condition_restrictions(source.conditions()),
         |w| w.limit_value(&proof.value),
         |w| {
             object!(w,
@@ -717,6 +1141,7 @@ pub fn checked_infinity_json(
                 "exclusions" => |w| w.array(&proof.exclusions, leading),
             )
         },
+        |w| w.raw("[]"),
     )
 }
 
@@ -776,6 +1201,29 @@ pub fn checked_piecewise_json(
     context: &EvaluationContext,
     equation: &PiecewiseEquation,
 ) -> Result<String, SchoolError> {
+    piecewise_json(Projection::V1, context, equation)
+}
+
+impl ProblemResult {
+    pub fn school_piecewise_solution_json(
+        context: &EvaluationContext,
+        equation: &PiecewiseEquation,
+    ) -> Result<String, SchoolError> {
+        piecewise_json(
+            Projection::Unified {
+                include_alternative: false,
+            },
+            context,
+            equation,
+        )
+    }
+}
+
+fn piecewise_json(
+    projection: Projection,
+    context: &EvaluationContext,
+    equation: &PiecewiseEquation,
+) -> Result<String, SchoolError> {
     let proof = context
         .solve_piecewise_equation(equation)
         .map_err(piecewise_error)?;
@@ -784,13 +1232,19 @@ pub fn checked_piecewise_json(
             .verify_piecewise_equation(equation, &proof)
             .map_err(piecewise_error)?,
     )?;
-    envelope(
-        if proof.solutions.is_empty() {
-            "no_solutions"
-        } else {
-            "complete"
+    school_envelope(
+        projection,
+        SchoolHeader {
+            operation: "equation.piecewise_affine",
+            domain: ScalarDomain::Real,
+            status: if proof.solutions.is_empty() {
+                "no_solutions"
+            } else {
+                "complete"
+            },
+            method: proof.method_id(),
+            coverage: "local_evidence",
         },
-        proof.method_id(),
         |w| {
             object!(w,
                 "variable" => |w| w.string(equation.variable.name()),
@@ -799,6 +1253,7 @@ pub fn checked_piecewise_json(
                 "right" => |w| piecewise_form(w, &equation.right),
             )
         },
+        |w| w.raw("[]"),
         |w| w.array(&proof.solutions, piecewise_interval),
         |w| {
             w.array(&proof.cases, |w, case| object!(w,
@@ -809,5 +1264,137 @@ pub fn checked_piecewise_json(
             "solution" => |w| match &case.solution { Some(value) => piecewise_interval(w, value), None => w.raw("null") },
         ))
         },
+        |w| w.raw("[]"),
     )
+}
+
+#[cfg(test)]
+mod solution_tests {
+    use super::*;
+    use mathema::Integer;
+
+    fn polynomial(coefficients: &[i64]) -> RationalPolynomial {
+        RationalPolynomial::new(
+            coefficients
+                .iter()
+                .map(|&n| Rational::from(Integer::from(n)))
+                .collect(),
+        )
+    }
+
+    fn bound_source(expression: Expr) -> DomainExpression {
+        DomainExpression::from_expr_in_domain(expression, ScalarDomain::Real, 2048, 32).unwrap()
+    }
+
+    fn request(operation: ProblemOperation, statement: ProblemStatement) -> ProblemRequest {
+        ProblemRequest {
+            operation,
+            statement,
+            variables: vec![Symbol::new("x").unwrap()],
+            domain: ScalarDomain::Real,
+        }
+    }
+
+    #[test]
+    fn priority_school_projections_are_source_bound_and_honest() {
+        let context = EvaluationContext::default();
+        let x = Symbol::new("x").unwrap();
+        let left = bound_source(polynomial(&[4, 0, -5, 0, 1]).to_expr(&x));
+        let zero = bound_source(0.into());
+        let pattern = request(
+            ProblemOperation::SolveSourceEquation,
+            ProblemStatement::SourceEquation {
+                left,
+                right: zero.clone(),
+            },
+        );
+        let legacy = checked_school_json(&context, &pattern).unwrap();
+        let unified = ProblemResult::school_solution_json(&context, &pattern, true).unwrap();
+        assert!(legacy.contains("\"schema_version\":1"));
+        assert!(legacy.contains("\"kind\":\"checked_school_result\""));
+        assert!(unified.contains("\"method\":\"polynomial.power_substitution\""));
+        assert!(unified.contains("\"coverage\":\"complete_trace\""));
+        assert!(unified.contains("\"kind\":\"power_substitution\""));
+        assert!(unified.contains("\"status\":\"not_available\""));
+        assert_eq!(legacy, checked_school_json(&context, &pattern).unwrap());
+
+        let inequality = request(
+            ProblemOperation::Inequality,
+            ProblemStatement::Comparison {
+                left: bound_source(polynomial(&[-1, 0, 1]).to_expr(&x)),
+                right: zero,
+                operator: ComparisonOperator::Greater,
+            },
+        );
+        let unified = ProblemResult::school_solution_json(&context, &inequality, false).unwrap();
+        assert!(unified.contains("\"method\":\"inequality.factored_sign_chart\""));
+        assert!(unified.contains("\"critical_points\""));
+        assert!(unified.contains("\"segment_signs\""));
+        assert!(unified.contains("\"coverage\":\"complete_trace\""));
+
+        let derivative = request(
+            ProblemOperation::Differentiate,
+            ProblemStatement::Expression(bound_source(Expr::pow(x.into(), (-1).into()))),
+        );
+        let unified = ProblemResult::school_solution_json(&context, &derivative, false).unwrap();
+        assert!(unified.contains("\"status\":\"conditional\""));
+        assert!(unified.contains("\"kind\":\"nonzero\""));
+        assert!(unified.contains("\"coverage\":\"complete_trace\""));
+        assert!(unified.contains("\"rule_id\":\"calculus.rational_quotient_rule\""));
+        assert!(unified.contains("\"rule_id\":\"calculus.rational_derivative_reduction\""));
+        assert!(unified.contains("\"kind\":\"rational_normalization\""));
+        assert_eq!(
+            unified,
+            ProblemResult::school_solution_json(&context, &derivative, false).unwrap()
+        );
+    }
+
+    #[test]
+    fn unbound_school_input_and_resource_limits_do_not_publish_evidence() {
+        let context = EvaluationContext::default();
+        let unbound = DomainExpression::from_expr(1.into(), 16).unwrap();
+        let unbound_request = request(
+            ProblemOperation::Differentiate,
+            ProblemStatement::Expression(unbound),
+        );
+        assert!(checked_school_json(&context, &unbound_request).is_err());
+        let unified =
+            ProblemResult::school_solution_json(&context, &unbound_request, true).unwrap();
+        assert!(unified.contains("\"status\":\"unsupported\""));
+        assert!(unified.contains("\"coverage\":\"none\""));
+        assert!(unified.contains("\"evidence\":null"));
+        let limited = EvaluationContext::new(crate::ResourceLimits {
+            max_work_units: 1,
+            ..crate::ResourceLimits::default()
+        });
+        let source = bound_source(Expr::pow(
+            Expr::from(Symbol::new("x").unwrap()),
+            (-1).into(),
+        ));
+        let request = request(
+            ProblemOperation::Differentiate,
+            ProblemStatement::Expression(source),
+        );
+        let unified = ProblemResult::school_solution_json(&limited, &request, false).unwrap();
+        assert!(unified.contains("\"status\":\"resource_refusal\""));
+        assert!(unified.contains("\"evidence\":null"));
+    }
+
+    #[test]
+    fn standalone_square_root_uses_same_checked_value() {
+        let context = EvaluationContext::default();
+        let source = bound_source(2.into());
+        let legacy = checked_sqrt_json(&context, &source).unwrap();
+        let unified = ProblemResult::school_sqrt_solution_json(&context, &source).unwrap();
+        assert!(legacy.contains("\"kind\":\"algebraic\""));
+        assert!(unified.contains("\"kind\":\"algebraic\""));
+        assert!(unified.contains("\"coverage\":\"checked_final_answer\""));
+        assert!(
+            ProblemResult::school_sqrt_solution_json(
+                &context,
+                &DomainExpression::from_expr(2.into(), 16).unwrap()
+            )
+            .is_err()
+        );
+    }
 }

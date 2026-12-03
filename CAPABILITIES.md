@@ -153,6 +153,24 @@ The `school` CLI and Python `school(*args)` / `school_json(*args)` expose the fo
 | `school abs_sum`, `school piecewise` | Total real weighted affine absolute sums and disjoint exhaustive rational affine guards | Partition and affine case checks |
 | `school methods` | Opt-in checked second method for repeated-root complex quadratics | Primary and distinct verified linear-factor alternative |
 
-`naturalv2` is additive, and `school natural` reuses its validated syntax with bound source admission. Explicit school routes support operations not admitted by natural input. See [CLI guide](crates/cli/USER_GUIDE.md) and [Python guide](crates/python/README.md). Results contain checked mathematical evidence; not every operation emits a full pedagogical trace. General radicals, variable powers, logarithmic primitives, unrestricted periodic and nonlinear piecewise equations, and broad applied-mathematics solving remain outside the delivered scope.
+`naturalv2` is additive, and `school natural` reuses its validated syntax with bound source admission. Explicit school routes support operations not admitted by natural input. See [CLI guide](crates/cli/USER_GUIDE.md) and [Python guide](crates/python/README.md). Results contain checked mathematical evidence; not every operation emits a full pedagogical trace. General radicals, unrestricted variable-power evaluation and solving, unrestricted periodic and nonlinear piecewise equations, and broad applied-mathematics solving remain outside the delivered scope.
 
 The public W18 breadth corpus has 292 independently keyed valid cases plus four invalid-input checks. The W19 independent suite has 126 held-out cases and adversarial kernel tests. These are fixed regression suites, not representative statistical estimates of all school questions. Formula-only cases do not establish native mechanics, statistics or geometry solvers.
+
+### Student solution interface (v2)
+
+The additive `solution` route exposes checked results and native teaching
+records. It supports natural-v3 input (bounded square roots, periodic
+trigonometric equations, affine absolute sums and finite/infinite limits),
+typed real-power differentiation and domain reports, and verified real
+logarithmic primitives of supported polynomial ratios. Original operand
+conditions remain attached; real-power source and derivative obligations
+are separate. A logarithmic primitive has an independent arbitrary constant
+on each connected domain component.
+
+Complete strategy-level teaching traces are available for supported
+polynomial substitution/factorization, rational differentiation and
+sign-chart inequalities. Partial factor searches remain partial traces.
+Other methods may expose only checked final answers, local evidence or
+partial records. This is not a claim of complete pedagogical coverage.
+Legacy v1 school and problem interfaces remain unchanged.

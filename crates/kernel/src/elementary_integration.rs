@@ -1121,3 +1121,521 @@ mod adversarial_tests {
         );
     }
 }
+
+pub mod logarithmic {
+    //! Checked real logarithmic primitives on the original source domain.
+
+    use super::*;
+
+    type Failure = ElementaryIntegrationError;
+
+    const MAX_DEGREE: usize = 16;
+
+    /// A primitive P + c log(abs(u)) for an exact polynomial ratio N/u.
+    /// No additive constant is represented: any constant of integration is
+    /// local to a connected component of the original real domain.
+    #[derive(Clone, Debug, PartialEq, Eq)]
+    pub struct LogarithmicPrimitive {
+        source: DomainExpression,
+        variable: Symbol,
+        primitive: DomainExpression,
+        numerator: RationalPolynomial,
+        denominator: RationalPolynomial,
+        polynomial_part: RationalPolynomial,
+        log_scale: Rational,
+    }
+
+    impl LogarithmicPrimitive {
+        pub fn source(&self) -> &DomainExpression {
+            &self.source
+        }
+
+        pub fn variable(&self) -> &Symbol {
+            &self.variable
+        }
+
+        pub fn primitive(&self) -> &DomainExpression {
+            &self.primitive
+        }
+
+        pub fn conditions(&self) -> &[Condition] {
+            self.primitive.conditions()
+        }
+
+        pub fn numerator(&self) -> &RationalPolynomial {
+            &self.numerator
+        }
+
+        pub fn denominator(&self) -> &RationalPolynomial {
+            &self.denominator
+        }
+
+        pub fn polynomial_part(&self) -> &RationalPolynomial {
+            &self.polynomial_part
+        }
+
+        pub fn log_scale(&self) -> &Rational {
+            &self.log_scale
+        }
+
+        pub const fn stable_id(&self) -> &'static str {
+            "calculus.integrate_real_logarithmic"
+        }
+    }
+
+    struct Input<'a> {
+        argument: &'a Expr,
+        numerator: RationalPolynomial,
+        denominator: RationalPolynomial,
+    }
+
+    fn budget(context: &EvaluationContext) -> WorkBudget {
+        let mut limits = context.limits();
+        limits.max_polynomial_degree = limits.max_polynomial_degree.min(MAX_DEGREE);
+        WorkBudget::new(limits)
+    }
+
+    fn input<'a>(
+        context: &EvaluationContext,
+        source: &'a DomainExpression,
+        variable: &Symbol,
+        work: &mut WorkBudget,
+    ) -> Result<Input<'a>, Failure> {
+        if source.construction_domain() != Some(ScalarDomain::Real) || source.has_external_history()
+        {
+            return Err(Failure::SourceMismatch);
+        }
+        check_source(context, source, ScalarDomain::Real, work)?;
+        // Restrict historical conditions to real polynomial inequalities so
+        // that the source is open in the selected variable.
+        for condition in source.conditions() {
+            if !matches!(condition, Condition::NonZero(_) | Condition::Positive(_)) {
+                return Err(Failure::UnsupportedForm);
+            }
+            work.convert(condition.expression(), variable)
+                .map_err(map_conversion)?;
+        }
+        let factors = match source.expression().view() {
+            ExprView::Mul(factors) => factors,
+            _ => std::slice::from_ref(source.expression()),
+        };
+        let mut numerator = RationalPolynomial::new(vec![Rational::from(Integer::one())]);
+        let mut argument = None;
+        for factor in factors {
+            work.charge(1)?;
+            if let ExprView::Pow { base, exponent } = factor.view()
+                && *exponent == Expr::from(-1)
+            {
+                if argument.replace(base).is_some() {
+                    return Err(Failure::UnsupportedForm);
+                }
+                continue;
+            }
+            let polynomial = work.convert(factor, variable).map_err(map_conversion)?;
+            numerator = work.multiply(&numerator, &polynomial)?;
+        }
+        let argument = argument.ok_or(Failure::UnsupportedForm)?;
+        if !source
+            .conditions()
+            .contains(&Condition::NonZero(argument.clone()))
+        {
+            return Err(Failure::MissingDomainCondition);
+        }
+        let denominator = work.convert(argument, variable).map_err(map_conversion)?;
+        if denominator.degree().is_none_or(|degree| degree == 0) || numerator.is_zero() {
+            return Err(Failure::UnsupportedForm);
+        }
+        Ok(Input {
+            argument,
+            numerator,
+            denominator,
+        })
+    }
+
+    fn candidate(
+        context: &EvaluationContext,
+        source: &DomainExpression,
+        variable: &Symbol,
+        argument: &Expr,
+        polynomial: &RationalPolynomial,
+        scale: &Rational,
+    ) -> Result<DomainExpression, Failure> {
+        context.check_polynomial(polynomial)?;
+        context.check_rational(scale)?;
+        let expression = Expr::add([
+            polynomial.to_expr(variable),
+            Expr::mul([
+                Expr::from(scale.clone()),
+                Expr::log(Expr::abs(argument.clone())),
+            ]),
+        ]);
+        context.check_expression(&expression)?;
+        let limits = context.limits();
+        let result = source.rebuild_with_expression(
+            expression,
+            limits.max_expression_nodes,
+            limits.max_rational_conditions,
+        )?;
+        if result.conditions() != source.conditions() {
+            return Err(Failure::IncorrectConditions);
+        }
+        Ok(result)
+    }
+
+    impl EvaluationContext {
+        /// Integrates bounded polynomial-over-affine ratios and polynomial
+        /// logarithmic derivatives. Requires strict bound real source history.
+        /// Unsupported ratios are refused rather than introducing restrictions.
+        pub fn integrate_real_logarithmic(
+            &self,
+            source: &DomainExpression,
+            variable: &Symbol,
+        ) -> Result<LogarithmicPrimitive, Failure> {
+            let mut work = budget(self);
+            let input = input(self, source, variable, &mut work)?;
+            let (quotient, remainder) = work.divide(&input.numerator, &input.denominator)?;
+            if input.denominator.degree() != Some(1) && !quotient.is_zero() {
+                return Err(Failure::UnsupportedForm);
+            }
+            let derivative = work.differentiate(&input.denominator)?;
+            if remainder.is_zero() || remainder.degree() != derivative.degree() {
+                return Err(Failure::UnsupportedForm);
+            }
+            let scale = work.quotient(
+                remainder
+                    .coefficients()
+                    .last()
+                    .ok_or(Failure::UnsupportedForm)?,
+                derivative
+                    .coefficients()
+                    .last()
+                    .ok_or(Failure::UnsupportedForm)?,
+            )?;
+            let mut coefficients = vec![Rational::from(Integer::zero())];
+            for (degree, coefficient) in quotient.coefficients().iter().enumerate() {
+                coefficients
+                    .push(work.quotient(coefficient, &Rational::from(Integer::from(degree + 1)))?);
+            }
+            let polynomial_part = RationalPolynomial::new(coefficients);
+            let primitive = candidate(
+                self,
+                source,
+                variable,
+                input.argument,
+                &polynomial_part,
+                &scale,
+            )?;
+            let claim = LogarithmicPrimitive {
+                source: source.clone(),
+                variable: variable.clone(),
+                primitive,
+                numerator: input.numerator,
+                denominator: input.denominator,
+                polynomial_part,
+                log_scale: scale,
+            };
+            self.verify_real_logarithmic_primitive(source, variable, &claim)?;
+            Ok(claim)
+        }
+
+        /// Checks P' u + c u' = N, independently of division or integration.
+        /// On each connected component u has constant nonzero sign. For
+        /// u > 0, (log u)' = u'/u; for u < 0, (log(-u))' = (-u')/(-u).
+        /// Thus the identity holds on the entire original open real domain.
+        pub fn verify_real_logarithmic_primitive(
+            &self,
+            source: &DomainExpression,
+            variable: &Symbol,
+            claim: &LogarithmicPrimitive,
+        ) -> Result<(), Failure> {
+            if claim.source != *source || &claim.variable != variable {
+                return Err(Failure::SourceMismatch);
+            }
+            let mut work = budget(self);
+            let input = input(self, source, variable, &mut work)?;
+            if input.numerator != claim.numerator || input.denominator != claim.denominator {
+                return Err(Failure::IncorrectAffineEvidence);
+            }
+            let polynomial = &claim.polynomial_part;
+            self.check_polynomial(polynomial)?;
+            self.check_rational(&claim.log_scale)?;
+            if claim.log_scale.numerator().is_zero()
+                || polynomial
+                    .coefficients()
+                    .first()
+                    .is_some_and(|constant| !constant.numerator().is_zero())
+                || (input.denominator.degree() != Some(1) && !polynomial.is_zero())
+            {
+                return Err(Failure::IncorrectPrimitive);
+            }
+            let derivative = work.differentiate(polynomial)?;
+            let product = work.multiply(&derivative, &input.denominator)?;
+            let derivative = work.differentiate(&input.denominator)?;
+            let scaled = work.multiply(
+                &derivative,
+                &RationalPolynomial::new(vec![claim.log_scale.clone()]),
+            )?;
+            if work.add(&product, &scaled)? != input.numerator {
+                return Err(Failure::IncorrectDerivative);
+            }
+            self.check_expression(claim.primitive.expression())?;
+            if claim.primitive.conditions() != source.conditions()
+                || claim.primitive.construction_domain() != Some(ScalarDomain::Real)
+                || claim.primitive.has_external_history()
+            {
+                return Err(Failure::IncorrectConditions);
+            }
+            if claim.primitive
+                != candidate(
+                    self,
+                    source,
+                    variable,
+                    input.argument,
+                    polynomial,
+                    &claim.log_scale,
+                )?
+            {
+                return Err(Failure::IncorrectPrimitive);
+            }
+            Ok(())
+        }
+    }
+
+    #[cfg(test)]
+    mod tests {
+        use super::*;
+        use crate::ResourceLimits;
+
+        fn variable() -> Symbol {
+            Symbol::new("x").unwrap()
+        }
+
+        fn x() -> Expr {
+            Expr::from(variable())
+        }
+
+        fn q(n: i64, d: i64) -> Rational {
+            Rational::new(Integer::from(n), Integer::from(d)).unwrap()
+        }
+
+        fn affine(a: Rational, b: Rational) -> Expr {
+            Expr::add([Expr::mul([Expr::from(a), x()]), Expr::from(b)])
+        }
+
+        fn ratio(numerator: Expr, denominator: Expr) -> Expr {
+            Expr::mul([numerator, Expr::pow(denominator, Expr::from(-1))])
+        }
+
+        fn source(expression: Expr) -> DomainExpression {
+            DomainExpression::from_expr_in_domain(expression, ScalarDomain::Real, 256, 32).unwrap()
+        }
+
+        fn checked(numerator: Expr, denominator: Expr, scale: Rational) -> LogarithmicPrimitive {
+            let context = EvaluationContext::default();
+            let input = source(ratio(numerator, denominator.clone()));
+            let claim = context
+                .integrate_real_logarithmic(&input, &variable())
+                .unwrap();
+            assert_eq!(claim.log_scale(), &scale);
+            assert_eq!(claim.conditions(), input.conditions());
+            assert!(
+                claim
+                    .conditions()
+                    .contains(&Condition::NonZero(denominator))
+            );
+            context
+                .verify_real_logarithmic_primitive(&input, &variable(), &claim)
+                .unwrap();
+            claim
+        }
+
+        #[test]
+        fn reciprocal_x() {
+            let result = checked(Expr::from(1), x(), q(1, 1));
+            assert_eq!(result.primitive().expression(), &Expr::log(Expr::abs(x())));
+            assert!(result.polynomial_part().is_zero());
+        }
+
+        #[test]
+        fn affine_reciprocal() {
+            checked(Expr::from(1), affine(q(3, 1), q(2, 1)), q(1, 3));
+        }
+
+        #[test]
+        fn negative_fractional_slope_and_scale() {
+            checked(Expr::from(q(2, 3)), affine(q(-4, 5), q(7, 2)), q(-5, 6));
+        }
+
+        #[test]
+        fn polynomial_division() {
+            let result = checked(
+                Expr::pow(x(), Expr::from(2)),
+                Expr::add([x(), Expr::from(1)]),
+                q(1, 1),
+            );
+            assert_eq!(
+                result.polynomial_part(),
+                &RationalPolynomial::new(vec![q(0, 1), q(-1, 1), q(1, 2)])
+            );
+        }
+
+        #[test]
+        fn polynomial_logarithmic_derivative() {
+            let denominator = Expr::add([Expr::pow(x(), Expr::from(2)), Expr::from(-1)]);
+            let result = checked(Expr::mul([Expr::from(6), x()]), denominator, q(3, 1));
+            assert!(result.polynomial_part().is_zero());
+        }
+
+        #[test]
+        fn retains_historical_hole() {
+            let context = EvaluationContext::default();
+            let hole = DomainExpression::multiply(
+                [
+                    source(Expr::from(0)),
+                    source(Expr::pow(x(), Expr::from(-1))),
+                ],
+                32,
+            )
+            .unwrap();
+            let input = DomainExpression::add(
+                [
+                    hole,
+                    source(ratio(Expr::from(1), Expr::add([x(), Expr::from(1)]))),
+                ],
+                32,
+            )
+            .unwrap();
+            let result = context
+                .integrate_real_logarithmic(&input, &variable())
+                .unwrap();
+            assert_eq!(result.conditions(), input.conditions());
+            assert!(result.conditions().contains(&Condition::NonZero(x())));
+            assert_eq!(
+                result,
+                context
+                    .integrate_real_logarithmic(&input, &variable())
+                    .unwrap()
+            );
+        }
+
+        #[test]
+        fn refuses_unsupported_ratios() {
+            let context = EvaluationContext::default();
+            for expression in [
+                ratio(
+                    Expr::from(1),
+                    Expr::add([Expr::pow(x(), Expr::from(2)), Expr::from(1)]),
+                ),
+                Expr::pow(x(), Expr::from(-2)),
+                ratio(Expr::from(1), Expr::sin(x())),
+                ratio(Expr::from(1), Expr::from(Symbol::new("y").unwrap())),
+                Expr::from(3),
+                ratio(
+                    Expr::add([x(), Expr::from(1)]),
+                    Expr::add([x(), Expr::from(1)]),
+                ),
+            ] {
+                let input = source(expression);
+                assert!(
+                    context
+                        .integrate_real_logarithmic(&input, &variable())
+                        .is_err()
+                );
+            }
+        }
+
+        #[test]
+        fn refuses_unbound_complex_and_external_history() {
+            let context = EvaluationContext::default();
+            let expr = Expr::pow(x(), Expr::from(-1));
+            let unbound = DomainExpression::from_expr(expr.clone(), 256).unwrap();
+            let complex =
+                DomainExpression::from_expr_in_domain(expr.clone(), ScalarDomain::Complex, 256, 32)
+                    .unwrap();
+            let external =
+                DomainExpression::with_conditions(expr, [Condition::NonZero(x())], 256, 32)
+                    .unwrap();
+            for input in [unbound, complex, external] {
+                assert_eq!(
+                    context.integrate_real_logarithmic(&input, &variable()),
+                    Err(Failure::SourceMismatch)
+                );
+            }
+        }
+
+        #[test]
+        fn refuses_resource_limits() {
+            let expression = ratio(
+                Expr::from(1),
+                Expr::add([Expr::pow(x(), Expr::from(17)), Expr::from(1)]),
+            );
+            assert!(
+                EvaluationContext::default()
+                    .integrate_real_logarithmic(&source(expression), &variable())
+                    .is_err()
+            );
+            let context = EvaluationContext::new(ResourceLimits {
+                max_work_units: 0,
+                ..ResourceLimits::default()
+            });
+            assert!(
+                context
+                    .integrate_real_logarithmic(
+                        &source(Expr::pow(x(), Expr::from(-1))),
+                        &variable()
+                    )
+                    .is_err()
+            );
+        }
+
+        #[test]
+        fn rejects_forged_scale_and_polynomial() {
+            let context = EvaluationContext::default();
+            let input = source(Expr::pow(x(), Expr::from(-1)));
+            let claim = context
+                .integrate_real_logarithmic(&input, &variable())
+                .unwrap();
+            let mut forged = claim.clone();
+            forged.log_scale = q(2, 1);
+            assert_eq!(
+                context.verify_real_logarithmic_primitive(&input, &variable(), &forged),
+                Err(Failure::IncorrectDerivative)
+            );
+            let mut forged = claim;
+            forged.polynomial_part = RationalPolynomial::new(vec![q(0, 1), q(1, 1)]);
+            assert_eq!(
+                context.verify_real_logarithmic_primitive(&input, &variable(), &forged),
+                Err(Failure::IncorrectDerivative)
+            );
+        }
+
+        #[test]
+        fn rejects_forged_conditions_and_source() {
+            let context = EvaluationContext::default();
+            let input = source(Expr::pow(x(), Expr::from(-1)));
+            let claim = context
+                .integrate_real_logarithmic(&input, &variable())
+                .unwrap();
+            let mut forged = claim.clone();
+            forged.primitive = source(Expr::log(x()));
+            assert_eq!(
+                context.verify_real_logarithmic_primitive(&input, &variable(), &forged),
+                Err(Failure::IncorrectConditions)
+            );
+            let mut forged = claim.clone();
+            forged.denominator = RationalPolynomial::new(vec![q(1, 1), q(1, 1)]);
+            assert_eq!(
+                context.verify_real_logarithmic_primitive(&input, &variable(), &forged),
+                Err(Failure::IncorrectAffineEvidence)
+            );
+            assert_eq!(
+                context.verify_real_logarithmic_primitive(
+                    &source(ratio(Expr::from(1), Expr::add([x(), Expr::from(1)]))),
+                    &variable(),
+                    &claim,
+                ),
+                Err(Failure::SourceMismatch)
+            );
+        }
+    }
+}

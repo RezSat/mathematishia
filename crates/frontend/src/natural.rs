@@ -878,3 +878,583 @@ mod tests {
         }
     }
 }
+
+/// Opt-in school routing without changing the v1/v2 request contracts.
+/// Source expressions are real construction-bound; the checked school adapter
+/// must consume these values rather than reconstructing them from display text.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum NaturalV3Request {
+    Problem(Box<ProblemRequest>),
+    SquareRoot(mathema::DomainExpression),
+    InfiniteLimit {
+        source: mathema::DomainExpression,
+        variable: Symbol,
+        end: mathematishia_kernel::InfinityEnd,
+    },
+    Periodic {
+        function: TrigFunction,
+        slope: Rational,
+        shift: PiMultiple,
+        target: Rational,
+        variable: Symbol,
+    },
+    AbsoluteSum {
+        left: mathema::DomainExpression,
+        right: mathema::DomainExpression,
+        variable: Symbol,
+    },
+}
+
+fn v3_normalize(source: &str) -> Result<String, AdvancedError> {
+    let mut output = String::new();
+    let mut chars = source.chars().peekable();
+    let mut previous = None;
+    while let Some(c) = chars.next() {
+        match c {
+            '−' => output.push('-'),
+            '×' => output.push('*'),
+            '÷' => output.push('/'),
+            '√' => output.push_str("sqrt"),
+            '²' | '³' => {
+                if !previous.is_some_and(|p: char| p.is_alphabetic() || p == ')')
+                    || chars
+                        .peek()
+                        .is_some_and(|n| n.is_alphanumeric() || *n == '^')
+                {
+                    return Err(invalid("ambiguous superscript"));
+                }
+                output.push_str(if c == '²' { "^2" } else { "^3" });
+            }
+            _ => output.push(c),
+        }
+        previous = Some(c);
+    }
+    Ok(output)
+}
+
+fn v3_source(
+    context: &EvaluationContext,
+    input: &str,
+) -> Result<mathema::DomainExpression, AdvancedError> {
+    let source = crate::parse_bound_domain_expression(input, ScalarDomain::Real)
+        .map_err(|error| school_request_error(RequestError::Parse(error)))?;
+    context
+        .check_expression(source.expression())
+        .map_err(evaluation)?;
+    Ok(source)
+}
+
+fn v3_scalar(context: &EvaluationContext, input: &str) -> Result<Rational, AdvancedError> {
+    let kinds = school_tokens(input)?;
+    if kinds
+        .iter()
+        .any(|kind| matches!(kind, TokenKind::Identifier(_)))
+    {
+        return Err(unsupported("expected an exact rational constant"));
+    }
+    validate_school_tokens(&kinds, "", false)?;
+    problem::scalar(context, input).map_err(school_request_error)
+}
+
+fn v3_equation(input: &str) -> Result<(&str, &str), AdvancedError> {
+    let (left, right) = input
+        .split_once('=')
+        .ok_or_else(|| invalid("expected one equality"))?;
+    if right.contains('=') || left.trim().is_empty() || right.trim().is_empty() {
+        return Err(invalid("expected one nonempty equality"));
+    }
+    Ok((left.trim(), right.trim()))
+}
+
+// Split an already validated expression at binary, outermost additive signs.
+// Keep the sign on the subsequent term, including an explicit leading minus.
+fn v3_additive(input: &str) -> Vec<&str> {
+    let mut result = Vec::new();
+    let mut depth = 0;
+    let mut start = 0;
+    let mut previous = None;
+    for (index, c) in input.char_indices() {
+        if c.is_whitespace() {
+            continue;
+        }
+        match c {
+            '(' => depth += 1,
+            ')' => depth -= 1,
+            '+' | '-'
+                if depth == 0
+                    && previous.is_some_and(|p: char| p.is_alphanumeric() || p == ')') =>
+            {
+                result.push(input[start..index].trim());
+                start = index;
+            }
+            _ => {}
+        }
+        previous = Some(c);
+    }
+    result.push(input[start..].trim());
+    result
+}
+
+fn v3_bars(input: &str) -> Result<String, AdvancedError> {
+    let mut output = String::new();
+    let mut open = false;
+    for c in input.chars() {
+        if c == '|' {
+            if open {
+                output.push(')');
+            } else {
+                output.push_str("abs(");
+            }
+            open = !open;
+        } else {
+            if open && matches!(c, '=' | '<' | '>' | '≤' | '≥') {
+                return Err(invalid("relation inside absolute-value bars"));
+            }
+            output.push(c);
+        }
+    }
+    if open {
+        return Err(invalid("unclosed absolute-value bar"));
+    }
+    Ok(output)
+}
+
+fn v3_absolute_side(
+    context: &EvaluationContext,
+    input: &str,
+    variable: &Symbol,
+) -> Result<mathema::DomainExpression, AdvancedError> {
+    for term in v3_additive(input) {
+        if let Some((weight, call)) = term.split_once("abs") {
+            let argument = call
+                .trim_start()
+                .strip_prefix('(')
+                .and_then(|rest| rest.strip_suffix(')'))
+                .ok_or_else(|| invalid("expected a weighted abs(...) term"))?;
+            let weight = weight.trim();
+            if !matches!(weight, "" | "+" | "-") {
+                let weight = weight.strip_suffix('*').unwrap_or(weight).trim();
+                v3_scalar(context, weight)?;
+            }
+            affine(context, argument, variable)?;
+        } else {
+            affine(context, term, variable)?;
+        }
+    }
+    let source = v3_source(context, input)?;
+    if !source.conditions().is_empty() {
+        return Err(domain("absolute sums cannot discard source restrictions"));
+    }
+    Ok(source)
+}
+
+fn v3_periodic(
+    context: &EvaluationContext,
+    left: &str,
+    right: &str,
+    variable: Symbol,
+) -> Result<NaturalV3Request, AdvancedError> {
+    let (function, argument) = left
+        .split_once('(')
+        .ok_or_else(|| invalid("expected an affine trigonometric call"))?;
+    let function = match function.trim() {
+        "sin" => TrigFunction::Sin,
+        "cos" => TrigFunction::Cos,
+        "tan" => TrigFunction::Tan,
+        _ => return Err(unsupported("expected sin, cos or tan")),
+    };
+    let argument = argument
+        .strip_suffix(')')
+        .ok_or_else(|| invalid("expected closing parenthesis"))?;
+    let parts = v3_additive(argument);
+    let (linear, shift) = match parts.as_slice() {
+        [linear] => (*linear, PiMultiple::new(Integer::zero().into())),
+        [linear, shift] if shift.contains("pi") || shift.contains('π') => {
+            (*linear, angle(context, shift)?)
+        }
+        _ => return Err(unsupported("expected a*x with optional signed pi shift")),
+    };
+    let form = affine(context, linear, &variable)?;
+    if form.constant != Integer::zero().into() || form.slope == Integer::zero().into() {
+        return Err(unsupported(
+            "periodic argument requires nonzero slope and pi shift",
+        ));
+    }
+    Ok(NaturalV3Request::Periodic {
+        function,
+        slope: form.slope,
+        shift,
+        target: v3_scalar(context, right)?,
+        variable,
+    })
+}
+
+fn v3_limit(
+    context: &EvaluationContext,
+    input: &str,
+    variable: Symbol,
+) -> Result<NaturalV3Request, AdvancedError> {
+    let (expression, target) = if let Some((header, expression)) = input.split_once(':') {
+        let (name, target) = header
+            .split_once('→')
+            .ok_or_else(|| invalid("expected limit variable→target: expression"))?;
+        if name.trim() != variable.name() {
+            return Err(invalid("limit variable differs from the selected variable"));
+        }
+        (expression.trim(), target.trim())
+    } else {
+        let (expression, target) = input
+            .rsplit_once(" at ")
+            .ok_or_else(|| invalid("expected limit expression at target"))?;
+        (expression.trim(), target.trim())
+    };
+    let kinds = school_tokens(expression)?;
+    validate_school_tokens(&kinds, variable.name(), false)?;
+    let source = v3_source(context, expression)?;
+    let end = match target {
+        "∞" | "+∞" | "infinity" | "+infinity" => {
+            Some(mathematishia_kernel::InfinityEnd::Positive)
+        }
+        "-∞" | "-infinity" => Some(mathematishia_kernel::InfinityEnd::Negative),
+        _ => None,
+    };
+    if let Some(end) = end {
+        return Ok(NaturalV3Request::InfiniteLimit {
+            source,
+            variable,
+            end,
+        });
+    }
+    let (target, direction) = match target {
+        target if target.ends_with(" from left") => (
+            target.trim_end_matches(" from left").trim(),
+            mathematishia_kernel::LimitDirection::Left,
+        ),
+        target if target.ends_with(" from right") => (
+            target.trim_end_matches(" from right").trim(),
+            mathematishia_kernel::LimitDirection::Right,
+        ),
+        target => (target, mathematishia_kernel::LimitDirection::TwoSided),
+    };
+    if kinds.len() + school_tokens(target)?.len() >= MAX_TOKENS {
+        return Err(resource());
+    }
+    Ok(NaturalV3Request::Problem(Box::new(ProblemRequest {
+        operation: mathematishia_kernel::ProblemOperation::Limit,
+        statement: ProblemStatement::Limit {
+            source,
+            at: v3_scalar(context, target)?,
+            direction,
+        },
+        variables: vec![variable],
+        domain: ScalarDomain::Real,
+    })))
+}
+
+/// Parse the additive v3 grammar. Familiar operation words may be followed
+/// by a colon or whitespace. New routes are real-only and opt-in. Logarithms,
+/// noninteger powers and variable powers remain gated by W1's semantic API.
+/// Periodic targets are rational; pi shifts are signed integer multiples of
+/// pi divided by a positive integer. Absolute terms are affine with rational
+/// prefix weights. This parser never solves a request.
+pub fn parse_v3(
+    context: &EvaluationContext,
+    source: &str,
+    variable: &str,
+) -> Result<NaturalV3Request, AdvancedError> {
+    if source.len() > MAX_BYTES || variable.len() > MAX_LITERAL_DIGITS {
+        return Err(resource());
+    }
+    let variable = problem::variable(context, variable).map_err(school_request_error)?;
+    if matches!(
+        variable.name(),
+        "pi" | "π"
+            | "abs"
+            | "sqrt"
+            | "log"
+            | "ln"
+            | "sin"
+            | "cos"
+            | "tan"
+            | "exp"
+            | "limit"
+            | "at"
+            | "solve"
+            | "evaluate"
+            | "expand"
+            | "differentiate"
+            | "integrate"
+            | "infinity"
+    ) {
+        return Err(invalid("reserved natural variable"));
+    }
+    let normalized = v3_normalize(source)?;
+    let mut operation = "";
+    let mut input = normalized.trim();
+    for prefix in [
+        "limit",
+        "solve",
+        "evaluate",
+        "expand",
+        "differentiate",
+        "integrate",
+    ] {
+        if let Some(rest) = input.strip_prefix(prefix) {
+            if let Some(rest) = rest.strip_prefix(':') {
+                operation = prefix;
+                input = rest.trim();
+                break;
+            }
+            if rest.starts_with(char::is_whitespace) {
+                operation = prefix;
+                input = rest.trim();
+                break;
+            }
+        }
+    }
+    if operation == "limit" {
+        return v3_limit(context, input, variable);
+    }
+    let rewritten = v3_bars(input)?;
+    let kinds = school_tokens(&rewritten)?;
+    validate_school_tokens(&kinds, variable.name(), true)?;
+    if kinds.contains(&TokenKind::Identifier("sqrt")) {
+        if !matches!(operation, "" | "evaluate") {
+            return Err(unsupported("only standalone principal roots are admitted"));
+        }
+        let argument = rewritten
+            .strip_prefix("sqrt")
+            .and_then(|rest| rest.trim_start().strip_prefix('('))
+            .and_then(|rest| rest.strip_suffix(')'))
+            .ok_or_else(|| unsupported("expected standalone sqrt(...)"))?;
+        if school_tokens(argument)?
+            .iter()
+            .any(|kind| matches!(kind, TokenKind::Identifier(name) if *name != variable.name()))
+        {
+            return Err(unsupported("nested radical functions are not admitted"));
+        }
+        return Ok(NaturalV3Request::SquareRoot(v3_source(context, argument)?));
+    }
+    if kinds.contains(&TokenKind::Identifier("abs")) {
+        if !matches!(operation, "" | "solve") {
+            return Err(unsupported("only affine absolute equations are admitted"));
+        }
+        let (left, right) = v3_equation(&rewritten)?;
+        return Ok(NaturalV3Request::AbsoluteSum {
+            left: v3_absolute_side(context, left, &variable)?,
+            right: v3_absolute_side(context, right, &variable)?,
+            variable,
+        });
+    }
+    if rewritten.contains('=')
+        && kinds
+            .iter()
+            .any(|kind| matches!(kind, TokenKind::Identifier("sin" | "cos" | "tan")))
+    {
+        if !matches!(operation, "" | "solve") {
+            return Err(invalid("expression operation cannot consume a relation"));
+        }
+        let (left, right) = v3_equation(&rewritten)?;
+        return v3_periodic(context, left, right, variable);
+    }
+    let legacy = if operation.is_empty() {
+        rewritten.clone()
+    } else {
+        format!("{operation}: {rewritten}")
+    };
+    let mut request = parse_v2(context, &legacy, variable.name())?;
+    request.statement = match request.statement {
+        ProblemStatement::Expression(_) => {
+            ProblemStatement::Expression(v3_source(context, &rewritten)?)
+        }
+        ProblemStatement::SourceEquation { .. } => {
+            let (left, right) = v3_equation(&rewritten)?;
+            ProblemStatement::SourceEquation {
+                left: v3_source(context, left)?,
+                right: v3_source(context, right)?,
+            }
+        }
+        ProblemStatement::Comparison { operator, .. } => {
+            let parsed = crate::parse_bound_real_comparison(&rewritten)
+                .map_err(|error| school_request_error(RequestError::Parse(error)))?;
+            ProblemStatement::Comparison {
+                left: parsed.left,
+                right: parsed.right,
+                operator,
+            }
+        }
+        other => other,
+    };
+    Ok(NaturalV3Request::Problem(Box::new(request)))
+}
+
+#[cfg(test)]
+mod v3_tests {
+    use super::*;
+    use mathematishia_kernel::{InfinityEnd, LimitDirection, ProblemOperation, ResourceLimits};
+
+    fn context() -> EvaluationContext {
+        EvaluationContext::new(ResourceLimits::default())
+    }
+
+    #[test]
+    fn principal_roots_keep_the_bound_radicand() {
+        let context = context();
+        for (input, radicand) in [
+            ("sqrt(2)", "2"),
+            ("evaluate: √(x²)", "x^2"),
+            ("sqrt((1/x)^2)", "(1/x)^2"),
+        ] {
+            assert_eq!(
+                parse_v3(&context, input, "x").unwrap(),
+                NaturalV3Request::SquareRoot(v3_source(&context, radicand).unwrap())
+            );
+        }
+    }
+
+    #[test]
+    fn periodic_routing_uses_exact_affine_parameters() {
+        let context = context();
+        let NaturalV3Request::Periodic {
+            function,
+            slope,
+            shift,
+            target,
+            variable,
+        } = parse_v3(&context, "solve sin(2x−π/3)=1/2", "x").unwrap()
+        else {
+            panic!("expected periodic route");
+        };
+        assert_eq!(function, TrigFunction::Sin);
+        assert_eq!(slope, Integer::from(2).into());
+        assert_eq!(
+            shift.coefficient(),
+            &Rational::new(Integer::from(-1), Integer::from(3)).unwrap()
+        );
+        assert_eq!(
+            target,
+            Rational::new(Integer::one(), Integer::from(2)).unwrap()
+        );
+        assert_eq!(variable.name(), "x");
+        assert!(matches!(
+            parse_v3(&context, "solve sin(2x)=1/2", "x"),
+            Ok(NaturalV3Request::Periodic { .. })
+        ));
+    }
+
+    #[test]
+    fn absolute_sums_keep_both_original_operands() {
+        let context = context();
+        for (input, left) in [
+            ("|x-1|+|x+1|=4", "abs(x-1)+abs(x+1)"),
+            ("solve: 2*|x−1|−3*abs(x+1)=4", "2*abs(x-1)-3*abs(x+1)"),
+        ] {
+            let NaturalV3Request::AbsoluteSum {
+                left: value,
+                right,
+                variable,
+            } = parse_v3(&context, input, "x").unwrap()
+            else {
+                panic!("expected absolute sum");
+            };
+            assert_eq!(value, v3_source(&context, left).unwrap());
+            assert_eq!(right, v3_source(&context, "4").unwrap());
+            assert_eq!(variable.name(), "x");
+        }
+    }
+
+    #[test]
+    fn finite_and_infinite_limits_preserve_source_and_direction() {
+        let context = context();
+        for (input, direction) in [
+            ("limit sin(3x)/x at 0", LimitDirection::TwoSided),
+            ("limit x→0: sin(3x)/x", LimitDirection::TwoSided),
+            ("limit: sin(3x)/x at 0 from left", LimitDirection::Left),
+        ] {
+            let NaturalV3Request::Problem(request) = parse_v3(&context, input, "x").unwrap() else {
+                panic!("expected finite limit");
+            };
+            assert_eq!(request.operation, ProblemOperation::Limit);
+            let ProblemStatement::Limit {
+                source,
+                at,
+                direction: actual,
+            } = request.statement
+            else {
+                panic!("expected limit statement");
+            };
+            assert_eq!(source, v3_source(&context, "sin(3x)/x").unwrap());
+            assert!(!source.conditions().is_empty());
+            assert_eq!(at, Integer::zero().into());
+            assert_eq!(actual, direction);
+        }
+        let NaturalV3Request::InfiniteLimit { source, end, .. } =
+            parse_v3(&context, "limit (x^2-1)/(x-1) at −∞", "x").unwrap()
+        else {
+            panic!("expected infinity route");
+        };
+        assert_eq!(end, InfinityEnd::Negative);
+        assert!(!source.conditions().is_empty());
+    }
+
+    #[test]
+    fn refuses_ambiguous_nested_restricted_and_gated_sources() {
+        let context = context();
+        for input in [
+            "||x||=1",
+            "|x=1",
+            "|x| |x|=1",
+            "abs(abs(x))=1",
+            "0*abs(1/x)=0",
+            "|0/x|=0",
+            "0*abs(x^2)=0",
+            "1/2|x|=1",
+            "sin(0/x+2x)=1/2",
+            "sin(2x+1)=1/2",
+            "sin(sin(x))=0",
+            "sin(2x)=0/x",
+            "sin(2x)=1/2x",
+            "1/2x=1",
+            "x^2(x+1)=1",
+            "sqrt(sqrt(2))",
+            "sqrt(2)+1",
+            "x²2=4",
+            "log(x)",
+            "ln(x)",
+            "x^(1/2)",
+            "x^x",
+            "limit y→0: x",
+            "limit x at 1/2x",
+            "solve sqrt(2)",
+            "evaluate sin(2x)=1/2",
+        ] {
+            assert!(parse_v3(&context, input, "x").is_err(), "{input}");
+        }
+        for variable in ["sqrt", "pi", "limit", "ln"] {
+            assert!(parse_v3(&context, variable, variable).is_err());
+        }
+        assert!(parse_v3(&context, &" ".repeat(MAX_BYTES + 1), "x").is_err());
+    }
+
+    #[test]
+    fn ordinary_routes_stay_bound_and_legacy_pi_stays_unchanged() {
+        let context = context();
+        let NaturalV3Request::Problem(request) = parse_v3(&context, "solve 0/x=0", "x").unwrap()
+        else {
+            panic!("expected equation route");
+        };
+        let ProblemStatement::SourceEquation { left, .. } = request.statement else {
+            panic!("expected source equation");
+        };
+        assert_eq!(left, v3_source(&context, "0/x").unwrap());
+        assert!(!left.conditions().is_empty());
+        assert!(matches!(
+            parse_v3(&context, "sin(π/6)", "x"),
+            Ok(NaturalV3Request::Problem(_))
+        ));
+        assert!(matches!(
+            crate::parse_expression("pi").unwrap().view(),
+            mathema::ExprView::Symbol(symbol) if symbol.name() == "pi"
+        ));
+    }
+}

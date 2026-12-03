@@ -567,9 +567,11 @@ fn derivative(
         check_definedness(step.before(), domain, &assumptions)?;
         check_definedness(step.derivative(), domain, &assumptions)?;
     }
-    result.verify_against_source(source, variable, domain).map_err(|_| StepRecordError::InvalidEvidence)?;
+    result
+        .verify_against_source(source, variable, domain)
+        .map_err(|_| StepRecordError::InvalidEvidence)?;
 
-    let mut roots = Vec::new();
+    let mut roots: Vec<usize> = Vec::new();
     let mut steps = Vec::with_capacity(result.steps().len());
     for (index, step) in result.steps().iter().enumerate() {
         let operands: Vec<&Expr> = match step.before().view() {
@@ -577,7 +579,10 @@ fn derivative(
             ExprView::Pow { base, .. } => vec![base],
             ExprView::Function { name, argument } => {
                 if name.name() == "log"
-                    && let ExprView::Function { name, argument: inner } = argument.view()
+                    && let ExprView::Function {
+                        name,
+                        argument: inner,
+                    } = argument.view()
                     && name.name() == "abs"
                 {
                     vec![inner]
@@ -593,7 +598,11 @@ fn derivative(
             .checked_sub(arity)
             .ok_or(StepRecordError::InvalidEvidence)?;
         let premises = roots.split_off(start);
-        if premises.iter().zip(operands).any(|(&index, operand)| result.steps()[index].before() != operand) {
+        if premises
+            .iter()
+            .zip(operands)
+            .any(|(&index, operand)| result.steps()[index].before() != operand)
+        {
             return Err(StepRecordError::InvalidEvidence);
         }
         steps.push(StepRecord {

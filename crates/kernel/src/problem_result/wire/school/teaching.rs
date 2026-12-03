@@ -1,13 +1,24 @@
 use super::*;
-use crate::step_records::teaching::{TeachingClaim, TeachingEvidenceIndex, TeachingRecord, record_teaching_steps, verify_teaching_steps};
+use crate::step_records::teaching::{
+    TeachingClaim, TeachingEvidenceIndex, TeachingRecord, record_teaching_steps,
+    verify_teaching_steps,
+};
 
-pub(super) fn checked_trace(projection: Projection, context: &EvaluationContext, evidence: TeachingEvidence<'_>) -> Result<Option<TeachingTrace>, SchoolError> {
-    if matches!(projection, Projection::V1) { return Ok(None); }
+pub(super) fn checked_trace(
+    projection: Projection,
+    context: &EvaluationContext,
+    evidence: TeachingEvidence<'_>,
+) -> Result<Option<TeachingTrace>, SchoolError> {
+    if matches!(projection, Projection::V1) {
+        return Ok(None);
+    }
     let mut limits = StepLimits::default();
     limits.max_work_units = limits.max_work_units.min(context.limits().max_work_units);
     let trace = match record_teaching_steps(evidence, limits) {
         Ok(trace) => trace,
-        Err(StepRecordError::ResourceLimit | StepRecordError::Evaluation(EvaluationError::Limit(_))) => return Ok(None),
+        Err(
+            StepRecordError::ResourceLimit | StepRecordError::Evaluation(EvaluationError::Limit(_)),
+        ) => return Ok(None),
         Err(error) => return Err(ProblemWireError::StepVerification(error).into()),
     };
     verify_teaching_steps(evidence, &trace, limits).map_err(ProblemWireError::StepVerification)?;

@@ -5,7 +5,6 @@ use super::*;
 use crate::step_records::teaching::{TeachingCoverage, TeachingEvidence, TeachingTrace};
 mod analytic;
 mod teaching;
-use teaching::{checked_trace, teaching_record};
 use crate::absolute_equations::{
     PiecewiseAffine, PiecewiseBranch, PiecewiseEquation, PiecewiseEquationError, PiecewiseInterval,
 };
@@ -22,6 +21,7 @@ use crate::polynomial_equation_dispatch::{
 };
 use crate::trigonometry::{PeriodicFamily, PeriodicTrigEquation, TrigError, TrigLimits};
 use crate::{CertifiedSolutionSet, PolynomialConversionError};
+use teaching::{checked_trace, teaching_record};
 
 #[derive(Debug)]
 pub enum SchoolError {
@@ -230,7 +230,10 @@ fn school_response_with_trace(
         |w| w.array(&restrictions(&request.statement), Encoder::restriction),
         answer,
         evidence,
-        |w| match trace { Some(trace) => w.array(&trace.records, teaching_record), None => w.raw("[]") },
+        |w| match trace {
+            Some(trace) => w.array(&trace.records, teaching_record),
+            None => w.raw("[]"),
+        },
     )
 }
 
@@ -345,7 +348,17 @@ fn pattern_json(
             .verify_school_polynomial_equation(left, right, variable, request.domain, &proof)
             .map_err(polynomial_error)?,
     )?;
-    let teaching = checked_trace(projection, context, TeachingEvidence::Polynomial { left, right, variable, domain: request.domain, result: &proof })?;
+    let teaching = checked_trace(
+        projection,
+        context,
+        TeachingEvidence::Polynomial {
+            left,
+            right,
+            variable,
+            domain: request.domain,
+            result: &proof,
+        },
+    )?;
     Ok(Some(school_response_with_trace(
         projection,
         request,
@@ -397,9 +410,20 @@ fn rational_derivative_json(
     context
         .verify_rational_domain_derivative(source, variable, &trace)
         .map_err(calculus_error)?;
-    let teaching = checked_trace(projection, context, TeachingEvidence::RationalDerivative { source, variable, result: &trace })?;
+    let teaching = checked_trace(
+        projection,
+        context,
+        TeachingEvidence::RationalDerivative {
+            source,
+            variable,
+            result: &trace,
+        },
+    )?;
     Ok(Some(school_response_with_trace(
-        projection, request, conditional(source), "calculus.rational_quotient_rule",
+        projection,
+        request,
+        conditional(source),
+        "calculus.rational_quotient_rule",
         |w| w.domain_expression(&trace[1].candidate),
         |w| {
             w.array(&trace, |w, step| object!(w,
@@ -476,21 +500,28 @@ fn integral_json(
     if matches!(projection, Projection::Unified { .. }) && request.domain == ScalarDomain::Real {
         match context.integrate_real_logarithmic(source, variable) {
             Ok(proof) => {
-                context.verify_real_logarithmic_primitive(source, variable, &proof).map_err(integration_error)?;
+                context
+                    .verify_real_logarithmic_primitive(source, variable, &proof)
+                    .map_err(integration_error)?;
                 return Ok(Some(school_response(
-                    projection, request, conditional(source), proof.stable_id(),
+                    projection,
+                    request,
+                    conditional(source),
+                    proof.stable_id(),
                     |w| w.domain_expression(proof.primitive()),
-                    |w| object!(w,
-                        "numerator" => |w| w.polynomial(proof.numerator()),
-                        "denominator" => |w| w.polynomial(proof.denominator()),
-                        "polynomial_part" => |w| w.polynomial(proof.polynomial_part()),
-                        "log_scale" => |w| w.rational(proof.log_scale()),
-                        "constant_scope" => |w| w.string("one_arbitrary_constant_per_connected_component"),
-                    ),
+                    |w| {
+                        object!(w,
+                            "numerator" => |w| w.polynomial(proof.numerator()),
+                            "denominator" => |w| w.polynomial(proof.denominator()),
+                            "polynomial_part" => |w| w.polynomial(proof.polynomial_part()),
+                            "log_scale" => |w| w.rational(proof.log_scale()),
+                            "constant_scope" => |w| w.string("one_arbitrary_constant_per_connected_component"),
+                        )
+                    },
                 )?));
             }
             Err(error) => match integration_error(error) {
-                SchoolError::Unsupported(_) => {},
+                SchoolError::Unsupported(_) => {}
                 other => return Err(other),
             },
         }
@@ -642,14 +673,27 @@ fn school_json(
                 return Ok(json);
             }
             if matches!(projection, Projection::Unified { .. })
-                && let Ok(proof) = context.differentiate_domain_expression(source, variable, request.domain)
+                && let Ok(proof) =
+                    context.differentiate_domain_expression(source, variable, request.domain)
             {
                 let mut limits = StepLimits::default();
                 limits.max_work_units = limits.max_work_units.min(context.limits().max_work_units);
-                let evidence = StepEvidence::Derivative { source, domain: request.domain, variable, result: &proof };
+                let evidence = StepEvidence::Derivative {
+                    source,
+                    domain: request.domain,
+                    variable,
+                    result: &proof,
+                };
                 match crate::step_records::record_steps(evidence, limits) {
-                    Ok(records) => return ProblemResult::checked_derivative_solution_json(context, request, &proof, &records, limits),
-                    Err(StepRecordError::ResourceLimit | StepRecordError::Evaluation(EvaluationError::Limit(_))) => {}
+                    Ok(records) => {
+                        return ProblemResult::checked_derivative_solution_json(
+                            context, request, &proof, &records, limits,
+                        );
+                    }
+                    Err(
+                        StepRecordError::ResourceLimit
+                        | StepRecordError::Evaluation(EvaluationError::Limit(_)),
+                    ) => {}
                     Err(error) => return Err(ProblemWireError::StepVerification(error).into()),
                 }
             }
@@ -678,7 +722,17 @@ fn school_json(
                     .verify_expression_inequality(left, right, variable, *operator, &proof)
                     .map_err(inequality_error)?,
             )?;
-            let teaching = checked_trace(projection, context, TeachingEvidence::Inequality { left, right, variable, comparison: *operator, result: &proof })?;
+            let teaching = checked_trace(
+                projection,
+                context,
+                TeachingEvidence::Inequality {
+                    left,
+                    right,
+                    variable,
+                    comparison: *operator,
+                    result: &proof,
+                },
+            )?;
             return school_response_with_trace(
                 projection,
                 request,

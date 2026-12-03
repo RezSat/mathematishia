@@ -1,6 +1,12 @@
 use super::*;
-use crate::analytic_semantics::{DomainPreconditionStatus, RealAnalyticBranch, RealAnalyticDomainClaim, RealAnalyticOperation, RealAnalyticRequirement};
-use crate::differentiate_expr::real_power::{PowerDerivativeRequirement, RealPowerDerivativeBranch, RealPowerDerivativeError, RealPowerDerivativeEvidence};
+use crate::analytic_semantics::{
+    DomainPreconditionStatus, RealAnalyticBranch, RealAnalyticDomainClaim, RealAnalyticOperation,
+    RealAnalyticRequirement,
+};
+use crate::differentiate_expr::real_power::{
+    PowerDerivativeRequirement, RealPowerDerivativeBranch, RealPowerDerivativeError,
+    RealPowerDerivativeEvidence,
+};
 
 fn branch_id(branch: RealAnalyticBranch) -> &'static str {
     match branch {
@@ -41,13 +47,24 @@ fn requirements(w: &mut Encoder, claim: &RealAnalyticDomainClaim) -> WireResult 
     )
 }
 
-fn power_claim(context: &EvaluationContext, base: &DomainExpression, exponent: &DomainExpression) -> Result<RealAnalyticDomainClaim, SchoolError> {
+fn power_claim(
+    context: &EvaluationContext,
+    base: &DomainExpression,
+    exponent: &DomainExpression,
+) -> Result<RealAnalyticDomainClaim, SchoolError> {
     admit_source(context, base)?;
     admit_source(context, exponent)?;
     let assumptions = Assumptions::new();
-    let operation = RealAnalyticOperation::Power { base: base.clone(), exponent: exponent.clone() };
-    let claim = DomainPreconditionReport::real_analytic_domain(&operation, &assumptions).map_err(semantic_error)?;
-    verified(DomainPreconditionReport::verify_real_analytic_domain(&operation, &assumptions, &claim).map_err(semantic_error)?)?;
+    let operation = RealAnalyticOperation::Power {
+        base: base.clone(),
+        exponent: exponent.clone(),
+    };
+    let claim = DomainPreconditionReport::real_analytic_domain(&operation, &assumptions)
+        .map_err(semantic_error)?;
+    verified(
+        DomainPreconditionReport::verify_real_analytic_domain(&operation, &assumptions, &claim)
+            .map_err(semantic_error)?,
+    )?;
     Ok(claim)
 }
 
@@ -56,19 +73,34 @@ fn derivative_error(error: RealPowerDerivativeError) -> SchoolError {
         RealPowerDerivativeError::Evaluation(error) => error.into(),
         RealPowerDerivativeError::Domain(error) => semantic_error(error),
         RealPowerDerivativeError::InvalidEvidence => SchoolError::Verification(error.to_string()),
-        RealPowerDerivativeError::OutsideSourceDomain | RealPowerDerivativeError::OutsideDerivativeDomain => SchoolError::Domain(error.to_string()),
-        RealPowerDerivativeError::UnsupportedExponent => SchoolError::Unsupported(error.to_string()),
+        RealPowerDerivativeError::OutsideSourceDomain
+        | RealPowerDerivativeError::OutsideDerivativeDomain => {
+            SchoolError::Domain(error.to_string())
+        }
+        RealPowerDerivativeError::UnsupportedExponent => {
+            SchoolError::Unsupported(error.to_string())
+        }
     }
 }
 
-fn same_requirements(expected: &[(RealAnalyticRequirement, ConditionStatus)], actual: &[PowerDerivativeRequirement]) -> bool {
-    expected.len() == actual.len() && expected.iter().all(|(requirement, _)| {
-        actual.iter().any(|value| match (requirement, value) {
-            (RealAnalyticRequirement::Condition(a), PowerDerivativeRequirement::Condition(b)) => a == b,
-            (RealAnalyticRequirement::NonNegative(a), PowerDerivativeRequirement::NonNegative(b)) => a == b,
-            _ => false,
+fn same_requirements(
+    expected: &[(RealAnalyticRequirement, ConditionStatus)],
+    actual: &[PowerDerivativeRequirement],
+) -> bool {
+    expected.len() == actual.len()
+        && expected.iter().all(|(requirement, _)| {
+            actual.iter().any(|value| match (requirement, value) {
+                (
+                    RealAnalyticRequirement::Condition(a),
+                    PowerDerivativeRequirement::Condition(b),
+                ) => a == b,
+                (
+                    RealAnalyticRequirement::NonNegative(a),
+                    PowerDerivativeRequirement::NonNegative(b),
+                ) => a == b,
+                _ => false,
+            })
         })
-    })
 }
 
 fn child_proof(w: &mut Encoder, proof: &SymbolicDerivative) -> WireResult {
@@ -86,7 +118,11 @@ fn child_proof(w: &mut Encoder, proof: &SymbolicDerivative) -> WireResult {
 
 impl ProblemResult {
     /// Independent branch and local derivative obligations, not a power evaluator.
-    pub fn real_power_domain_solution_json(context: &EvaluationContext, base: &DomainExpression, exponent: &DomainExpression) -> Result<String, SchoolError> {
+    pub fn real_power_domain_solution_json(
+        context: &EvaluationContext,
+        base: &DomainExpression,
+        exponent: &DomainExpression,
+    ) -> Result<String, SchoolError> {
         let claim = power_claim(context, base, exponent)?;
         let status = match claim.source_status() {
             DomainPreconditionStatus::Proven => "complete",
@@ -94,7 +130,12 @@ impl ProblemResult {
             _ => "conditional",
         };
         Ok(solution_envelope(
-            SolutionHeader { operation: "domain.real_power", method: Some("domain.real_power_branch"), domain: ScalarDomain::Real, coverage: "local_evidence" },
+            SolutionHeader {
+                operation: "domain.real_power",
+                method: Some("domain.real_power_branch"),
+                domain: ScalarDomain::Real,
+                coverage: "local_evidence",
+            },
             |w| object!(w, "base" => |w| w.domain_expression(base), "exponent" => |w| w.domain_expression(exponent)),
             |w| requirements(w, &claim),
             |w| object!(w, "status" => |w| w.string(status), "branch" => |w| w.string(branch_id(claim.branch))),
@@ -105,34 +146,63 @@ impl ProblemResult {
     }
 
     /// Recheck the semantic and calculus contracts together before publication.
-    pub fn real_power_derivative_solution_json(context: &EvaluationContext, base: &DomainExpression, exponent: &DomainExpression, variable: &Symbol) -> Result<String, SchoolError> {
+    pub fn real_power_derivative_solution_json(
+        context: &EvaluationContext,
+        base: &DomainExpression,
+        exponent: &DomainExpression,
+        variable: &Symbol,
+    ) -> Result<String, SchoolError> {
         let claim = power_claim(context, base, exponent)?;
-        let proof = context.differentiate_real_power(base, exponent, variable).map_err(derivative_error)?;
-        context.verify_real_power_derivative(base, exponent, variable, &proof).map_err(derivative_error)?;
+        let proof = context
+            .differentiate_real_power(base, exponent, variable)
+            .map_err(derivative_error)?;
+        context
+            .verify_real_power_derivative(base, exponent, variable, &proof)
+            .map_err(derivative_error)?;
         let branch = match proof.branch() {
             RealPowerDerivativeBranch::PositiveBase => RealAnalyticBranch::PositiveBasePower,
             RealPowerDerivativeBranch::OddDenominator => RealAnalyticBranch::OddDenominatorPower,
             RealPowerDerivativeBranch::EvenDenominator => RealAnalyticBranch::EvenDenominatorPower,
         };
-        verified(branch == claim.branch && same_requirements(&claim.source_requirements, proof.source_requirements())
-            && same_requirements(&claim.derivative_requirements, proof.derivative_requirements())
-            && claim.derivative_status() != DomainPreconditionStatus::Refuted)?;
-        let status = if claim.derivative_status() == DomainPreconditionStatus::Proven { "complete" } else { "conditional" };
+        verified(
+            branch == claim.branch
+                && same_requirements(&claim.source_requirements, proof.source_requirements())
+                && same_requirements(
+                    &claim.derivative_requirements,
+                    proof.derivative_requirements(),
+                )
+                && claim.derivative_status() != DomainPreconditionStatus::Refuted,
+        )?;
+        let status = if claim.derivative_status() == DomainPreconditionStatus::Proven {
+            "complete"
+        } else {
+            "conditional"
+        };
         Ok(solution_envelope(
-            SolutionHeader { operation: "calculus.real_power_derivative", method: Some(match branch {
-                RealAnalyticBranch::PositiveBasePower => "calculus.logarithmic_differentiation",
-                _ => "calculus.rational_power_chain",
-            }), domain: ScalarDomain::Real, coverage: "local_evidence" },
-            |w| object!(w,
-                "base" => |w| w.domain_expression(base),
-                "exponent" => |w| w.domain_expression(exponent),
-                "variable" => |w| w.string(variable.name()),
-                "branch" => |w| w.string(branch_id(branch)),
-            ),
+            SolutionHeader {
+                operation: "calculus.real_power_derivative",
+                method: Some(match branch {
+                    RealAnalyticBranch::PositiveBasePower => "calculus.logarithmic_differentiation",
+                    _ => "calculus.rational_power_chain",
+                }),
+                domain: ScalarDomain::Real,
+                coverage: "local_evidence",
+            },
+            |w| {
+                object!(w,
+                    "base" => |w| w.domain_expression(base),
+                    "exponent" => |w| w.domain_expression(exponent),
+                    "variable" => |w| w.string(variable.name()),
+                    "branch" => |w| w.string(branch_id(branch)),
+                )
+            },
             |w| requirements(w, &claim),
             |w| object!(w, "status" => |w| w.string(status), "answer" => |w| w.expression(proof.derivative(), 0)),
             |w| match proof.evidence() {
-                RealPowerDerivativeEvidence::Logarithmic { expansion, cancelled_self_power } => object!(w,
+                RealPowerDerivativeEvidence::Logarithmic {
+                    expansion,
+                    cancelled_self_power,
+                } => object!(w,
                     "kind" => |w| w.string("logarithmic_expansion"),
                     "cancelled_self_power" => |w| w.boolean(*cancelled_self_power),
                     "child_derivative" => |w| child_proof(w, expansion),

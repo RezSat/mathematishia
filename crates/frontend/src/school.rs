@@ -235,7 +235,12 @@ fn absolute_form(
     }
     Ok(PiecewiseAffine::AbsoluteSum { base, terms })
 }
-fn abs_sum(context: &EvaluationContext, input: &str, name: &str, unified: bool) -> Result<String, RequestError> {
+fn abs_sum(
+    context: &EvaluationContext,
+    input: &str,
+    name: &str,
+    unified: bool,
+) -> Result<String, RequestError> {
     let (left, right) = operands(input, ScalarDomain::Real)?;
     let variable = problem::variable(context, name)?;
     let equation = PiecewiseEquation {
@@ -245,7 +250,12 @@ fn abs_sum(context: &EvaluationContext, input: &str, name: &str, unified: bool) 
         domain: ScalarDomain::Real,
         source_domain: PiecewiseSourceDomain::Total,
     };
-    if unified { ProblemResult::school_piecewise_solution_json(context, &equation) } else { checked_piecewise_json(context, &equation) }.map_err(school_error)
+    if unified {
+        ProblemResult::school_piecewise_solution_json(context, &equation)
+    } else {
+        checked_piecewise_json(context, &equation)
+    }
+    .map_err(school_error)
 }
 fn explicit_form(
     context: &EvaluationContext,
@@ -328,12 +338,24 @@ pub fn evaluate_json(context: &EvaluationContext, args: &[&str]) -> Result<Strin
     evaluate_mode(context, args, false, false)
 }
 
-pub fn evaluate_solution_json(context: &EvaluationContext, args: &[&str]) -> Result<String, RequestError> {
-    let (alternatives, args) = if let ["--alternatives", rest @ ..] = args { (true, rest) } else { (false, args) };
+pub fn evaluate_solution_json(
+    context: &EvaluationContext,
+    args: &[&str],
+) -> Result<String, RequestError> {
+    let (alternatives, args) = if let ["--alternatives", rest @ ..] = args {
+        (true, rest)
+    } else {
+        (false, args)
+    };
     evaluate_mode(context, args, true, alternatives)
 }
 
-fn evaluate_mode(context: &EvaluationContext, args: &[&str], unified: bool, alternatives: bool) -> Result<String, RequestError> {
+fn evaluate_mode(
+    context: &EvaluationContext,
+    args: &[&str],
+    unified: bool,
+    alternatives: bool,
+) -> Result<String, RequestError> {
     if args.len() > 32
         || args
             .iter()
@@ -375,7 +397,12 @@ fn evaluate_mode(context: &EvaluationContext, args: &[&str], unified: bool, alte
             };
             let source = source(input, ScalarDomain::Real)?;
             let variable = problem::variable(context, name)?;
-            return if unified { ProblemResult::school_infinity_solution_json(context, &source, &variable, end) } else { checked_infinity_json(context, &source, &variable, end) }.map_err(school_error);
+            return if unified {
+                ProblemResult::school_infinity_solution_json(context, &source, &variable, end)
+            } else {
+                checked_infinity_json(context, &source, &variable, end)
+            }
+            .map_err(school_error);
         }
         ["limit", input, _, _] | ["limit", input, _, _, _] => {
             let mut request = problem::request(context, args)?;
@@ -385,14 +412,30 @@ fn evaluate_mode(context: &EvaluationContext, args: &[&str], unified: bool, alte
             request
         }
         ["power_domain", base, exponent] if unified => {
-            return ProblemResult::real_power_domain_solution_json(context, &source(base, ScalarDomain::Real)?, &source(exponent, ScalarDomain::Real)?).map_err(school_error);
+            return ProblemResult::real_power_domain_solution_json(
+                context,
+                &source(base, ScalarDomain::Real)?,
+                &source(exponent, ScalarDomain::Real)?,
+            )
+            .map_err(school_error);
         }
         ["power_derivative", base, exponent, name] if unified => {
-            return ProblemResult::real_power_derivative_solution_json(context, &source(base, ScalarDomain::Real)?, &source(exponent, ScalarDomain::Real)?, &problem::variable(context, name)?).map_err(school_error);
+            return ProblemResult::real_power_derivative_solution_json(
+                context,
+                &source(base, ScalarDomain::Real)?,
+                &source(exponent, ScalarDomain::Real)?,
+                &problem::variable(context, name)?,
+            )
+            .map_err(school_error);
         }
         ["sqrt", input] => {
             let source = source(input, ScalarDomain::Real)?;
-            return if unified { ProblemResult::school_sqrt_solution_json(context, &source) } else { checked_sqrt_json(context, &source) }.map_err(school_error);
+            return if unified {
+                ProblemResult::school_sqrt_solution_json(context, &source)
+            } else {
+                checked_sqrt_json(context, &source)
+            }
+            .map_err(school_error);
         }
         ["periodic", function, slope, shift, target, name] => {
             let variable = problem::variable(context, name)?;
@@ -402,7 +445,12 @@ fn evaluate_mode(context: &EvaluationContext, args: &[&str], unified: bool, alte
                 periodic_target(context, target, name)?,
                 ScalarDomain::Real,
             );
-            return if unified { ProblemResult::school_periodic_solution_json(context, &equation, &variable) } else { checked_periodic_json(context, &equation, &variable) }.map_err(school_error);
+            return if unified {
+                ProblemResult::school_periodic_solution_json(context, &equation, &variable)
+            } else {
+                checked_periodic_json(context, &equation, &variable)
+            }
+            .map_err(school_error);
         }
         ["trig_identity", a, b, c, d] => {
             let coefficients = [
@@ -411,7 +459,12 @@ fn evaluate_mode(context: &EvaluationContext, args: &[&str], unified: bool, alte
                 problem::scalar(context, c)?,
                 problem::scalar(context, d)?,
             ];
-            return if unified { ProblemResult::school_trig_identity_solution_json(context, &coefficients) } else { checked_trig_identity_json(context, &coefficients) }.map_err(school_error);
+            return if unified {
+                ProblemResult::school_trig_identity_solution_json(context, &coefficients)
+            } else {
+                checked_trig_identity_json(context, &coefficients)
+            }
+            .map_err(school_error);
         }
         ["abs_sum", input, name] => return abs_sum(context, input, name, unified),
         ["piecewise", name, left, right] => {
@@ -422,10 +475,22 @@ fn evaluate_mode(context: &EvaluationContext, args: &[&str], unified: bool, alte
                 left: explicit_form(context, left)?,
                 right: explicit_form(context, right)?,
             };
-            return if unified { ProblemResult::school_piecewise_solution_json(context, &equation) } else { checked_piecewise_json(context, &equation) }.map_err(school_error);
+            return if unified {
+                ProblemResult::school_piecewise_solution_json(context, &equation)
+            } else {
+                checked_piecewise_json(context, &equation)
+            }
+            .map_err(school_error);
         }
         ["methods", rest @ ..] => {
-            if unified { return ProblemResult::dispatch_solution_json(context, &problem::request(context, rest)?, true).map_err(school_error); }
+            if unified {
+                return ProblemResult::dispatch_solution_json(
+                    context,
+                    &problem::request(context, rest)?,
+                    true,
+                )
+                .map_err(school_error);
+            }
             return ProblemResult::dispatch_with_methods(
                 context,
                 &problem::request(context, rest)?,
@@ -441,36 +506,96 @@ fn evaluate_mode(context: &EvaluationContext, args: &[&str], unified: bool, alte
             ));
         }
     };
-    if unified { ProblemResult::school_solution_json(context, &request, alternatives) } else { checked_school_json(context, &request) }.map_err(school_error)
+    if unified {
+        ProblemResult::school_solution_json(context, &request, alternatives)
+    } else {
+        checked_school_json(context, &request)
+    }
+    .map_err(school_error)
 }
 
-fn natural_v3(context: &EvaluationContext, input: &str, name: &str, unified: bool, alternatives: bool) -> Result<String, RequestError> {
+fn natural_v3(
+    context: &EvaluationContext,
+    input: &str,
+    name: &str,
+    unified: bool,
+    alternatives: bool,
+) -> Result<String, RequestError> {
     use natural::NaturalV3Request as N;
     let result = match natural::parse_v3(context, input, name).map_err(advanced)? {
-        N::Problem(request) => if unified {
-            ProblemResult::school_solution_json(context, &request, alternatives)
-        } else { checked_school_json(context, &request) },
-        N::PowerDerivative { base, exponent, variable } => {
-            if !unified { return Err(RequestError::Unsupported("use the solution endpoint for typed power derivatives")); }
+        N::Problem(request) => {
+            if unified {
+                ProblemResult::school_solution_json(context, &request, alternatives)
+            } else {
+                checked_school_json(context, &request)
+            }
+        }
+        N::PowerDerivative {
+            base,
+            exponent,
+            variable,
+        } => {
+            if !unified {
+                return Err(RequestError::Unsupported(
+                    "use the solution endpoint for typed power derivatives",
+                ));
+            }
             ProblemResult::real_power_derivative_solution_json(context, &base, &exponent, &variable)
         }
-        N::SquareRoot(source) => if unified {
-            ProblemResult::school_sqrt_solution_json(context, &source)
-        } else { checked_sqrt_json(context, &source) },
-        N::InfiniteLimit { source, variable, end } => if unified {
-            ProblemResult::school_infinity_solution_json(context, &source, &variable, end)
-        } else { checked_infinity_json(context, &source, &variable, end) },
-        N::Periodic { function, slope, shift, target, variable } => {
-            let equation = function.periodic_equation(slope, shift, ExactQuadraticRoot::Rational(target), ScalarDomain::Real);
-            if unified { ProblemResult::school_periodic_solution_json(context, &equation, &variable) } else { checked_periodic_json(context, &equation, &variable) }
+        N::SquareRoot(source) => {
+            if unified {
+                ProblemResult::school_sqrt_solution_json(context, &source)
+            } else {
+                checked_sqrt_json(context, &source)
+            }
         }
-        N::AbsoluteSum { left, right, variable } => {
+        N::InfiniteLimit {
+            source,
+            variable,
+            end,
+        } => {
+            if unified {
+                ProblemResult::school_infinity_solution_json(context, &source, &variable, end)
+            } else {
+                checked_infinity_json(context, &source, &variable, end)
+            }
+        }
+        N::Periodic {
+            function,
+            slope,
+            shift,
+            target,
+            variable,
+        } => {
+            let equation = function.periodic_equation(
+                slope,
+                shift,
+                ExactQuadraticRoot::Rational(target),
+                ScalarDomain::Real,
+            );
+            if unified {
+                ProblemResult::school_periodic_solution_json(context, &equation, &variable)
+            } else {
+                checked_periodic_json(context, &equation, &variable)
+            }
+        }
+        N::AbsoluteSum {
+            left,
+            right,
+            variable,
+        } => {
             let equation = PiecewiseEquation {
                 left: absolute_form(context, &left, &variable)?,
                 right: absolute_form(context, &right, &variable)?,
-                variable, domain: ScalarDomain::Real, source_domain: PiecewiseSourceDomain::Total,
+                variable,
+                domain: ScalarDomain::Real,
+                source_domain: PiecewiseSourceDomain::Total,
             };
-            if unified { ProblemResult::school_piecewise_solution_json(context, &equation) } else { checked_piecewise_json(context, &equation) }
+            if unified {
+                ProblemResult::school_piecewise_solution_json(context, &equation)
+            } else {
+                checked_piecewise_json(context, &equation)
+            }
         }
     };
     result.map_err(school_error)

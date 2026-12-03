@@ -1235,16 +1235,24 @@ pub fn parse_v3(
     if operation == "differentiate" {
         let aliases: Vec<_> = crate::tokenize_with_comparisons(&rewritten, true)
             .map_err(|error| school_request_error(RequestError::Parse(error.into())))?
-            .iter().filter(|token| token.kind == TokenKind::Identifier("ln"))
-            .map(|token| token.offset).collect();
+            .iter()
+            .filter(|token| token.kind == TokenKind::Identifier("ln"))
+            .map(|token| token.offset)
+            .collect();
         for offset in aliases.into_iter().rev() {
             rewritten.replace_range(offset..offset + 2, "log");
         }
     }
     let kinds = school_tokens(&rewritten)?;
     validate_school_tokens_mode(&kinds, variable.name(), true, operation == "differentiate")?;
-    if operation == "differentiate" && kinds.iter().any(|kind| matches!(kind, TokenKind::Identifier("pi" | "π"))) {
-        return Err(unsupported("pi is not admitted as an ordinary differentiation symbol"));
+    if operation == "differentiate"
+        && kinds
+            .iter()
+            .any(|kind| matches!(kind, TokenKind::Identifier("pi" | "π")))
+    {
+        return Err(unsupported(
+            "pi is not admitted as an ordinary differentiation symbol",
+        ));
     }
     if kinds.contains(&TokenKind::Identifier("sqrt")) {
         if !matches!(operation, "" | "evaluate" | "differentiate") {
@@ -1264,7 +1272,9 @@ pub fn parse_v3(
         let base = v3_source(context, argument)?;
         if operation == "differentiate" {
             return Ok(NaturalV3Request::PowerDerivative {
-                base, exponent: v3_source(context, "1/2")?, variable,
+                base,
+                exponent: v3_source(context, "1/2")?,
+                variable,
             });
         }
         return Ok(NaturalV3Request::SquareRoot(base));
@@ -1272,10 +1282,19 @@ pub fn parse_v3(
     if operation == "differentiate" {
         if let Some((base, exponent)) = crate::bound_power_operands(&rewritten)
             .map_err(|error| school_request_error(RequestError::Parse(error)))?
-            && !matches!(exponent.expression().view(), mathema::ExprView::Integer(_)) {
-            context.check_expression(base.expression()).map_err(evaluation)?;
-            context.check_expression(exponent.expression()).map_err(evaluation)?;
-            return Ok(NaturalV3Request::PowerDerivative { base, exponent, variable });
+            && !matches!(exponent.expression().view(), mathema::ExprView::Integer(_))
+        {
+            context
+                .check_expression(base.expression())
+                .map_err(evaluation)?;
+            context
+                .check_expression(exponent.expression())
+                .map_err(evaluation)?;
+            return Ok(NaturalV3Request::PowerDerivative {
+                base,
+                exponent,
+                variable,
+            });
         }
         if kinds.contains(&TokenKind::Identifier("log")) {
             return Ok(NaturalV3Request::Problem(Box::new(ProblemRequest {

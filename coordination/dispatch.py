@@ -5,6 +5,7 @@ import argparse
 import concurrent.futures
 import contextlib
 import dataclasses
+import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -71,6 +72,7 @@ class Job:
 
 
 def owns(prefix, path):
+    prefix, path = prefix.casefold(), path.casefold()
     return path.startswith(prefix) if prefix.endswith("/") else path == prefix
 
 
@@ -90,7 +92,7 @@ def allowed_path(path):
         return False
     if any(owns(path, shared) for shared in SHARED):
         return False
-    if name.endswith(("Cargo.toml", "Cargo.lock", "pyproject.toml", "build.rs")):
+    if name.casefold().endswith(("cargo.toml", "cargo.lock", "pyproject.toml", "build.rs")):
         return False
     # Broad whole-crate ownership would also cover manifests and shared adapters.
     if path.endswith("/") and not (
@@ -127,6 +129,10 @@ def parse_issue(issue):
                tuple(paths), tuple(deps))
 
 
+def fingerprint(job):
+    return hashlib.sha256((job.title + "\n" + job.body).encode("utf-8")).hexdigest()
+
+
 def select(jobs, reservations, completed, capacity, excluded=()):
     """Select nonoverlapping work with deterministic priority and category limits."""
     selected = []
@@ -161,17 +167,22 @@ def command(args, cwd, *, timeout=120, stdin=None, log=None, worker=False):
         for key in ("GH_TOKEN", "GITHUB_TOKEN", "GH_ENTERPRISE_TOKEN"):
             env.pop(key, None)
         env["CARGO_BUILD_JOBS"] = "2"
-    result = subprocess.run(list(args), cwd=cwd, env=env, text=True,
-                            encoding="utf-8", errors="replace", input=stdin,
-                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                            timeout=timeout, check=False)
+    options = dict(cwd=cwd, env=env, text=True, encoding="utf-8",
+                   errors="replace", input=stdin, stderr=subprocess.STDOUT,
+                   timeout=timeout, check=False)
     if log:
+        # Long model/build streams go to disk, not twelve unbounded RAM buffers.
         with log.open("a", encoding="utf-8") as out:
-            out.write("\n$ " + " ".join(args) + "\n" + result.stdout)
+            out.write("\n$ " + " ".join(args) + "\n")
+            out.flush()
+            result = subprocess.run(list(args), stdout=out, **options)
+        output = ""
+    else:
+        result = subprocess.run(list(args), stdout=subprocess.PIPE, **options)
+        output = result.stdout.strip()
     if result.returncode:
-        # Keep credentials and arbitrary subprocess output out of GitHub comments.
         raise Blocked(f"{args[0]} {args[1] if len(args)>1 else ''} exited {result.returncode}; inspect local logs")
-    return result.stdout.strip()
+    return output
 
 
 def git(root, *args, **kwargs):
@@ -275,6 +286,10 @@ def verify_paths(workspace, job):
     if not any("/tests/" in p or p.startswith("tests/") or p.endswith("_test.rs") for p in changed):
         # In-module tests may be valid; do not silently accept an untested patch.
         raise Blocked("No separate regression test changes; coordinator review required")
+    for path in changed:
+        entries = git(workspace, "ls-files", "--stage", "--", path).splitlines()
+        if any(not entry.startswith("100644 ") for entry in entries):
+            raise Blocked("Only ordinary nonexecutable files may be changed")
     git(workspace, "diff", "--cached", "--check")
     return changed
 
@@ -286,12 +301,12 @@ def process_job(root, workroot, job, base, ci, timeout, test_slots, resume=False
     workspace = folder / "checkout"
     log = folder / "worker.log"
     data = {"issue": job.number, "branch": job.branch, "base": base,
-            "paths": list(job.paths), "kind": job.kind, "stage": "planned"}
+            "paths": list(job.paths), "kind": job.kind, "fingerprint": fingerprint(job), "stage": "planned"}
     try:
         if resume:
             data = json.loads(journal.read_text(encoding="utf-8"))
             if (data["paths"] != list(job.paths) or data["kind"] != job.kind
-                    or data["branch"] != job.branch):
+                    or data["branch"] != job.branch or data.get("fingerprint") != fingerprint(job)):
                 raise Blocked("Journal scope no longer matches issue")
             base = data["base"]
         else:
@@ -328,7 +343,7 @@ def process_job(root, workroot, job, base, ci, timeout, test_slots, resume=False
                 raise Blocked("Claimed checkout unexpectedly dirty")
             data["stage"] = "working"
             journal_write(journal, data)
-            rules = (root / "coordination" / "ENGINEERING_RULES.md").read_text(encoding="utf-8")
+            rules = git(root, "show", f"{base}:coordination/ENGINEERING_RULES.md")
             prompt = (f"Implement only issue #{job.number} in the assigned isolated checkout.\n"
                       f"Verified base {base}. Allowed paths: {', '.join(job.paths)}.\n"
                       "Read relevant source and existing tests. Keep the diff bounded. "
@@ -402,6 +417,9 @@ def snapshot(root, workroot):
     git(root, "fetch", "--prune", "origin", "+refs/heads/*:refs/remotes/origin/*", timeout=300)
     if git(root, "rev-parse", "refs/remotes/origin/main") != base:
         raise Blocked("main moved during snapshot")
+    # Do not run a superseded dispatcher or policy after a coordinator update.
+    if git(root, "diff", "--name-only", "HEAD", base, "--", "coordination", "AGENTS.md"):
+        raise Blocked("Dispatcher policy changed; fast-forward and restart the host")
     issues = array_pages(root, f"repos/{REPO}/issues?state=open&per_page=100")
     jobs = [job for issue in issues if (job := parse_issue(issue))]
     by_branch = {job.branch: job for job in jobs}
@@ -425,11 +443,15 @@ def snapshot(root, workroot):
             continue
         job = by_branch[name]
         excluded.add(job.number)
+        if any(overlaps(job.paths, previous) for previous in reservations):
+            raise Blocked("Conflicting live branch ownership")
         reservations.append(job.paths)
         journal = workroot / str(job.number) / "state.json"
-        if journal.exists() and name not in pr_branches:
+        if journal.exists():
             state = json.loads(journal.read_text(encoding="utf-8"))
-            if state.get("stage") in {"claimed", "committed", "pushed"}:
+            if state.get("fingerprint") != fingerprint(job):
+                raise Blocked("A reserved issue changed; review ownership before dispatch")
+            if name not in pr_branches and state.get("stage") in {"claimed", "committed", "pushed"}:
                 resumes.append((job, state["base"]))
     # Every open queue PR must have a matching live reservation.
     if pr_branches - refs.keys():
@@ -470,8 +492,8 @@ def main():
         parser.error("Work root must be a separate directory")
     if git(root, "remote", "get-url", "origin") not in {REMOTE, REMOTE.removesuffix(".git"), "git@github.com:" + REPO + ".git"}:
         raise Blocked("Unexpected repository remote")
-    if git(root, "status", "--porcelain"):
-        raise Blocked("Main checkout is dirty")
+    if git(root, "branch", "--show-current") != "main" or git(root, "status", "--porcelain"):
+        raise Blocked("Use a clean local main checkout")
     if api(root, "user").get("login") != "RezSat":
         raise Blocked("GitHub account must be RezSat")
     if args.execute:

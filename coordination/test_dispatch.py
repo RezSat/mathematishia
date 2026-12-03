@@ -1,10 +1,11 @@
 import json
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 
 from dispatch import (Blocked, CI_JOBS, Job, allowed_path, journal_write,
-                      overlaps, parse_issue, select, valid_ci)
+                      overlaps, parse_issue, select, valid_ci, verify_paths, host_lock, fingerprint)
 
 
 def issue(number=10, **overrides):
@@ -78,6 +79,55 @@ class DispatchTests(unittest.TestCase):
             journal_write(path, {"stage": "working"})
             self.assertEqual(json.loads(path.read_text()), {"stage": "working"})
             self.assertFalse(path.with_suffix(".tmp").exists())
+
+    def test_real_git_scope_guard(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            def run(*args):
+                subprocess.run(("git", "-C", str(root), *args), check=True,
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            run("init")
+            run("config", "user.name", "Scope Test")
+            run("config", "user.email", "scope@example.invalid")
+            run("config", "core.autocrlf", "false")
+            src = root / "crates/kernel/src/limits.rs"
+            test = root / "crates/kernel/tests/limits.rs"
+            src.parent.mkdir(parents=True)
+            test.parent.mkdir(parents=True)
+            src.write_text("// old\n", encoding="utf-8")
+            test.write_text("// old\n", encoding="utf-8")
+            run("add", ".")
+            run("commit", "-m", "Initial scope fixture")
+            job = parse_issue(issue(paths=["crates/kernel/src/limits.rs",
+                                          "crates/kernel/tests/limits.rs"]))
+            src.write_text("// new\n", encoding="utf-8")
+            with self.assertRaises(Blocked):
+                verify_paths(root, job)
+            test.write_text("// independent regression\n", encoding="utf-8")
+            self.assertEqual(set(verify_paths(root, job)), set(job.paths))
+            shared = root / "crates/kernel/src/lib.rs"
+            shared.write_text("// unauthorized\n", encoding="utf-8")
+            with self.assertRaises(Blocked):
+                verify_paths(root, job)
+            # No commit or reset occurred on refusal; preserve the file.
+            self.assertTrue(shared.exists())
+
+    def test_claim_fingerprint_and_case_insensitive_ownership(self):
+        old = parse_issue(issue())
+        revised = parse_issue(issue(priority=81))
+        self.assertNotEqual(fingerprint(old), fingerprint(revised))
+        self.assertTrue(overlaps(("tests/QA/",), ("tests/qa/cases.tsv",)))
+        self.assertFalse(allowed_path("crates/kernel/src/LIB.rs"))
+
+    def test_host_lock_refuses_second_dispatcher(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "lock"
+            with host_lock(path):
+                with self.assertRaises(Blocked):
+                    with host_lock(path):
+                        self.fail("second dispatcher acquired host lock")
+            with host_lock(path):
+                pass
 
 
 if __name__ == "__main__":

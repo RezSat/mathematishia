@@ -59,7 +59,7 @@ After the dispatcher PR has been reviewed and merged, from a clean clone:
 cd D:\Github\mathematishia
 git fetch --prune origin
 git merge --ff-only origin/main
-python -m unittest discover -s coordination -p "test_*.py"
+python -B -m unittest discover -s coordination -p "test_*.py"
 python coordination/dispatch.py
 python coordination/dispatch.py --execute --breadth 1 --refinement 1 --max-starts 2
 ```
@@ -76,7 +76,7 @@ python coordination/dispatch.py --execute --watch --breadth 8 --refinement 4 --m
 These are maximum concurrent agent slots, not guaranteed simultaneous
 throughput. Independent Rust verification is throttled separately
 (default two jobs); separate clones may use substantial RAM/disk.
-Each assignment has a timeout, and the run has a maximum number of
+Long agent/build output streams to per-job local logs. Each assignment has a timeout, and the run has a maximum number of
 starts and a deadline for new starts. Active jobs finish or time out;
 the deadline does not forcibly interrupt them. A Windows Task Scheduler
 or equivalent service can repeat the bounded command, with only one
@@ -110,3 +110,5 @@ https://developers.openai.com/codex/noninteractive
 
 GitHub required check rules:
 https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/troubleshooting-required-status-checks
+
+If coordinator policy or dispatcher code changes on main, the running host stops admitting new jobs until it is fast-forwarded and restarted. A changed reserved issue body or overlapping live claims blocks dispatch. The dispatcher fingerprints the approved issue, checks ordinary file modes, and compares the exact tested tree with the committed tree.

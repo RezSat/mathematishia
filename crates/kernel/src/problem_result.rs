@@ -39,7 +39,7 @@ use crate::{
     SymbolicDifferentiationError, expand_polynomial, rewrite_analytic_constant_once,
     verify_analytic_constant_rewrite, verify_linear_solution, verify_partial_polynomial_roots,
     verify_polynomial_expansion, verify_quadratic_roots, verify_rational_equation,
-    verify_rational_limit, verify_rational_quadratic_equation, verify_symbolic_derivative,
+    verify_rational_limit, verify_rational_quadratic_equation,
 };
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

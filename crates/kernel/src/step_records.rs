@@ -19,7 +19,7 @@ use crate::{
     MultivariateDivision, MultivariateDivisionError, MultivariateLimits, MultivariatePolynomial,
     RationalPolynomial, Relation, ResourceLimits, RuleId, SymbolicDerivative, VerifiedCondition,
     check_domain_preconditions, verify_distribution, verify_linear_solution,
-    verify_multivariate_division, verify_symbolic_derivative,
+    verify_multivariate_division,
 };
 
 const MAX_STEPS: usize = 128;
@@ -567,21 +567,35 @@ fn derivative(
         check_definedness(step.before(), domain, &assumptions)?;
         check_definedness(step.derivative(), domain, &assumptions)?;
     }
-    verify_symbolic_derivative(result).map_err(|_| StepRecordError::InvalidEvidence)?;
+    result.verify_against_source(source, variable, domain).map_err(|_| StepRecordError::InvalidEvidence)?;
 
     let mut roots = Vec::new();
     let mut steps = Vec::with_capacity(result.steps().len());
     for (index, step) in result.steps().iter().enumerate() {
-        let arity = match step.before().view() {
-            ExprView::Add(children) | ExprView::Mul(children) => children.len(),
-            ExprView::Pow { .. } | ExprView::Function { .. } => 1,
-            _ => 0,
+        let operands: Vec<&Expr> = match step.before().view() {
+            ExprView::Add(children) | ExprView::Mul(children) => children.iter().collect(),
+            ExprView::Pow { base, .. } => vec![base],
+            ExprView::Function { name, argument } => {
+                if name.name() == "log"
+                    && let ExprView::Function { name, argument: inner } = argument.view()
+                    && name.name() == "abs"
+                {
+                    vec![inner]
+                } else {
+                    vec![argument]
+                }
+            }
+            _ => Vec::new(),
         };
+        let arity = operands.len();
         let start = roots
             .len()
             .checked_sub(arity)
             .ok_or(StepRecordError::InvalidEvidence)?;
         let premises = roots.split_off(start);
+        if premises.iter().zip(operands).any(|(&index, operand)| result.steps()[index].before() != operand) {
+            return Err(StepRecordError::InvalidEvidence);
+        }
         steps.push(StepRecord {
             index,
             claim: StepClaim::DerivativeOf {

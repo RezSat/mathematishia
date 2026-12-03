@@ -641,6 +641,18 @@ fn school_json(
             {
                 return Ok(json);
             }
+            if matches!(projection, Projection::Unified { .. })
+                && let Ok(proof) = context.differentiate_domain_expression(source, variable, request.domain)
+            {
+                let mut limits = StepLimits::default();
+                limits.max_work_units = limits.max_work_units.min(context.limits().max_work_units);
+                let evidence = StepEvidence::Derivative { source, domain: request.domain, variable, result: &proof };
+                match crate::step_records::record_steps(evidence, limits) {
+                    Ok(records) => return ProblemResult::checked_derivative_solution_json(context, request, &proof, &records, limits),
+                    Err(StepRecordError::ResourceLimit | StepRecordError::Evaluation(EvaluationError::Limit(_))) => {}
+                    Err(error) => return Err(ProblemWireError::StepVerification(error).into()),
+                }
+            }
         }
         (ProblemOperation::Integrate, ProblemStatement::Expression(source)) => {
             bound(context, source, request.domain)?;

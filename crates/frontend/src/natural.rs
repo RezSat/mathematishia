@@ -474,6 +474,15 @@ fn validate_school_tokens(
     variable: &str,
     v1: bool,
 ) -> Result<(), AdvancedError> {
+    validate_school_tokens_mode(kinds, variable, v1, false)
+}
+
+fn validate_school_tokens_mode(
+    kinds: &[TokenKind<'_>],
+    variable: &str,
+    v1: bool,
+    allow_log: bool,
+) -> Result<(), AdvancedError> {
     use TokenKind::*;
 
     // Each parenthesis level has its own multiplicative term. After division
@@ -485,6 +494,7 @@ fn validate_school_tokens(
         if let Identifier(name) = kind {
             let call = kinds.get(index + 1) == Some(&LeftParen);
             match name {
+                "log" if allow_log && call => {}
                 "log" | "ln" => return Err(unsupported("logarithm admission is gated")),
                 "sin" | "cos" | "tan" | "exp" if call => {}
                 "sqrt" | "abs" if v1 && call => {}
@@ -886,6 +896,11 @@ mod tests {
 pub enum NaturalV3Request {
     Problem(Box<ProblemRequest>),
     SquareRoot(mathema::DomainExpression),
+    PowerDerivative {
+        base: mathema::DomainExpression,
+        exponent: mathema::DomainExpression,
+        variable: Symbol,
+    },
     InfiniteLimit {
         source: mathema::DomainExpression,
         variable: Symbol,
@@ -1152,8 +1167,9 @@ fn v3_limit(
 }
 
 /// Parse the additive v3 grammar. Familiar operation words may be followed
-/// by a colon or whitespace. New routes are real-only and opt-in. Logarithms,
-/// noninteger powers and variable powers remain gated by W1's semantic API.
+/// by a colon or whitespace. New routes are real-only and opt-in. Explicit
+/// differentiation of top-level real powers uses separately bound operands.
+/// Logarithm calls are admitted for explicit differentiation only.
 /// Periodic targets are rational; pi shifts are signed integer multiples of
 /// pi divided by a positive integer. Absolute terms are affine with rational
 /// prefix weights. This parser never solves a request.
@@ -1215,11 +1231,23 @@ pub fn parse_v3(
     if operation == "limit" {
         return v3_limit(context, input, variable);
     }
-    let rewritten = v3_bars(input)?;
+    let mut rewritten = v3_bars(input)?;
+    if operation == "differentiate" {
+        let aliases: Vec<_> = crate::tokenize_with_comparisons(&rewritten, true)
+            .map_err(|error| school_request_error(RequestError::Parse(error.into())))?
+            .iter().filter(|token| token.kind == TokenKind::Identifier("ln"))
+            .map(|token| token.offset).collect();
+        for offset in aliases.into_iter().rev() {
+            rewritten.replace_range(offset..offset + 2, "log");
+        }
+    }
     let kinds = school_tokens(&rewritten)?;
-    validate_school_tokens(&kinds, variable.name(), true)?;
+    validate_school_tokens_mode(&kinds, variable.name(), true, operation == "differentiate")?;
+    if operation == "differentiate" && kinds.iter().any(|kind| matches!(kind, TokenKind::Identifier("pi" | "π"))) {
+        return Err(unsupported("pi is not admitted as an ordinary differentiation symbol"));
+    }
     if kinds.contains(&TokenKind::Identifier("sqrt")) {
-        if !matches!(operation, "" | "evaluate") {
+        if !matches!(operation, "" | "evaluate" | "differentiate") {
             return Err(unsupported("only standalone principal roots are admitted"));
         }
         let argument = rewritten
@@ -1233,7 +1261,30 @@ pub fn parse_v3(
         {
             return Err(unsupported("nested radical functions are not admitted"));
         }
-        return Ok(NaturalV3Request::SquareRoot(v3_source(context, argument)?));
+        let base = v3_source(context, argument)?;
+        if operation == "differentiate" {
+            return Ok(NaturalV3Request::PowerDerivative {
+                base, exponent: v3_source(context, "1/2")?, variable,
+            });
+        }
+        return Ok(NaturalV3Request::SquareRoot(base));
+    }
+    if operation == "differentiate" {
+        if let Some((base, exponent)) = crate::bound_power_operands(&rewritten)
+            .map_err(|error| school_request_error(RequestError::Parse(error)))?
+            && !matches!(exponent.expression().view(), mathema::ExprView::Integer(_)) {
+            context.check_expression(base.expression()).map_err(evaluation)?;
+            context.check_expression(exponent.expression()).map_err(evaluation)?;
+            return Ok(NaturalV3Request::PowerDerivative { base, exponent, variable });
+        }
+        if kinds.contains(&TokenKind::Identifier("log")) {
+            return Ok(NaturalV3Request::Problem(Box::new(ProblemRequest {
+                operation: mathematishia_kernel::ProblemOperation::Differentiate,
+                statement: ProblemStatement::Expression(v3_source(context, &rewritten)?),
+                variables: vec![variable],
+                domain: ScalarDomain::Real,
+            })));
+        }
     }
     if kinds.contains(&TokenKind::Identifier("abs")) {
         if !matches!(operation, "" | "solve") {

@@ -1,5 +1,5 @@
 use super::*;
-use crate::analytic_semantics::{RealAnalyticBranch, RealAnalyticDomainClaim, RealAnalyticOperation, RealAnalyticRequirement};
+use crate::analytic_semantics::{DomainPreconditionStatus, RealAnalyticBranch, RealAnalyticDomainClaim, RealAnalyticOperation, RealAnalyticRequirement};
 use crate::differentiate_expr::real_power::{PowerDerivativeRequirement, RealPowerDerivativeBranch, RealPowerDerivativeError, RealPowerDerivativeEvidence};
 
 fn branch_id(branch: RealAnalyticBranch) -> &'static str {

@@ -450,6 +450,10 @@ fn natural_v3(context: &EvaluationContext, input: &str, name: &str, unified: boo
         N::Problem(request) => if unified {
             ProblemResult::school_solution_json(context, &request, alternatives)
         } else { checked_school_json(context, &request) },
+        N::PowerDerivative { base, exponent, variable } => {
+            if !unified { return Err(RequestError::Unsupported("use the solution endpoint for typed power derivatives")); }
+            ProblemResult::real_power_derivative_solution_json(context, &base, &exponent, &variable)
+        }
         N::SquareRoot(source) => if unified {
             ProblemResult::school_sqrt_solution_json(context, &source)
         } else { checked_sqrt_json(context, &source) },

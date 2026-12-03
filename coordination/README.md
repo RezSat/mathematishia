@@ -87,10 +87,7 @@ Create a file named PAUSE in the work root to stop new starts; remove it
 to permit future starts. Default work root is the repository's sibling
 .mathematishia-workers directory. Stop the process after active jobs
 finish before changing configuration. OS locks release on process exit.
-If a job is interrupted, the next invocation can resume a journaled
-claimed workspace with the same expected base; it never deletes dirty
-work. A blocked job retains its branch and logs for review. A timeout or
-unexpected remote change is a blocker, not permission to reset a branch.
+A later invocation can resume a journaled pre-execution claim or committed/pushed handoff. An interrupted working stage is deliberately not restarted automatically: a child process may still be running or the checkout may contain unverified changes. Confirm the prior process has stopped and review its local state before recovery. A blocked job retains its branch and logs; a timeout or unexpected remote change is not permission to reset a branch. Other disjoint issues can continue. The exact staged Git tree is checked before and after local verification and again after commit.
 The coordinator can recover via a new explicitly reviewed assignment;
 do not delete or reclaim a reservation with unmerged changes.
 

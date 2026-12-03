@@ -27,15 +27,13 @@ class DispatchTests(unittest.TestCase):
         self.assertIsNone(parse_issue(value))
         value = issue()
         value["pull_request"] = {}
-        # The actual GitHub pull_request object is nonempty.
-        value["pull_request"]["url"] = "https://api.github.com/example"
         self.assertIsNone(parse_issue(value))
 
     def test_reject_invalid_scope(self):
         for path in [".github/workflows/ci.yml", "crates/kernel/src/lib.rs",
                      "crates/kernel/Cargo.toml", "crates/kernel/src/",
                      "crates/kernel/src/../lib.rs", "tests//a.rs",
-                     "tests/../../secret.txt", "C:\\secret.txt"]:
+                     "tests/../../secret.txt", "C:\\secret.txt", "tests/a:b.rs", "tests/a\nname.rs"]:
             with self.subTest(path=path):
                 self.assertFalse(allowed_path(path))
                 with self.assertRaises(Blocked):

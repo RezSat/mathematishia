@@ -80,7 +80,8 @@ def overlaps(left, right):
 
 
 def allowed_path(path):
-    if not isinstance(path, str) or not path or "\\" in path or "\x00" in path:
+    if (not isinstance(path, str) or not path or "\\" in path or ":" in path
+            or any(ord(char) < 32 for char in path)):
         return False
     name = path.rstrip("/")
     parts = PurePosixPath(name).parts
@@ -101,7 +102,7 @@ def allowed_path(path):
 
 
 def parse_issue(issue):
-    if issue.get("state") != "open" or issue.get("pull_request") or issue.get("user", {}).get("login") != "RezSat":
+    if issue.get("state") != "open" or "pull_request" in issue or issue.get("user", {}).get("login") != "RezSat":
         return None
     body = issue.get("body") or ""
     matches = MARKER.findall(body)
@@ -315,7 +316,7 @@ def process_job(root, workroot, job, base, ci, timeout, test_slots, resume=False
             elif remote != head:
                 raise Blocked("Remote head changed after commit")
         else:
-            if data["stage"] not in {"claimed", "working"}:
+            if data["stage"] != "claimed":
                 raise Blocked("Journal requires explicit recovery")
             if remote_refs(root).get(job.branch) != base:
                 raise Blocked("Reserved remote head changed")
@@ -323,6 +324,8 @@ def process_job(root, workroot, job, base, ci, timeout, test_slots, resume=False
                 command(("git", "clone", "--single-branch", "--branch", job.branch,
                          "--no-hardlinks", REMOTE, str(workspace)), root, timeout=300, log=log)
             workspace_state(workspace, base, job.branch)
+            if git(workspace, "status", "--porcelain"):
+                raise Blocked("Claimed checkout unexpectedly dirty")
             data["stage"] = "working"
             journal_write(journal, data)
             rules = (root / "coordination" / "ENGINEERING_RULES.md").read_text(encoding="utf-8")
@@ -338,21 +341,26 @@ def process_job(root, workroot, job, base, ci, timeout, test_slots, resume=False
                      "--json", "-"), workspace, timeout=timeout, stdin=prompt, log=log, worker=True)
             workspace_state(workspace, base, job.branch)
             changed = verify_paths(workspace, job)
+            tested_tree = git(workspace, "write-tree")
             with test_slots:
                 for check in CHECKS:
                     command(check, workspace, timeout=timeout, log=log, worker=True)
             workspace_state(workspace, base, job.branch)
-            if verify_paths(workspace, job) != changed:
-                raise Blocked("Paths changed during verification")
+            if verify_paths(workspace, job) != changed or git(workspace, "write-tree") != tested_tree:
+                raise Blocked("Staged content changed during verification")
             if remote_refs(root).get(job.branch) != base:
                 raise Blocked("Remote head changed during work")
-            if api(root, f"repos/{REPO}/issues/{job.number}").get("state") != "open":
-                raise Blocked("Issue closed during work")
+            if parse_issue(api(root, f"repos/{REPO}/issues/{job.number}")) != job:
+                raise Blocked("Approved assignment changed during work")
             title = job.title.removeprefix("Continuous: ").strip()
             if not title or "\n" in title or len(title) > 120:
                 raise Blocked("Invalid commit title")
             git(workspace, "commit", "-m", title, log=log)
             head = git(workspace, "rev-parse", "HEAD")
+            if (git(workspace, "rev-parse", "HEAD^{tree}") != tested_tree
+                    or git(workspace, "rev-parse", "HEAD^") != base
+                    or git(workspace, "status", "--porcelain")):
+                raise Blocked("Committed content differs from checked tree")
             data.update(stage="committed", head=head, changed=changed)
             journal_write(journal, data)
             git(workspace, "push", "origin", f"{head}:refs/heads/{job.branch}", timeout=180, log=log)
@@ -383,8 +391,7 @@ def process_job(root, workroot, job, base, ci, timeout, test_slots, resume=False
     except (Blocked, OSError, ValueError, KeyError, subprocess.TimeoutExpired) as error:
         # Never discard a dirty clone or reset a remote claim.
         data.update(stage="blocked", blocker=type(error).__name__)
-        if not journal.exists() or not resume or data.get("stage") == "blocked":
-            journal_write(journal, data)
+        journal_write(journal, data)
         with log.open("a", encoding="utf-8") as out:
             out.write(f"\nBLOCKED: {error}\n")
         return f"#{job.number}: blocked; inspect {log}"
@@ -422,7 +429,7 @@ def snapshot(root, workroot):
         journal = workroot / str(job.number) / "state.json"
         if journal.exists() and name not in pr_branches:
             state = json.loads(journal.read_text(encoding="utf-8"))
-            if state.get("stage") in {"claimed", "working", "committed", "pushed"}:
+            if state.get("stage") in {"claimed", "committed", "pushed"}:
                 resumes.append((job, state["base"]))
     # Every open queue PR must have a matching live reservation.
     if pr_branches - refs.keys():
@@ -496,8 +503,7 @@ def main():
                 continue
             capacity = {kind: count - sum(j.kind == kind for _, j in active.values())
                         for kind, count in limits.items()}
-            # A claim is made in the coordinator thread before another snapshot
-            # can schedule conflicting work: active jobs reserve their paths here.
+            # Active local jobs reserve paths before their atomic remote claim appears.
             reserved += [j.paths for _, j in active.values()]
             choices = []
             for job, old_base in resumes:

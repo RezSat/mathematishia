@@ -72,7 +72,9 @@ pub use absolute_equations::{
     PiecewiseEquationError, PiecewiseEquationResult, PiecewiseInterval, PiecewiseSourceDomain,
     WeightedAbsoluteTerm,
 };
-pub use analytic_semantics::{PrincipalSquareRootClaim, PrincipalSquareRootValue};
+pub use analytic_semantics::{PrincipalSquareRootClaim, PrincipalSquareRootValue, RealAnalyticBranch, RealAnalyticDomainClaim, RealAnalyticOperation, RealAnalyticRequirement};
+pub use differentiate_expr::real_power::{PowerDerivativeRequirement, RealPowerDerivative, RealPowerDerivativeBranch, RealPowerDerivativeError, RealPowerDerivativeEvidence};
+pub use elementary_integration::logarithmic::LogarithmicPrimitive;
 pub use elementary_integration::polynomial_analytic::{
     PolynomialSubstitutionPrimitive, PolynomialTrigonometricPrimitive, TrigonometricPartsStep,
 };

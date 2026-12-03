@@ -3,6 +3,7 @@
 use super::solution::{SolutionHeader, solution_envelope};
 use super::*;
 use crate::step_records::teaching::{TeachingCoverage, TeachingEvidence, TeachingTrace};
+mod analytic;
 mod teaching;
 use teaching::{checked_trace, teaching_record};
 use crate::absolute_equations::{
@@ -472,6 +473,28 @@ fn integral_json(
     source: &DomainExpression,
     variable: &Symbol,
 ) -> Result<Option<String>, SchoolError> {
+    if matches!(projection, Projection::Unified { .. }) && request.domain == ScalarDomain::Real {
+        match context.integrate_real_logarithmic(source, variable) {
+            Ok(proof) => {
+                context.verify_real_logarithmic_primitive(source, variable, &proof).map_err(integration_error)?;
+                return Ok(Some(school_response(
+                    projection, request, conditional(source), proof.stable_id(),
+                    |w| w.domain_expression(proof.primitive()),
+                    |w| object!(w,
+                        "numerator" => |w| w.polynomial(proof.numerator()),
+                        "denominator" => |w| w.polynomial(proof.denominator()),
+                        "polynomial_part" => |w| w.polynomial(proof.polynomial_part()),
+                        "log_scale" => |w| w.rational(proof.log_scale()),
+                        "constant_scope" => |w| w.string("one_arbitrary_constant_per_connected_component"),
+                    ),
+                )?));
+            }
+            Err(error) => match integration_error(error) {
+                SchoolError::Unsupported(_) => {},
+                other => return Err(other),
+            },
+        }
+    }
     match context.integrate_polynomial_substitution(source, variable, request.domain) {
         Ok(proof) => {
             context

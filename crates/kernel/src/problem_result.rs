@@ -1079,7 +1079,7 @@ pub fn adapt_verified_problem(
                 || candidate.domain() != Some(request.domain)
                 || candidate.conditions() != source.conditions()
                 || candidate.steps().len() > limits.max_expression_nodes
-                || verify_symbolic_derivative(candidate).is_err()
+                || candidate.verify_against_source(source, variable.expect("validated variable"), request.domain).is_err()
             {
                 return Err(ProblemError::InvalidEvidence);
             }

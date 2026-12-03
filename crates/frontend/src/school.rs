@@ -384,6 +384,12 @@ fn evaluate_mode(context: &EvaluationContext, args: &[&str], unified: bool, alte
             }
             request
         }
+        ["power_domain", base, exponent] if unified => {
+            return ProblemResult::real_power_domain_solution_json(context, &source(base, ScalarDomain::Real)?, &source(exponent, ScalarDomain::Real)?).map_err(school_error);
+        }
+        ["power_derivative", base, exponent, name] if unified => {
+            return ProblemResult::real_power_derivative_solution_json(context, &source(base, ScalarDomain::Real)?, &source(exponent, ScalarDomain::Real)?, &problem::variable(context, name)?).map_err(school_error);
+        }
         ["sqrt", input] => {
             let source = source(input, ScalarDomain::Real)?;
             return if unified { ProblemResult::school_sqrt_solution_json(context, &source) } else { checked_sqrt_json(context, &source) }.map_err(school_error);

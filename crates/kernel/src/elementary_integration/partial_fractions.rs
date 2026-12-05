@@ -216,6 +216,186 @@ impl EvaluationContext {
     }
 }
 
+/// A primitive P + c log(abs(x-r)) - d/(x-r) of a bounded rational
+/// expression with a certified double pole. The constant is local to each
+/// connected component of the original real domain.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct RepeatedPolePrimitive {
+    source: DomainExpression,
+    variable: Symbol,
+    primitive: DomainExpression,
+    numerator: RationalPolynomial,
+    denominator: RationalPolynomial,
+    polynomial_part: RationalPolynomial,
+    pole: Rational,
+    log_residue: Rational,
+    double_residue: Rational,
+}
+
+impl RepeatedPolePrimitive {
+    pub fn primitive(&self) -> &DomainExpression {
+        &self.primitive
+    }
+
+    pub fn numerator(&self) -> &RationalPolynomial {
+        &self.numerator
+    }
+
+    pub fn denominator(&self) -> &RationalPolynomial {
+        &self.denominator
+    }
+
+    pub fn polynomial_part(&self) -> &RationalPolynomial {
+        &self.polynomial_part
+    }
+
+    pub fn pole(&self) -> &Rational {
+        &self.pole
+    }
+
+    pub fn log_residue(&self) -> &Rational {
+        &self.log_residue
+    }
+
+    pub fn double_residue(&self) -> &Rational {
+        &self.double_residue
+    }
+
+    pub const fn stable_id(&self) -> &'static str {
+        "calculus.integrate_real_repeated_pole"
+    }
+}
+
+fn repeated_candidate(
+    context: &EvaluationContext,
+    claim: &RepeatedPolePrimitive,
+) -> Result<DomainExpression, Failure> {
+    context.check_polynomial(&claim.polynomial_part)?;
+    for scalar in [&claim.pole, &claim.log_residue, &claim.double_residue] {
+        context.check_rational(scalar)?;
+    }
+    let factor = linear_factor(&claim.pole).to_expr(&claim.variable);
+    let expression = Expr::add([
+        claim.polynomial_part.to_expr(&claim.variable),
+        Expr::mul([
+            Expr::from(claim.log_residue.clone()),
+            Expr::log(Expr::abs(factor.clone())),
+        ]),
+        Expr::mul([
+            Expr::from(-&claim.double_residue),
+            Expr::pow(factor, Expr::from(-1)),
+        ]),
+    ]);
+    context.check_expression(&expression)?;
+    let limits = context.limits();
+    Ok(claim.source.rebuild_with_expression(
+        expression,
+        limits.max_expression_nodes,
+        limits.max_rational_conditions,
+    )?)
+}
+
+impl EvaluationContext {
+    /// Integrates an admitted rational expression N/D with D=a(x-r)^2.
+    pub fn integrate_real_repeated_pole(
+        &self,
+        source: &DomainExpression,
+        variable: &Symbol,
+    ) -> Result<RepeatedPolePrimitive, Failure> {
+        let mut work = logarithmic::budget(self);
+        let input = logarithmic::input_with_square(self, source, variable, &mut work, true)?;
+        if input.denominator.degree() != Some(2) {
+            return Err(Failure::UnsupportedForm);
+        }
+        let coefficients = input.denominator.coefficients();
+        let a = &coefficients[2];
+        let twice_a = work.add_scalar(a, a)?;
+        let pole = work.quotient(&(-&coefficients[1]), &twice_a)?;
+        let factor = linear_factor(&pole);
+        let square = work.multiply(&factor, &factor)?;
+        let scale = RationalPolynomial::new(vec![a.clone()]);
+        if work.multiply(&scale, &square)? != input.denominator {
+            return Err(Failure::UnsupportedForm);
+        }
+        let (quotient, remainder) = work.divide(&input.numerator, &input.denominator)?;
+        let slope = remainder
+            .coefficients()
+            .get(1)
+            .cloned()
+            .unwrap_or_else(|| Rational::from(Integer::zero()));
+        let log_residue = work.quotient(&slope, a)?;
+        let at_pole = work.evaluate(&remainder, &pole)?;
+        let double_residue = work.quotient(&at_pole, a)?;
+        let mut coefficients = vec![Rational::from(Integer::zero())];
+        for (power, coefficient) in quotient.coefficients().iter().enumerate() {
+            coefficients
+                .push(work.quotient(coefficient, &Rational::from(Integer::from(power + 1)))?);
+        }
+        let mut claim = RepeatedPolePrimitive {
+            source: source.clone(),
+            variable: variable.clone(),
+            primitive: source.clone(),
+            numerator: input.numerator,
+            denominator: input.denominator,
+            polynomial_part: RationalPolynomial::new(coefficients),
+            pole,
+            log_residue,
+            double_residue,
+        };
+        claim.primitive = repeated_candidate(self, &claim)?;
+        self.verify_real_repeated_pole_primitive(source, variable, &claim)?;
+        Ok(claim)
+    }
+
+    /// Checks D=aL² and N=P'D+a(cL+d) by exact recomposition, independently
+    /// of coefficient extraction. The original nonzero D implies L != 0;
+    /// the primitive therefore has the same domain on every source component.
+    pub fn verify_real_repeated_pole_primitive(
+        &self,
+        source: &DomainExpression,
+        variable: &Symbol,
+        claim: &RepeatedPolePrimitive,
+    ) -> Result<(), Failure> {
+        if claim.source != *source || claim.variable != *variable {
+            return Err(Failure::SourceMismatch);
+        }
+        let mut work = logarithmic::budget(self);
+        let input = logarithmic::input_with_square(self, source, variable, &mut work, true)?;
+        if input.denominator.degree() != Some(2)
+            || claim.numerator != input.numerator
+            || claim.denominator != input.denominator
+        {
+            return Err(Failure::IncorrectAffineEvidence);
+        }
+        if claim
+            .polynomial_part
+            .coefficients()
+            .first()
+            .is_some_and(|constant| !constant.numerator().is_zero())
+            || claim.primitive != repeated_candidate(self, claim)?
+        {
+            return Err(Failure::IncorrectPrimitive);
+        }
+        let factor = linear_factor(&claim.pole);
+        let square = work.multiply(&factor, &factor)?;
+        let scale = RationalPolynomial::new(vec![input.denominator.coefficients()[2].clone()]);
+        if work.multiply(&scale, &square)? != input.denominator {
+            return Err(Failure::IncorrectAffineEvidence);
+        }
+        let c = RationalPolynomial::new(vec![claim.log_residue.clone()]);
+        let d = RationalPolynomial::new(vec![claim.double_residue.clone()]);
+        let linear = work.multiply(&c, &factor)?;
+        let sum = work.add(&linear, &d)?;
+        let fractional_part = work.multiply(&scale, &sum)?;
+        let derivative = work.differentiate(&claim.polynomial_part)?;
+        let polynomial_term = work.multiply(&derivative, &input.denominator)?;
+        if work.add(&polynomial_term, &fractional_part)? != input.numerator {
+            return Err(Failure::IncorrectDerivative);
+        }
+        Ok(())
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -323,6 +503,78 @@ mod tests {
         for restriction in source.conditions() {
             assert!(proof.primitive().conditions().contains(restriction));
         }
+    }
+
+    #[test]
+    fn repeated_poles_preserve_holes_and_reject_forged_residues() {
+        let context = EvaluationContext::default();
+        let variable = variable();
+        // (3x+1)/(x-2)^2 = 3/(x-2) + 7/(x-2)^2.
+        let source =
+            DomainExpression::add([ratio(&[1, 3], &[4, -4, 1]), ratio(&[0], &[-4, 1])], 32)
+                .unwrap();
+        let claim = context
+            .integrate_real_repeated_pole(&source, &variable)
+            .unwrap();
+        assert_eq!(claim.pole(), &rational(2, 1));
+        assert_eq!(claim.log_residue(), &rational(3, 1));
+        assert_eq!(claim.double_residue(), &rational(7, 1));
+        assert!(claim.polynomial_part().is_zero());
+        for condition in source.conditions() {
+            assert!(claim.primitive().conditions().contains(condition));
+        }
+        let expected = Expr::add([
+            Expr::mul([Expr::from(3), Expr::log(Expr::abs(expression(&[-2, 1])))]),
+            Expr::mul([
+                Expr::from(-7),
+                Expr::pow(expression(&[-2, 1]), Expr::from(-1)),
+            ]),
+        ]);
+        assert_eq!(claim.primitive().expression(), &expected);
+        let mut forged = claim.clone();
+        forged.double_residue = rational(8, 1);
+        forged.primitive = repeated_candidate(&context, &forged).unwrap();
+        assert_eq!(
+            context.verify_real_repeated_pole_primitive(&source, &variable, &forged),
+            Err(Failure::IncorrectDerivative)
+        );
+        forged = claim;
+        forged.pole = rational(3, 1);
+        forged.primitive = repeated_candidate(&context, &forged).unwrap();
+        assert_eq!(
+            context.verify_real_repeated_pole_primitive(&source, &variable, &forged),
+            Err(Failure::IncorrectAffineEvidence)
+        );
+
+        let source = bound(Expr::pow(expression(&[-2, 1]), Expr::from(-2)));
+        let claim = context
+            .integrate_real_repeated_pole(&source, &variable)
+            .unwrap();
+        assert_eq!(claim.log_residue(), &rational(0, 1));
+        assert_eq!(claim.double_residue(), &rational(1, 1));
+        assert_eq!(
+            claim.primitive().expression(),
+            &Expr::mul([
+                Expr::from(-1),
+                Expr::pow(expression(&[-2, 1]), Expr::from(-1))
+            ])
+        );
+        for denominator in [&[-1, 0, 1][..], &[1, 0, 1], &[0, 0, 0, 1]] {
+            assert_eq!(
+                context.integrate_real_repeated_pole(&ratio(&[1], denominator), &variable),
+                Err(Failure::UnsupportedForm)
+            );
+        }
+        let constrained = EvaluationContext::new(ResourceLimits {
+            max_work_units: 0,
+            ..ResourceLimits::default()
+        });
+        assert_eq!(
+            constrained.integrate_real_repeated_pole(&source, &variable),
+            Err(Failure::Evaluation(EvaluationError::Limit(
+                ResourceLimitKind::WorkUnits
+            )))
+        );
     }
 
     #[test]

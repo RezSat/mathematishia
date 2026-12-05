@@ -1063,20 +1063,29 @@ fn v3_absolute_side(
     Ok(source)
 }
 
+fn v3_periodic_call(input: &str) -> Option<(TrigFunction, &str)> {
+    let (name, argument) = input.split_once('(')?;
+    let function = match name.trim() {
+        "sin" => TrigFunction::Sin,
+        "cos" => TrigFunction::Cos,
+        "tan" => TrigFunction::Tan,
+        _ => return None,
+    };
+    Some((function, argument))
+}
+
 fn v3_periodic(
     context: &EvaluationContext,
     left: &str,
     right: &str,
     variable: Symbol,
 ) -> Result<NaturalV3Request, AdvancedError> {
-    let (function, argument) = left
-        .split_once('(')
-        .ok_or_else(|| invalid("expected an affine trigonometric call"))?;
-    let function = match function.trim() {
-        "sin" => TrigFunction::Sin,
-        "cos" => TrigFunction::Cos,
-        "tan" => TrigFunction::Tan,
-        _ => return Err(unsupported("expected sin, cos or tan")),
+    let (function, argument, target) = if let Some((function, argument)) = v3_periodic_call(left) {
+        (function, argument, right)
+    } else if let Some((function, argument)) = v3_periodic_call(right) {
+        (function, argument, left)
+    } else {
+        return Err(unsupported("expected an affine sin, cos or tan call"));
     };
     let argument = argument
         .strip_suffix(')')
@@ -1099,7 +1108,7 @@ fn v3_periodic(
         function,
         slope: form.slope,
         shift,
-        target: v3_scalar(context, right)?,
+        target: v3_scalar(context, target)?,
         variable,
     })
 }
@@ -1170,9 +1179,10 @@ fn v3_limit(
 /// by a colon or whitespace. New routes are real-only and opt-in. Explicit
 /// differentiation of top-level real powers uses separately bound operands.
 /// Logarithm calls are admitted for explicit differentiation only.
-/// Periodic targets are rational; pi shifts are signed integer multiples of
-/// pi divided by a positive integer. Absolute terms are affine with rational
-/// prefix weights. This parser never solves a request.
+/// Periodic equations accept a rational target on either side; pi shifts are
+/// signed integer multiples of pi divided by a positive integer. Absolute
+/// terms are affine with rational prefix weights. This parser never solves a
+/// request.
 pub fn parse_v3(
     context: &EvaluationContext,
     source: &str,

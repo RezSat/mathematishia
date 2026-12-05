@@ -1,7 +1,7 @@
 # Compiled v2 solution benchmark
 
 This slice of #158 exercises the built CLI through the `solution` route. It
-contains 31 public valid inputs and a separate adversarial file with 13 valid
+contains 150 public valid inputs and a separate adversarial file with 50 valid
 inputs and three malformed requests. The original v1 breadth, routed,
 legacy and held-out corpora remain intact. The test rejects duplicate
 argument lists across those fixtures, ignoring the school/solution
@@ -61,4 +61,11 @@ nearest-rank p50/p95 elapsed microseconds including process startup and
 polling overhead. Each invocation also runs a second time to assert
 determinism. The runner retains a five-second process deadline.
 These fixed regression samples do not estimate overall coverage. The
-150 public and 50 disjoint adversarial expansion in #158 remains open.
+150 public and 50 disjoint valid adversarial regression targets are met.
+The third increment uses independently computed exact keys across six
+families: standard limits, rational differentiation, rational infinity
+limits, periodic families, principal radicals, and rational primitives and
+sign partitions. It includes varied coefficients, signed slopes, domain
+holes, unreachable trigonometric targets, undefined roots, unsupported
+symbolic roots and positive quartics. These are parameterized regression
+families, not statistically sampled or secret held-out examinations.

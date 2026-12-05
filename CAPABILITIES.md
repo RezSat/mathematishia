@@ -91,6 +91,8 @@ Rational factorization first removes repeated factors. It uses the rational root
 
 Small-prime polynomial arithmetic admits primes through 251 and input degrees through 32. The finite-field factorizer uses capped divisor enumeration through degree eight. Hensel reconstruction is restricted to bounded monic integer polynomials and a fixed small-prime search.
 
+Exact rational vectors (the public Rust `ExactVector` API) have dimensions 1–16. They support checked dot products, squared norms and distances, orthogonality, three-dimensional oriented cross products, projections onto nonzero rational directions and parallel-direction classification. Candidate dot, distance, cross and projection checks use exact identities; mismatched dimensions are rejected, zero directions return `None` for projection and parallelism, and the zero vector is orthogonal to every compatible vector. Arithmetic and verification are bounded by the supplied evaluation context. This does not expose a vector CLI or Python route, general affine line intersections, symbolic coordinates or arbitrary geometric diagrams.
+
 Exact rational matrices permit up to 16 rows and 16 columns. Inverse candidates are checked against both multiplication identities. Solvers distinguish unique, inconsistent and infinite families. This is exact linear algebra over Q; eigenvalues, eigenvectors, symbolic matrices and floating-point matrix algorithms remain outside the implemented scope.
 
 The quotient-ring type does not assume irreducibility. Embedded quadratic fields use explicit root branches. Abstract algebraic fields accept irreducibility-certified defining polynomials of degree two through eight but do not have selected complex embeddings. General factorization, arithmetic across distinct field presentations, analytic numerical evaluation, general analytic integration, isolation with repeated factors or source restrictions, and general theorem proving remain outside the supported scope.
@@ -177,6 +179,9 @@ partial records. This is not a claim of complete pedagogical coverage.
 Legacy v1 school and problem interfaces remain unchanged.
 
 The [compiled v2 regression corpus](tests/problem_corpus/SOLUTION_V2.md)
-includes 31 public valid inputs, 13 disjoint adversarial valid inputs and three
-malformed requests. It checks exact results, source restrictions and trace
-coverage and reports outcome categories and process-level timing in CI.
+includes 150 public valid inputs, 50 command-disjoint adversarial valid inputs
+and three malformed requests. It checks exact results, source restrictions,
+trace coverage and deterministic output, and reports outcome categories and
+per-topic process-level p50/p95 timing in CI. These parameterized, independently
+keyed regression families are not statistically representative or secret holdouts;
+expected partial results, unsupported cases and refusals are not complete solves.

@@ -943,7 +943,6 @@ impl DomainPreconditionReport {
     }
 }
 
-
 const RADICAL_FACTOR_LIMIT: i64 = 1_000_000;
 
 /// A positive square-free rational radicand and a nonnegative coefficient.
@@ -1017,9 +1016,7 @@ fn radical_requirements(
     Ok(requirements)
 }
 
-fn radical_literal(
-    source: &RadicalOperation,
-) -> Result<Option<Rational>, DomainPreconditionError> {
+fn radical_literal(source: &RadicalOperation) -> Result<Option<Rational>, DomainPreconditionError> {
     let value = match source {
         RadicalOperation::Root(value) => literal_rational(value.expression()),
         RadicalOperation::Quotient {
@@ -1110,8 +1107,7 @@ fn verify_radical_factor(value: &Rational, claim: &ScaledRadical) -> bool {
         return false;
     }
     if claim.coefficient.numerator().is_zero() {
-        return value.numerator().is_zero()
-            && claim.radicand == Rational::from(Integer::one());
+        return value.numerator().is_zero() && claim.radicand == Rational::from(Integer::one());
     }
     let Some((n, d)) = small_radicand(&claim.radicand) else {
         return false;

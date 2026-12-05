@@ -86,6 +86,14 @@ class UnifiedSolutionTests(unittest.TestCase):
         self.assertNotEqual(integral["teaching"]["coverage"], "complete_trace")
 
     def test_checked_partial_fractions(self):
+        try:
+            self.check_partial_fraction_result()
+        except Exception as failure:
+            detail = str(failure).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+            print(f"::error title=Partial fraction regression::{type(failure).__name__}: {detail}", flush=True)
+            raise
+
+    def check_partial_fraction_result(self):
         result = self.solution("integrate", "(2*x+3)/(x^2-1)", "x")
         self.assertEqual(result["method"], "calculus.integrate_real_partial_fractions")
         self.assertEqual(result["outcome"]["status"], "conditional")

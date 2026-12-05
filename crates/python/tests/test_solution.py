@@ -98,3 +98,16 @@ class UnifiedSolutionTests(unittest.TestCase):
             "one_arbitrary_constant_per_connected_component",
         )
         self.assertTrue(result["restrictions"])
+
+    def test_checked_repeated_pole(self):
+        result = self.solution("integrate", "1/(x-2)^2", "x")
+        self.assertEqual(result["method"], "calculus.integrate_real_repeated_pole")
+        self.assertEqual(result["outcome"]["status"], "conditional")
+        self.assertEqual(rational(result["evidence"]["pole"]), 2)
+        self.assertEqual(rational(result["evidence"]["log_residue"]), 0)
+        self.assertEqual(rational(result["evidence"]["double_residue"]), 1)
+        self.assertEqual(
+            result["evidence"]["constant_scope"],
+            "one_arbitrary_constant_per_connected_component",
+        )
+        self.assertTrue(result["restrictions"])

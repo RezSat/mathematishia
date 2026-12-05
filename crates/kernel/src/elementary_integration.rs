@@ -1236,8 +1236,7 @@ pub mod logarithmic {
         for factor in factors {
             work.charge(1)?;
             if let ExprView::Pow { base, exponent } = factor.view()
-                && (*exponent == Expr::from(-1)
-                    || (allow_square && *exponent == Expr::from(-2)))
+                && (*exponent == Expr::from(-1) || (allow_square && *exponent == Expr::from(-2)))
             {
                 squared = *exponent == Expr::from(-2);
                 if argument.replace(base).is_some() {

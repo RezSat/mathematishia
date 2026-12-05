@@ -510,10 +510,9 @@ mod tests {
         let context = EvaluationContext::default();
         let variable = variable();
         // (3x+1)/(x-2)^2 = 3/(x-2) + 7/(x-2)^2.
-        let source = DomainExpression::add([
-            ratio(&[1, 3], &[4, -4, 1]),
-            ratio(&[0], &[-4, 1]),
-        ], 32).unwrap();
+        let source =
+            DomainExpression::add([ratio(&[1, 3], &[4, -4, 1]), ratio(&[0], &[-4, 1])], 32)
+                .unwrap();
         let claim = context
             .integrate_real_repeated_pole(&source, &variable)
             .unwrap();
@@ -526,7 +525,10 @@ mod tests {
         }
         let expected = Expr::add([
             Expr::mul([Expr::from(3), Expr::log(Expr::abs(expression(&[-2, 1])))]),
-            Expr::mul([Expr::from(-7), Expr::pow(expression(&[-2, 1]), Expr::from(-1))]),
+            Expr::mul([
+                Expr::from(-7),
+                Expr::pow(expression(&[-2, 1]), Expr::from(-1)),
+            ]),
         ]);
         assert_eq!(claim.primitive().expression(), &expected);
         let mut forged = claim.clone();
@@ -545,12 +547,17 @@ mod tests {
         );
 
         let source = bound(Expr::pow(expression(&[-2, 1]), Expr::from(-2)));
-        let claim = context.integrate_real_repeated_pole(&source, &variable).unwrap();
+        let claim = context
+            .integrate_real_repeated_pole(&source, &variable)
+            .unwrap();
         assert_eq!(claim.log_residue(), &rational(0, 1));
         assert_eq!(claim.double_residue(), &rational(1, 1));
         assert_eq!(
             claim.primitive().expression(),
-            &Expr::mul([Expr::from(-1), Expr::pow(expression(&[-2, 1]), Expr::from(-1))])
+            &Expr::mul([
+                Expr::from(-1),
+                Expr::pow(expression(&[-2, 1]), Expr::from(-1))
+            ])
         );
         for denominator in [&[-1, 0, 1][..], &[1, 0, 1], &[0, 0, 0, 1]] {
             assert_eq!(
@@ -564,7 +571,9 @@ mod tests {
         });
         assert_eq!(
             constrained.integrate_real_repeated_pole(&source, &variable),
-            Err(Failure::Evaluation(EvaluationError::Limit(ResourceLimitKind::WorkUnits)))
+            Err(Failure::Evaluation(EvaluationError::Limit(
+                ResourceLimitKind::WorkUnits
+            )))
         );
     }
 

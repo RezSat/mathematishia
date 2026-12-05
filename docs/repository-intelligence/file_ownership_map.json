@@ -1,0 +1,729 @@
+{
+  "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+  "policy": "Recommendation, not assigned owners; preserve issue #6 narrow ownership; coordinator must serialize shared integration files.",
+  "files": [
+    {
+      "path": "crates/cli/src/advanced_operations.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "cli",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/cli/src/checked_results.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "cli",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/cli/src/legacy_operations.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "cli",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/cli/src/lib.rs",
+      "ownership": "exclusive_integration",
+      "candidate_area": "cli",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/cli/src/main.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "cli",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/cli/src/real_analysis.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "cli",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/cli/src/user_solve.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "cli",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/frontend/src/advanced.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "frontend",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/frontend/src/lib.rs",
+      "ownership": "exclusive_integration",
+      "candidate_area": "frontend",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/frontend/src/natural.rs",
+      "ownership": "exclusive_integration",
+      "candidate_area": "frontend",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/frontend/src/problem.rs",
+      "ownership": "exclusive_integration",
+      "candidate_area": "frontend",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/frontend/src/school.rs",
+      "ownership": "exclusive_integration",
+      "candidate_area": "frontend",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/frontend/src/sequence.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "frontend",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/kernel/src/absolute_equations.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "EQ-ABS"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/algebraic.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "ALG-ALGEBRAIC"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/algebraic_extension.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "ALG-EXTFIELD"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/analytic_constants.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "ANA-CONST"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/analytic_semantics.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "ANA-RADICAL"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/assumptions.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "CORE-ASSUME"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/budget.rs",
+      "ownership": "exclusive_integration",
+      "candidate_area": "kernel",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/kernel/src/calculus_rule_checks.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "CALC-RAT-DIFF"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/conditional_rewrite.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/kernel/src/context.rs",
+      "ownership": "exclusive_integration",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "CORE-BUDGET"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/derivation_render.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/kernel/src/differentiate_expr.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "CALC-DIFF"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/differentiate_expr/real_power.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "ANA-POWER"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/domain_operations.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/kernel/src/elementary_integration.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "CALC-INT-ANALYTIC"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/elementary_integration/partial_fractions.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "CALC-INT-PF"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/elementary_integration/polynomial_analytic.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/kernel/src/exact_matrix.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "LIN-MATRIX",
+        "LIN-VECTOR"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/expand_polynomial.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "ALG-EXPAND"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/extended_gcd.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "ALG-BEZOUT"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/extension_minimal.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/kernel/src/finite_field.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "ALG-FINITE-FIELD"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/finite_field_factorization.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "ALG-FACTOR-FP"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/groebner.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "ALG-GROEBNER"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/guarded_rewrite.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "ALG-REWRITE"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/hensel_lift.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "ALG-HENSEL"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/inequalities.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "INEQ-RATIONAL"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/integration.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "CALC-INT-POLY"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/integration_dispatch.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/kernel/src/lib.rs",
+      "ownership": "exclusive_integration",
+      "candidate_area": "kernel",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/kernel/src/limits.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "CALC-LIMIT"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/linear_system_expr.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/kernel/src/modular_irreducibility.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "ALG-MOD-IRRED"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/modular_reconstruction.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/kernel/src/multivariate_derivation.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/kernel/src/multivariate_division.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "ALG-DIV-MULTI"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/multivariate_expr.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/kernel/src/multivariate_polynomial.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "ALG-POLY-MULTI"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/poly_convert.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/kernel/src/poly_division.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/kernel/src/polynomial.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "ALG-POLY-Q",
+        "SEQ-EXACT"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/polynomial_equation_dispatch.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "EQ-POLYNOMIAL"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/polynomial_residue.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "ALG-RESIDUE"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/polynomial_solution_set.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/kernel/src/problem_result.rs",
+      "ownership": "exclusive_integration",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "API-RESULT"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/problem_result/methods.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/kernel/src/problem_result/native.rs",
+      "ownership": "exclusive_integration",
+      "candidate_area": "kernel",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/kernel/src/problem_result/wire.rs",
+      "ownership": "exclusive_integration",
+      "candidate_area": "kernel",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/kernel/src/problem_result/wire/school.rs",
+      "ownership": "exclusive_integration",
+      "candidate_area": "kernel",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/kernel/src/problem_result/wire/school/analytic.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/kernel/src/problem_result/wire/school/teaching.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/kernel/src/problem_result/wire/solution.rs",
+      "ownership": "exclusive_integration",
+      "candidate_area": "kernel",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/kernel/src/proof_graph.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "PROOF-GRAPH"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/quadratic.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/kernel/src/quadratic_field.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "ALG-QFIELD"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/quartic_factor.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/kernel/src/rational_equation.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "EQ-RATIONAL"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/rational_expression.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/kernel/src/rational_factorization.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "ALG-FACTOR-Q"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/rational_function.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "ALG-RATIONAL"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/rational_quadratic.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/kernel/src/real_root_isolation.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "ROOT-STURM"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/root_isolation.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "ROOT-BRACKET"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/solution_certificates.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "EQ-SOURCE"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/solve_linear.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "EQ-LINEAR"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/square_free.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "ALG-SQFREE"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/step_records.rs",
+      "ownership": "exclusive_integration",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "TEACH-RECORDS"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/step_records/division_trace.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/kernel/src/step_records/quadratic.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/kernel/src/sturm_count.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/kernel/src/trigonometry.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": [
+        "TRIG-EXACT",
+        "TRIG-PERIODIC"
+      ]
+    },
+    {
+      "path": "crates/kernel/src/verification.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "kernel",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/mathema/src/condition.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "mathema",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/mathema/src/definedness.rs",
+      "ownership": "exclusive_integration",
+      "candidate_area": "mathema",
+      "capability_ids": [
+        "CORE-DOMAIN"
+      ]
+    },
+    {
+      "path": "crates/mathema/src/equation.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "mathema",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/mathema/src/expr.rs",
+      "ownership": "exclusive_integration",
+      "candidate_area": "mathema",
+      "capability_ids": [
+        "CORE-EXPR"
+      ]
+    },
+    {
+      "path": "crates/mathema/src/expr/tests.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "mathema",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/mathema/src/lib.rs",
+      "ownership": "exclusive_integration",
+      "candidate_area": "mathema",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/mathema/src/number/integer.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "mathema",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/mathema/src/number/mod.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "mathema",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/mathema/src/number/rational.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "mathema",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/mathema/src/symbol.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "mathema",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/python/python/mathematishia/__init__.py",
+      "ownership": "exclusive_integration",
+      "candidate_area": "python",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/python/src/advanced_operations.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "python",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/python/src/checked_results.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "python",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/python/src/legacy_parity.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "python",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/python/src/lib.rs",
+      "ownership": "exclusive_integration",
+      "candidate_area": "python",
+      "capability_ids": []
+    },
+    {
+      "path": "crates/python/src/real_analysis.rs",
+      "ownership": "candidate_subsystem",
+      "candidate_area": "python",
+      "capability_ids": []
+    }
+  ],
+  "shared_integration_paths": [
+    "Cargo.toml",
+    "Cargo.lock",
+    "crates/mathema/src/lib.rs",
+    "crates/mathema/src/expr.rs",
+    "crates/mathema/src/definedness.rs",
+    "crates/kernel/src/lib.rs",
+    "crates/kernel/src/context.rs",
+    "crates/kernel/src/budget.rs",
+    "crates/kernel/src/problem_result.rs",
+    "crates/kernel/src/problem_result/native.rs",
+    "crates/kernel/src/problem_result/wire.rs",
+    "crates/kernel/src/problem_result/wire/school.rs",
+    "crates/kernel/src/problem_result/wire/solution.rs",
+    "crates/kernel/src/step_records.rs",
+    "crates/frontend/src/lib.rs",
+    "crates/frontend/src/natural.rs",
+    "crates/frontend/src/problem.rs",
+    "crates/frontend/src/school.rs",
+    "crates/cli/src/lib.rs",
+    "crates/python/src/lib.rs",
+    "crates/python/python/mathematishia/__init__.py",
+    "CAPABILITIES.md",
+    "ROADMAP.md",
+    ".github/workflows/ci.yml"
+  ]
+}

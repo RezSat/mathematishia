@@ -1,0 +1,1429 @@
+{
+  "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+  "capabilities": [
+    {
+      "id": "CORE-EXPR",
+      "title": "Exact scalar and semantic IR",
+      "path": "crates/mathema/src/expr.rs",
+      "related_symbols": "Expr, ExprView, Integer, Rational",
+      "scope": "Structural commutative normalization; zero annihilation; unary functions; arbitrary precision integers and exact rationals. No complete branch semantics.",
+      "states": [
+        2,
+        6
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "Rust semantic API; frontends lower into it",
+      "source_declarations": [
+        {
+          "name": "Expr",
+          "line": 14
+        },
+        {
+          "name": "ExprView",
+          "line": 33
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "CORE-DOMAIN",
+      "title": "Construction domain and historical conditions",
+      "path": "crates/mathema/src/definedness.rs",
+      "related_symbols": "DomainExpression, definedness_obligations_in_domain",
+      "scope": "Integer powers and admitted functions. External history not certified; raw Expr cannot reconstruct erased exclusions.",
+      "states": [
+        2,
+        6
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "Rust + parser paths; adoption audit required",
+      "source_declarations": [
+        {
+          "name": "DomainExpression",
+          "line": 52
+        },
+        {
+          "name": "definedness_obligations",
+          "line": 484
+        },
+        {
+          "name": "definedness_obligations_in_domain",
+          "line": 494
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "CORE-ASSUME",
+      "title": "Conservative assumptions",
+      "path": "crates/kernel/src/assumptions.rs",
+      "related_symbols": "Assumptions, assess",
+      "scope": "Exact facts and supplied premises; not theorem proving.",
+      "states": [
+        2,
+        7
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "Rust; caller reachability pending",
+      "source_declarations": [
+        {
+          "name": "Assumptions",
+          "line": 43
+        },
+        {
+          "name": "assess",
+          "line": 81
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "CORE-BUDGET",
+      "title": "Resource admission and metering",
+      "path": "crates/kernel/src/context.rs",
+      "related_symbols": "ResourceLimits, EvaluationContext",
+      "scope": "Default 2048 nodes, depth 128, 4096 scalar bits, degree 32, 12 distribution steps, 1e6 work units, 16384 intermediate bits, power 32, 32 conditions; no OS isolation.",
+      "states": [
+        2,
+        7
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "Shared across Rust/CLI/Python; per-call coverage varies",
+      "source_declarations": [
+        {
+          "name": "ResourceLimits",
+          "line": 37
+        },
+        {
+          "name": "EvaluationContext",
+          "line": 229
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-REWRITE",
+      "title": "Guarded cancellation and distribution",
+      "path": "crates/kernel/src/guarded_rewrite.rs",
+      "related_symbols": "cancel_symbol_inverse_once, verify_guarded_rewrite_step",
+      "scope": "Rule-specific cancellation; companion conditional_rewrite/domain_operations and lib.rs distribution; proof graph not universal.",
+      "states": [
+        2,
+        8
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "Rust; legacy/steps paths need tracing",
+      "source_declarations": [
+        {
+          "name": "cancel_symbol_inverse_once",
+          "line": 99
+        },
+        {
+          "name": "verify_guarded_rewrite_step",
+          "line": 152
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-POLY-Q",
+      "title": "Univariate Q polynomials",
+      "path": "crates/kernel/src/polynomial.rs",
+      "related_symbols": "RationalPolynomial",
+      "scope": "Canonical dense coefficients; arithmetic, differentiation, evaluation; separate conversion/division/gcd.",
+      "states": [
+        2,
+        7
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "Rust; selected CLI/Python operations",
+      "source_declarations": [
+        {
+          "name": "RationalPolynomial",
+          "line": 13
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-POLY-MULTI",
+      "title": "Sparse multivariate Q polynomial algebra",
+      "path": "crates/kernel/src/multivariate_polynomial.rs",
+      "related_symbols": "MultivariatePolynomial, MultivariateLimits",
+      "scope": "Explicit ordered ring, nonnegative exponent vectors; bounded intermediate; conversion via multivariate_expr.",
+      "states": [
+        2,
+        7
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "Rust + selected advanced routes",
+      "source_declarations": [
+        {
+          "name": "MultivariateLimits",
+          "line": 18
+        },
+        {
+          "name": "MultivariatePolynomial",
+          "line": 226
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-EXPAND",
+      "title": "Checked polynomial expansion",
+      "path": "crates/kernel/src/expand_polynomial.rs",
+      "related_symbols": "expand_polynomial, verify_polynomial_expansion",
+      "scope": "Sparse bridge and exact check; unsupported/refusal distinct.",
+      "states": [
+        2,
+        8
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "ProblemOperation::Expand; CLI/Python problem and legacy",
+      "source_declarations": [
+        {
+          "name": "polynomial",
+          "line": 30
+        },
+        {
+          "name": "expand_polynomial",
+          "line": 97
+        },
+        {
+          "name": "verify_polynomial_expansion",
+          "line": 131
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-DIV-MULTI",
+      "title": "Ordered multivariate division",
+      "path": "crates/kernel/src/multivariate_division.rs",
+      "related_symbols": "divide_multivariate, verify_multivariate_division",
+      "scope": "Lex monomial order, divisor priority, exact recomposition, remainder not canonical absent Gröbner basis.",
+      "states": [
+        2,
+        8
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "Rust; advanced/steps/divisiontrace",
+      "source_declarations": [
+        {
+          "name": "divide_multivariate",
+          "line": 128
+        },
+        {
+          "name": "verify_multivariate_division",
+          "line": 210
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-BEZOUT",
+      "title": "Extended polynomial GCD",
+      "path": "crates/kernel/src/extended_gcd.rs",
+      "related_symbols": "extended_gcd, verify_extended_gcd, inverse_mod_polynomial",
+      "scope": "Q[x] Euclidean divisions and Bézout identity.",
+      "states": [
+        2,
+        7
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "Rust; CLI/Python regression files",
+      "source_declarations": [
+        {
+          "name": "gcd",
+          "line": 66
+        },
+        {
+          "name": "verify_extended_gcd",
+          "line": 104
+        },
+        {
+          "name": "extended_gcd",
+          "line": 159
+        },
+        {
+          "name": "inverse_mod_polynomial",
+          "line": 233
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-SQFREE",
+      "title": "Square-free decomposition",
+      "path": "crates/kernel/src/square_free.rs",
+      "related_symbols": "square_free_decomposition, verify_square_free_decomposition",
+      "scope": "Monic factors by increasing multiplicity; no irreducibility or roots claim.",
+      "states": [
+        2,
+        7
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "Rust; factorization pipeline",
+      "source_declarations": [
+        {
+          "name": "square_free_decomposition",
+          "line": 105
+        },
+        {
+          "name": "verify_square_free_decomposition",
+          "line": 174
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-FACTOR-Q",
+      "title": "Rational polynomial factoring",
+      "path": "crates/kernel/src/rational_factorization.rs",
+      "related_symbols": "factor_rational_polynomial, verify_rational_factorization",
+      "scope": "Certified factors; explicit unresolved cofactor; complete irreducibility through degree 3 per module contract, bounded root enumeration; quartic/modular helpers.",
+      "states": [
+        2,
+        7
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "Rust; legacy factor and Python regression",
+      "source_declarations": [
+        {
+          "name": "polynomial",
+          "line": 161
+        },
+        {
+          "name": "verify_rational_factorization",
+          "line": 244
+        },
+        {
+          "name": "factor_rational_polynomial",
+          "line": 369
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-FINITE-FIELD",
+      "title": "Finite prime field arithmetic",
+      "path": "crates/kernel/src/finite_field.rs",
+      "related_symbols": "FiniteFieldPolynomial, is_small_prime, is_irreducible",
+      "scope": "Bounded prime p; canonical coefficients; integer arithmetic.",
+      "states": [
+        2,
+        7
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "Rust; modular polynomial tests",
+      "source_declarations": [
+        {
+          "name": "is_small_prime",
+          "line": 33
+        },
+        {
+          "name": "FiniteFieldPolynomial",
+          "line": 70
+        },
+        {
+          "name": "prime",
+          "line": 124
+        },
+        {
+          "name": "is_irreducible",
+          "line": 291
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-FACTOR-FP",
+      "title": "Finite field factorization",
+      "path": "crates/kernel/src/finite_field_factorization.rs",
+      "related_symbols": "factor_finite_field, verify_finite_field_factorization",
+      "scope": "Monic divisors enumerated in degree order, partial when capped. Verify exact recomposition and irreducibility of reported factors.",
+      "states": [
+        2,
+        7
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "Rust; caller tracing pending",
+      "source_declarations": [
+        {
+          "name": "verify_finite_field_factorization",
+          "line": 133
+        },
+        {
+          "name": "factor_finite_field",
+          "line": 173
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-HENSEL",
+      "title": "Coprime Hensel pair lift",
+      "path": "crates/kernel/src/hensel_lift.rs",
+      "related_symbols": "hensel_lift_pair, verify_hensel_pair",
+      "scope": "Z[x], m=p^k, coprime mod p; lift one step m to mp.",
+      "states": [
+        2,
+        7
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "Rust; modular factoring dependency",
+      "source_declarations": [
+        {
+          "name": "verify_hensel_pair",
+          "line": 286
+        },
+        {
+          "name": "hensel_lift_pair",
+          "line": 336
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-MOD-IRRED",
+      "title": "Modular irreducibility witness/reconstruction",
+      "path": "crates/kernel/src/modular_irreducibility.rs",
+      "related_symbols": "modular_irreducibility_witness, verify_modular_irreducibility",
+      "scope": "Primitive integer degree preserved mod p; Gauss lemma; reconstruction exact division, failure not proof.",
+      "states": [
+        2,
+        7
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "Rust; rational factor/field integration",
+      "source_declarations": [
+        {
+          "name": "verify_modular_irreducibility",
+          "line": 63
+        },
+        {
+          "name": "modular_irreducibility_witness",
+          "line": 78
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-RESIDUE",
+      "title": "Polynomial quotient ring",
+      "path": "crates/kernel/src/polynomial_residue.rs",
+      "related_symbols": "PolynomialResidue, verify_residue_product",
+      "scope": "Q[x]/(m), not necessarily field; inverse may fail.",
+      "states": [
+        2,
+        7
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "Rust; advanced CLI/Python tests",
+      "source_declarations": [
+        {
+          "name": "PolynomialResidue",
+          "line": 40
+        },
+        {
+          "name": "verify_residue_product",
+          "line": 178
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-ALGEBRAIC",
+      "title": "Exact quadratic algebraic roots",
+      "path": "crates/kernel/src/algebraic.rs",
+      "related_symbols": "ExactQuadraticRoot, verify_algebraic_roots",
+      "scope": "Monic minimal polynomial + branch for irreducible degree 2; no general algebraic-number embedding.",
+      "states": [
+        2,
+        7
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "Rust; polynomial/source solutions",
+      "source_declarations": [
+        {
+          "name": "ExactQuadraticRoot",
+          "line": 37
+        },
+        {
+          "name": "roots",
+          "line": 134
+        },
+        {
+          "name": "verify_algebraic_roots",
+          "line": 282
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-QFIELD",
+      "title": "Quadratic field arithmetic",
+      "path": "crates/kernel/src/quadratic_field.rs",
+      "related_symbols": "QuadraticField, QuadraticElement, verify_quadratic_minimal_polynomial",
+      "scope": "Distinguished real/complex embedding; norm/trace/conjugate/inverse.",
+      "states": [
+        2,
+        7
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "Rust; CLI/Python advanced tests",
+      "source_declarations": [
+        {
+          "name": "QuadraticField",
+          "line": 74
+        },
+        {
+          "name": "polynomial",
+          "line": 127
+        },
+        {
+          "name": "QuadraticElement",
+          "line": 146
+        },
+        {
+          "name": "minimal_polynomial",
+          "line": 291
+        },
+        {
+          "name": "verify_quadratic_minimal_polynomial",
+          "line": 336
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-EXTFIELD",
+      "title": "Certified abstract algebraic extensions",
+      "path": "crates/kernel/src/algebraic_extension.rs",
+      "related_symbols": "CertifiedAlgebraicField, AlgebraicExtensionElement",
+      "scope": "Abstract Q[alpha] with irreducible modulus; no selected real/complex embedding. Minimal polynomial via linear dependence and annihilation/irreducibility check.",
+      "states": [
+        2,
+        7
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "Rust; extension tests",
+      "source_declarations": [
+        {
+          "name": "CertifiedAlgebraicField",
+          "line": 57
+        },
+        {
+          "name": "AlgebraicExtensionElement",
+          "line": 140
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-GROEBNER",
+      "title": "Buchberger and ideal membership",
+      "path": "crates/kernel/src/groebner.rs",
+      "related_symbols": "groebner_basis, verify_groebner_basis, ideal_membership",
+      "scope": "Lex over Q; checks ideal inclusions and S-pairs; restricted expressions refused; not arbitrary solution sets.",
+      "states": [
+        2,
+        7
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "ProblemOperation::GroebnerBasis/IdealMembership",
+      "source_declarations": [
+        {
+          "name": "groebner_basis",
+          "line": 577
+        },
+        {
+          "name": "verify_groebner_basis",
+          "line": 587
+        },
+        {
+          "name": "ideal_membership",
+          "line": 649
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-RATIONAL",
+      "title": "Rational partial functions",
+      "path": "crates/kernel/src/rational_function.rs",
+      "related_symbols": "RationalFunction, restrict_nonzero, algebraically_equivalent",
+      "scope": "Monic normalized denominator/exclusions; removed poles preserved; conversion via rational_expression.",
+      "states": [
+        2,
+        6
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "Rust + legacy/structured paths",
+      "source_declarations": [
+        {
+          "name": "RationalFunction",
+          "line": 99
+        },
+        {
+          "name": "restrict_nonzero",
+          "line": 138
+        },
+        {
+          "name": "algebraically_equivalent",
+          "line": 159
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "EQ-LINEAR",
+      "title": "Exact linear equation",
+      "path": "crates/kernel/src/solve_linear.rs",
+      "related_symbols": "solve_linear_equation, LinearSolveResult",
+      "scope": "Rule-specific linear proof; legacy normalized equation distinct from strict source binding.",
+      "states": [
+        2,
+        8
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "ProblemOperation::SolveLinear; school/source-bound route separate",
+      "source_declarations": [
+        {
+          "name": "LinearSolveResult",
+          "line": 101
+        },
+        {
+          "name": "solve_linear_equation",
+          "line": 154
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "EQ-RATIONAL",
+      "title": "Rational-linear/quadratic equations",
+      "path": "crates/kernel/src/rational_equation.rs",
+      "related_symbols": "verify_rational_equation, RationalEquationResult",
+      "scope": "Q roots, original poles excluded, all admissible not all Q; rational_quadratic companion. No Q roots ≠ no R/C roots.",
+      "states": [
+        2,
+        8
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "ProblemOperation::SolveRational and source school",
+      "source_declarations": [
+        {
+          "name": "RationalEquationResult",
+          "line": 41
+        },
+        {
+          "name": "verify_rational_equation",
+          "line": 138
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "EQ-POLYNOMIAL",
+      "title": "Polynomial equation dispatch and structured patterns",
+      "path": "crates/kernel/src/polynomial_equation_dispatch.rs",
+      "related_symbols": "solve_polynomial_equation, verify_polynomial_equation, solve_school_polynomial_equation",
+      "scope": "Degree<=2 exact; >2 factor search then supported factors; unresolved cofactors; pattern substitution MAX_SUBSTITUTION_POWER=4.",
+      "states": [
+        2,
+        5,
+        8
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "ProblemOperation::PolynomialEquation, solve/solution; narrow alternatives",
+      "source_declarations": [
+        {
+          "name": "solve_polynomial_equation",
+          "line": 161
+        },
+        {
+          "name": "verify_polynomial_equation",
+          "line": 199
+        },
+        {
+          "name": "solve_school_polynomial_equation",
+          "line": 859
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "EQ-SOURCE",
+      "title": "Source-bound rational solution set certificates",
+      "path": "crates/kernel/src/solution_certificates.rs",
+      "related_symbols": "certify_solution_set, verify_solution_set",
+      "scope": "Externally supplied source, residual, Q/R/C, exact degree 1/2 factors, omitted small cofactor rejected; higher degree may remain partial.",
+      "states": [
+        2,
+        7,
+        8
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "ProblemOperation::SolveSourceEquation",
+      "source_declarations": [
+        {
+          "name": "certify_solution_set",
+          "line": 378
+        },
+        {
+          "name": "verify_solution_set",
+          "line": 431
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "EQ-ABS",
+      "title": "Absolute and piecewise affine equations",
+      "path": "crates/kernel/src/absolute_equations.rs",
+      "related_symbols": "solve_absolute_equation, solve_piecewise_equation, verify_piecewise_equation",
+      "scope": "Bounded real affine cases; typed total functions or explicit source domain, no general non-affine abs solver.",
+      "states": [
+        2,
+        8
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "school abs_sum/piecewise; typed Rust",
+      "source_declarations": [
+        {
+          "name": "solve_absolute_equation",
+          "line": 382
+        },
+        {
+          "name": "solve_piecewise_equation",
+          "line": 1093
+        },
+        {
+          "name": "verify_piecewise_equation",
+          "line": 1133
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "INEQ-RATIONAL",
+      "title": "Exact rational inequalities",
+      "path": "crates/kernel/src/inequalities.rs",
+      "related_symbols": "solve_rational_inequality, solve_factored_expression_inequality, verify_inequality_result",
+      "scope": "Degree<=2 legacy; factored variant extends supported roots; parity from multiplicity and leading coefficients, original exclusions, interval endpoints.",
+      "states": [
+        2,
+        7,
+        8
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "ProblemOperation::Inequality; school/solution; exact endpoints only",
+      "source_declarations": [
+        {
+          "name": "verify_inequality_result",
+          "line": 611
+        },
+        {
+          "name": "solve_rational_inequality",
+          "line": 688
+        },
+        {
+          "name": "solve_factored_expression_inequality",
+          "line": 767
+        },
+        {
+          "name": "solve_rational_inequality",
+          "line": 778
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ROOT-BRACKET",
+      "title": "Sign-change bracket refinement",
+      "path": "crates/kernel/src/root_isolation.rs",
+      "related_symbols": "refine_real_root_bracket, verify_root_refinement",
+      "scope": "At least one root; not unique/exhaustive. Same signs inconclusive.",
+      "states": [
+        2,
+        7
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "Legacy CLI/Python root-analysis tests",
+      "source_declarations": [
+        {
+          "name": "refine_real_root_bracket",
+          "line": 139
+        },
+        {
+          "name": "verify_root_refinement",
+          "line": 219
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ROOT-STURM",
+      "title": "Sturm counts and complete square-free isolation",
+      "path": "crates/kernel/src/real_root_isolation.rs",
+      "related_symbols": "isolate_real_roots, verify_real_root_isolation",
+      "scope": "Square-free Q[x], rational width, dyadic disjoint brackets; Sturm count on finite non-root endpoints; completeness verified by total count.",
+      "states": [
+        2,
+        7
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "CLI/Python isolate wrappers explicitly verify",
+      "source_declarations": [
+        {
+          "name": "roots",
+          "line": 49
+        },
+        {
+          "name": "isolate_real_roots",
+          "line": 225
+        },
+        {
+          "name": "verify_real_root_isolation",
+          "line": 293
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ANA-CONST",
+      "title": "Bounded analytic constant identities",
+      "path": "crates/kernel/src/analytic_constants.rs",
+      "related_symbols": "rewrite_analytic_constant_once, verify_analytic_constant_rewrite",
+      "scope": "Exact one-step identities, not transcendental evaluation or branch inversion.",
+      "states": [
+        2,
+        8
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "ProblemOperation::EvaluateExact",
+      "source_declarations": [
+        {
+          "name": "rewrite_analytic_constant_once",
+          "line": 422
+        },
+        {
+          "name": "verify_analytic_constant_rewrite",
+          "line": 466
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ANA-RADICAL",
+      "title": "Principal square root and radical factor simplification",
+      "path": "crates/kernel/src/analytic_semantics.rs",
+      "related_symbols": "principal_square_root, simplify_radical, verify_radical_simplification",
+      "scope": "Real bound sources; sqrt(x²)=abs(x); exact rational root or small square extraction; no nested general grammar. Separate native factor/quotient contract.",
+      "states": [
+        2,
+        4,
+        8
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "sqrt school route; native factor API exposure unconfirmed except #6",
+      "source_declarations": [
+        {
+          "name": "principal_square_root",
+          "line": 422
+        },
+        {
+          "name": "simplify_radical",
+          "line": 1125
+        },
+        {
+          "name": "verify_radical_simplification",
+          "line": 1157
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ANA-POWER",
+      "title": "Real power domain and local derivative",
+      "path": "crates/kernel/src/differentiate_expr/real_power.rs",
+      "related_symbols": "differentiate_real_power, verify_real_power_derivative",
+      "scope": "Separately bound operands; does not admit fractional/variable powers into DomainExpression.",
+      "states": [
+        2,
+        6,
+        8
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "unified solution power_domain/power_derivative",
+      "source_declarations": [
+        {
+          "name": "derivative",
+          "line": 130
+        },
+        {
+          "name": "differentiate_real_power",
+          "line": 415
+        },
+        {
+          "name": "verify_real_power_derivative",
+          "line": 474
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "CALC-DIFF",
+      "title": "Symbolic differentiation",
+      "path": "crates/kernel/src/differentiate_expr.rs",
+      "related_symbols": "SymbolicDerivative, verify_symbolic_derivative",
+      "scope": "Sums/products/positive integer powers + admitted analytic chain rules; real log(abs(u)); general powers and standalone abs not generic.",
+      "states": [
+        2,
+        8
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "ProblemOperation::Differentiate; legacy and school",
+      "source_declarations": [
+        {
+          "name": "derivative",
+          "line": 94
+        },
+        {
+          "name": "SymbolicDerivative",
+          "line": 109
+        },
+        {
+          "name": "derivative",
+          "line": 127
+        },
+        {
+          "name": "verify_symbolic_derivative",
+          "line": 537
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "CALC-RAT-DIFF",
+      "title": "Rational calculus and quotient rule",
+      "path": "crates/kernel/src/calculus_rule_checks.rs",
+      "related_symbols": "certify_rational_calculus, verify_rational_calculus, differentiate_rational_domain_expression",
+      "scope": "Directional identity; candidate defined wherever original is; preserve holes; checked typed records.",
+      "states": [
+        2,
+        8
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "school/solution and Rust",
+      "source_declarations": [
+        {
+          "name": "certify_rational_calculus",
+          "line": 382
+        },
+        {
+          "name": "verify_rational_calculus",
+          "line": 411
+        },
+        {
+          "name": "differentiate_rational_domain_expression",
+          "line": 541
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "CALC-INT-POLY",
+      "title": "Polynomial definite/indefinite integration",
+      "path": "crates/kernel/src/integration.rs",
+      "related_symbols": "integrate_polynomial, verify_polynomial_primitive, verify_definite_polynomial_integral",
+      "scope": "Q[x], constant zero; rational endpoints; no arbitrary constant object.",
+      "states": [
+        2,
+        8
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "ProblemOperation::Integrate and legacy",
+      "source_declarations": [
+        {
+          "name": "primitive",
+          "line": 69
+        },
+        {
+          "name": "primitive",
+          "line": 84
+        },
+        {
+          "name": "integrate_polynomial",
+          "line": 217
+        },
+        {
+          "name": "verify_polynomial_primitive",
+          "line": 287
+        },
+        {
+          "name": "verify_definite_polynomial_integral",
+          "line": 295
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "CALC-INT-ANALYTIC",
+      "title": "Elementary/polynomial analytic integration",
+      "path": "crates/kernel/src/elementary_integration.rs",
+      "related_symbols": "integrate_elementary_affine, integrate_polynomial_exponential, integrate_real_logarithmic",
+      "scope": "Bounded affine sin/cos/exp, polynomial times exp/trig, polynomial substitution, real logarithmic; terms and source obligations.",
+      "states": [
+        2,
+        8
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "integration_dispatch/school routes; exact route coverage pending",
+      "source_declarations": [
+        {
+          "name": "integrate_elementary_affine",
+          "line": 409
+        },
+        {
+          "name": "integrate_polynomial_exponential",
+          "line": 607
+        },
+        {
+          "name": "logarithmic",
+          "line": 1126
+        },
+        {
+          "name": "integrate_real_logarithmic",
+          "line": 1307
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "CALC-INT-PF",
+      "title": "Two simple poles and certified double pole",
+      "path": "crates/kernel/src/elementary_integration/partial_fractions.rs",
+      "related_symbols": "integrate_real_partial_fractions, integrate_real_repeated_pole, verify_real_repeated_pole_primitive",
+      "scope": "Rational real source, two simple rational poles or denominator a(x-r)^2; exact recomposition; not many poles/general irreducibles.",
+      "states": [
+        2,
+        5,
+        8
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "school/solution; repeated-pole strategy teaching",
+      "source_declarations": [
+        {
+          "name": "primitive",
+          "line": 34
+        },
+        {
+          "name": "integrate_real_partial_fractions",
+          "line": 116
+        },
+        {
+          "name": "primitive",
+          "line": 236
+        },
+        {
+          "name": "pole",
+          "line": 252
+        },
+        {
+          "name": "integrate_real_repeated_pole",
+          "line": 300
+        },
+        {
+          "name": "verify_real_repeated_pole_primitive",
+          "line": 353
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "CALC-LIMIT",
+      "title": "Rational, infinity, admitted analytic limits",
+      "path": "crates/kernel/src/limits.rs",
+      "related_symbols": "rational_expression_limit, rational_infinity_limit, analytic_limit_at",
+      "scope": "Finite rational limit via local factorization/signs; rational infinity; shifted/scaled standard limits only. Removed point stays excluded.",
+      "states": [
+        2,
+        5,
+        8
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "ProblemOperation::Limit and school infinity",
+      "source_declarations": [
+        {
+          "name": "at",
+          "line": 75
+        },
+        {
+          "name": "rational_expression_limit",
+          "line": 307
+        },
+        {
+          "name": "rational_infinity_limit",
+          "line": 552
+        },
+        {
+          "name": "analytic_limit_at",
+          "line": 995
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "TRIG-EXACT",
+      "title": "Exact special angles",
+      "path": "crates/kernel/src/trigonometry.rs",
+      "related_symbols": "evaluate_special_angle, verify_special_angle",
+      "scope": "Typed real multiples of pi; exact roots, tangent poles; not numeric evaluator.",
+      "states": [
+        2,
+        8
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "ProblemOperation::EvaluateSpecialAngle",
+      "source_declarations": [
+        {
+          "name": "evaluate_special_angle",
+          "line": 215
+        },
+        {
+          "name": "verify_special_angle",
+          "line": 310
+        },
+        {
+          "name": "verify",
+          "line": 518
+        },
+        {
+          "name": "verify",
+          "line": 686
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "TRIG-PERIODIC",
+      "title": "Bounded complete affine periodic families",
+      "path": "crates/kernel/src/trigonometry.rs",
+      "related_symbols": "PeriodicTrigEquation::solve, verify",
+      "scope": "Principal special-angle ticks/12; reflection, period, tangent exclusions; general rational inverse angles unsupported.",
+      "states": [
+        2,
+        5,
+        8
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "school periodic and solution",
+      "source_declarations": [
+        {
+          "name": "PeriodicTrigEquation",
+          "line": 433
+        },
+        {
+          "name": "verify",
+          "line": 518
+        },
+        {
+          "name": "solve",
+          "line": 619
+        },
+        {
+          "name": "verify",
+          "line": 686
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "LIN-MATRIX",
+      "title": "Exact rational matrices and affine systems",
+      "path": "crates/kernel/src/exact_matrix.rs",
+      "related_symbols": "ExactMatrix, verify_matrix_inverse, verify_linear_system_vector",
+      "scope": "Nonempty rectangular matrices; rational pivot elimination; separate linear_system_expr affine source restrictions.",
+      "states": [
+        2,
+        7
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "Rust and legacy CLI/Python",
+      "source_declarations": [
+        {
+          "name": "ExactMatrix",
+          "line": 403
+        },
+        {
+          "name": "matrix",
+          "line": 415
+        },
+        {
+          "name": "inverse",
+          "line": 572
+        },
+        {
+          "name": "verify_matrix_inverse",
+          "line": 682
+        },
+        {
+          "name": "verify_linear_system_vector",
+          "line": 701
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "LIN-VECTOR",
+      "title": "Exact rational vector geometry",
+      "path": "crates/kernel/src/exact_matrix.rs",
+      "related_symbols": "ExactVector, verify_dot, verify_cross, verify_projection",
+      "scope": "Dimensions 1–16 per #6; checked terms/partial sums; squared norm/distance, dot/cross/projection, orthogonality and parallel.",
+      "states": [
+        2,
+        4,
+        7
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "Native Rust reported; verify negative exposure by caller scan",
+      "source_declarations": [
+        {
+          "name": "ExactVector",
+          "line": 92
+        },
+        {
+          "name": "dot",
+          "line": 116
+        },
+        {
+          "name": "verify_dot",
+          "line": 145
+        },
+        {
+          "name": "cross",
+          "line": 207
+        },
+        {
+          "name": "verify_cross",
+          "line": 228
+        },
+        {
+          "name": "verify_projection",
+          "line": 284
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "SEQ-EXACT",
+      "title": "AP/GP finite prefixes and parameter recovery",
+      "path": "crates/kernel/src/polynomial.rs",
+      "related_symbols": "ExactSequence, verify_prefix",
+      "scope": "Q, max 128 terms, one-based; n=0 empty sum; recurrence checked by closed form; recover d from nth, r from first two.",
+      "states": [
+        2,
+        7
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "shared sequence JSON and CLI/Python",
+      "source_declarations": [
+        {
+          "name": "ExactSequence",
+          "line": 132
+        },
+        {
+          "name": "prefix",
+          "line": 231
+        },
+        {
+          "name": "verify_prefix",
+          "line": 262
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "PROOF-GRAPH",
+      "title": "Rule-specific evidence graph",
+      "path": "crates/kernel/src/proof_graph.rs",
+      "related_symbols": "ProofGraph, verify_proof_graph",
+      "scope": "Dependency checked equality graph; distribution/guarded cancellation; not universal logic.",
+      "states": [
+        2,
+        8
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "Rust + renderer",
+      "source_declarations": [
+        {
+          "name": "ProofGraph",
+          "line": 133
+        },
+        {
+          "name": "verify_proof_graph",
+          "line": 275
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "TEACH-RECORDS",
+      "title": "Typed checked teaching strategy projection",
+      "path": "crates/kernel/src/step_records.rs",
+      "related_symbols": "TeachingTrace, record_teaching_steps, verify_teaching_steps",
+      "scope": "Canonical replay of verified certificates, coverage scoped to strategy; no invented universal derivation.",
+      "states": [
+        2,
+        7,
+        8
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "solution v2; partial/unsupported not complete",
+      "source_declarations": [
+        {
+          "name": "teaching",
+          "line": 791
+        },
+        {
+          "name": "TeachingTrace",
+          "line": 985
+        },
+        {
+          "name": "record_teaching_steps",
+          "line": 1218
+        },
+        {
+          "name": "verify_teaching_steps",
+          "line": 1663
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "API-RESULT",
+      "title": "Typed result and v1/v2 JSON",
+      "path": "crates/kernel/src/problem_result.rs",
+      "related_symbols": "ProblemOperation, ProblemResult, dispatch_problem",
+      "scope": "Explicit domain/outcome/restrictions/evidence/steps; immutable checked projection; alternative eligibility narrow.",
+      "states": [
+        2,
+        7
+      ],
+      "classification_evidence": "Static source declarations, module contracts and selected reviewed function bodies; states 4/5 flag bounded/unexposed portions not entire capability; no independent execution",
+      "exposure": "Rust, CLI/Python shared frontend",
+      "source_declarations": [
+        {
+          "name": "ProblemOperation",
+          "line": 46
+        },
+        {
+          "name": "ProblemResult",
+          "line": 239
+        },
+        {
+          "name": "dispatch_problem",
+          "line": 1281
+        }
+      ],
+      "test_coverage": "Use test_inventory.json and matching tests; assertions not exhaustively adjudicated",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    }
+  ]
+}

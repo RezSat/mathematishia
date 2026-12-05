@@ -1,0 +1,3259 @@
+{
+ "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+ "method": "Crate manifest edges verified. Module edges below are lexical imports and candidate cross-references, not compiler-resolved call graph.",
+ "crate_edges": [
+  [
+   "kernel",
+   "mathema"
+  ],
+  [
+   "frontend",
+   "mathema"
+  ],
+  [
+   "frontend",
+   "kernel"
+  ],
+  [
+   "cli",
+   "mathema"
+  ],
+  [
+   "cli",
+   "frontend"
+  ],
+  [
+   "cli",
+   "kernel"
+  ],
+  [
+   "python",
+   "mathema"
+  ],
+  [
+   "python",
+   "frontend"
+  ],
+  [
+   "python",
+   "kernel"
+  ]
+ ],
+ "module_imports": [
+  {
+   "path": "crates/cli/src/advanced_operations.rs",
+   "imports": [
+    {
+     "line": 1,
+     "declaration": "use std::fmt::Write as _;"
+    },
+    {
+     "line": 3,
+     "declaration": "use mathema::Rational;"
+    },
+    {
+     "line": 4,
+     "declaration": "use mathema_frontend::advanced::{self, AdvancedError};"
+    },
+    {
+     "line": 5,
+     "declaration": "use mathematishia_kernel::{ EvaluationContext, ExactQuadraticRoot, IdealMembership, SpecialAngleOutcome, };"
+    },
+    {
+     "line": 9,
+     "declaration": "use super::checked_results::request_error;"
+    },
+    {
+     "line": 10,
+     "declaration": "use super::{CliError, CliErrorKind, problem_error};"
+    }
+   ]
+  },
+  {
+   "path": "crates/cli/src/checked_results.rs",
+   "imports": [
+    {
+     "line": 1,
+     "declaration": "use std::fmt::Write as _;"
+    },
+    {
+     "line": 3,
+     "declaration": "use mathema::ScalarDomain;"
+    },
+    {
+     "line": 4,
+     "declaration": "use mathema_frontend::problem::{self, RequestError};"
+    },
+    {
+     "line": 5,
+     "declaration": "use mathematishia_kernel::{ EvaluationContext, ProblemError, RealRootIsolationError, verify_real_root_isolation, };"
+    },
+    {
+     "line": 9,
+     "declaration": "use super::real_analysis::{evaluation_error, parse_error};"
+    },
+    {
+     "line": 10,
+     "declaration": "use super::{CliError, CliErrorKind, invalid, problem_error};"
+    }
+   ]
+  },
+  {
+   "path": "crates/cli/src/legacy_operations.rs",
+   "imports": [
+    {
+     "line": 1,
+     "declaration": "use std::fmt::Write as _;"
+    },
+    {
+     "line": 3,
+     "declaration": "use mathema::{Equation, ScalarDomain, Symbol};"
+    },
+    {
+     "line": 4,
+     "declaration": "use mathema_frontend::{DomainStatement, parse_domain_statement_in_domain};"
+    },
+    {
+     "line": 5,
+     "declaration": "use mathematishia_kernel::{ EvaluationContext, ExpressionLinearSystemSet, LinearSystemExprError, MatrixError, MultivariateDivisionError, MultivariateError, MultivariateExprError, MultivariateLimits, MultivariatePolynomial, RootIntervalOutcome, RootRefinementError, RootRefinementVerificationError, divide_multivariate, solve_linear_system_expr, verify_linear_system_expr, verify_multivariate_division, verify_root_refinement, };"
+    },
+    {
+     "line": 13,
+     "declaration": "use super::real_analysis::{ check_unrestricted, evaluation_error, exact_real_scalar, parse_error, strict_variable, unrestricted_real_expression, };"
+    },
+    {
+     "line": 17,
+     "declaration": "use super::{CliError, CliErrorKind, format_vector, invalid, problem_error};"
+    }
+   ]
+  },
+  {
+   "path": "crates/cli/src/lib.rs",
+   "imports": [
+    {
+     "line": 12,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 13,
+     "declaration": "use std::fmt::Write as _;"
+    },
+    {
+     "line": 15,
+     "declaration": "use mathema::{ Condition, DomainExpression, Equation, Expr, ExprView, Rational, ScalarDomain, Symbol, };"
+    },
+    {
+     "line": 18,
+     "declaration": "use mathema_frontend::{ DomainStatement, Statement, parse_domain_expression, parse_domain_expression_in_domain, parse_domain_statement, parse_expression, parse_statement, };"
+    },
+    {
+     "line": 22,
+     "declaration": "use mathematishia_kernel::{ AlgebraicRootEvidence, AlgebraicRootSet, Assumptions, CertifiedAlgebraicField, DomainRewriteOutcome, EvaluationContext, ExactMatrix, ExactQuadraticRoot, LinearSolution, LinearSystemSolution, PolynomialResidue, QuadraticBranch, QuadraticElement, QuadraticField, QuadraticRoots, RationalFunction, RationalPolynomial, RationalQuadraticRoots, VerifiedCondition, rewrite_domain_once, substitute_domain, };"
+    }
+   ]
+  },
+  {
+   "path": "crates/cli/src/main.rs",
+   "imports": [
+    {
+     "line": 1,
+     "declaration": "use std::io::{self, Write as _};"
+    }
+   ]
+  },
+  {
+   "path": "crates/cli/src/real_analysis.rs",
+   "imports": [
+    {
+     "line": 1,
+     "declaration": "use std::fmt::Write as _;"
+    },
+    {
+     "line": 3,
+     "declaration": "use mathema::{DefinednessError, ExprView, Rational, ScalarDomain, Symbol};"
+    },
+    {
+     "line": 4,
+     "declaration": "use mathema_frontend::{ DomainParseError, ParseErrorKind, RealComparisonOperator, parse_domain_expression_in_domain, parse_expression, parse_real_comparison, };"
+    },
+    {
+     "line": 8,
+     "declaration": "use mathematishia_kernel::{ ComparisonOperator, EvaluationContext, EvaluationError, ExactQuadraticRoot, InequalityError, LimitDirection, LimitError, LimitValue, LimitVerificationError, PolynomialConversionError, RationalExpressionError, RationalFunction, RationalFunctionError, RealBound, RealInterval, SturmCountError, SturmSign, SturmVerificationError, verify_rational_limit, verify_sturm_count, };"
+    },
+    {
+     "line": 15,
+     "declaration": "use super::{CliError, CliErrorKind, invalid, problem_error, variable};"
+    }
+   ]
+  },
+  {
+   "path": "crates/cli/src/user_solve.rs",
+   "imports": [
+    {
+     "line": 3,
+     "declaration": "use std::collections::BTreeSet;"
+    },
+    {
+     "line": 4,
+     "declaration": "use std::fmt::Write as _;"
+    },
+    {
+     "line": 6,
+     "declaration": "use mathema::{Condition, DomainExpression, Equation, Expr, ExprView, ScalarDomain, Symbol};"
+    },
+    {
+     "line": 7,
+     "declaration": "use mathema_frontend::{ DomainStatement, parse_domain_expression_in_domain, parse_domain_statement_in_domain, };"
+    },
+    {
+     "line": 10,
+     "declaration": "use mathematishia_kernel::{ AnalyticConstantLimits, AnalyticConstantOutcome, EvaluationContext, EvaluationError, ExactQuadraticRoot, IntegrationDispatchError, IntegrationError, LinearSolution, MultivariateLimits, PartialPolynomialRootError, PolynomialExpansionOutcome, PolynomialZeroSet, RationalPolynomial, RationalQuadraticRoots, expand_polynomial, rewrite_analytic_constant_once, verify_analytic_constant_rewrite, verify_partial_polynomial_roots, verify_polynomial_expansion, verify_rational_quadratic_equation, };"
+    },
+    {
+     "line": 19,
+     "declaration": "use super::{ CliError, CliErrorKind, check_domain, condition_text, invalid, problem_error, scalar, variable, };"
+    }
+   ]
+  },
+  {
+   "path": "crates/frontend/src/advanced.rs",
+   "imports": [
+    {
+     "line": 3,
+     "declaration": "use std::{collections::BTreeSet, fmt};"
+    },
+    {
+     "line": 5,
+     "declaration": "use mathema::{Condition, DomainExpression, Equation, Integer, Rational, ScalarDomain, Symbol};"
+    },
+    {
+     "line": 6,
+     "declaration": "use mathematishia_kernel::{ AbsoluteAffine, AbsoluteEquation, AbsoluteEquationError, AbsoluteEquationResult, AbsoluteExpression, EvaluationContext, GroebnerCertificate, GroebnerError, IdealMembership, LinearSolution, MultivariateError, MultivariateExprError, MultivariateLimits, MultivariatePolynomial, PiMultiple, RationalCalculusCertificate, RationalCalculusError, RationalCalculusRelation, SpecialAngleCertificate, TrigError, TrigFunction, TrigLimits, VerifiedCondition, certify_rational_calculus, evaluate_special_angle, groebner_basis_from_domain_expressions, ideal_membership_from_domain_expressions, partial_trig_zeros, solve_absolute_equation, step_records::{ StepClaim, StepConclusion, StepCondition, StepEvidence, StepLimits, StepRecordError, StepRecords, record_steps, verify_step_records, }, verify_absolute_equation, verify_groebner_basis_from_domain_expressions, verify_ideal_membership_from_domain_expressions, verify_rational_calculus, verify_special_angle, };"
+    },
+    {
+     "line": 24,
+     "declaration": "use crate::problem::{self, RequestError};"
+    },
+    {
+     "line": 25,
+     "declaration": "use crate::{DomainStatement, parse_domain_statement_in_domain};"
+    },
+    {
+     "line": 89,
+     "declaration": "use GroebnerError as G;"
+    },
+    {
+     "line": 90,
+     "declaration": "use MultivariateError as M;"
+    },
+    {
+     "line": 91,
+     "declaration": "use MultivariateExprError as E;"
+    },
+    {
+     "line": 567,
+     "declaration": "use mathematishia_kernel::step_records::division_trace::record_ordered_division;"
+    }
+   ]
+  },
+  {
+   "path": "crates/frontend/src/lib.rs",
+   "imports": [
+    {
+     "line": 12,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 13,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 15,
+     "declaration": "use mathema::{ DefinednessError, DomainExpression, Equation, Expr, ExprView, Integer, Rational, ScalarDomain, Symbol, };"
+    },
+    {
+     "line": 833,
+     "declaration": "use super::*;"
+    }
+   ]
+  },
+  {
+   "path": "crates/frontend/src/natural.rs",
+   "imports": [
+    {
+     "line": 9,
+     "declaration": "use mathema::{DefinednessError, Integer, Rational, ScalarDomain, Symbol};"
+    },
+    {
+     "line": 10,
+     "declaration": "use mathematishia_kernel::{ AbsoluteAffine, AbsoluteEquation, AbsoluteEquationError, AbsoluteEquationResult, AbsoluteExpression, EvaluationContext, EvaluationError, PiMultiple, ProblemRequest, ProblemStatement, SpecialAngleCertificate, TrigError, TrigFunction, TrigLimits, evaluate_special_angle, solve_absolute_equation, verify_absolute_equation, verify_special_angle, };"
+    },
+    {
+     "line": 18,
+     "declaration": "use crate::advanced::AdvancedError;"
+    },
+    {
+     "line": 19,
+     "declaration": "use crate::problem::{self, RequestError};"
+    },
+    {
+     "line": 20,
+     "declaration": "use crate::{DomainParseError, TokenKind, tokenize};"
+    },
+    {
+     "line": 104,
+     "declaration": "use TokenKind::{Identifier, Integer as Digits, Minus, Plus, Slash, Star};"
+    },
+    {
+     "line": 486,
+     "declaration": "use TokenKind::*;"
+    },
+    {
+     "line": 606,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 607,
+     "declaration": "use mathema::ExprView;"
+    },
+    {
+     "line": 608,
+     "declaration": "use mathematishia_kernel::{ExactQuadraticRoot, ResourceLimits, SpecialAngleOutcome};"
+    },
+    {
+     "line": 762,
+     "declaration": "use mathematishia_kernel::ProblemOperation;"
+    },
+    {
+     "line": 785,
+     "declaration": "use mathematishia_kernel::{ExactAnswer, ProblemOutcome, dispatch_problem};"
+    },
+    {
+     "line": 1418,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 1419,
+     "declaration": "use mathematishia_kernel::{InfinityEnd, LimitDirection, ProblemOperation, ResourceLimits};"
+    }
+   ]
+  },
+  {
+   "path": "crates/frontend/src/problem.rs",
+   "imports": [
+    {
+     "line": 3,
+     "declaration": "use std::{collections::BTreeSet, error::Error, fmt};"
+    },
+    {
+     "line": 5,
+     "declaration": "use mathema::{DomainExpression, Expr, ExprView, Rational, ScalarDomain, Symbol};"
+    },
+    {
+     "line": 6,
+     "declaration": "use mathematishia_kernel::{ ComparisonOperator, EvaluationContext, EvaluationError, LimitDirection, PiMultiple, ProblemError, ProblemOperation, ProblemRequest, ProblemResult, ProblemStatement, ProblemWireError, TrigFunction, dispatch_problem, };"
+    },
+    {
+     "line": 12,
+     "declaration": "use crate::{ DomainParseError, DomainStatement, RealComparisonOperator, parse_domain_expression_in_domain, parse_domain_statement_in_domain, parse_expression, parse_real_comparison, };"
+    },
+    {
+     "line": 226,
+     "declaration": "use crate::natural::NaturalRequest;"
+    }
+   ]
+  },
+  {
+   "path": "crates/frontend/src/school.rs",
+   "imports": [
+    {
+     "line": 2,
+     "declaration": "use crate::{ DomainStatement, RealComparisonOperator, advanced::AdvancedError, natural, parse_bound_domain_expression, parse_bound_domain_statement, parse_bound_real_comparison, problem::{self, RequestError}, };"
+    },
+    {
+     "line": 9,
+     "declaration": "use mathema::{DomainExpression, Expr, ExprView, Integer, Rational, ScalarDomain, Symbol};"
+    },
+    {
+     "line": 10,
+     "declaration": "use mathematishia_kernel::{ AbsoluteAffine, ComparisonOperator, EvaluationContext, ExactQuadraticRoot, GuardedAffine, InfinityEnd, PiMultiple, PiecewiseAffine, PiecewiseEquation, PiecewiseInterval, PiecewiseSourceDomain, ProblemOperation, ProblemRequest, ProblemResult, ProblemStatement, SchoolError, SpecialAngleOutcome, TrigFunction, WeightedAbsoluteTerm, checked_infinity_json, checked_periodic_json, checked_piecewise_json, checked_school_json, checked_sqrt_json, checked_trig_identity_json, };"
+    },
+    {
+     "line": 524,
+     "declaration": "use natural::NaturalV3Request as N;"
+    }
+   ]
+  },
+  {
+   "path": "crates/frontend/src/sequence.rs",
+   "imports": [
+    {
+     "line": 3,
+     "declaration": "use mathematishia_kernel::{ EvaluationContext, ExactSequence, MAX_SEQUENCE_TERMS, ProblemError, SequenceError, SequenceParameter, };"
+    },
+    {
+     "line": 8,
+     "declaration": "use crate::problem::{RequestError, scalar};"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/absolute_equations.rs",
+   "imports": [
+    {
+     "line": 6,
+     "declaration": "use std::cmp::Ordering;"
+    },
+    {
+     "line": 7,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 8,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 10,
+     "declaration": "use mathema::{Integer, Rational, ScalarDomain, Symbol};"
+    },
+    {
+     "line": 12,
+     "declaration": "use crate::budget::WorkBudget;"
+    },
+    {
+     "line": 13,
+     "declaration": "use crate::{EvaluationContext, EvaluationError, ResourceLimitKind};"
+    },
+    {
+     "line": 297,
+     "declaration": "use AbsoluteSign::{Nonnegative, Nonpositive};"
+    },
+    {
+     "line": 1146,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 1147,
+     "declaration": "use crate::ResourceLimits;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/algebraic.rs",
+   "imports": [
+    {
+     "line": 6,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 7,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 9,
+     "declaration": "use mathema::{Integer, Rational};"
+    },
+    {
+     "line": 11,
+     "declaration": "use crate::budget::WorkBudget;"
+    },
+    {
+     "line": 12,
+     "declaration": "use crate::poly_division::rational_quotient;"
+    },
+    {
+     "line": 13,
+     "declaration": "use crate::{EvaluationError, QuadraticError, RationalPolynomial};"
+    },
+    {
+     "line": 285,
+     "declaration": "use AlgebraicVerificationError as E;"
+    },
+    {
+     "line": 385,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 386,
+     "declaration": "use crate::EvaluationContext;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/algebraic_extension.rs",
+   "imports": [
+    {
+     "line": 5,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 6,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 8,
+     "declaration": "use mathema::{Integer, Rational};"
+    },
+    {
+     "line": 10,
+     "declaration": "use crate::poly_division::rational_quotient;"
+    },
+    {
+     "line": 11,
+     "declaration": "use crate::{ EvaluationContext, EvaluationError, PolynomialResidue, RationalFactorization, RationalFactorizationError, RationalPolynomial, ResidueError, verify_rational_factorization, };"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/analytic_constants.rs",
+   "imports": [
+    {
+     "line": 6,
+     "declaration": "use mathema::{ Condition, DefinednessError, DomainExpression, Expr, ExprView, ScalarDomain, Symbol, definedness_obligations_in_domain, };"
+    },
+    {
+     "line": 11,
+     "declaration": "use crate::{Assumptions, ConditionStatus};"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/analytic_semantics.rs",
+   "imports": [
+    {
+     "line": 3,
+     "declaration": "use std::{cmp::Ordering, error::Error, fmt};"
+    },
+    {
+     "line": 5,
+     "declaration": "use mathema::{ Condition, DefinednessError, DomainExpression, Expr, ExprView, Integer, Rational, ScalarDomain, definedness_obligations, definedness_obligations_in_domain, };"
+    },
+    {
+     "line": 10,
+     "declaration": "use crate::{ Assumptions, ConditionStatus, ExactQuadraticRoot, QuadraticBranch, RationalPolynomial, };"
+    },
+    {
+     "line": 188,
+     "declaration": "use Ordering::{Equal, Greater, Less};"
+    },
+    {
+     "line": 510,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 511,
+     "declaration": "use mathema::Symbol;"
+    },
+    {
+     "line": 847,
+     "declaration": "use RealAnalyticBranch as Branch;"
+    },
+    {
+     "line": 848,
+     "declaration": "use RealAnalyticRequirement as Requirement;"
+    },
+    {
+     "line": 1198,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 1309,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 1310,
+     "declaration": "use mathema::Symbol;"
+    },
+    {
+     "line": 1350,
+     "declaration": "use DomainPreconditionStatus::{Blocked, Conditional, Proven, Refuted};"
+    },
+    {
+     "line": 1376,
+     "declaration": "use DomainPreconditionStatus::{Proven, Refuted};"
+    },
+    {
+     "line": 1398,
+     "declaration": "use DomainPreconditionStatus::{Proven, Refuted};"
+    },
+    {
+     "line": 1429,
+     "declaration": "use DomainPreconditionStatus::{Blocked, Conditional, Proven};"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/assumptions.rs",
+   "imports": [
+    {
+     "line": 6,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 7,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 9,
+     "declaration": "use mathema::{Condition, Expr, ExprView, Integer, Rational, ScalarDomain};"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/budget.rs",
+   "imports": [
+    {
+     "line": 9,
+     "declaration": "use mathema::{Expr, ExprView, Integer, Rational, Symbol};"
+    },
+    {
+     "line": 11,
+     "declaration": "use crate::rational_function::condition_order;"
+    },
+    {
+     "line": 12,
+     "declaration": "use crate::{RationalFunction, RationalFunctionError};"
+    },
+    {
+     "line": 14,
+     "declaration": "use crate::{ EvaluationError, PolynomialConversionError, RationalPolynomial, ResourceLimitKind, ResourceLimits, SquareFreeDecomposition, SquareFreeError, SquareFreeFactor, SquareFreeVerificationError, };"
+    },
+    {
+     "line": 421,
+     "declaration": "use SquareFreeVerificationError as V;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/calculus_rule_checks.rs",
+   "imports": [
+    {
+     "line": 7,
+     "declaration": "use std::{error::Error, fmt};"
+    },
+    {
+     "line": 9,
+     "declaration": "use mathema::{Condition, DomainExpression, Expr, ExprView, Integer, Rational, Symbol};"
+    },
+    {
+     "line": 11,
+     "declaration": "use crate::budget::{RationalBinaryOp, WorkBudget};"
+    },
+    {
+     "line": 12,
+     "declaration": "use crate::rational_function::condition_order;"
+    },
+    {
+     "line": 13,
+     "declaration": "use crate::{ EvaluationContext, EvaluationError, RationalFunction, RationalFunctionError, RationalPolynomial, ResourceLimitKind, };"
+    },
+    {
+     "line": 167,
+     "declaration": "use RationalBinaryOp::{Add, Divide, Multiply};"
+    },
+    {
+     "line": 511,
+     "declaration": "use mathema::DefinednessError;"
+    },
+    {
+     "line": 645,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 646,
+     "declaration": "use crate::ResourceLimits;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/conditional_rewrite.rs",
+   "imports": [
+    {
+     "line": 3,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 4,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 6,
+     "declaration": "use mathema::{Condition, Expr, ExprView};"
+    },
+    {
+     "line": 8,
+     "declaration": "use crate::{Assumptions, ConditionStatus, DefinednessError, Relation, definedness_obligations};"
+    },
+    {
+     "line": 188,
+     "declaration": "use ConditionalRewriteVerificationError as E;"
+    },
+    {
+     "line": 247,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 248,
+     "declaration": "use mathema::Symbol;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/context.rs",
+   "imports": [
+    {
+     "line": 7,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 8,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 10,
+     "declaration": "use mathema::{ DomainExpression, Equation, Expr, ExprView, Integer, Rational, ScalarDomain, Symbol, definedness_obligations_in_domain, };"
+    },
+    {
+     "line": 15,
+     "declaration": "use crate::algebraic::checked_algebraic_roots;"
+    },
+    {
+     "line": 16,
+     "declaration": "use crate::budget::{RationalBinaryOp, WorkBudget};"
+    },
+    {
+     "line": 17,
+     "declaration": "use crate::differentiate_expr::generate_symbolic_derivative;"
+    },
+    {
+     "line": 18,
+     "declaration": "use crate::quadratic::checked_quadratic;"
+    },
+    {
+     "line": 19,
+     "declaration": "use crate::rational_quadratic::{RationalQuadraticResult, RationalQuadraticRoots};"
+    },
+    {
+     "line": 21,
+     "declaration": "use crate::{ AlgebraicRootEvidence, AlgebraicRootResult, AlgebraicRootSet, AlgebraicVerificationError, DerivationStep, DerivativeVerificationError, DistributionResult, LinearSolution, LinearSolveResult, PolynomialConversionError, QuadraticError, QuadraticResult, QuadraticVerificationError, RationalEquationError, RationalEquationResult, RationalEquationSolution, RationalEquationVerificationError, RationalFunction, RationalFunctionError, RationalPolynomial, SquareFreeDecomposition, SquareFreeError, SquareFreeVerificationError, SymbolicDerivative, SymbolicDifferentiationError, VerificationError, ZeroPolynomialDivisor, distribute_first_once, expand_distributively, solve_linear_equation, verify_algebraic_roots, verify_distribution, verify_linear_solution, verify_quadratic_roots, verify_rational_equation, verify_rational_quadratic_equation, verify_symbolic_derivative, };"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/derivation_render.rs",
+   "imports": [
+    {
+     "line": 6,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 7,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 9,
+     "declaration": "use mathema::{Condition, Equation, Expr, ExprView, ScalarDomain, Symbol};"
+    },
+    {
+     "line": 11,
+     "declaration": "use crate::{ Assumptions, ConditionStatus, DerivativeVerificationError, LinearSolution, LinearSolveResult, ProofGraph, ProofGraphVerificationError, ProofNodeId, ProofNodeKind, Relation, SymbolicDerivative, VerificationError, VerifiedCondition, verify_linear_solution, verify_proof_graph, verify_symbolic_derivative, };"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/differentiate_expr.rs",
+   "imports": [
+    {
+     "line": 12,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 13,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 15,
+     "declaration": "use mathema::{ Condition, DomainExpression, Expr, ExprView, Integer, ScalarDomain, Symbol, definedness_obligations_in_domain, };"
+    },
+    {
+     "line": 20,
+     "declaration": "use crate::budget::WorkBudget;"
+    },
+    {
+     "line": 21,
+     "declaration": "use crate::{EvaluationError, Relation, ResourceLimitKind};"
+    },
+    {
+     "line": 425,
+     "declaration": "use DerivativeVerificationError as E;"
+    },
+    {
+     "line": 540,
+     "declaration": "use DerivativeVerificationError as E;"
+    },
+    {
+     "line": 583,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 584,
+     "declaration": "use crate::EvaluationContext;"
+    },
+    {
+     "line": 646,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 647,
+     "declaration": "use crate::EvaluationContext;"
+    },
+    {
+     "line": 688,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 689,
+     "declaration": "use crate::EvaluationContext;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/differentiate_expr/real_power.rs",
+   "imports": [
+    {
+     "line": 4,
+     "declaration": "use std::{error::Error, fmt};"
+    },
+    {
+     "line": 6,
+     "declaration": "use mathema::{ Condition, DefinednessError, DomainExpression, Expr, ExprView, Integer, Rational, ScalarDomain, Symbol, };"
+    },
+    {
+     "line": 11,
+     "declaration": "use super::{DerivativeRuleId, SymbolicDerivative, trusted_real_source};"
+    },
+    {
+     "line": 12,
+     "declaration": "use crate::{ Assumptions, ConditionStatus, DomainPreconditionError, DomainPreconditionReport, DomainPreconditionStatus, EvaluationContext, EvaluationError, ResourceLimitKind, budget::WorkBudget, };"
+    },
+    {
+     "line": 250,
+     "declaration": "use PowerDerivativeRequirement as Requirement;"
+    },
+    {
+     "line": 251,
+     "declaration": "use RealPowerDerivativeBranch as Branch;"
+    },
+    {
+     "line": 252,
+     "declaration": "use RealPowerDerivativeError as E;"
+    },
+    {
+     "line": 481,
+     "declaration": "use RealPowerDerivativeError as E;"
+    },
+    {
+     "line": 552,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 631,
+     "declaration": "use PowerDerivativeRequirement as R;"
+    },
+    {
+     "line": 695,
+     "declaration": "use PowerDerivativeRequirement as R;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/domain_operations.rs",
+   "imports": [
+    {
+     "line": 3,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 4,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 6,
+     "declaration": "use mathema::{Condition, DefinednessError, DomainExpression, Symbol};"
+    },
+    {
+     "line": 8,
+     "declaration": "use crate::analytic_semantics::check_rewrite_preconditions;"
+    },
+    {
+     "line": 9,
+     "declaration": "use crate::{ Assumptions, ConditionStatus, ConditionalRewriteOutcome, DomainPreconditionReport, GuardedRewriteOutcome, ProofGraph, ProofGraphBuildError, ProofGraphVerificationError, ProofNodeId, cancel_composite_inverse_once, cancel_symbol_inverse_once, verify_proof_graph, };"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/elementary_integration.rs",
+   "imports": [
+    {
+     "line": 10,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 11,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 13,
+     "declaration": "use mathema::{ Condition, DefinednessError, DomainExpression, Expr, ExprView, Integer, Rational, ScalarDomain, Symbol, definedness_obligations_in_domain, };"
+    },
+    {
+     "line": 18,
+     "declaration": "use crate::budget::WorkBudget;"
+    },
+    {
+     "line": 19,
+     "declaration": "use crate::{ DerivativeVerificationError, EvaluationContext, EvaluationError, PolynomialConversionError, RationalPolynomial, ResourceLimitKind, SymbolicDerivative, verify_symbolic_derivative, };"
+    },
+    {
+     "line": 700,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 701,
+     "declaration": "use crate::ResourceLimits;"
+    },
+    {
+     "line": 983,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 1129,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 1433,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 1434,
+     "declaration": "use crate::ResourceLimits;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/elementary_integration/partial_fractions.rs",
+   "imports": [
+    {
+     "line": 3,
+     "declaration": "use super::{ElementaryIntegrationError as Failure, logarithmic};"
+    },
+    {
+     "line": 4,
+     "declaration": "use crate::budget::WorkBudget;"
+    },
+    {
+     "line": 5,
+     "declaration": "use crate::quadratic::checked_quadratic;"
+    },
+    {
+     "line": 6,
+     "declaration": "use crate::{EvaluationContext, QuadraticRoots, RationalPolynomial};"
+    },
+    {
+     "line": 7,
+     "declaration": "use mathema::{DomainExpression, Expr, Integer, Rational, Symbol};"
+    },
+    {
+     "line": 401,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 402,
+     "declaration": "use crate::{EvaluationError, ResourceLimitKind, ResourceLimits};"
+    },
+    {
+     "line": 403,
+     "declaration": "use mathema::{Condition, ScalarDomain};"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/elementary_integration/polynomial_analytic.rs",
+   "imports": [
+    {
+     "line": 3,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 475,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 476,
+     "declaration": "use crate::ResourceLimits;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/exact_matrix.rs",
+   "imports": [
+    {
+     "line": 6,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 7,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 9,
+     "declaration": "use mathema::{Integer, Rational};"
+    },
+    {
+     "line": 11,
+     "declaration": "use crate::budget::WorkBudget;"
+    },
+    {
+     "line": 12,
+     "declaration": "use crate::{EvaluationContext, EvaluationError};"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/expand_polynomial.rs",
+   "imports": [
+    {
+     "line": 6,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 7,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 9,
+     "declaration": "use mathema::{DomainExpression, Expr, Symbol};"
+    },
+    {
+     "line": 11,
+     "declaration": "use crate::{MultivariateError, MultivariateExprError, MultivariateLimits, MultivariatePolynomial};"
+    },
+    {
+     "line": 165,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 166,
+     "declaration": "use mathema::{Condition, Expr};"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/extended_gcd.rs",
+   "imports": [
+    {
+     "line": 3,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 4,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 6,
+     "declaration": "use mathema::{Integer, Rational};"
+    },
+    {
+     "line": 8,
+     "declaration": "use crate::{EvaluationContext, EvaluationError, RationalPolynomial};"
+    },
+    {
+     "line": 105,
+     "declaration": "use ExtendedGcdVerificationError as E;"
+    },
+    {
+     "line": 253,
+     "declaration": "use super::*;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/extension_minimal.rs",
+   "imports": [
+    {
+     "line": 6,
+     "declaration": "use mathema::{Integer, Rational};"
+    },
+    {
+     "line": 8,
+     "declaration": "use crate::poly_division::rational_quotient;"
+    },
+    {
+     "line": 9,
+     "declaration": "use crate::{ AlgebraicExtensionElement, AlgebraicExtensionError, EvaluationContext, RationalPolynomial, };"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/finite_field.rs",
+   "imports": [
+    {
+     "line": 6,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 7,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 327,
+     "declaration": "use super::*;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/finite_field_factorization.rs",
+   "imports": [
+    {
+     "line": 6,
+     "declaration": "use crate::{FiniteFieldError, FiniteFieldPolynomial};"
+    },
+    {
+     "line": 206,
+     "declaration": "use super::*;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/groebner.rs",
+   "imports": [
+    {
+     "line": 5,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 6,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 8,
+     "declaration": "use mathema::{DomainExpression, Integer, Rational, Symbol};"
+    },
+    {
+     "line": 10,
+     "declaration": "use crate::{MultivariateError, MultivariateExprError, MultivariateLimits, MultivariatePolynomial};"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/guarded_rewrite.rs",
+   "imports": [
+    {
+     "line": 3,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 4,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 6,
+     "declaration": "use mathema::{Condition, Expr, ExprView};"
+    },
+    {
+     "line": 8,
+     "declaration": "use crate::{Assumptions, ConditionStatus, Relation};"
+    },
+    {
+     "line": 206,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 207,
+     "declaration": "use mathema::Symbol;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/hensel_lift.rs",
+   "imports": [
+    {
+     "line": 7,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 8,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 10,
+     "declaration": "use mathema::{Integer, Rational};"
+    },
+    {
+     "line": 12,
+     "declaration": "use crate::{ EvaluationContext, EvaluationError, FiniteFieldError, FiniteFieldPolynomial, RationalPolynomial, is_small_prime, };"
+    },
+    {
+     "line": 375,
+     "declaration": "use super::*;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/inequalities.rs",
+   "imports": [
+    {
+     "line": 7,
+     "declaration": "use std::cmp::Ordering;"
+    },
+    {
+     "line": 8,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 9,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 11,
+     "declaration": "use mathema::{DomainExpression, Integer, Rational, Symbol};"
+    },
+    {
+     "line": 13,
+     "declaration": "use crate::budget::WorkBudget;"
+    },
+    {
+     "line": 14,
+     "declaration": "use crate::{ AlgebraicRootSet, EvaluationContext, EvaluationError, ExactQuadraticRoot, QuadraticBranch, RationalExpressionError, RationalFactorizationError, RationalFunction, RationalPolynomial, ResourceLimitKind, SturmCountError, SturmVerificationError, };"
+    },
+    {
+     "line": 789,
+     "declaration": "use super::*;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/integration.rs",
+   "imports": [
+    {
+     "line": 6,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 7,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 9,
+     "declaration": "use mathema::{DomainExpression, Integer, Rational, Symbol};"
+    },
+    {
+     "line": 11,
+     "declaration": "use crate::budget::WorkBudget;"
+    },
+    {
+     "line": 12,
+     "declaration": "use crate::{ EvaluationContext, EvaluationError, PolynomialConversionError, RationalPolynomial, ResourceLimitKind, };"
+    },
+    {
+     "line": 305,
+     "declaration": "use super::*;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/integration_dispatch.rs",
+   "imports": [
+    {
+     "line": 8,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 9,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 11,
+     "declaration": "use mathema::{ Condition, DefinednessError, DomainExpression, Expr, ExprView, ScalarDomain, Symbol, definedness_obligations_in_domain, };"
+    },
+    {
+     "line": 16,
+     "declaration": "use crate::budget::WorkBudget;"
+    },
+    {
+     "line": 17,
+     "declaration": "use crate::{ DefinitePolynomialIntegral, ElementaryAntiderivative, ElementaryIntegrationError, EvaluationContext, EvaluationError, IntegrationError, PolynomialConversionError, PolynomialExponentialPrimitive, PolynomialPrimitive, };"
+    },
+    {
+     "line": 544,
+     "declaration": "use super::*;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/lib.rs",
+   "imports": [
+    {
+     "line": 7,
+     "declaration": "use mathema::{Expr, ExprView, Symbol};"
+    },
+    {
+     "line": 70,
+     "declaration": "pub use absolute_equations::{ GuardedAffine, PiecewiseAffine, PiecewiseBranch, PiecewiseCase, PiecewiseEquation, PiecewiseEquationError, PiecewiseEquationResult, PiecewiseInterval, PiecewiseSourceDomain, WeightedAbsoluteTerm, };"
+    },
+    {
+     "line": 75,
+     "declaration": "pub use analytic_semantics::{ PrincipalSquareRootClaim, PrincipalSquareRootValue, RadicalOperation, RadicalSimplificationClaim, RadicalSimplificationValue, RealAnalyticBranch, RealAnalyticDomainClaim, RealAnalyticOperation, RealAnalyticRequirement, ScaledRadical, };"
+    },
+    {
+     "line": 80,
+     "declaration": "pub use differentiate_expr::real_power::{ PowerDerivativeRequirement, RealPowerDerivative, RealPowerDerivativeBranch, RealPowerDerivativeError, RealPowerDerivativeEvidence, };"
+    },
+    {
+     "line": 84,
+     "declaration": "pub use elementary_integration::logarithmic::LogarithmicPrimitive;"
+    },
+    {
+     "line": 85,
+     "declaration": "pub use elementary_integration::partial_fractions::{ PartialFractionPrimitive, RepeatedPolePrimitive, SimplePoleTerm, };"
+    },
+    {
+     "line": 88,
+     "declaration": "pub use elementary_integration::polynomial_analytic::{ PolynomialSubstitutionPrimitive, PolynomialTrigonometricPrimitive, TrigonometricPartsStep, };"
+    },
+    {
+     "line": 91,
+     "declaration": "pub use limits::{ AnalyticFiniteLimit, AnalyticLimitError, AnalyticZeroLimit, InfinityEnd, LimitLeadingTerm, RationalInfinityLimit, StandardLimitRule, };"
+    },
+    {
+     "line": 95,
+     "declaration": "pub use polynomial_equation_dispatch::{ PatternExclusion, PolynomialLift, PolynomialLiftEvidence, PolynomialPatternResult, SchoolFactorResult, SchoolFactorRule, SchoolPolynomialResult, };"
+    },
+    {
+     "line": 99,
+     "declaration": "pub use problem_result::methods::{ AlternativeError, AlternativeStatus, MethodEnvelope, MethodId, VerifiedAlternative, };"
+    },
+    {
+     "line": 102,
+     "declaration": "pub use problem_result::{ SchoolError, checked_infinity_json, checked_periodic_json, checked_piecewise_json, checked_school_json, checked_sqrt_json, checked_trig_identity_json, };"
+    },
+    {
+     "line": 106,
+     "declaration": "pub use trigonometry::{ PeriodicFamily, PeriodicParameter, PeriodicTrigCertificate, PeriodicTrigEquation, TrigIdentityCertificate, };"
+    },
+    {
+     "line": 111,
+     "declaration": "pub use solution_certificates::{ CertifiedSolutionSet, SolutionCertificateError, SolutionSetCertificate, certify_solution_set, verify_solution_set, };"
+    },
+    {
+     "line": 116,
+     "declaration": "pub use absolute_equations::{ AbsoluteAffine, AbsoluteCase, AbsoluteEquation, AbsoluteEquationError, AbsoluteEquationResult, AbsoluteExpression, AbsoluteInterval, AbsoluteSign, solve_absolute_equation, verify_absolute_equation, };"
+    },
+    {
+     "line": 121,
+     "declaration": "pub use algebraic::{ AlgebraicRootEvidence, AlgebraicRootResult, AlgebraicRootRule, AlgebraicRootSet, AlgebraicVerificationError, ExactQuadraticRoot, QuadraticBranch, verify_algebraic_roots, };"
+    },
+    {
+     "line": 125,
+     "declaration": "pub use algebraic_extension::{ AlgebraicExtensionElement, AlgebraicExtensionError, CertifiedAlgebraicField, verify_certified_algebraic_field, };"
+    },
+    {
+     "line": 129,
+     "declaration": "pub use analytic_constants::{ AnalyticConstantError, AnalyticConstantLimit, AnalyticConstantLimits, AnalyticConstantOutcome, AnalyticConstantRewrite, AnalyticConstantRule, AnalyticConstantUnsupported, rewrite_analytic_constant_once, verify_analytic_constant_rewrite, };"
+    },
+    {
+     "line": 134,
+     "declaration": "pub use analytic_semantics::{ DomainPreconditionError, DomainPreconditionReport, DomainPreconditionStatus, check_domain_preconditions, };"
+    },
+    {
+     "line": 138,
+     "declaration": "pub use assumptions::{AssumptionError, Assumptions, ConditionStatus};"
+    },
+    {
+     "line": 139,
+     "declaration": "pub use calculus_rule_checks::{ RationalCalculusCertificate, RationalCalculusError, RationalCalculusRelation, certify_rational_calculus, verify_rational_calculus, };"
+    },
+    {
+     "line": 143,
+     "declaration": "pub use conditional_rewrite::{ ConditionEvidence, ConditionalRewriteOutcome, ConditionalRewriteStep, ConditionalRewriteVerificationError, ConditionalRuleId, cancel_composite_inverse_once, verify_composite_inverse_step, };"
+    },
+    {
+     "line": 148,
+     "declaration": "pub use context::{EvaluationContext, EvaluationError, ResourceLimitKind, ResourceLimits};"
+    },
+    {
+     "line": 149,
+     "declaration": "pub use derivation_render::{ DerivationRenderError, RenderedClaim, RenderedConclusion, RenderedCondition, RenderedDerivation, RenderedLine, RenderedStatement, RenderedStep, render_linear_solution, render_proof_graph, render_symbolic_derivative, };"
+    },
+    {
+     "line": 154,
+     "declaration": "pub use differentiate_expr::{ DerivativeRuleId, DerivativeVerificationError, DifferentiationStep, SymbolicDerivative, SymbolicDifferentiationError, verify_symbolic_derivative, };"
+    },
+    {
+     "line": 158,
+     "declaration": "pub use domain_operations::{ DomainOperationError, DomainRewrite, DomainRewriteOutcome, rewrite_domain_once, substitute_domain, };"
+    },
+    {
+     "line": 162,
+     "declaration": "pub use elementary_integration::{ ElementaryAntiderivative, ElementaryIntegrationError, ElementaryPrimitiveRule, PolynomialExponentialPrimitive, };"
+    },
+    {
+     "line": 166,
+     "declaration": "pub use exact_matrix::{ ExactMatrix, ExactVector, LinearSystemSolution, MatrixError, ReducedMatrix, VectorError, verify_linear_system_vector, verify_matrix_inverse, };"
+    },
+    {
+     "line": 170,
+     "declaration": "pub use expand_polynomial::{ PolynomialExpansion, PolynomialExpansionError, PolynomialExpansionOutcome, expand_polynomial, verify_polynomial_expansion, };"
+    },
+    {
+     "line": 174,
+     "declaration": "pub use extended_gcd::{ EuclideanStep, ExtendedGcdResult, ExtendedGcdVerificationError, verify_extended_gcd, };"
+    },
+    {
+     "line": 177,
+     "declaration": "pub use extension_minimal::verify_extension_minimal_polynomial;"
+    },
+    {
+     "line": 178,
+     "declaration": "pub use finite_field::{FiniteFieldError, FiniteFieldPolynomial, is_small_prime};"
+    },
+    {
+     "line": 179,
+     "declaration": "pub use finite_field_factorization::{ FiniteFieldFactor, FiniteFieldFactorization, factor_finite_field, verify_finite_field_factorization, };"
+    },
+    {
+     "line": 183,
+     "declaration": "pub use groebner::{ GroebnerCertificate, GroebnerError, GroebnerPair, GroebnerReduction, IdealMembership, groebner_basis, groebner_basis_from_domain_expressions, ideal_membership, ideal_membership_from_domain_expressions, verify_groebner_basis, verify_groebner_basis_from_domain_expressions, verify_ideal_membership, verify_ideal_membership_from_domain_expressions, };"
+    },
+    {
+     "line": 190,
+     "declaration": "pub use guarded_rewrite::{ GuardedRewriteOutcome, GuardedRewriteStep, GuardedRewriteVerificationError, GuardedRuleId, cancel_symbol_inverse_once, verify_guarded_rewrite_step, };"
+    },
+    {
+     "line": 194,
+     "declaration": "pub use hensel_lift::{ HenselError, HenselPair, IntegerPolynomial, hensel_lift_pair, verify_hensel_pair, };"
+    },
+    {
+     "line": 197,
+     "declaration": "pub use inequalities::{ ComparisonOperator, InequalityCriticalPoint, InequalityError, InequalityResult, RealBound, RealInterval, solve_rational_inequality, verify_inequality_result, };"
+    },
+    {
+     "line": 201,
+     "declaration": "pub use integration::{DefinitePolynomialIntegral, IntegrationError, PolynomialPrimitive};"
+    },
+    {
+     "line": 202,
+     "declaration": "pub use integration_dispatch::{ DispatchedAntiderivative, DispatchedDefiniteIntegral, IntegrationDispatchError, IntegrationTermEvidence, };"
+    },
+    {
+     "line": 206,
+     "declaration": "pub use limits::{ LimitDirection, LimitError, LimitFactor, LimitValue, LimitVerificationError, RationalLimit, verify_rational_limit, };"
+    },
+    {
+     "line": 210,
+     "declaration": "pub use linear_system_expr::{ ExpressionLinearSystemSet, ExpressionLinearSystemSolution, LinearSystemExprError, solve_linear_system_expr, verify_linear_system_expr, };"
+    },
+    {
+     "line": 214,
+     "declaration": "pub use mathema::{DefinednessError, DomainExpression, definedness_obligations};"
+    },
+    {
+     "line": 215,
+     "declaration": "pub use modular_irreducibility::{ ModularIrreducibilityCertificate, modular_irreducibility_witness, verify_modular_irreducibility, };"
+    },
+    {
+     "line": 218,
+     "declaration": "pub use multivariate_derivation::{ DivisionExplanationKind, DivisionExplanationLine, DivisionMonomialOrder, DivisionProduct, DivisionRecompositionClaim, DivisionReducedRemainderClaim, MultivariateDerivationError, MultivariateDivisionDerivation, render_multivariate_division, verify_multivariate_derivation, };"
+    },
+    {
+     "line": 223,
+     "declaration": "pub use multivariate_division::{ MultivariateDivision, MultivariateDivisionError, divide_multivariate, verify_multivariate_division, };"
+    },
+    {
+     "line": 227,
+     "declaration": "pub use multivariate_expr::{DomainMultivariatePolynomial, MultivariateExprError};"
+    },
+    {
+     "line": 228,
+     "declaration": "pub use multivariate_polynomial::{MultivariateError, MultivariateLimits, MultivariatePolynomial};"
+    },
+    {
+     "line": 229,
+     "declaration": "pub use poly_convert::PolynomialConversionError;"
+    },
+    {
+     "line": 230,
+     "declaration": "pub use poly_division::ZeroPolynomialDivisor;"
+    },
+    {
+     "line": 231,
+     "declaration": "pub use polynomial::{ ExactSequence, MAX_SEQUENCE_TERMS, RationalPolynomial, SequenceError, SequenceParameter, SequencePrefix, };"
+    },
+    {
+     "line": 235,
+     "declaration": "pub use polynomial_equation_dispatch::{ PolynomialEquationError, PolynomialEquationResult, solve_polynomial_equation, verify_polynomial_equation, };"
+    },
+    {
+     "line": 239,
+     "declaration": "pub use polynomial_residue::{PolynomialResidue, ResidueError, verify_residue_product};"
+    },
+    {
+     "line": 240,
+     "declaration": "pub use polynomial_solution_set::{ PartialPolynomialRootError, PartialPolynomialRootResult, PolynomialFactorRootEvidence, PolynomialRootMultiplicity, PolynomialZeroSet, solve_partial_polynomial_roots, verify_partial_polynomial_roots, };"
+    },
+    {
+     "line": 245,
+     "declaration": "pub use problem_result::{ CheckedBy, ExactAnswer, ProblemError, ProblemEvidence, ProblemOperation, ProblemOutcome, ProblemRequest, ProblemRestriction, ProblemResult, ProblemStatement, ProblemWireError, StepReference, UndefinedReason, UnsupportedReason, adapt_verified_problem, dispatch_problem, };"
+    },
+    {
+     "line": 250,
+     "declaration": "pub use proof_graph::{ ProofGraph, ProofGraphBuildError, ProofGraphVerificationError, ProofNode, ProofNodeId, ProofNodeKind, verify_proof_graph, };"
+    },
+    {
+     "line": 254,
+     "declaration": "pub use quadratic::{ QuadraticError, QuadraticResult, QuadraticRoots, QuadraticVerificationError, verify_quadratic_roots, };"
+    },
+    {
+     "line": 258,
+     "declaration": "pub use quadratic_field::{ QuadraticElement, QuadraticField, QuadraticFieldError, verify_quadratic_minimal_polynomial, };"
+    },
+    {
+     "line": 261,
+     "declaration": "pub use rational_equation::{ RationalEquationError, RationalEquationResult, RationalEquationSolution, RationalEquationVerificationError, verify_rational_equation, };"
+    },
+    {
+     "line": 265,
+     "declaration": "pub use rational_expression::RationalExpressionError;"
+    },
+    {
+     "line": 266,
+     "declaration": "pub use rational_factorization::{ FactorizationVerificationError, RationalFactor, RationalFactorization, RationalFactorizationError, verify_rational_factorization, };"
+    },
+    {
+     "line": 270,
+     "declaration": "pub use rational_function::{RationalFunction, RationalFunctionError};"
+    },
+    {
+     "line": 271,
+     "declaration": "pub use rational_quadratic::{ RationalQuadraticResult, RationalQuadraticRoots, verify_rational_quadratic_equation, };"
+    },
+    {
+     "line": 274,
+     "declaration": "pub use real_root_isolation::{ IsolatedRealRoot, RealRootIsolation, RealRootIsolationError, verify_real_root_isolation, };"
+    },
+    {
+     "line": 277,
+     "declaration": "pub use root_isolation::{ RootIntervalOutcome, RootRefinement, RootRefinementError, RootRefinementVerificationError, verify_root_refinement, };"
+    },
+    {
+     "line": 281,
+     "declaration": "pub use solve_linear::{ EquationRuleId, EquationStep, LinearSolution, LinearSolveError, LinearSolveResult, VerifiedCondition, solve_linear_equation, };"
+    },
+    {
+     "line": 285,
+     "declaration": "pub use square_free::{ SquareFreeDecomposition, SquareFreeError, SquareFreeFactor, SquareFreeVerificationError, verify_square_free_decomposition, };"
+    },
+    {
+     "line": 289,
+     "declaration": "pub use sturm_count::{ SturmCountCertificate, SturmCountError, SturmDivisionEvidence, SturmSign, SturmVerificationError, verify_sturm_count, };"
+    },
+    {
+     "line": 293,
+     "declaration": "pub use trigonometry::{ PartialTrigZeros, PiMultiple, SpecialAngleCertificate, SpecialAngleOutcome, TrigEquationUnsupported, TrigError, TrigFunction, TrigLimits, evaluate_special_angle, partial_trig_zeros, verify_special_angle, };"
+    },
+    {
+     "line": 298,
+     "declaration": "pub use verification::{ VerificationError, verify_distribution, verify_distribution_step, verify_equation_step, verify_linear_solution, };"
+    },
+    {
+     "line": 552,
+     "declaration": "use super::*;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/limits.rs",
+   "imports": [
+    {
+     "line": 7,
+     "declaration": "use std::cmp::Ordering;"
+    },
+    {
+     "line": 8,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 9,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 11,
+     "declaration": "use mathema::{ Condition, DomainExpression, Expr, ExprView, Integer, Rational, ScalarDomain, Symbol, definedness_obligations_in_domain, };"
+    },
+    {
+     "line": 16,
+     "declaration": "use crate::budget::WorkBudget;"
+    },
+    {
+     "line": 17,
+     "declaration": "use crate::{ EvaluationContext, EvaluationError, RationalExpressionError, RationalFunction, RationalPolynomial, };"
+    },
+    {
+     "line": 376,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 377,
+     "declaration": "use crate::ResourceLimits;"
+    },
+    {
+     "line": 1084,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 1085,
+     "declaration": "use crate::ResourceLimits;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/linear_system_expr.rs",
+   "imports": [
+    {
+     "line": 6,
+     "declaration": "use std::collections::BTreeSet;"
+    },
+    {
+     "line": 7,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 8,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 10,
+     "declaration": "use mathema::{Equation, Expr, ExprView, Integer, Rational, Symbol};"
+    },
+    {
+     "line": 12,
+     "declaration": "use crate::budget::WorkBudget;"
+    },
+    {
+     "line": 13,
+     "declaration": "use crate::{EvaluationContext, EvaluationError, ExactMatrix, LinearSystemSolution, MatrixError};"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/modular_irreducibility.rs",
+   "imports": [
+    {
+     "line": 6,
+     "declaration": "use mathema::Integer;"
+    },
+    {
+     "line": 8,
+     "declaration": "use mathema::Rational;"
+    },
+    {
+     "line": 10,
+     "declaration": "use crate::{FiniteFieldPolynomial, RationalPolynomial};"
+    },
+    {
+     "line": 96,
+     "declaration": "use super::*;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/modular_reconstruction.rs",
+   "imports": [
+    {
+     "line": 7,
+     "declaration": "use mathema::{Integer, Rational};"
+    },
+    {
+     "line": 9,
+     "declaration": "use crate::{ EvaluationContext, FiniteFieldPolynomial, HenselError, IntegerPolynomial, RationalPolynomial, factor_finite_field, hensel_lift_pair, };"
+    },
+    {
+     "line": 153,
+     "declaration": "use super::*;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/multivariate_derivation.rs",
+   "imports": [
+    {
+     "line": 7,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 8,
+     "declaration": "use std::fmt::{self, Write};"
+    },
+    {
+     "line": 10,
+     "declaration": "use crate::{ MultivariateDivision, MultivariateDivisionError, MultivariateLimits, MultivariatePolynomial, Relation, divide_multivariate, verify_multivariate_division, };"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/multivariate_division.rs",
+   "imports": [
+    {
+     "line": 7,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 8,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 10,
+     "declaration": "use mathema::Rational;"
+    },
+    {
+     "line": 12,
+     "declaration": "use crate::{MultivariateError, MultivariateLimits, MultivariatePolynomial};"
+    },
+    {
+     "line": 248,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 249,
+     "declaration": "use mathema::{Integer, Symbol};"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/multivariate_expr.rs",
+   "imports": [
+    {
+     "line": 6,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 7,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 9,
+     "declaration": "use mathema::{ Condition, DefinednessError, DomainExpression, Expr, ExprView, Integer, Rational, Symbol, };"
+    },
+    {
+     "line": 13,
+     "declaration": "use crate::{MultivariateError, MultivariateLimits, MultivariatePolynomial};"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/multivariate_polynomial.rs",
+   "imports": [
+    {
+     "line": 10,
+     "declaration": "use std::collections::BTreeMap;"
+    },
+    {
+     "line": 11,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 12,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 14,
+     "declaration": "use mathema::{Integer, Rational, Symbol};"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/poly_convert.rs",
+   "imports": [
+    {
+     "line": 1,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 2,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 4,
+     "declaration": "use mathema::{Expr, ExprView, Integer, Rational, Symbol};"
+    },
+    {
+     "line": 6,
+     "declaration": "use crate::RationalPolynomial;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/poly_division.rs",
+   "imports": [
+    {
+     "line": 1,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 2,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 4,
+     "declaration": "use mathema::{Integer, Rational};"
+    },
+    {
+     "line": 6,
+     "declaration": "use crate::RationalPolynomial;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/polynomial.rs",
+   "imports": [
+    {
+     "line": 1,
+     "declaration": "use mathema::{Integer, Rational};"
+    },
+    {
+     "line": 3,
+     "declaration": "use crate::EvaluationContext;"
+    },
+    {
+     "line": 4,
+     "declaration": "use crate::budget::WorkBudget;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/polynomial_equation_dispatch.rs",
+   "imports": [
+    {
+     "line": 3,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 5,
+     "declaration": "use mathema::{DefinednessError, DomainExpression, ScalarDomain, Symbol};"
+    },
+    {
+     "line": 7,
+     "declaration": "use crate::budget::WorkBudget;"
+    },
+    {
+     "line": 8,
+     "declaration": "use crate::{ CertifiedSolutionSet, EvaluationContext, EvaluationError, ExactQuadraticRoot, PartialPolynomialRootError, PartialPolynomialRootResult, PolynomialZeroSet, QuadraticBranch, RationalPolynomial, SolutionCertificateError, SolutionSetCertificate, certify_solution_set, solve_partial_polynomial_roots, verify_partial_polynomial_roots, verify_solution_set, };"
+    },
+    {
+     "line": 234,
+     "declaration": "use mathema::{Integer, Rational};"
+    },
+    {
+     "line": 236,
+     "declaration": "use crate::{ AlgebraicRootResult, AlgebraicRootSet, PolynomialRootMultiplicity, verify_algebraic_roots, };"
+    },
+    {
+     "line": 953,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 1182,
+     "declaration": "use crate::{ResourceLimitKind, ResourceLimits};"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/polynomial_residue.rs",
+   "imports": [
+    {
+     "line": 3,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 4,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 6,
+     "declaration": "use mathema::{Integer, Rational};"
+    },
+    {
+     "line": 8,
+     "declaration": "use crate::poly_division::rational_quotient;"
+    },
+    {
+     "line": 9,
+     "declaration": "use crate::{EvaluationContext, EvaluationError, RationalPolynomial};"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/polynomial_solution_set.rs",
+   "imports": [
+    {
+     "line": 6,
+     "declaration": "use std::cmp::Ordering;"
+    },
+    {
+     "line": 7,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 8,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 10,
+     "declaration": "use mathema::{Integer, Rational};"
+    },
+    {
+     "line": 12,
+     "declaration": "use crate::budget::WorkBudget;"
+    },
+    {
+     "line": 13,
+     "declaration": "use crate::{ AlgebraicRootResult, AlgebraicRootSet, EvaluationContext, EvaluationError, ExactQuadraticRoot, FactorizationVerificationError, RationalFactorization, RationalFactorizationError, RationalPolynomial, verify_algebraic_roots, verify_rational_factorization, };"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/problem_result.rs",
+   "imports": [
+    {
+     "line": 10,
+     "declaration": "pub use wire::{ ProblemWireError, SchoolError, checked_infinity_json, checked_periodic_json, checked_piecewise_json, checked_school_json, checked_sqrt_json, checked_trig_identity_json, };"
+    },
+    {
+     "line": 15,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 16,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 18,
+     "declaration": "use mathema::{ Condition, DefinednessError, DomainExpression, Equation, Expr, ExprView, Rational, ScalarDomain, Symbol, };"
+    },
+    {
+     "line": 23,
+     "declaration": "use crate::{ AbsoluteEquation, AbsoluteEquationResult, GroebnerCertificate, IdealMembership, PiMultiple, SpecialAngleCertificate, TrigFunction, };"
+    },
+    {
+     "line": 27,
+     "declaration": "use crate::{ AnalyticConstantError, AnalyticConstantLimit, AnalyticConstantLimits, AnalyticConstantOutcome, Assumptions, ComparisonOperator, ConditionStatus, DispatchedAntiderivative, ElementaryIntegrationError, EvaluationContext, EvaluationError, InequalityError, InequalityResult, IntegrationDispatchError, IntegrationError, LimitDirection, LimitError, LimitValue, LimitVerificationError, LinearSolution, LinearSolveResult, MultivariateError, MultivariateExprError, MultivariateLimits, PartialPolynomialRootError, PartialPolynomialRootResult, PolynomialExpansion, PolynomialExpansionError, PolynomialExpansionOutcome, PolynomialRootMultiplicity, PolynomialZeroSet, QuadraticResult, QuadraticRoots, RationalEquationResult, RationalEquationSolution, RationalExpressionError, RationalFunction, RationalFunctionError, RationalLimit, RationalPolynomial, RationalQuadraticRoots, RealInterval, ResourceLimitKind, SymbolicDerivative, SymbolicDifferentiationError, expand_polynomial, rewrite_analytic_constant_once, verify_analytic_constant_rewrite, verify_linear_solution, verify_partial_polynomial_roots, verify_polynomial_expansion, verify_quadratic_roots, verify_rational_equation, verify_rational_limit, verify_rational_quadratic_equation, };"
+    },
+    {
+     "line": 515,
+     "declaration": "use ElementaryIntegrationError as E;"
+    },
+    {
+     "line": 516,
+     "declaration": "use IntegrationDispatchError as I;"
+    },
+    {
+     "line": 614,
+     "declaration": "use MultivariateError as M;"
+    },
+    {
+     "line": 615,
+     "declaration": "use MultivariateExprError as E;"
+    },
+    {
+     "line": 1031,
+     "declaration": "use crate::{ CertifiedSolutionSet, PolynomialEquationError, verify_polynomial_equation, };"
+    },
+    {
+     "line": 1335,
+     "declaration": "use crate::{PolynomialEquationError, solve_polynomial_equation};"
+    },
+    {
+     "line": 1557,
+     "declaration": "use crate::{ CertifiedSolutionSet, SolutionCertificateError, certify_solution_set, verify_solution_set, };"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/problem_result/methods.rs",
+   "imports": [
+    {
+     "line": 3,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 4,
+     "declaration": "use crate::{PolynomialEquationResult, RationalFactorization};"
+    },
+    {
+     "line": 279,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 280,
+     "declaration": "use crate::{CertifiedSolutionSet, PolynomialZeroSet, solve_polynomial_equation};"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/problem_result/native.rs",
+   "imports": [
+    {
+     "line": 1,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 2,
+     "declaration": "use crate::{ AbsoluteEquationError, ExactQuadraticRoot, GroebnerError, SpecialAngleOutcome, TrigError, TrigLimits, evaluate_special_angle, groebner_basis_from_domain_expressions, ideal_membership_from_domain_expressions, partial_trig_zeros, solve_absolute_equation, verify_absolute_equation, verify_groebner_basis_from_domain_expressions, verify_ideal_membership_from_domain_expressions, verify_special_angle, };"
+    },
+    {
+     "line": 9,
+     "declaration": "use mathema::Integer;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/problem_result/wire.rs",
+   "imports": [
+    {
+     "line": 5,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 6,
+     "declaration": "use crate::step_records::{ StepClaim, StepConclusion, StepCondition, StepEvidence, StepEvidenceSource, StepLimits, StepRecord, StepRecordError, StepRecords, verify_step_records, };"
+    },
+    {
+     "line": 10,
+     "declaration": "use crate::{ AbsoluteAffine, AbsoluteCase, AbsoluteExpression, AbsoluteInterval, AbsoluteSign, ExactQuadraticRoot, GroebnerPair, GroebnerReduction, MultivariatePolynomial, RealBound, SpecialAngleOutcome, VerifiedCondition, };"
+    },
+    {
+     "line": 15,
+     "declaration": "use mathema::{ExprView, Integer};"
+    },
+    {
+     "line": 16,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 917,
+     "declaration": "use crate::step_records::division_trace::{DivisionReductionRule, verify_ordered_division};"
+    },
+    {
+     "line": 977,
+     "declaration": "use super::methods::{AlternativeError, AlternativeStatus};"
+    },
+    {
+     "line": 1026,
+     "declaration": "pub use school::{ SchoolError, checked_infinity_json, checked_periodic_json, checked_piecewise_json, checked_school_json, checked_sqrt_json, checked_trig_identity_json, };"
+    },
+    {
+     "line": 1033,
+     "declaration": "use super::*;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/problem_result/wire/school.rs",
+   "imports": [
+    {
+     "line": 3,
+     "declaration": "use super::solution::{SolutionHeader, solution_envelope};"
+    },
+    {
+     "line": 4,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 5,
+     "declaration": "use crate::step_records::teaching::{TeachingCoverage, TeachingEvidence, TeachingTrace};"
+    },
+    {
+     "line": 8,
+     "declaration": "use crate::absolute_equations::{ PiecewiseAffine, PiecewiseBranch, PiecewiseEquation, PiecewiseEquationError, PiecewiseInterval, };"
+    },
+    {
+     "line": 11,
+     "declaration": "use crate::analytic_semantics::{ DomainPreconditionError, DomainPreconditionReport, PrincipalSquareRootValue, };"
+    },
+    {
+     "line": 14,
+     "declaration": "use crate::calculus_rule_checks::RationalCalculusError;"
+    },
+    {
+     "line": 15,
+     "declaration": "use crate::elementary_integration::polynomial_analytic::{ PolynomialSubstitutionPrimitive, PolynomialTrigonometricPrimitive, };"
+    },
+    {
+     "line": 18,
+     "declaration": "use crate::limits::{AnalyticLimitError, InfinityEnd, LimitLeadingTerm, StandardLimitRule};"
+    },
+    {
+     "line": 19,
+     "declaration": "use crate::polynomial_equation_dispatch::{ PolynomialEquationError, PolynomialLiftEvidence, SchoolPolynomialResult, };"
+    },
+    {
+     "line": 22,
+     "declaration": "use crate::trigonometry::{PeriodicFamily, PeriodicTrigEquation, TrigError, TrigLimits};"
+    },
+    {
+     "line": 23,
+     "declaration": "use crate::{CertifiedSolutionSet, PolynomialConversionError};"
+    },
+    {
+     "line": 24,
+     "declaration": "use teaching::{checked_trace, teaching_record};"
+    },
+    {
+     "line": 241,
+     "declaration": "use crate::step_records::teaching::TeachingSource;"
+    },
+    {
+     "line": 290,
+     "declaration": "use ElementaryIntegrationError as E;"
+    },
+    {
+     "line": 1391,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 1392,
+     "declaration": "use mathema::Integer;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/problem_result/wire/school/analytic.rs",
+   "imports": [
+    {
+     "line": 1,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 2,
+     "declaration": "use crate::analytic_semantics::{ DomainPreconditionStatus, RealAnalyticBranch, RealAnalyticDomainClaim, RealAnalyticOperation, RealAnalyticRequirement, };"
+    },
+    {
+     "line": 6,
+     "declaration": "use crate::differentiate_expr::real_power::{ PowerDerivativeRequirement, RealPowerDerivativeBranch, RealPowerDerivativeError, RealPowerDerivativeEvidence, };"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/problem_result/wire/school/teaching.rs",
+   "imports": [
+    {
+     "line": 1,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 2,
+     "declaration": "use crate::step_records::teaching::{ TeachingClaim, TeachingEvidenceIndex, TeachingRecord, record_teaching_steps, verify_teaching_steps, };"
+    },
+    {
+     "line": 29,
+     "declaration": "use crate::{AlgebraicRootEvidence, AlgebraicRootSet};"
+    },
+    {
+     "line": 48,
+     "declaration": "use TeachingEvidenceIndex as E;"
+    },
+    {
+     "line": 120,
+     "declaration": "use TeachingClaim as C;"
+    },
+    {
+     "line": 256,
+     "declaration": "use super::*;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/problem_result/wire/solution.rs",
+   "imports": [
+    {
+     "line": 3,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 106,
+     "declaration": "use crate::step_records::teaching::TeachingCoverage;"
+    },
+    {
+     "line": 238,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 239,
+     "declaration": "use mathema::Integer;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/proof_graph.rs",
+   "imports": [
+    {
+     "line": 7,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 8,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 10,
+     "declaration": "use mathema::{Condition, Expr};"
+    },
+    {
+     "line": 12,
+     "declaration": "use crate::{ Assumptions, ConditionStatus, ConditionalRewriteStep, DerivationStep, GuardedRewriteStep, Relation, verify_composite_inverse_step, verify_distribution_step, verify_guarded_rewrite_step, };"
+    },
+    {
+     "line": 280,
+     "declaration": "use ProofGraphVerificationError as E;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/quadratic.rs",
+   "imports": [
+    {
+     "line": 6,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 7,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 9,
+     "declaration": "use mathema::{Integer, Rational};"
+    },
+    {
+     "line": 11,
+     "declaration": "use crate::budget::WorkBudget;"
+    },
+    {
+     "line": 12,
+     "declaration": "use crate::{EvaluationError, RationalPolynomial};"
+    },
+    {
+     "line": 152,
+     "declaration": "use QuadraticVerificationError as V;"
+    },
+    {
+     "line": 188,
+     "declaration": "use QuadraticVerificationError as V;"
+    },
+    {
+     "line": 206,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 207,
+     "declaration": "use crate::EvaluationContext;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/quadratic_field.rs",
+   "imports": [
+    {
+     "line": 3,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 4,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 6,
+     "declaration": "use mathema::{Integer, Rational};"
+    },
+    {
+     "line": 8,
+     "declaration": "use crate::poly_division::rational_quotient;"
+    },
+    {
+     "line": 9,
+     "declaration": "use crate::{ EvaluationContext, EvaluationError, ExactQuadraticRoot, PolynomialResidue, QuadraticBranch, RationalPolynomial, ResidueError, };"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/quartic_factor.rs",
+   "imports": [
+    {
+     "line": 7,
+     "declaration": "use mathema::{Integer, Rational};"
+    },
+    {
+     "line": 9,
+     "declaration": "use crate::{EvaluationContext, EvaluationError, RationalPolynomial};"
+    },
+    {
+     "line": 103,
+     "declaration": "use super::*;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/rational_equation.rs",
+   "imports": [
+    {
+     "line": 6,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 7,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 9,
+     "declaration": "use mathema::{Integer, Rational};"
+    },
+    {
+     "line": 11,
+     "declaration": "use crate::poly_division::rational_quotient;"
+    },
+    {
+     "line": 12,
+     "declaration": "use crate::{RationalFunction, RationalPolynomial};"
+    },
+    {
+     "line": 157,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 158,
+     "declaration": "use crate::EvaluationContext;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/rational_expression.rs",
+   "imports": [
+    {
+     "line": 3,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 4,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 6,
+     "declaration": "use mathema::{Condition, DomainExpression, Expr, ExprView, Integer, Rational, Symbol};"
+    },
+    {
+     "line": 8,
+     "declaration": "use crate::{ EvaluationContext, EvaluationError, RationalFunction, RationalFunctionError, RationalPolynomial, };"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/rational_factorization.rs",
+   "imports": [
+    {
+     "line": 6,
+     "declaration": "use std::collections::BTreeSet;"
+    },
+    {
+     "line": 7,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 8,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 10,
+     "declaration": "use mathema::{Integer, Rational};"
+    },
+    {
+     "line": 12,
+     "declaration": "use crate::modular_reconstruction::reconstruct_factor;"
+    },
+    {
+     "line": 13,
+     "declaration": "use crate::quartic_factor::{QuarticSearch, search_quartic_quadratic};"
+    },
+    {
+     "line": 14,
+     "declaration": "use crate::{ EvaluationContext, EvaluationError, RationalPolynomial, modular_irreducibility_witness, };"
+    },
+    {
+     "line": 248,
+     "declaration": "use FactorizationVerificationError as E;"
+    },
+    {
+     "line": 413,
+     "declaration": "use super::*;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/rational_function.rs",
+   "imports": [
+    {
+     "line": 6,
+     "declaration": "use std::cmp::Ordering;"
+    },
+    {
+     "line": 7,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 8,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 10,
+     "declaration": "use mathema::{Integer, Rational};"
+    },
+    {
+     "line": 12,
+     "declaration": "use crate::RationalPolynomial;"
+    },
+    {
+     "line": 13,
+     "declaration": "use crate::poly_division::rational_quotient;"
+    },
+    {
+     "line": 286,
+     "declaration": "use super::*;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/rational_quadratic.rs",
+   "imports": [
+    {
+     "line": 7,
+     "declaration": "use mathema::Rational;"
+    },
+    {
+     "line": 9,
+     "declaration": "use crate::quadratic::independent_quadratic_roots;"
+    },
+    {
+     "line": 10,
+     "declaration": "use crate::{QuadraticRoots, QuadraticVerificationError, RationalFunction, RationalPolynomial};"
+    },
+    {
+     "line": 103,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 104,
+     "declaration": "use crate::EvaluationContext;"
+    },
+    {
+     "line": 105,
+     "declaration": "use mathema::{Integer, Rational};"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/real_root_isolation.rs",
+   "imports": [
+    {
+     "line": 3,
+     "declaration": "use std::{cmp::Ordering, error::Error, fmt};"
+    },
+    {
+     "line": 5,
+     "declaration": "use mathema::{DomainExpression, Integer, Rational, Symbol};"
+    },
+    {
+     "line": 7,
+     "declaration": "use crate::budget::WorkBudget;"
+    },
+    {
+     "line": 8,
+     "declaration": "use crate::{ EvaluationContext, EvaluationError, RationalPolynomial, SturmCountCertificate, SturmCountError, SturmVerificationError, verify_sturm_count, };"
+    },
+    {
+     "line": 352,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 353,
+     "declaration": "use crate::{ResourceLimitKind, ResourceLimits};"
+    },
+    {
+     "line": 354,
+     "declaration": "use mathema::{Condition, Expr};"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/root_isolation.rs",
+   "imports": [
+    {
+     "line": 7,
+     "declaration": "use std::cmp::Ordering;"
+    },
+    {
+     "line": 8,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 9,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 11,
+     "declaration": "use mathema::{Integer, Rational};"
+    },
+    {
+     "line": 13,
+     "declaration": "use crate::budget::WorkBudget;"
+    },
+    {
+     "line": 14,
+     "declaration": "use crate::{EvaluationContext, EvaluationError, RationalPolynomial};"
+    },
+    {
+     "line": 345,
+     "declaration": "use super::*;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/solution_certificates.rs",
+   "imports": [
+    {
+     "line": 7,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 9,
+     "declaration": "use mathema::{DomainExpression, Integer, Rational, ScalarDomain, Symbol};"
+    },
+    {
+     "line": 11,
+     "declaration": "use crate::budget::WorkBudget;"
+    },
+    {
+     "line": 12,
+     "declaration": "use crate::{ AlgebraicRootEvidence, AlgebraicRootResult, AlgebraicRootSet, EvaluationContext, EvaluationError, ExactQuadraticRoot, PolynomialRootMultiplicity, QuadraticBranch, RationalExpressionError, RationalFunction, RationalPolynomial, verify_algebraic_roots, };"
+    },
+    {
+     "line": 258,
+     "declaration": "use SolutionCertificateError::IncorrectCertificate;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/solve_linear.rs",
+   "imports": [
+    {
+     "line": 1,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 2,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 4,
+     "declaration": "use mathema::{Equation, Expr, Integer, Rational, Symbol};"
+    },
+    {
+     "line": 6,
+     "declaration": "use crate::poly_division::rational_quotient;"
+    },
+    {
+     "line": 7,
+     "declaration": "use crate::{PolynomialConversionError, RationalPolynomial, Relation};"
+    },
+    {
+     "line": 234,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 235,
+     "declaration": "use crate::{VerificationError, verify_linear_solution};"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/square_free.rs",
+   "imports": [
+    {
+     "line": 6,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 7,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 9,
+     "declaration": "use mathema::{Integer, Rational};"
+    },
+    {
+     "line": 11,
+     "declaration": "use crate::RationalPolynomial;"
+    },
+    {
+     "line": 12,
+     "declaration": "use crate::poly_division::rational_quotient;"
+    },
+    {
+     "line": 246,
+     "declaration": "use super::*;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/step_records.rs",
+   "imports": [
+    {
+     "line": 9,
+     "declaration": "use std::{error::Error, fmt};"
+    },
+    {
+     "line": 11,
+     "declaration": "use mathema::{ Condition, DomainExpression, Equation, Expr, ExprView, Integer, ScalarDomain, Symbol, definedness_obligations_in_domain, };"
+    },
+    {
+     "line": 16,
+     "declaration": "use crate::budget::WorkBudget;"
+    },
+    {
+     "line": 17,
+     "declaration": "use crate::{ Assumptions, ConditionStatus, DerivativeRuleId, DistributionResult, DomainPreconditionStatus, EquationRuleId, EvaluationContext, EvaluationError, LinearSolution, LinearSolveResult, MultivariateDivision, MultivariateDivisionError, MultivariateLimits, MultivariatePolynomial, RationalPolynomial, Relation, ResourceLimits, RuleId, SymbolicDerivative, VerifiedCondition, check_domain_preconditions, verify_distribution, verify_linear_solution, verify_multivariate_division, };"
+    },
+    {
+     "line": 797,
+     "declaration": "use mathema::{DomainExpression, Integer, Rational, ScalarDomain, Symbol};"
+    },
+    {
+     "line": 799,
+     "declaration": "use super::{Budget, RecordResult, StepLimits, StepRecordError, check_name, previous};"
+    },
+    {
+     "line": 800,
+     "declaration": "use crate::polynomial_equation_dispatch::PolynomialEquationError;"
+    },
+    {
+     "line": 801,
+     "declaration": "use crate::{ AlgebraicRootEvidence, AlgebraicRootResult, AlgebraicRootSet, CertifiedSolutionSet, ComparisonOperator, ExactQuadraticRoot, InequalityCriticalPoint, InequalityError, InequalityResult, PolynomialLift, PolynomialLiftEvidence, PolynomialRootMultiplicity, PolynomialZeroSet, RationalCalculusCertificate, RationalCalculusError, RationalCalculusRelation, RationalFunction, RationalPolynomial, RealBound, RealInterval, SchoolFactorRule, SchoolPolynomialResult, certify_rational_calculus, verify_rational_calculus, };"
+    },
+    {
+     "line": 1222,
+     "declaration": "use TeachingClaim as Claim;"
+    },
+    {
+     "line": 1223,
+     "declaration": "use TeachingEvidenceIndex as Evidence;"
+    },
+    {
+     "line": 1224,
+     "declaration": "use TeachingRule as Rule;"
+    },
+    {
+     "line": 1680,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 1681,
+     "declaration": "use crate::EvaluationContext;"
+    },
+    {
+     "line": 1682,
+     "declaration": "use mathema::{Expr, Integer};"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/step_records/division_trace.rs",
+   "imports": [
+    {
+     "line": 6,
+     "declaration": "use mathema::Rational;"
+    },
+    {
+     "line": 8,
+     "declaration": "use super::{Budget, RecordResult, StepLimits, StepRecordError};"
+    },
+    {
+     "line": 9,
+     "declaration": "use crate::{ MultivariateDivisionError, MultivariateError, MultivariateLimits, MultivariatePolynomial, };"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/step_records/quadratic.rs",
+   "imports": [
+    {
+     "line": 6,
+     "declaration": "use mathema::{DomainExpression, Integer, Rational, ScalarDomain, Symbol};"
+    },
+    {
+     "line": 8,
+     "declaration": "use super::{Budget, StepLimits, StepRecordError, check_name, teaching::TeachingSource};"
+    },
+    {
+     "line": 9,
+     "declaration": "use crate::{ CertifiedSolutionSet, RationalPolynomial, SolutionCertificateError, SolutionSetCertificate, verify_solution_set, };"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/sturm_count.rs",
+   "imports": [
+    {
+     "line": 6,
+     "declaration": "use std::cmp::Ordering;"
+    },
+    {
+     "line": 7,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 8,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 10,
+     "declaration": "use mathema::{Integer, Rational};"
+    },
+    {
+     "line": 12,
+     "declaration": "use crate::budget::WorkBudget;"
+    },
+    {
+     "line": 13,
+     "declaration": "use crate::{EvaluationContext, EvaluationError, RationalPolynomial};"
+    },
+    {
+     "line": 410,
+     "declaration": "use super::*;"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/trigonometry.rs",
+   "imports": [
+    {
+     "line": 5,
+     "declaration": "use std::cmp::Ordering;"
+    },
+    {
+     "line": 6,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 8,
+     "declaration": "use mathema::{Integer, Rational, ScalarDomain};"
+    },
+    {
+     "line": 10,
+     "declaration": "use crate::poly_division::rational_quotient;"
+    },
+    {
+     "line": 11,
+     "declaration": "use crate::{ExactQuadraticRoot, QuadraticBranch, RationalPolynomial};"
+    },
+    {
+     "line": 781,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 812,
+     "declaration": "use TrigFunction::{Cos, Sin, Tan};"
+    }
+   ]
+  },
+  {
+   "path": "crates/kernel/src/verification.rs",
+   "imports": [
+    {
+     "line": 6,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 7,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 9,
+     "declaration": "use mathema::{Equation, Expr, ExprView, Integer, Rational, Symbol};"
+    },
+    {
+     "line": 11,
+     "declaration": "use crate::poly_division::rational_quotient;"
+    },
+    {
+     "line": 12,
+     "declaration": "use crate::{ DerivationStep, DistributionResult, EquationRuleId, EquationStep, LinearSolution, LinearSolveResult, RationalPolynomial, Relation, RuleId, VerifiedCondition, };"
+    }
+   ]
+  },
+  {
+   "path": "crates/mathema/src/condition.rs",
+   "imports": [
+    {
+     "line": 1,
+     "declaration": "use crate::Expr;"
+    }
+   ]
+  },
+  {
+   "path": "crates/mathema/src/definedness.rs",
+   "imports": [
+    {
+     "line": 3,
+     "declaration": "use std::error::Error;"
+    },
+    {
+     "line": 4,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 6,
+     "declaration": "use crate::{Condition, Expr, ExprView, Integer, Rational, ScalarDomain, Symbol};"
+    }
+   ]
+  },
+  {
+   "path": "crates/mathema/src/equation.rs",
+   "imports": [
+    {
+     "line": 1,
+     "declaration": "use crate::Expr;"
+    }
+   ]
+  },
+  {
+   "path": "crates/mathema/src/expr.rs",
+   "imports": [
+    {
+     "line": 1,
+     "declaration": "use std::cmp::Ordering;"
+    },
+    {
+     "line": 2,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 3,
+     "declaration": "use std::sync::Arc;"
+    },
+    {
+     "line": 5,
+     "declaration": "use crate::{Condition, Integer, Rational, ScalarDomain, Symbol};"
+    }
+   ]
+  },
+  {
+   "path": "crates/mathema/src/expr/tests.rs",
+   "imports": [
+    {
+     "line": 1,
+     "declaration": "use std::collections::{HashSet, hash_map::DefaultHasher};"
+    },
+    {
+     "line": 2,
+     "declaration": "use std::hash::{Hash, Hasher};"
+    },
+    {
+     "line": 4,
+     "declaration": "use proptest::prelude::*;"
+    },
+    {
+     "line": 5,
+     "declaration": "use proptest::test_runner::{Config, RngAlgorithm, RngSeed};"
+    },
+    {
+     "line": 7,
+     "declaration": "use super::*;"
+    },
+    {
+     "line": 8,
+     "declaration": "use crate::EmptySymbolName;"
+    }
+   ]
+  },
+  {
+   "path": "crates/mathema/src/lib.rs",
+   "imports": [
+    {
+     "line": 14,
+     "declaration": "pub use condition::{Condition, ScalarDomain};"
+    },
+    {
+     "line": 15,
+     "declaration": "pub use definedness::{ DefinednessError, DomainExpression, definedness_obligations, definedness_obligations_in_domain, };"
+    },
+    {
+     "line": 18,
+     "declaration": "pub use equation::Equation;"
+    },
+    {
+     "line": 19,
+     "declaration": "pub use expr::{Expr, ExprView};"
+    },
+    {
+     "line": 20,
+     "declaration": "pub use number::{Integer, Rational, ZeroDenominator};"
+    },
+    {
+     "line": 21,
+     "declaration": "pub use symbol::{EmptySymbolName, Symbol};"
+    }
+   ]
+  },
+  {
+   "path": "crates/mathema/src/number/integer.rs",
+   "imports": [
+    {
+     "line": 1,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 2,
+     "declaration": "use std::ops::{Add, Mul, Neg, Sub};"
+    },
+    {
+     "line": 3,
+     "declaration": "use std::str::FromStr;"
+    },
+    {
+     "line": 5,
+     "declaration": "use num_bigint::{BigInt, Sign};"
+    },
+    {
+     "line": 6,
+     "declaration": "use num_integer::Integer as _;"
+    },
+    {
+     "line": 246,
+     "declaration": "use super::Integer;"
+    }
+   ]
+  },
+  {
+   "path": "crates/mathema/src/number/mod.rs",
+   "imports": [
+    {
+     "line": 4,
+     "declaration": "pub use integer::Integer;"
+    },
+    {
+     "line": 5,
+     "declaration": "pub use rational::{Rational, ZeroDenominator};"
+    }
+   ]
+  },
+  {
+   "path": "crates/mathema/src/number/rational.rs",
+   "imports": [
+    {
+     "line": 1,
+     "declaration": "use std::cmp::Ordering;"
+    },
+    {
+     "line": 2,
+     "declaration": "use std::fmt;"
+    },
+    {
+     "line": 3,
+     "declaration": "use std::ops::{Add, Mul, Neg, Sub};"
+    },
+    {
+     "line": 5,
+     "declaration": "use num_bigint::Sign;"
+    },
+    {
+     "line": 6,
+     "declaration": "use num_integer::Integer as _;"
+    },
+    {
+     "line": 8,
+     "declaration": "use super::Integer;"
+    }
+   ]
+  },
+  {
+   "path": "crates/mathema/src/symbol.rs",
+   "imports": [
+    {
+     "line": 1,
+     "declaration": "use std::fmt;"
+    }
+   ]
+  },
+  {
+   "path": "crates/python/python/mathematishia/__init__.py",
+   "imports": []
+  },
+  {
+   "path": "crates/python/src/advanced_operations.rs",
+   "imports": [
+    {
+     "line": 1,
+     "declaration": "use mathema_frontend::advanced::{self, AdvancedError};"
+    },
+    {
+     "line": 2,
+     "declaration": "use mathematishia_kernel::{ EvaluationContext, ExactQuadraticRoot, IdealMembership, SpecialAngleOutcome, };"
+    },
+    {
+     "line": 5,
+     "declaration": "use pyo3::prelude::*;"
+    },
+    {
+     "line": 7,
+     "declaration": "use super::checked_results::request_error;"
+    },
+    {
+     "line": 8,
+     "declaration": "use super::poly_data;"
+    },
+    {
+     "line": 9,
+     "declaration": "use super::{ ResourceLimitError, UndefinedAtPointError, UnsupportedMathematicsError, VerificationFailure, };"
+    }
+   ]
+  },
+  {
+   "path": "crates/python/src/checked_results.rs",
+   "imports": [
+    {
+     "line": 1,
+     "declaration": "use mathema::ScalarDomain;"
+    },
+    {
+     "line": 2,
+     "declaration": "use mathema_frontend::problem::{self, RequestError};"
+    },
+    {
+     "line": 3,
+     "declaration": "use mathematishia_kernel::{ EvaluationContext, ProblemError, RealRootIsolationError, verify_real_root_isolation, };"
+    },
+    {
+     "line": 6,
+     "declaration": "use pyo3::prelude::*;"
+    },
+    {
+     "line": 8,
+     "declaration": "use super::{ MathSyntaxError, ResourceLimitError, UnsupportedMathematicsError, VerificationFailure, map_domain_parse, map_evaluation_error, };"
+    }
+   ]
+  },
+  {
+   "path": "crates/python/src/legacy_parity.rs",
+   "imports": [
+    {
+     "line": 1,
+     "declaration": "use super::{ MathSyntaxError, ResourceLimitError, UndefinedAtPointError, UnsupportedMathematicsError, VerificationFailure, checked_domain, explicit_variable, map_domain_parse, map_evaluation_error, matrix_error, selected_unrestricted_polynomial, unrestricted_scalar, };"
+    },
+    {
+     "line": 6,
+     "declaration": "use mathema::{Equation, Rational, Symbol};"
+    },
+    {
+     "line": 7,
+     "declaration": "use mathema_frontend::{DomainStatement, parse_domain_statement};"
+    },
+    {
+     "line": 8,
+     "declaration": "use mathematishia_kernel::{ EvaluationContext, ExpressionLinearSystemSet, LinearSystemExprError, MultivariateDivisionError, MultivariateError, MultivariateExprError, MultivariateLimits, MultivariatePolynomial, RootIntervalOutcome, RootRefinementError, RootRefinementVerificationError, divide_multivariate, solve_linear_system_expr, verify_multivariate_division, verify_root_refinement, };"
+    },
+    {
+     "line": 14,
+     "declaration": "use pyo3::prelude::*;"
+    }
+   ]
+  },
+  {
+   "path": "crates/python/src/lib.rs",
+   "imports": [
+    {
+     "line": 11,
+     "declaration": "use mathema::{ Condition, DomainExpression, Equation, Expr, ExprView, Rational, ScalarDomain, Symbol, };"
+    },
+    {
+     "line": 14,
+     "declaration": "use mathema_frontend::{ DomainParseError, DomainStatement, ParseError, ParseErrorKind, Statement, parse_domain_expression, parse_domain_expression_in_domain, parse_domain_statement, parse_expression, parse_statement, };"
+    },
+    {
+     "line": 19,
+     "declaration": "use mathematishia_kernel::{ AlgebraicExtensionError, AlgebraicRootEvidence, AlgebraicRootSet, AnalyticConstantError, AnalyticConstantLimits, AnalyticConstantOutcome, Assumptions, CertifiedAlgebraicField, DefinednessError, DomainOperationError, DomainRewriteOutcome, ElementaryIntegrationError, EvaluationContext, EvaluationError, ExactMatrix, ExactQuadraticRoot, IntegrationDispatchError, IntegrationError, IntegrationTermEvidence, LinearSolution, LinearSystemSolution, MatrixError, MultivariateLimits, PartialPolynomialRootError, PolynomialExpansionOutcome, PolynomialResidue, PolynomialZeroSet, ProofNodeKind, QuadraticBranch, QuadraticElement, QuadraticField, QuadraticFieldError, QuadraticRoots, RationalExpressionError, RationalFunction, RationalFunctionError, RationalPolynomial, RationalQuadraticRoots, ResidueError, ResourceLimitKind, SturmCountError, SturmSign, SturmVerificationError, VerifiedCondition, expand_polynomial, rewrite_domain_once, substitute_domain, verify_analytic_constant_rewrite, verify_partial_polynomial_roots, verify_polynomial_expansion, verify_sturm_count, };"
+    },
+    {
+     "line": 33,
+     "declaration": "use pyo3::create_exception;"
+    },
+    {
+     "line": 34,
+     "declaration": "use pyo3::exceptions::{PyRuntimeError, PyValueError};"
+    },
+    {
+     "line": 35,
+     "declaration": "use pyo3::prelude::*;"
+    }
+   ]
+  },
+  {
+   "path": "crates/python/src/real_analysis.rs",
+   "imports": [
+    {
+     "line": 1,
+     "declaration": "use mathema::{ScalarDomain, Symbol};"
+    },
+    {
+     "line": 2,
+     "declaration": "use mathema_frontend::{ RealComparisonOperator, parse_domain_expression_in_domain, parse_real_comparison, };"
+    },
+    {
+     "line": 5,
+     "declaration": "use mathematishia_kernel::{ ComparisonOperator, EvaluationContext, EvaluationError, ExactQuadraticRoot, InequalityError, LimitDirection, LimitError, LimitFactor, LimitValue, LimitVerificationError, RationalExpressionError, RationalFunctionError, RealBound, verify_rational_limit, };"
+    },
+    {
+     "line": 10,
+     "declaration": "use pyo3::prelude::*;"
+    },
+    {
+     "line": 12,
+     "declaration": "use super::{ MathSyntaxError, PyAlgebraicValue, PyPolynomialData, PyRationalFunctionData, ResourceLimitError, UndefinedAtPointError, UnsupportedMathematicsError, VerificationFailure, map_domain_parse, map_evaluation_error, map_rational_expression, poly_data, rational_data, selected_scalar, selected_variable, };"
+    }
+   ]
+  }
+ ],
+ "capability_dependencies": [
+  {
+   "from": "CORE-DOMAIN",
+   "to": "CORE-EXPR",
+   "status": "architectural dependency; validate precise call sites"
+  },
+  {
+   "from": "CORE-ASSUME",
+   "to": "CORE-DOMAIN",
+   "status": "architectural dependency; validate precise call sites"
+  },
+  {
+   "from": "ALG-RATIONAL",
+   "to": "ALG-POLY-Q",
+   "status": "architectural dependency; validate precise call sites"
+  },
+  {
+   "from": "ALG-RATIONAL",
+   "to": "CORE-DOMAIN",
+   "status": "architectural dependency; validate precise call sites"
+  },
+  {
+   "from": "ALG-FACTOR-Q",
+   "to": "ALG-SQFREE",
+   "status": "architectural dependency; validate precise call sites"
+  },
+  {
+   "from": "ALG-FACTOR-Q",
+   "to": "ALG-FACTOR-FP",
+   "status": "architectural dependency; validate precise call sites"
+  },
+  {
+   "from": "ALG-FACTOR-Q",
+   "to": "ALG-HENSEL",
+   "status": "architectural dependency; validate precise call sites"
+  },
+  {
+   "from": "ALG-EXTFIELD",
+   "to": "ALG-RESIDUE",
+   "status": "architectural dependency; validate precise call sites"
+  },
+  {
+   "from": "ALG-EXTFIELD",
+   "to": "ALG-MOD-IRRED",
+   "status": "architectural dependency; validate precise call sites"
+  },
+  {
+   "from": "ALG-GROEBNER",
+   "to": "ALG-POLY-MULTI",
+   "status": "architectural dependency; validate precise call sites"
+  },
+  {
+   "from": "EQ-SOURCE",
+   "to": "ALG-RATIONAL",
+   "status": "architectural dependency; validate precise call sites"
+  },
+  {
+   "from": "EQ-SOURCE",
+   "to": "ALG-ALGEBRAIC",
+   "status": "architectural dependency; validate precise call sites"
+  },
+  {
+   "from": "EQ-POLYNOMIAL",
+   "to": "EQ-SOURCE",
+   "status": "architectural dependency; validate precise call sites"
+  },
+  {
+   "from": "EQ-POLYNOMIAL",
+   "to": "ALG-FACTOR-Q",
+   "status": "architectural dependency; validate precise call sites"
+  },
+  {
+   "from": "INEQ-RATIONAL",
+   "to": "ALG-RATIONAL",
+   "status": "architectural dependency; validate precise call sites"
+  },
+  {
+   "from": "INEQ-RATIONAL",
+   "to": "ALG-ALGEBRAIC",
+   "status": "architectural dependency; validate precise call sites"
+  },
+  {
+   "from": "ROOT-STURM",
+   "to": "ALG-POLY-Q",
+   "status": "architectural dependency; validate precise call sites"
+  },
+  {
+   "from": "CALC-RAT-DIFF",
+   "to": "ALG-RATIONAL",
+   "status": "architectural dependency; validate precise call sites"
+  },
+  {
+   "from": "CALC-INT-PF",
+   "to": "ALG-RATIONAL",
+   "status": "architectural dependency; validate precise call sites"
+  },
+  {
+   "from": "CALC-INT-ANALYTIC",
+   "to": "CALC-DIFF",
+   "status": "architectural dependency; validate precise call sites"
+  },
+  {
+   "from": "TRIG-PERIODIC",
+   "to": "TRIG-EXACT",
+   "status": "architectural dependency; validate precise call sites"
+  },
+  {
+   "from": "TEACH-RECORDS",
+   "to": "EQ-SOURCE",
+   "status": "architectural dependency; validate precise call sites"
+  },
+  {
+   "from": "TEACH-RECORDS",
+   "to": "CALC-INT-PF",
+   "status": "architectural dependency; validate precise call sites"
+  },
+  {
+   "from": "TEACH-RECORDS",
+   "to": "INEQ-RATIONAL",
+   "status": "architectural dependency; validate precise call sites"
+  },
+  {
+   "from": "API-RESULT",
+   "to": "TEACH-RECORDS",
+   "status": "architectural dependency; validate precise call sites"
+  }
+ ]
+}

@@ -1227,7 +1227,13 @@ pub mod teaching {
         let mut records = Vec::new();
         let mut coverage = TeachingCoverage::CompleteTrace;
         let source = match evidence {
-            TeachingEvidence::SourcePolynomial { left, right, variable, domain, result } => {
+            TeachingEvidence::SourcePolynomial {
+                left,
+                right,
+                variable,
+                domain,
+                result,
+            } => {
                 check_name(variable)?;
                 admit(left, domain, &mut budget)?;
                 admit(right, domain, &mut budget)?;
@@ -1244,25 +1250,45 @@ pub mod teaching {
                 if !matches!(residual.degree(), Some(1 | 2)) {
                     return Err(StepRecordError::UnsupportedDomain);
                 }
-                if !matches!(result.solutions, CertifiedSolutionSet::None | CertifiedSolutionSet::Finite(_))
-                    || !crate::verify_solution_set(&budget.context, left, right, variable, domain, result)
-                        .map_err(|error| match error {
-                            crate::SolutionCertificateError::Evaluation(error) => error.into(),
-                            _ => StepRecordError::InvalidEvidence,
-                        })?
-                {
+                if !matches!(
+                    result.solutions,
+                    CertifiedSolutionSet::None | CertifiedSolutionSet::Finite(_)
+                ) || !crate::verify_solution_set(
+                    &budget.context,
+                    left,
+                    right,
+                    variable,
+                    domain,
+                    result,
+                )
+                .map_err(|error| match error {
+                    crate::SolutionCertificateError::Evaluation(error) => error.into(),
+                    _ => StepRecordError::InvalidEvidence,
+                })? {
                     return Err(StepRecordError::InvalidEvidence);
                 }
-                push(&mut records, Rule::EquationResidual, Evidence::EquationResidual,
-                    Claim::EquationResidual(residual.clone()), &mut budget)?;
+                push(
+                    &mut records,
+                    Rule::EquationResidual,
+                    Evidence::EquationResidual,
+                    Claim::EquationResidual(residual.clone()),
+                    &mut budget,
+                )?;
                 let (rule, claim) = match residual.coefficients() {
                     [b, a] => {
-                        let minus_b = budget.work.subtract_scalar(&Rational::from(Integer::from(0)), b)?;
+                        let minus_b = budget
+                            .work
+                            .subtract_scalar(&Rational::from(Integer::from(0)), b)?;
                         let root = budget.work.quotient(&minus_b, a)?;
                         charge_scalar(&root, &mut budget)?;
-                        (Rule::LinearIsolation, Claim::LinearIsolation {
-                            coefficient: a.clone(), constant: b.clone(), root,
-                        })
+                        (
+                            Rule::LinearIsolation,
+                            Claim::LinearIsolation {
+                                coefficient: a.clone(),
+                                constant: b.clone(),
+                                root,
+                            },
+                        )
                     }
                     [c, b, a] => {
                         let two = Rational::from(Integer::from(2));
@@ -1270,38 +1296,71 @@ pub mod teaching {
                         let shift = budget.work.quotient(b, &twice_a)?;
                         let shift_squared = budget.work.multiply_scalar(&shift, &shift)?;
                         let constant = budget.work.quotient(c, a)?;
-                        let squared_value = budget.work.subtract_scalar(&shift_squared, &constant)?;
+                        let squared_value =
+                            budget.work.subtract_scalar(&shift_squared, &constant)?;
                         charge_scalar(&shift, &mut budget)?;
                         charge_scalar(&squared_value, &mut budget)?;
-                        (Rule::CompleteSquare, Claim::CompleteSquare {
-                            leading_coefficient: a.clone(), shift, squared_value,
-                        })
+                        (
+                            Rule::CompleteSquare,
+                            Claim::CompleteSquare {
+                                leading_coefficient: a.clone(),
+                                shift,
+                                squared_value,
+                            },
+                        )
                     }
                     _ => return Err(StepRecordError::UnsupportedDomain),
                 };
-                push(&mut records, rule, Evidence::EquationTransform, claim, &mut budget)?;
+                push(
+                    &mut records,
+                    rule,
+                    Evidence::EquationTransform,
+                    claim,
+                    &mut budget,
+                )?;
                 charge_solution(&result.solutions, &mut budget)?;
-                push(&mut records, Rule::CollectRoots, Evidence::SolutionSet,
-                    Claim::PolynomialSolution(result.solutions.clone()), &mut budget)?;
+                push(
+                    &mut records,
+                    Rule::CollectRoots,
+                    Evidence::SolutionSet,
+                    Claim::PolynomialSolution(result.solutions.clone()),
+                    &mut budget,
+                )?;
                 TeachingSource::Polynomial {
-                    left: left.clone(), right: right.clone(), variable: variable.clone(), domain,
+                    left: left.clone(),
+                    right: right.clone(),
+                    variable: variable.clone(),
+                    domain,
                 }
             }
-            TeachingEvidence::RepeatedPoleIntegral { source, variable, result } => {
+            TeachingEvidence::RepeatedPoleIntegral {
+                source,
+                variable,
+                result,
+            } => {
                 check_name(variable)?;
                 admit(source, ScalarDomain::Real, &mut budget)?;
-                budget.context.verify_real_repeated_pole_primitive(source, variable, result)
+                budget
+                    .context
+                    .verify_real_repeated_pole_primitive(source, variable, result)
                     .map_err(|error| match error {
                         crate::ElementaryIntegrationError::Evaluation(error) => error.into(),
                         _ => StepRecordError::InvalidEvidence,
                     })?;
-                for polynomial in [result.numerator(), result.denominator(), result.polynomial_part()] {
+                for polynomial in [
+                    result.numerator(),
+                    result.denominator(),
+                    result.polynomial_part(),
+                ] {
                     budget.polynomial(polynomial)?;
                 }
                 for scalar in [result.pole(), result.log_residue(), result.double_residue()] {
                     charge_scalar(scalar, &mut budget)?;
                 }
-                push(&mut records, Rule::RepeatedPoleDecomposition, Evidence::RepeatedPoleDecomposition,
+                push(
+                    &mut records,
+                    Rule::RepeatedPoleDecomposition,
+                    Evidence::RepeatedPoleDecomposition,
                     Claim::RepeatedPoleDecomposition {
                         numerator: result.numerator().clone(),
                         denominator: result.denominator().clone(),
@@ -1309,11 +1368,21 @@ pub mod teaching {
                         pole: result.pole().clone(),
                         log_residue: result.log_residue().clone(),
                         double_residue: result.double_residue().clone(),
-                    }, &mut budget)?;
+                    },
+                    &mut budget,
+                )?;
                 admit(result.primitive(), ScalarDomain::Real, &mut budget)?;
-                push(&mut records, Rule::RepeatedPolePrimitive, Evidence::RepeatedPolePrimitive,
-                    Claim::RepeatedPolePrimitive(result.primitive().clone()), &mut budget)?;
-                TeachingSource::RepeatedPoleIntegral { source: source.clone(), variable: variable.clone() }
+                push(
+                    &mut records,
+                    Rule::RepeatedPolePrimitive,
+                    Evidence::RepeatedPolePrimitive,
+                    Claim::RepeatedPolePrimitive(result.primitive().clone()),
+                    &mut budget,
+                )?;
+                TeachingSource::RepeatedPoleIntegral {
+                    source: source.clone(),
+                    variable: variable.clone(),
+                }
             }
             TeachingEvidence::Polynomial {
                 left,

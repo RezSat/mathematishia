@@ -203,23 +203,25 @@ impl ProblemResult {
             |w| w.outcome(primary.outcome()),
             |w| w.evidence(&primary),
             |w| w.alternative(&super::super::methods::AlternativeStatus::NotRequested),
-            |w| w.array(&records.steps, |w, record| {
-                object!(w,
-                    "index" => |w| w.count(record.index),
-                    "rule_id" => |w| w.string(record.rule.stable_id()),
-                    "claim" => |w| w.step_claim(&record.claim),
-                    "premises" => |w| w.array(&record.premises, |w, index| w.count(*index)),
-                    "conditions" => |w| w.array(&record.conditions, Encoder::step_condition),
-                    "evidence" => |w| w.step_source(record.evidence),
-                    "display" => |w| match &record.claim {
-                        StepClaim::DerivativeOf { before, after, .. } => object!(w,
-                            "before" => |w| w.string(&before.to_string()),
-                            "after" => |w| w.string(&after.to_string()),
-                        ),
-                        _ => w.raw("null"),
-                    },
-                )
-            }),
+            |w| {
+                w.array(&records.steps, |w, record| {
+                    object!(w,
+                        "index" => |w| w.count(record.index),
+                        "rule_id" => |w| w.string(record.rule.stable_id()),
+                        "claim" => |w| w.step_claim(&record.claim),
+                        "premises" => |w| w.array(&record.premises, |w, index| w.count(*index)),
+                        "conditions" => |w| w.array(&record.conditions, Encoder::step_condition),
+                        "evidence" => |w| w.step_source(record.evidence),
+                        "display" => |w| match &record.claim {
+                            StepClaim::DerivativeOf { before, after, .. } => object!(w,
+                                "before" => |w| w.string(&before.to_string()),
+                                "after" => |w| w.string(&after.to_string()),
+                            ),
+                            _ => w.raw("null"),
+                        },
+                    )
+                })
+            },
         )?)
     }
 }

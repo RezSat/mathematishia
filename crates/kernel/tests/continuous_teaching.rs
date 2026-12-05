@@ -76,7 +76,8 @@ fn completing_the_square_binds_coefficients_and_complete_roots() {
 #[test]
 fn checked_source_equation_records_reject_missing_reordered_and_forged_claims() {
     use mathematishia_kernel::step_records::teaching::{
-        TeachingClaim, TeachingCoverage, TeachingEvidence, record_teaching_steps, verify_teaching_steps,
+        TeachingClaim, TeachingCoverage, TeachingEvidence, record_teaching_steps,
+        verify_teaching_steps,
     };
     let variable = Symbol::new("x").unwrap();
     let context = EvaluationContext::default();
@@ -84,14 +85,23 @@ fn checked_source_equation_records_reject_missing_reordered_and_forged_claims() 
     for coefficients in [&[0, 3][..], &[0, 3, 2][..]] {
         let left = operand(coefficients, &variable);
         let right = operand(&[2], &variable);
-        let proof = certify_solution_set(&context, &left, &right, &variable, ScalarDomain::Real, &[]).unwrap();
+        let proof =
+            certify_solution_set(&context, &left, &right, &variable, ScalarDomain::Real, &[])
+                .unwrap();
         let evidence = TeachingEvidence::SourcePolynomial {
-            left: &left, right: &right, variable: &variable, domain: ScalarDomain::Real, result: &proof,
+            left: &left,
+            right: &right,
+            variable: &variable,
+            domain: ScalarDomain::Real,
+            result: &proof,
         };
         let trace = record_teaching_steps(evidence, limits).unwrap();
         assert_eq!(trace.coverage, TeachingCoverage::CompleteTrace);
         assert_eq!(trace.records.len(), 3);
-        assert_eq!(trace.records[2].claim, TeachingClaim::PolynomialSolution(proof.solutions.clone()));
+        assert_eq!(
+            trace.records[2].claim,
+            TeachingClaim::PolynomialSolution(proof.solutions.clone())
+        );
         assert_eq!(verify_teaching_steps(evidence, &trace, limits), Ok(()));
         let mut missing = trace.clone();
         missing.records.pop();
@@ -100,8 +110,18 @@ fn checked_source_equation_records_reject_missing_reordered_and_forged_claims() 
         reordered.records.swap(0, 1);
         assert!(verify_teaching_steps(evidence, &reordered, limits).is_err());
         let mut forged = trace;
-        forged.records[1].claim = TeachingClaim::EquationResidual(RationalPolynomial::new(vec![q(1, 1)]));
+        forged.records[1].claim =
+            TeachingClaim::EquationResidual(RationalPolynomial::new(vec![q(1, 1)]));
         assert!(verify_teaching_steps(evidence, &forged, limits).is_err());
-        assert!(record_teaching_steps(evidence, StepLimits { max_steps: 2, ..limits }).is_err());
+        assert!(
+            record_teaching_steps(
+                evidence,
+                StepLimits {
+                    max_steps: 2,
+                    ..limits
+                }
+            )
+            .is_err()
+        );
     }
 }

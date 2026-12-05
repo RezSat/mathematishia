@@ -80,7 +80,11 @@ fn calculus_display(w: &mut Encoder, before: &Expr, after: &Expr) -> WireResult 
     )
 }
 
-pub(super) fn teaching_record(w: &mut Encoder, record: &TeachingRecord, variable: &Symbol) -> WireResult {
+pub(super) fn teaching_record(
+    w: &mut Encoder,
+    record: &TeachingRecord,
+    variable: &Symbol,
+) -> WireResult {
     use TeachingClaim as C;
     object!(w,
         "index" => |w| w.count(record.index),

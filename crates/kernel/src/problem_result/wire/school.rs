@@ -245,7 +245,9 @@ pub(super) fn write_teaching_trace(w: &mut Encoder, trace: &TeachingTrace) -> Wi
         | TeachingSource::RepeatedPoleIntegral { variable, .. }
         | TeachingSource::Inequality { variable, .. } => variable,
     };
-    w.array(&trace.records, |w, record| teaching_record(w, record, variable))
+    w.array(&trace.records, |w, record| {
+        teaching_record(w, record, variable)
+    })
 }
 
 fn conditional(source: &DomainExpression) -> &'static str {
@@ -571,7 +573,15 @@ fn integral_json(
                 context
                     .verify_real_repeated_pole_primitive(source, variable, &proof)
                     .map_err(integration_error)?;
-                let teaching = checked_trace(projection, context, TeachingEvidence::RepeatedPoleIntegral { source, variable, result: &proof })?;
+                let teaching = checked_trace(
+                    projection,
+                    context,
+                    TeachingEvidence::RepeatedPoleIntegral {
+                        source,
+                        variable,
+                        result: &proof,
+                    },
+                )?;
                 return Ok(Some(school_response_with_trace(
                     projection,
                     request,
@@ -734,20 +744,35 @@ fn school_json(
             if let Some(json) = pattern_json(projection, context, request, left, right, variable)? {
                 return Ok(json);
             }
-            if let Projection::Unified { include_alternative } = projection
+            if let Projection::Unified {
+                include_alternative,
+            } = projection
                 && left.conditions().is_empty()
                 && right.conditions().is_empty()
-                && let Ok(proof) = crate::certify_solution_set(context, left, right, variable, request.domain, &[])
+                && let Ok(proof) =
+                    crate::certify_solution_set(context, left, right, variable, request.domain, &[])
                 && matches!(proof.residual.numerator().degree(), Some(1 | 2))
                 && proof.residual.denominator().degree() == Some(0)
                 && proof.residual.excluded_zero_sets().is_empty()
             {
-                let teaching = checked_trace(projection, context, TeachingEvidence::SourcePolynomial {
-                    left, right, variable, domain: request.domain, result: &proof,
-                })?;
+                let teaching = checked_trace(
+                    projection,
+                    context,
+                    TeachingEvidence::SourcePolynomial {
+                        left,
+                        right,
+                        variable,
+                        domain: request.domain,
+                        result: &proof,
+                    },
+                )?;
                 if let Some(trace) = teaching {
-                    return Ok(ProblemResult::dispatch_with_methods(context, request, include_alternative)?
-                        .to_solution_json_with_teaching(Some(&trace))?);
+                    return Ok(ProblemResult::dispatch_with_methods(
+                        context,
+                        request,
+                        include_alternative,
+                    )?
+                    .to_solution_json_with_teaching(Some(&trace))?);
                 }
             }
         }

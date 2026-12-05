@@ -174,6 +174,7 @@ impl ExactVector {
             let difference = budget.subtract_scalar(left, right)?;
             ctx.check_rational(&difference)?;
             let square = budget.multiply_scalar(&difference, &difference)?;
+            ctx.check_rational(&square)?;
             sum = budget.add_scalar(&sum, &square)?;
             ctx.check_rational(&sum)?;
         }
@@ -194,7 +195,9 @@ impl ExactVector {
         let bb = right.dot_metered(right, ctx, &mut budget)?;
         let ab = self.dot_metered(right, ctx, &mut budget)?;
         let total = budget.add_scalar(&aa, &bb)?;
+        ctx.check_rational(&total)?;
         let twice = budget.add_scalar(&ab, &ab)?;
+        ctx.check_rational(&twice)?;
         let expected = budget.subtract_scalar(&total, &twice)?;
         ctx.check_rational(&expected)?;
         Ok(expected == *candidate)
@@ -211,7 +214,11 @@ impl ExactVector {
         for (j, k) in [(1, 2), (2, 0), (0, 1)] {
             let positive = budget.multiply_scalar(&self.coordinates[j], &right.coordinates[k])?;
             let negative = budget.multiply_scalar(&self.coordinates[k], &right.coordinates[j])?;
-            coordinates.push(budget.subtract_scalar(&positive, &negative)?);
+            ctx.check_rational(&positive)?;
+            ctx.check_rational(&negative)?;
+            let coordinate = budget.subtract_scalar(&positive, &negative)?;
+            ctx.check_rational(&coordinate)?;
+            coordinates.push(coordinate);
         }
         Self::new(ctx, coordinates)
     }
@@ -233,6 +240,8 @@ impl ExactVector {
         for (i, (j, k)) in [(1, 2), (2, 0), (0, 1)].into_iter().enumerate() {
             let positive = budget.multiply_scalar(&self.coordinates[j], &right.coordinates[k])?;
             let negative = budget.multiply_scalar(&self.coordinates[k], &right.coordinates[j])?;
+            ctx.check_rational(&positive)?;
+            ctx.check_rational(&negative)?;
             let reconstructed = budget.add_scalar(&candidate.coordinates[i], &negative)?;
             ctx.check_rational(&reconstructed)?;
             if positive != reconstructed {
@@ -294,6 +303,8 @@ impl ExactVector {
                 budget.multiply_scalar(&candidate.coordinates[i], &direction.coordinates[pivot])?;
             let right =
                 budget.multiply_scalar(&candidate.coordinates[pivot], &direction.coordinates[i])?;
+            ctx.check_rational(&left)?;
+            ctx.check_rational(&right)?;
             if left != right {
                 return Ok(false);
             }
@@ -301,6 +312,7 @@ impl ExactVector {
                 budget.subtract_scalar(&self.coordinates[i], &candidate.coordinates[i])?;
             ctx.check_rational(&residual)?;
             let term = budget.multiply_scalar(&residual, &direction.coordinates[i])?;
+            ctx.check_rational(&term)?;
             residual_dot = budget.add_scalar(&residual_dot, &term)?;
             ctx.check_rational(&residual_dot)?;
         }
@@ -330,6 +342,8 @@ impl ExactVector {
             let left = budget.multiply_scalar(&self.coordinates[pivot], &right.coordinates[i])?;
             let right_value =
                 budget.multiply_scalar(&self.coordinates[i], &right.coordinates[pivot])?;
+            ctx.check_rational(&left)?;
+            ctx.check_rational(&right_value)?;
             if left != right_value {
                 return Ok(Some(false));
             }

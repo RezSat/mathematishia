@@ -217,3 +217,39 @@ fn projection_and_parallel_directions_have_explicit_degenerate_cases() {
     assert_eq!(point.squared_distance(&direction, &tight), Err(err));
     assert_eq!(point.projection_onto(&direction, &tight), Err(err));
 }
+
+#[test]
+fn geometry_rejects_forged_orientation_and_enforces_scalar_limits() {
+    let ctx = EvaluationContext::default();
+    let a = vector(&[(1, 1), (2, 1), (3, 1)]);
+    let b = vector(&[(4, 1), (-1, 1), (2, 1)]);
+    let reversed = vector(&[(-7, 1), (-10, 1), (9, 1)]);
+    assert!(!a.verify_cross(&b, &reversed, &ctx).unwrap());
+
+    let tight = EvaluationContext::new(ResourceLimits {
+        max_scalar_bits: 3,
+        ..ResourceLimits::default()
+    });
+    let four = vector(&[(4, 1), (4, 1), (0, 1)]);
+    let two = vector(&[(2, 1), (2, 1), (0, 1)]);
+    let zero = vector(&[(0, 1), (0, 1), (0, 1)]);
+    let err = VectorError::Evaluation(EvaluationError::Limit(ResourceLimitKind::ScalarBits));
+    // Equal oversized products must not escape the scalar bound by canceling.
+    assert_eq!(four.cross(&two, &tight), Err(err));
+    assert_eq!(four.verify_cross(&two, &zero, &tight), Err(err));
+    assert_eq!(four.parallel_directions(&two, &tight), Err(err));
+
+    let tight_work = EvaluationContext::new(ResourceLimits {
+        max_work_units: 0,
+        ..ResourceLimits::default()
+    });
+    let err = VectorError::Evaluation(EvaluationError::Limit(ResourceLimitKind::WorkUnits));
+    assert_eq!(a.cross(&b, &tight_work), Err(err));
+    assert_eq!(a.verify_cross(&b, &zero, &tight_work), Err(err));
+    assert_eq!(
+        a.verify_squared_distance(&b, &q(19, 1), &tight_work),
+        Err(err)
+    );
+    assert_eq!(a.verify_projection(&b, &zero, &tight_work), Err(err));
+    assert_eq!(a.parallel_directions(&b, &tight_work), Err(err));
+}

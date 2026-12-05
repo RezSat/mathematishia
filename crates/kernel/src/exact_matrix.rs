@@ -250,7 +250,11 @@ impl ExactVector {
         ctx: &EvaluationContext,
     ) -> Result<Option<Self>, VectorError> {
         self.check_pair(direction, ctx)?;
-        if direction.coordinates.iter().all(|c| c.numerator().is_zero()) {
+        if direction
+            .coordinates
+            .iter()
+            .all(|c| c.numerator().is_zero())
+        {
             return Ok(None);
         }
         let mut budget = WorkBudget::new(ctx.limits());
@@ -286,12 +290,15 @@ impl ExactVector {
         let mut budget = WorkBudget::new(ctx.limits());
         let mut residual_dot = zero();
         for i in 0..self.coordinates.len() {
-            let left = budget.multiply_scalar(&candidate.coordinates[i], &direction.coordinates[pivot])?;
-            let right = budget.multiply_scalar(&candidate.coordinates[pivot], &direction.coordinates[i])?;
+            let left =
+                budget.multiply_scalar(&candidate.coordinates[i], &direction.coordinates[pivot])?;
+            let right =
+                budget.multiply_scalar(&candidate.coordinates[pivot], &direction.coordinates[i])?;
             if left != right {
                 return Ok(false);
             }
-            let residual = budget.subtract_scalar(&self.coordinates[i], &candidate.coordinates[i])?;
+            let residual =
+                budget.subtract_scalar(&self.coordinates[i], &candidate.coordinates[i])?;
             ctx.check_rational(&residual)?;
             let term = budget.multiply_scalar(&residual, &direction.coordinates[i])?;
             residual_dot = budget.add_scalar(&residual_dot, &term)?;
@@ -308,7 +315,11 @@ impl ExactVector {
         ctx: &EvaluationContext,
     ) -> Result<Option<bool>, VectorError> {
         self.check_pair(right, ctx)?;
-        let Some(pivot) = self.coordinates.iter().position(|c| !c.numerator().is_zero()) else {
+        let Some(pivot) = self
+            .coordinates
+            .iter()
+            .position(|c| !c.numerator().is_zero())
+        else {
             return Ok(None);
         };
         if right.coordinates.iter().all(|c| c.numerator().is_zero()) {
@@ -317,7 +328,8 @@ impl ExactVector {
         let mut budget = WorkBudget::new(ctx.limits());
         for i in 0..self.coordinates.len() {
             let left = budget.multiply_scalar(&self.coordinates[pivot], &right.coordinates[i])?;
-            let right_value = budget.multiply_scalar(&self.coordinates[i], &right.coordinates[pivot])?;
+            let right_value =
+                budget.multiply_scalar(&self.coordinates[i], &right.coordinates[pivot])?;
             if left != right_value {
                 return Ok(Some(false));
             }

@@ -135,12 +135,24 @@ fn rational_coordinate_geometry_and_oriented_cross_products() {
     let cross = vector(&[(7, 1), (10, 1), (-9, 1)]);
     assert_eq!(a.cross(&b, &ctx).unwrap(), cross);
     assert!(a.verify_cross(&b, &cross, &ctx).unwrap());
-    assert!(!a.verify_cross(&b, &vector(&[(0, 1), (0, 1), (0, 1)]), &ctx).unwrap());
+    assert!(
+        !a.verify_cross(&b, &vector(&[(0, 1), (0, 1), (0, 1)]), &ctx)
+            .unwrap()
+    );
     let ex = vector(&[(1, 1), (0, 1), (0, 1)]);
     let ey = vector(&[(0, 1), (1, 1), (0, 1)]);
-    assert_eq!(ex.cross(&ey, &ctx).unwrap(), vector(&[(0, 1), (0, 1), (1, 1)]));
-    assert_eq!(ey.cross(&ex, &ctx).unwrap(), vector(&[(0, 1), (0, 1), (-1, 1)]));
-    assert_eq!(a.cross(&a, &ctx).unwrap(), vector(&[(0, 1), (0, 1), (0, 1)]));
+    assert_eq!(
+        ex.cross(&ey, &ctx).unwrap(),
+        vector(&[(0, 1), (0, 1), (1, 1)])
+    );
+    assert_eq!(
+        ey.cross(&ex, &ctx).unwrap(),
+        vector(&[(0, 1), (0, 1), (-1, 1)])
+    );
+    assert_eq!(
+        a.cross(&a, &ctx).unwrap(),
+        vector(&[(0, 1), (0, 1), (0, 1)])
+    );
 }
 
 #[test]
@@ -150,22 +162,53 @@ fn projection_and_parallel_directions_have_explicit_degenerate_cases() {
     let direction = vector(&[(2, 1), (1, 1)]);
     // (point·direction)/(direction·direction)=7/5.
     let projection = vector(&[(14, 5), (7, 5)]);
-    assert_eq!(point.projection_onto(&direction, &ctx).unwrap(), Some(projection.clone()));
-    assert!(point.verify_projection(&direction, &projection, &ctx).unwrap());
-    assert!(!point.verify_projection(&direction, &direction, &ctx).unwrap());
+    assert_eq!(
+        point.projection_onto(&direction, &ctx).unwrap(),
+        Some(projection.clone())
+    );
+    assert!(
+        point
+            .verify_projection(&direction, &projection, &ctx)
+            .unwrap()
+    );
+    assert!(
+        !point
+            .verify_projection(&direction, &direction, &ctx)
+            .unwrap()
+    );
     assert!(!point.verify_projection(&direction, &point, &ctx).unwrap());
     let zero = vector(&[(0, 1), (0, 1)]);
     assert_eq!(point.projection_onto(&zero, &ctx).unwrap(), None);
     assert!(!point.verify_projection(&zero, &zero, &ctx).unwrap());
-    assert_eq!(zero.projection_onto(&direction, &ctx).unwrap(), Some(zero.clone()));
-    assert_eq!(direction.parallel_directions(&vector(&[(-4, 1), (-2, 1)]), &ctx).unwrap(), Some(true));
-    assert_eq!(direction.parallel_directions(&point, &ctx).unwrap(), Some(false));
+    assert_eq!(
+        zero.projection_onto(&direction, &ctx).unwrap(),
+        Some(zero.clone())
+    );
+    assert_eq!(
+        direction
+            .parallel_directions(&vector(&[(-4, 1), (-2, 1)]), &ctx)
+            .unwrap(),
+        Some(true)
+    );
+    assert_eq!(
+        direction.parallel_directions(&point, &ctx).unwrap(),
+        Some(false)
+    );
     assert_eq!(direction.parallel_directions(&zero, &ctx).unwrap(), None);
-    assert_eq!(direction.cross(&point, &ctx), Err(VectorError::DimensionMismatch));
+    assert_eq!(
+        direction.cross(&point, &ctx),
+        Err(VectorError::DimensionMismatch)
+    );
 
     let short = vector(&[(1, 1)]);
-    assert_eq!(point.squared_distance(&short, &ctx), Err(VectorError::DimensionMismatch));
-    assert_eq!(point.projection_onto(&short, &ctx), Err(VectorError::DimensionMismatch));
+    assert_eq!(
+        point.squared_distance(&short, &ctx),
+        Err(VectorError::DimensionMismatch)
+    );
+    assert_eq!(
+        point.projection_onto(&short, &ctx),
+        Err(VectorError::DimensionMismatch)
+    );
     let tight = EvaluationContext::new(ResourceLimits {
         max_work_units: 0,
         ..ResourceLimits::default()

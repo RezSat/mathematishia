@@ -15,7 +15,9 @@ use crate::{
     EvaluationContext, EvaluationError, RationalPolynomial, modular_irreducibility_witness,
 };
 
-const MAX_PRIMITIVE_COEFFICIENT: i64 = 100_000;
+const MAX_ROOT_ENUMERATION_ENDPOINT: u64 = 100_000;
+const MAX_WIDE_INTERIOR_DEGREE: usize = 32;
+const MAX_WIDE_INTERIOR_BITS: u64 = 128;
 const MAX_CANDIDATES: usize = 4_096;
 
 fn one() -> Rational {
@@ -42,8 +44,12 @@ fn positive_divisors(value: u64) -> Vec<u64> {
 /// coefficients. Returns None if this bounded implementation cannot
 /// exhaust the rational root theorem.
 fn root_candidates(poly: &RationalPolynomial) -> Option<Vec<Rational>> {
-    if poly.degree().is_none_or(|degree| degree == 0) {
+    let degree = poly.degree().unwrap_or(0);
+    if degree == 0 {
         return Some(Vec::new());
+    }
+    if poly.coefficients().first()?.numerator().is_zero() {
+        return Some(vec![Rational::from(Integer::zero())]);
     }
     let lcm = poly
         .coefficients()
@@ -64,18 +70,31 @@ fn root_candidates(poly: &RationalPolynomial) -> Option<Vec<Rational>> {
         .fold(Integer::zero(), |g, coefficient| g.gcd(coefficient));
     let primitive = integral
         .iter()
-        .map(|value| value.divide_exact(&content)?.try_i64())
+        .map(|value| value.divide_exact(&content))
         .collect::<Option<Vec<_>>>()?;
-    if primitive
-        .iter()
-        .any(|&value| value.unsigned_abs() > MAX_PRIMITIVE_COEFFICIENT as u64)
-    {
+    let constant = primitive.first()?.try_i64()?.unsigned_abs();
+    let leading = primitive.last()?.try_i64()?.unsigned_abs();
+    if constant > MAX_ROOT_ENUMERATION_ENDPOINT || leading > MAX_ROOT_ENUMERATION_ENDPOINT {
         return None;
     }
-    let constant = primitive.first()?.unsigned_abs();
-    let leading = primitive.last()?.unsigned_abs();
-    if constant == 0 {
-        return Some(vec![Rational::from(Integer::zero())]);
+
+    // Only the constant and leading coefficients constrain candidate counts.
+    // Keep the former evaluation bounds for higher degrees, and admit wider
+    // interior coefficients only up to the fixed degree and size ceilings.
+    let interior = &primitive[1..degree];
+    if degree > MAX_WIDE_INTERIOR_DEGREE {
+        if interior.iter().any(|value| {
+            value
+                .try_i64()
+                .is_none_or(|value| value.unsigned_abs() > MAX_ROOT_ENUMERATION_ENDPOINT)
+        }) {
+            return None;
+        }
+    } else if interior
+        .iter()
+        .any(|value| value.bit_len() > MAX_WIDE_INTERIOR_BITS)
+    {
+        return None;
     }
     let mut candidates = BTreeSet::new();
     for numerator in positive_divisors(constant) {
@@ -400,6 +419,54 @@ mod tests {
                 .map(|&n| Rational::from(Integer::from(n)))
                 .collect(),
         )
+    }
+
+    #[test]
+    fn large_middle_coefficients_do_not_hide_small_rational_roots() {
+        let ctx = EvaluationContext::default();
+        // 2p = (2x - 1)(x² + 100003x + 1).
+        let half = Rational::new(Integer::one(), Integer::from(2)).unwrap();
+        let polynomial = RationalPolynomial::new(vec![
+            -&half,
+            Rational::new(Integer::from(-100_001), Integer::from(2)).unwrap(),
+            Rational::new(Integer::from(200_005), Integer::from(2)).unwrap(),
+            one(),
+        ]);
+        let expected_linear = RationalPolynomial::new(vec![-half, one()]);
+        let expected_quadratic = p(&[1, 100_003, 1]);
+        let mut result = ctx.factor_rational_polynomial(&polynomial).unwrap();
+        assert!(result.is_complete());
+        assert_eq!(result.unit(), &one());
+        assert_eq!(
+            result.factors(),
+            &[
+                RationalFactor {
+                    polynomial: expected_linear,
+                    multiplicity: 1,
+                },
+                RationalFactor {
+                    polynomial: expected_quadratic,
+                    multiplicity: 1,
+                },
+            ]
+        );
+        assert_eq!(verify_rational_factorization(&polynomial, &result), Ok(()));
+
+        result.factors[0].polynomial = p(&[-1, 1]);
+        assert_eq!(
+            verify_rational_factorization(&polynomial, &result),
+            Err(FactorizationVerificationError::ProductMismatch),
+        );
+    }
+
+    #[test]
+    fn rational_candidate_search_keeps_endpoint_and_coefficient_limits() {
+        // Exact exhaustive enumeration should be admitted, up to the endpoint cap.
+        assert!(root_candidates(&p(&[100_000, 1_000_000, 1])).is_some());
+        assert!(root_candidates(&p(&[100_001, 1_000_000, 1])).is_none());
+        let too_large = &Integer::from(u128::MAX) + &Integer::one();
+        let polynomial = RationalPolynomial::new(vec![one(), Rational::from(too_large), one()]);
+        assert!(root_candidates(&polynomial).is_none());
     }
 
     #[test]

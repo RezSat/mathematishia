@@ -47,6 +47,10 @@ fn algebraic_proof(w: &mut Encoder, proof: &crate::AlgebraicRootResult) -> WireR
 fn teaching_index(w: &mut Encoder, index: TeachingEvidenceIndex) -> WireResult {
     use TeachingEvidenceIndex as E;
     let (kind, ordinal) = match index {
+        E::EquationResidual => ("equation_residual", None),
+        E::EquationTransform => ("equation_transform", None),
+        E::RepeatedPoleDecomposition => ("repeated_pole_decomposition", None),
+        E::RepeatedPolePrimitive => ("repeated_pole_primitive", None),
         E::Pattern => ("pattern", None),
         E::OuterRoots => ("outer_roots", None),
         E::Lift(i) => ("lift", Some(i)),
@@ -69,6 +73,38 @@ fn teaching_index(w: &mut Encoder, index: TeachingEvidenceIndex) -> WireResult {
 
 // Presentation is derived from the same expressions as the typed claim.
 // The caller emits these records only after source-bound teaching verification.
+fn root_display(root: &ExactQuadraticRoot, variable: &Symbol) -> String {
+    match root {
+        ExactQuadraticRoot::Rational(value) => value.to_string(),
+        ExactQuadraticRoot::Algebraic {
+            minimal_polynomial,
+            branch,
+        } => format!(
+            "{} root of {} = 0",
+            branch.stable_id(),
+            minimal_polynomial.to_expr(variable)
+        ),
+    }
+}
+
+fn bound_display(bound: &RealBound, variable: &Symbol) -> String {
+    match bound {
+        RealBound::NegativeInfinity => "-infinity".into(),
+        RealBound::PositiveInfinity => "infinity".into(),
+        RealBound::Finite(root) => root_display(root, variable),
+    }
+}
+
+fn interval_display(interval: &RealInterval, variable: &Symbol) -> String {
+    format!(
+        "{}{}, {}{}",
+        if interval.lower_closed { "[" } else { "(" },
+        bound_display(&interval.lower, variable),
+        bound_display(&interval.upper, variable),
+        if interval.upper_closed { "]" } else { ")" }
+    )
+}
+
 fn calculus_display(w: &mut Encoder, before: &Expr, after: &Expr) -> WireResult {
     object!(w,
         "before" => |w| w.string(&before.to_string()),
@@ -76,7 +112,11 @@ fn calculus_display(w: &mut Encoder, before: &Expr, after: &Expr) -> WireResult 
     )
 }
 
-pub(super) fn teaching_record(w: &mut Encoder, record: &TeachingRecord) -> WireResult {
+pub(super) fn teaching_record(
+    w: &mut Encoder,
+    record: &TeachingRecord,
+    variable: &Symbol,
+) -> WireResult {
     use TeachingClaim as C;
     object!(w,
         "index" => |w| w.count(record.index),
@@ -84,11 +124,46 @@ pub(super) fn teaching_record(w: &mut Encoder, record: &TeachingRecord) -> WireR
         "premises" => |w| w.array(&record.premises, |w, index| w.count(*index)),
         "evidence" => |w| teaching_index(w, record.evidence),
         "claim" => |w| match &record.claim {
+            C::EquationResidual(value) => object!(w,
+                "kind" => |w| w.string("equation_residual"),
+                "polynomial" => |w| w.polynomial(value),
+                "display" => |w| w.string(&format!("{} = 0", value.to_expr(variable))),
+            ),
+            C::LinearIsolation { coefficient, constant, root } => object!(w,
+                "kind" => |w| w.string("linear_isolation"),
+                "coefficient" => |w| w.rational(coefficient),
+                "constant" => |w| w.rational(constant),
+                "root" => |w| w.rational(root),
+                "display" => |w| w.string(&format!("{} = {}", variable.name(), root)),
+            ),
+            C::CompleteSquare { leading_coefficient, shift, squared_value } => object!(w,
+                "kind" => |w| w.string("complete_square"),
+                "leading_coefficient" => |w| w.rational(leading_coefficient),
+                "shift" => |w| w.rational(shift),
+                "squared_value" => |w| w.rational(squared_value),
+                "display" => |w| w.string(&format!("({} + ({}))^2 = {}", variable.name(), shift, squared_value)),
+            ),
+            C::RepeatedPoleDecomposition { numerator, denominator, polynomial_part, pole, log_residue, double_residue } => object!(w,
+                "kind" => |w| w.string("repeated_pole_decomposition"),
+                "numerator" => |w| w.polynomial(numerator),
+                "denominator" => |w| w.polynomial(denominator),
+                "polynomial_part" => |w| w.polynomial(polynomial_part),
+                "pole" => |w| w.rational(pole),
+                "log_residue" => |w| w.rational(log_residue),
+                "double_residue" => |w| w.rational(double_residue),
+            ),
+            C::RepeatedPolePrimitive(value) => object!(w,
+                "kind" => |w| w.string("primitive"),
+                "after" => |w| w.domain_expression(value),
+                "constant_scope" => |w| w.string("one_arbitrary_constant_per_connected_component"),
+                "display" => |w| w.string(&value.expression().to_string()),
+            ),
             C::PowerSubstitution { original, power, reduced } => object!(w,
                 "kind" => |w| w.string("power_substitution"),
                 "original" => |w| w.polynomial(original),
                 "power" => |w| w.count(*power),
                 "reduced" => |w| w.polynomial(reduced),
+                "display" => |w| w.string(&format!("{} = 0; substitute an auxiliary variable for {}^{}", original.to_expr(variable), variable.name(), power)),
             ),
             C::Roots(proof) => object!(w,
                 "kind" => |w| w.string("roots"),
@@ -126,6 +201,7 @@ pub(super) fn teaching_record(w: &mut Encoder, record: &TeachingRecord) -> WireR
                 "original" => |w| w.polynomial(original),
                 "unit" => |w| w.rational(unit),
                 "factors" => |w| w.array(factors, Encoder::polynomial),
+                "display" => |w| w.string(&format!("{} = {} * {}", original.to_expr(variable), unit, factors.iter().map(|p| format!("({})", p.to_expr(variable))).collect::<Vec<_>>().join(" * "))),
             ),
             C::PolynomialSolution(value) => object!(w,
                 "kind" => |w| w.string("solution_set"),
@@ -135,6 +211,7 @@ pub(super) fn teaching_record(w: &mut Encoder, record: &TeachingRecord) -> WireR
             C::RationalNormalization(value) | C::ComparisonResidual(value) => object!(w,
                 "kind" => |w| w.string(if matches!(&record.claim, C::RationalNormalization(_)) { "rational_normalization" } else { "comparison_residual" }),
                 "value" => |w| w.rational_function(value),
+                "display" => |w| w.string(&format!("({}) / ({})", value.numerator().to_expr(variable), value.denominator().to_expr(variable))),
             ),
             C::RationalCalculus(value) => object!(w,
                 "kind" => |w| w.string(match value.relation { crate::RationalCalculusRelation::Derivative => "derivative_of", crate::RationalCalculusRelation::Identity => "equal" }),
@@ -149,6 +226,7 @@ pub(super) fn teaching_record(w: &mut Encoder, record: &TeachingRecord) -> WireR
                 "numerator_multiplicity" => |w| w.count(usize::from(point.numerator_multiplicity())),
                 "denominator_multiplicity" => |w| w.count(usize::from(point.denominator_multiplicity())),
                 "excluded" => |w| w.boolean(point.is_excluded()),
+                "display" => |w| w.string(&format!("{} = {}", variable.name(), root_display(point.root(), variable))),
             ),
             C::OpenCell { lower, upper, sign, included } => object!(w,
                 "kind" => |w| w.string("open_cell"),
@@ -156,6 +234,7 @@ pub(super) fn teaching_record(w: &mut Encoder, record: &TeachingRecord) -> WireR
                 "upper" => |w| w.bound(upper),
                 "sign" => |w| w.raw(&sign.to_string()),
                 "included" => |w| w.boolean(*included),
+                "display" => |w| w.string(&format!("({}, {}): residual sign {}", bound_display(lower, variable), bound_display(upper, variable), sign)),
             ),
             C::Endpoint { root, sign, included } => object!(w,
                 "kind" => |w| w.string("endpoint"),
@@ -166,6 +245,7 @@ pub(super) fn teaching_record(w: &mut Encoder, record: &TeachingRecord) -> WireR
             C::IntervalUnion(intervals) => object!(w,
                 "kind" => |w| w.string("interval_union"),
                 "intervals" => |w| w.array(intervals, Encoder::interval),
+                "display" => |w| w.string(&if intervals.is_empty() { "empty set".into() } else { intervals.iter().map(|interval| interval_display(interval, variable)).collect::<Vec<_>>().join(" union ") }),
             ),
         },
     )

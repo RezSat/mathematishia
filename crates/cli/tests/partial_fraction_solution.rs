@@ -38,4 +38,16 @@ fn compiled_solution_projects_verified_double_pole() {
         result.contains(r#""double_residue":{"numerator":"1","denominator":"1"}"#),
         "{result}"
     );
+    assert!(
+        result.contains(r#""coverage":"complete_trace""#),
+        "{result}"
+    );
+    assert!(
+        result.contains(r#""rule_id":"calculus.repeated_pole_decomposition""#),
+        "{result}"
+    );
+    assert!(
+        result.contains(r#""rule_id":"calculus.repeated_pole_primitive""#),
+        "{result}"
+    );
 }

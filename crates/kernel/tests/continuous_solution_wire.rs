@@ -34,7 +34,9 @@ fn checked_rational_teaching_has_display_and_keeps_the_source_hole() {
     assert!(json.contains(r#""excluded_zero_sets":[[{"numerator":"-1","denominator":"1"},{"numerator":"1","denominator":"1"}]]"#));
     assert!(json.contains(&format!(r#""display":{{"before":"{original}","after":"#)));
     assert!(json.contains(r#""after":"1"}"#));
-    assert_eq!(json.matches(r#""display":"#).count(), 2);
+    assert_eq!(json.matches(r#""display":"#).count(), 3);
+    assert!(json.contains(r#""kind":"rational_normalization""#));
+    assert!(json.contains(r#""display":"("#));
     assert_eq!(
         json,
         ProblemResult::school_solution_json(&context, &request, false).unwrap()

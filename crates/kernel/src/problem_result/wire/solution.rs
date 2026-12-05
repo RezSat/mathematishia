@@ -96,7 +96,22 @@ impl super::super::methods::MethodEnvelope {
     /// Projects an already checked, immutable method envelope. No wire input
     /// can assert a method, an alternative, or teaching completeness.
     pub fn to_solution_json(&self) -> Result<String, ProblemWireError> {
+        self.to_solution_json_with_teaching(None)
+    }
+
+    pub(super) fn to_solution_json_with_teaching(
+        &self,
+        trace: Option<&crate::step_records::teaching::TeachingTrace>,
+    ) -> Result<String, ProblemWireError> {
+        use crate::step_records::teaching::TeachingCoverage;
         let primary = self.primary();
+        let trace = trace.filter(|_| {
+            primary.checked_by().is_some()
+                && !matches!(
+                    primary.outcome(),
+                    ProblemOutcome::Partial { .. } | ProblemOutcome::PartialScope { .. }
+                )
+        });
         let coverage = if primary.checked_by().is_none() {
             "none"
         } else if matches!(
@@ -104,6 +119,13 @@ impl super::super::methods::MethodEnvelope {
             ProblemOutcome::Partial { .. } | ProblemOutcome::PartialScope { .. }
         ) {
             "local_evidence"
+        } else if let Some(trace) = trace {
+            match trace.coverage {
+                TeachingCoverage::CheckedFinalAnswer => "checked_final_answer",
+                TeachingCoverage::LocalEvidence => "local_evidence",
+                TeachingCoverage::PartialTrace => "partial_trace",
+                TeachingCoverage::CompleteTrace => "complete_trace",
+            }
         } else {
             "checked_final_answer"
         };
@@ -119,7 +141,10 @@ impl super::super::methods::MethodEnvelope {
             |w| w.outcome(primary.outcome()),
             |w| w.evidence(primary),
             |w| w.alternative(self.alternative()),
-            |w| w.raw("[]"),
+            |w| match trace {
+                Some(trace) => super::school::write_teaching_trace(w, trace),
+                None => w.raw("[]"),
+            },
         )
     }
 }
@@ -185,7 +210,25 @@ impl ProblemResult {
             |w| w.outcome(primary.outcome()),
             |w| w.evidence(&primary),
             |w| w.alternative(&super::super::methods::AlternativeStatus::NotRequested),
-            |w| w.array(&records.steps, Encoder::step_record),
+            |w| {
+                w.array(&records.steps, |w, record| {
+                    object!(w,
+                        "index" => |w| w.count(record.index),
+                        "rule_id" => |w| w.string(record.rule.stable_id()),
+                        "claim" => |w| w.step_claim(&record.claim),
+                        "premises" => |w| w.array(&record.premises, |w, index| w.count(*index)),
+                        "conditions" => |w| w.array(&record.conditions, Encoder::step_condition),
+                        "evidence" => |w| w.step_source(record.evidence),
+                        "display" => |w| match &record.claim {
+                            StepClaim::DerivativeOf { before, after, .. } => object!(w,
+                                "before" => |w| w.string(&before.to_string()),
+                                "after" => |w| w.string(&after.to_string()),
+                            ),
+                            _ => w.raw("null"),
+                        },
+                    )
+                })
+            },
         )?)
     }
 }

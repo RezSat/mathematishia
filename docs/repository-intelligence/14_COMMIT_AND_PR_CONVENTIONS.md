@@ -1,0 +1,5 @@
+# Commit and PR conventions
+
+Implementation revision: `3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50`. Source-backed interim audit; not a completed independent validation.
+
+Explicit rules: CONTRIBUTING.md and active ruleset 27368047; PR integration, strict seven CI checks, no direct protected-main bypass, no force pushes or deletion. Required approving review count zero is not permission to ignore documented review policy. Issue #6 history records former coordinator ownership and retirement; #145 is historical, not a current queue. 74 issues and 110 PRs indexed, 109 merged; #146 unmerged/superseded. Do not reopen or close issues from this audit. Preserve research and coordination branches. Existing_work_registry.json includes original titles, bodies, metadata and source URLs; inventories/issue_pr_index.md is the human index. Commit naming style, full review discussions and representative historical diffs still require a dedicated pass; no universal inferred convention asserted. This audit uses descriptive incremental commits on isolated audit branch, not direct main edits.

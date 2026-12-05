@@ -1,0 +1,393 @@
+{
+  "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+  "method": "Capability exposure recorded provisionally; selected route source traced; negative reachability and full parity not established.",
+  "capabilities": [
+    {
+      "id": "CORE-EXPR",
+      "title": "Exact scalar and semantic IR",
+      "exposure": "Rust semantic API; frontends lower into it",
+      "path": "crates/mathema/src/expr.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "CORE-DOMAIN",
+      "title": "Construction domain and historical conditions",
+      "exposure": "Rust + parser paths; adoption audit required",
+      "path": "crates/mathema/src/definedness.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "CORE-ASSUME",
+      "title": "Conservative assumptions",
+      "exposure": "Rust; caller reachability pending",
+      "path": "crates/kernel/src/assumptions.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "CORE-BUDGET",
+      "title": "Resource admission and metering",
+      "exposure": "Shared across Rust/CLI/Python; per-call coverage varies",
+      "path": "crates/kernel/src/context.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-REWRITE",
+      "title": "Guarded cancellation and distribution",
+      "exposure": "Rust; legacy/steps paths need tracing",
+      "path": "crates/kernel/src/guarded_rewrite.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-POLY-Q",
+      "title": "Univariate Q polynomials",
+      "exposure": "Rust; selected CLI/Python operations",
+      "path": "crates/kernel/src/polynomial.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-POLY-MULTI",
+      "title": "Sparse multivariate Q polynomial algebra",
+      "exposure": "Rust + selected advanced routes",
+      "path": "crates/kernel/src/multivariate_polynomial.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-EXPAND",
+      "title": "Checked polynomial expansion",
+      "exposure": "ProblemOperation::Expand; CLI/Python problem and legacy",
+      "path": "crates/kernel/src/expand_polynomial.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-DIV-MULTI",
+      "title": "Ordered multivariate division",
+      "exposure": "Rust; advanced/steps/divisiontrace",
+      "path": "crates/kernel/src/multivariate_division.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-BEZOUT",
+      "title": "Extended polynomial GCD",
+      "exposure": "Rust; CLI/Python regression files",
+      "path": "crates/kernel/src/extended_gcd.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-SQFREE",
+      "title": "Square-free decomposition",
+      "exposure": "Rust; factorization pipeline",
+      "path": "crates/kernel/src/square_free.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-FACTOR-Q",
+      "title": "Rational polynomial factoring",
+      "exposure": "Rust; legacy factor and Python regression",
+      "path": "crates/kernel/src/rational_factorization.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-FINITE-FIELD",
+      "title": "Finite prime field arithmetic",
+      "exposure": "Rust; modular polynomial tests",
+      "path": "crates/kernel/src/finite_field.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-FACTOR-FP",
+      "title": "Finite field factorization",
+      "exposure": "Rust; caller tracing pending",
+      "path": "crates/kernel/src/finite_field_factorization.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-HENSEL",
+      "title": "Coprime Hensel pair lift",
+      "exposure": "Rust; modular factoring dependency",
+      "path": "crates/kernel/src/hensel_lift.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-MOD-IRRED",
+      "title": "Modular irreducibility witness/reconstruction",
+      "exposure": "Rust; rational factor/field integration",
+      "path": "crates/kernel/src/modular_irreducibility.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-RESIDUE",
+      "title": "Polynomial quotient ring",
+      "exposure": "Rust; advanced CLI/Python tests",
+      "path": "crates/kernel/src/polynomial_residue.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-ALGEBRAIC",
+      "title": "Exact quadratic algebraic roots",
+      "exposure": "Rust; polynomial/source solutions",
+      "path": "crates/kernel/src/algebraic.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-QFIELD",
+      "title": "Quadratic field arithmetic",
+      "exposure": "Rust; CLI/Python advanced tests",
+      "path": "crates/kernel/src/quadratic_field.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-EXTFIELD",
+      "title": "Certified abstract algebraic extensions",
+      "exposure": "Rust; extension tests",
+      "path": "crates/kernel/src/algebraic_extension.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-GROEBNER",
+      "title": "Buchberger and ideal membership",
+      "exposure": "ProblemOperation::GroebnerBasis/IdealMembership",
+      "path": "crates/kernel/src/groebner.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ALG-RATIONAL",
+      "title": "Rational partial functions",
+      "exposure": "Rust + legacy/structured paths",
+      "path": "crates/kernel/src/rational_function.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "EQ-LINEAR",
+      "title": "Exact linear equation",
+      "exposure": "ProblemOperation::SolveLinear; school/source-bound route separate",
+      "path": "crates/kernel/src/solve_linear.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "EQ-RATIONAL",
+      "title": "Rational-linear/quadratic equations",
+      "exposure": "ProblemOperation::SolveRational and source school",
+      "path": "crates/kernel/src/rational_equation.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "EQ-POLYNOMIAL",
+      "title": "Polynomial equation dispatch and structured patterns",
+      "exposure": "ProblemOperation::PolynomialEquation, solve/solution; narrow alternatives",
+      "path": "crates/kernel/src/polynomial_equation_dispatch.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "EQ-SOURCE",
+      "title": "Source-bound rational solution set certificates",
+      "exposure": "ProblemOperation::SolveSourceEquation",
+      "path": "crates/kernel/src/solution_certificates.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "EQ-ABS",
+      "title": "Absolute and piecewise affine equations",
+      "exposure": "school abs_sum/piecewise; typed Rust",
+      "path": "crates/kernel/src/absolute_equations.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "INEQ-RATIONAL",
+      "title": "Exact rational inequalities",
+      "exposure": "ProblemOperation::Inequality; school/solution; exact endpoints only",
+      "path": "crates/kernel/src/inequalities.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ROOT-BRACKET",
+      "title": "Sign-change bracket refinement",
+      "exposure": "Legacy CLI/Python root-analysis tests",
+      "path": "crates/kernel/src/root_isolation.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ROOT-STURM",
+      "title": "Sturm counts and complete square-free isolation",
+      "exposure": "CLI/Python isolate wrappers explicitly verify",
+      "path": "crates/kernel/src/real_root_isolation.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ANA-CONST",
+      "title": "Bounded analytic constant identities",
+      "exposure": "ProblemOperation::EvaluateExact",
+      "path": "crates/kernel/src/analytic_constants.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ANA-RADICAL",
+      "title": "Principal square root and radical factor simplification",
+      "exposure": "sqrt school route; native factor API exposure unconfirmed except #6",
+      "path": "crates/kernel/src/analytic_semantics.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "ANA-POWER",
+      "title": "Real power domain and local derivative",
+      "exposure": "unified solution power_domain/power_derivative",
+      "path": "crates/kernel/src/differentiate_expr/real_power.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "CALC-DIFF",
+      "title": "Symbolic differentiation",
+      "exposure": "ProblemOperation::Differentiate; legacy and school",
+      "path": "crates/kernel/src/differentiate_expr.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "CALC-RAT-DIFF",
+      "title": "Rational calculus and quotient rule",
+      "exposure": "school/solution and Rust",
+      "path": "crates/kernel/src/calculus_rule_checks.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "CALC-INT-POLY",
+      "title": "Polynomial definite/indefinite integration",
+      "exposure": "ProblemOperation::Integrate and legacy",
+      "path": "crates/kernel/src/integration.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "CALC-INT-ANALYTIC",
+      "title": "Elementary/polynomial analytic integration",
+      "exposure": "integration_dispatch/school routes; exact route coverage pending",
+      "path": "crates/kernel/src/elementary_integration.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "CALC-INT-PF",
+      "title": "Two simple poles and certified double pole",
+      "exposure": "school/solution; repeated-pole strategy teaching",
+      "path": "crates/kernel/src/elementary_integration/partial_fractions.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "CALC-LIMIT",
+      "title": "Rational, infinity, admitted analytic limits",
+      "exposure": "ProblemOperation::Limit and school infinity",
+      "path": "crates/kernel/src/limits.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "TRIG-EXACT",
+      "title": "Exact special angles",
+      "exposure": "ProblemOperation::EvaluateSpecialAngle",
+      "path": "crates/kernel/src/trigonometry.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "TRIG-PERIODIC",
+      "title": "Bounded complete affine periodic families",
+      "exposure": "school periodic and solution",
+      "path": "crates/kernel/src/trigonometry.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "LIN-MATRIX",
+      "title": "Exact rational matrices and affine systems",
+      "exposure": "Rust and legacy CLI/Python",
+      "path": "crates/kernel/src/exact_matrix.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "LIN-VECTOR",
+      "title": "Exact rational vector geometry",
+      "exposure": "Native Rust reported; verify negative exposure by caller scan",
+      "path": "crates/kernel/src/exact_matrix.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "SEQ-EXACT",
+      "title": "AP/GP finite prefixes and parameter recovery",
+      "exposure": "shared sequence JSON and CLI/Python",
+      "path": "crates/kernel/src/polynomial.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "PROOF-GRAPH",
+      "title": "Rule-specific evidence graph",
+      "exposure": "Rust + renderer",
+      "path": "crates/kernel/src/proof_graph.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "TEACH-RECORDS",
+      "title": "Typed checked teaching strategy projection",
+      "exposure": "solution v2; partial/unsupported not complete",
+      "path": "crates/kernel/src/step_records.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    },
+    {
+      "id": "API-RESULT",
+      "title": "Typed result and v1/v2 JSON",
+      "exposure": "Rust, CLI/Python shared frontend",
+      "path": "crates/kernel/src/problem_result.rs",
+      "verification_status": "static/source-contract evidence; historical CI success; no independent rerun"
+    }
+  ],
+  "observed_routes": [
+    {
+      "path": "crates/cli/src/checked_results.rs",
+      "lines": [
+        25,
+        50
+      ],
+      "routes": [
+        "solution",
+        "naturalv3",
+        "sequence",
+        "school",
+        "steps",
+        "divisiontrace",
+        "fallback"
+      ]
+    },
+    {
+      "path": "crates/python/src/checked_results.rs",
+      "lines": [
+        26,
+        98
+      ],
+      "routes": [
+        "problem_json",
+        "school_json",
+        "sequence_json",
+        "solution_json",
+        "isolate_real_roots"
+      ]
+    },
+    {
+      "path": "crates/frontend/src/school.rs",
+      "lines": [
+        337,
+        470
+      ],
+      "routes": [
+        "natural3",
+        "solve",
+        "differentiate",
+        "integrate",
+        "inequality",
+        "limit",
+        "sqrt",
+        "periodic",
+        "power-domain",
+        "power-derivative",
+        "absolute",
+        "piecewise"
+      ],
+      "limits": {
+        "arguments": 32,
+        "bytes": 32768
+      }
+    }
+  ],
+  "schema": "problem_result/wire/solution.rs L1–168: unified v2; legacy v1 remains separate"
+}

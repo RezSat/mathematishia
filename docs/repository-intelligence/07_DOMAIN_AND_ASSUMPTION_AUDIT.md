@@ -1,0 +1,5 @@
+# Domain and assumption audit
+
+Implementation revision: `3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50`. Source-backed interim audit; not a completed independent validation.
+
+Expr normalization is structural, not historical-domain certification. expr.rs L14–130: multiplication short-circuits zero; power exponent one simplifies. definedness.rs L52–172 and L272–410: DomainExpression stores expression, conditions, historical provenance; division appends NonZero and nonpositive integral powers introduce NonZero. External history is not equivalent to verified origin. A raw normalized Expr cannot recover an earlier denominator, e.g. zero times reciprocal. This is a representation boundary, not an observed public bug. Preserve construction history before canonicalization. analytic_semantics.rs L265–350 checks admitted real/complex domain, requirements and condition assessment with Proven/Conditional/Blocked/Refuted; stricter bound check differs from merely rejecting a construction-domain mismatch. General branch semantics and all route callers require further audit. See CORE-DOMAIN, CORE-ASSUME, RISK-001 and CASE-001/002.

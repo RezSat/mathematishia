@@ -1,0 +1,132 @@
+{
+  "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+  "risks": [
+    {
+      "id": "RISK-001",
+      "severity": "high",
+      "capabilities": [
+        "CORE-DOMAIN",
+        "CORE-EXPR",
+        "EQ-SOURCE"
+      ],
+      "evidence": "definedness.rs L52–172, L272–410; expr.rs L14–130",
+      "risk": "Raw expression construction may erase original exclusions before conversion; a strict route must preserve history before normalization.",
+      "status": "Static known representation boundary; no failing public route reproduced.",
+      "recommendation": "Require source-bound admission, provenance mutation tests; block weakening source guards.",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "blocks_downstream": "conditional: affected downstream claims/integration only"
+    },
+    {
+      "id": "RISK-002",
+      "severity": "high",
+      "capabilities": [
+        "TEACH-RECORDS",
+        "API-RESULT"
+      ],
+      "evidence": "step_records.rs L1663–1675",
+      "risk": "Canonical trace replay detects alterations but shares generator logic; does not independently establish all displayed mathematical claims.",
+      "status": "Static architectural observation; not a confirmed invalid trace.",
+      "recommendation": "Separate semantic rule obligations from canonical formatting/replay; block broad complete-trace claims.",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "blocks_downstream": "conditional: affected downstream claims/integration only"
+    },
+    {
+      "id": "RISK-003",
+      "severity": "medium",
+      "capabilities": [
+        "EQ-SOURCE",
+        "EQ-POLYNOMIAL",
+        "INEQ-RATIONAL"
+      ],
+      "evidence": "solution_certificates.rs L378–461; inequalities.rs L611–727",
+      "risk": "Shared classification/conversion or critical-point construction may create common-mode failure.",
+      "status": "Static inference, not a reproduced defect.",
+      "recommendation": "Independently keyed root, restriction and sign interval oracles.",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "blocks_downstream": "no general block"
+    },
+    {
+      "id": "RISK-004",
+      "severity": "high",
+      "capabilities": [
+        "API-RESULT",
+        "CORE-BUDGET"
+      ],
+      "evidence": "CONTRIBUTING.md; issue #6; kernel lib.rs and problem_result.rs",
+      "risk": "Shared exports, evaluation context, dispatch and schema are contention points.",
+      "status": "Documented and static.",
+      "recommendation": "Single integration owner and explicit interface changes; block simultaneous overlapping changes.",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "blocks_downstream": "conditional: affected downstream claims/integration only"
+    },
+    {
+      "id": "RISK-005",
+      "severity": "high",
+      "capabilities": [
+        "CORE-BUDGET"
+      ],
+      "evidence": "context.rs L37–82; budget.rs L1–148",
+      "risk": "Deterministic work and bit caps are not process wall-clock or memory isolation.",
+      "status": "Documented implementation boundary.",
+      "recommendation": "Audit every allocation/search path; enforce external isolation before hostile service deployment.",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "blocks_downstream": "conditional: affected downstream claims/integration only"
+    },
+    {
+      "id": "RISK-006",
+      "severity": "medium",
+      "capabilities": [
+        "ROOT-BRACKET",
+        "ROOT-STURM"
+      ],
+      "evidence": "root_isolation.rs; real_root_isolation.rs L225–355",
+      "risk": "A sign-change bracket is not an exhaustive root set; square-free Sturm isolation has distinct contract.",
+      "status": "Static documented boundary.",
+      "recommendation": "Keep separate completeness tags; repeated and even-root cases; do not conflate.",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "blocks_downstream": "no general block"
+    },
+    {
+      "id": "RISK-007",
+      "severity": "medium",
+      "capabilities": [
+        "ALG-GROEBNER",
+        "EQ-POLYNOMIAL"
+      ],
+      "evidence": "groebner.rs L577–649; polynomial_equation_dispatch.rs L161–242",
+      "risk": "Ideal certificates or irreducible factors do not imply solved roots.",
+      "status": "Static mathematical deduction.",
+      "recommendation": "Explicit solution extraction and domain-completeness certificates before system solving claims.",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "blocks_downstream": "no general block"
+    },
+    {
+      "id": "RISK-008",
+      "severity": "medium",
+      "capabilities": [
+        "TRIG-PERIODIC",
+        "CALC-INT-PF",
+        "ANA-RADICAL"
+      ],
+      "evidence": "trigonometry.rs L619–740; partial_fractions.rs L300–407; analytic_semantics.rs L1125–1205",
+      "risk": "Bounded exact strategies may be mistaken for universal symbolic support.",
+      "status": "Static source-backed bounds.",
+      "recommendation": "Expose precise refusal boundaries and independent fixtures.",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "blocks_downstream": "no general block"
+    },
+    {
+      "id": "RISK-009",
+      "severity": "medium",
+      "capabilities": [
+        "API-RESULT"
+      ],
+      "evidence": "problem_result/wire/solution.rs L1–168; CLI/Python checked_results.rs",
+      "risk": "Legacy and unified paths differ; identical mathematical coverage or serialization cannot be presumed.",
+      "status": "Static interface concern.",
+      "recommendation": "Cross-interface differential tests keyed to explicit schema versions.",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "blocks_downstream": "no general block"
+    }
+  ]
+}

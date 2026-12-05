@@ -1,0 +1,87 @@
+{
+  "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+  "confirmed": [],
+  "unexecuted_candidates": [
+    {
+      "id": "CASE-001",
+      "capability_id": "CORE-DOMAIN",
+      "input": "0*(1/x), x=0",
+      "expected": "Raw Expr zero annihilation may erase x≠0; compare source-bound and raw construction. Expect strict source rejects x=0, not a public defect claim.",
+      "status": "unexecuted candidate; mathematical expectation, not reported defect",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50"
+    },
+    {
+      "id": "CASE-002",
+      "capability_id": "EQ-SOURCE",
+      "input": "(x²-1)/(x-1)=2",
+      "expected": "No admissible solution; cancelled candidate x=1 excluded.",
+      "status": "unexecuted candidate; mathematical expectation, not reported defect",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50"
+    },
+    {
+      "id": "CASE-003",
+      "capability_id": "ROOT-BRACKET",
+      "input": "(x-1)² on [0,2]",
+      "expected": "No sign change despite root; refusal/not-bracketed is correct, no exhaustive no-root claim.",
+      "status": "unexecuted candidate; mathematical expectation, not reported defect",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50"
+    },
+    {
+      "id": "CASE-004",
+      "capability_id": "EQ-POLYNOMIAL",
+      "input": "x⁴-1=0 over R and C",
+      "expected": "R roots ±1; C roots ±1,±i. Partial is valid when explicit; factor count not root count.",
+      "status": "unexecuted candidate; mathematical expectation, not reported defect",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50"
+    },
+    {
+      "id": "CASE-005",
+      "capability_id": "INEQ-RATIONAL",
+      "input": "(x-1)²/(x-2)>0",
+      "expected": "Expected (2,∞); zero at 1 does not flip sign; pole 2 excluded.",
+      "status": "unexecuted candidate; mathematical expectation, not reported defect",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50"
+    },
+    {
+      "id": "CASE-006",
+      "capability_id": "CALC-INT-PF",
+      "input": "1/(x-1)²",
+      "expected": "Primitive -1/(x-1), domain x≠1; derivative identity on each component.",
+      "status": "unexecuted candidate; mathematical expectation, not reported defect",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50"
+    },
+    {
+      "id": "CASE-007",
+      "capability_id": "TEACH-RECORDS",
+      "input": "Remove or reorder a nontrivial record in a checked trace",
+      "expected": "Mutation should fail; independent truth of original record is a separate obligation.",
+      "status": "unexecuted candidate; mathematical expectation, not reported defect",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50"
+    },
+    {
+      "id": "CASE-008",
+      "capability_id": "TRIG-PERIODIC",
+      "input": "tan(x)=0",
+      "expected": "x=kπ; poles π/2+kπ excluded; check family parameter and completeness.",
+      "status": "unexecuted candidate; mathematical expectation, not reported defect",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50"
+    },
+    {
+      "id": "CASE-009",
+      "capability_id": "SEQ-EXACT",
+      "input": "GP a=3,r=1,n=0 and n=4",
+      "expected": "Empty prefix sum 0; four terms sum 12; zero-based term request refused.",
+      "status": "unexecuted candidate; mathematical expectation, not reported defect",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50"
+    },
+    {
+      "id": "CASE-010",
+      "capability_id": "LIN-VECTOR",
+      "input": "dot([1,2],[3,4]) and mismatched length",
+      "expected": "Expected 11 and typed refusal; test exact context bounds.",
+      "status": "unexecuted candidate; mathematical expectation, not reported defect",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50"
+    }
+  ],
+  "warning": "No independently executed defect reproduction; candidates do not establish failure."
+}

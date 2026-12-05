@@ -1,0 +1,5 @@
+# Parser and input audit
+
+Implementation revision: `3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50`. Source-backed interim audit; not a completed independent validation.
+
+The source index covers frontend parser declarations and all tracked Rust/Python input modules. Shared frontend school.rs L337–470 dispatches natural3, solve, differentiation, integration, inequality, limit, square root, periodic and real power/absolute/piecewise routes; request cap 32 arguments and 32768 bytes. Preserve exact number parsing and original source conditions through normalization. CLI checked_results.rs L25–50 includes solution/naturalv3/sequence/school/steps/divisiontrace and fallback; Python checked_results.rs L26–98 includes problem_json, school_json, sequence_json, solution_json, isolate_real_roots. Both use shared frontend but public output contracts differ. The unified v2 result schema is not the same as natural3 input grammar. Full token grammar, precedence, malformed Unicode, ambiguous multiplication, branch admission and all legacy fallback callers are outstanding semantic work. No parser bug reproduced. See 11 and public_interface_matrix.json.

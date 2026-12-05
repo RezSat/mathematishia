@@ -1,0 +1,125 @@
+{
+  "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+  "gaps": [
+    {
+      "id": "GAP-001",
+      "capability_id": "CORE-DOMAIN",
+      "gap": "Original-source preservation and assumption/branch semantics beyond admitted forms",
+      "next_action": "Audit all lowering callers; define branch-sensitive conditions before extending transformations",
+      "risk_id": "RISK-001",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "status": "bounded/missing portion or validation gap; not a confirmed defect",
+      "dependency": "Review associated capability record and risk before specification"
+    },
+    {
+      "id": "GAP-002",
+      "capability_id": "EQ-POLYNOMIAL",
+      "gap": "Complete arbitrary-degree real/complex solution representations",
+      "next_action": "Keep partial factors separate from roots; add exact algebraic representation and completeness proof",
+      "risk_id": "RISK-007",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "status": "bounded/missing portion or validation gap; not a confirmed defect",
+      "dependency": "Review associated capability record and risk before specification"
+    },
+    {
+      "id": "GAP-003",
+      "capability_id": "ALG-GROEBNER",
+      "gap": "General polynomial system solution extraction",
+      "next_action": "Certified ideal computation is not a general equation-system solver; define dimensionality and domain handling",
+      "risk_id": "RISK-007",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "status": "bounded/missing portion or validation gap; not a confirmed defect",
+      "dependency": "Review associated capability record and risk before specification"
+    },
+    {
+      "id": "GAP-004",
+      "capability_id": "TRIG-PERIODIC",
+      "gap": "General exact inverse-angle representation and solution families",
+      "next_action": "Admit only certified principal and periodic results until representation extended",
+      "risk_id": "RISK-008",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "status": "bounded/missing portion or validation gap; not a confirmed defect",
+      "dependency": "Review associated capability record and risk before specification"
+    },
+    {
+      "id": "GAP-005",
+      "capability_id": "CALC-INT-PF",
+      "gap": "Arbitrary repeated/irreducible pole and general rational integration",
+      "next_action": "Extend verified decomposition, primitives and domain components; no blanket claim",
+      "risk_id": "RISK-008",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "status": "bounded/missing portion or validation gap; not a confirmed defect",
+      "dependency": "Review associated capability record and risk before specification"
+    },
+    {
+      "id": "GAP-006",
+      "capability_id": "CALC-INT-ANALYTIC",
+      "gap": "General symbolic integration and full checked traces",
+      "next_action": "Specify exact strategy bounds and certificates; no post-hoc derivations",
+      "risk_id": "RISK-002",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "status": "bounded/missing portion or validation gap; not a confirmed defect",
+      "dependency": "Review associated capability record and risk before specification"
+    },
+    {
+      "id": "GAP-007",
+      "capability_id": "TEACH-RECORDS",
+      "gap": "Independent educational rule coverage for every exposed strategy",
+      "next_action": "Typed local rule checks and trace-to-result source binding",
+      "risk_id": "RISK-002",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "status": "bounded/missing portion or validation gap; not a confirmed defect",
+      "dependency": "Review associated capability record and risk before specification"
+    },
+    {
+      "id": "GAP-008",
+      "capability_id": "CORE-BUDGET",
+      "gap": "End-to-end resource accounting and external isolation",
+      "next_action": "Measure independently and audit allocations; service isolation separate",
+      "risk_id": "RISK-005",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "status": "bounded/missing portion or validation gap; not a confirmed defect",
+      "dependency": "Review associated capability record and risk before specification"
+    },
+    {
+      "id": "GAP-009",
+      "capability_id": "LIN-VECTOR",
+      "gap": "Verify public CLI/Python exposure and structured result parity",
+      "next_action": "Trace callers; add only if confirmed inaccessible",
+      "risk_id": "RISK-009",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "status": "bounded/missing portion or validation gap; not a confirmed defect",
+      "dependency": "Review associated capability record and risk before specification"
+    },
+    {
+      "id": "GAP-010",
+      "capability_id": "API-RESULT",
+      "gap": "Full cross-interface parity and stable schemas",
+      "next_action": "Enumerate all routes and compare exact outcome/domain/trace contracts",
+      "risk_id": "RISK-009",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "status": "bounded/missing portion or validation gap; not a confirmed defect",
+      "dependency": "Review associated capability record and risk before specification"
+    },
+    {
+      "id": "GAP-011",
+      "capability_id": "EQ-SOURCE",
+      "gap": "Independent adversarial correctness and completeness evidence",
+      "next_action": "Independent keys and generated cases; separate source restrictions and roots",
+      "risk_id": "RISK-003",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "status": "bounded/missing portion or validation gap; not a confirmed defect",
+      "dependency": "Review associated capability record and risk before specification"
+    },
+    {
+      "id": "GAP-012",
+      "capability_id": "ANA-RADICAL",
+      "gap": "General symbolic/nested radical normalization",
+      "next_action": "Preserve sign/branch conditions and independent exact certificates",
+      "risk_id": "RISK-001",
+      "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "status": "bounded/missing portion or validation gap; not a confirmed defect",
+      "dependency": "Review associated capability record and risk before specification"
+    }
+  ]
+}

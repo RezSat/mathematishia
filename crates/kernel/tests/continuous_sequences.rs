@@ -1,7 +1,7 @@
 use mathema::{Integer, Rational};
 use mathematishia_kernel::{
     EvaluationContext, EvaluationError, ExactSequence, MAX_SEQUENCE_TERMS, ResourceLimitKind,
-    ResourceLimits, SequenceError, SequencePrefix,
+    ResourceLimits, SequenceError, SequenceParameter, SequencePrefix,
 };
 
 fn integer(value: i32) -> Rational {
@@ -176,5 +176,43 @@ fn empty_prefix_and_limits_are_explicit() {
         Err(SequenceError::Evaluation(EvaluationError::Limit(
             ResourceLimitKind::ScalarBits
         )))
+    );
+}
+
+#[test]
+fn inverse_parameters_distinguish_unique_free_and_inconsistent_cases() {
+    let ctx = EvaluationContext::default();
+    // 3 + (10 - 1) * 2 = 21.
+    assert_eq!(
+        ExactSequence::recover_difference(&ctx, &integer(3), 10, &integer(21)),
+        Ok(SequenceParameter::Unique(integer(2)))
+    );
+    assert_eq!(
+        ExactSequence::recover_difference(&ctx, &integer(3), 1, &integer(3)),
+        Ok(SequenceParameter::AnyRational)
+    );
+    assert_eq!(
+        ExactSequence::recover_difference(&ctx, &integer(3), 1, &integer(4)),
+        Ok(SequenceParameter::NoSolution)
+    );
+    assert_eq!(
+        ExactSequence::recover_difference(&ctx, &integer(3), 0, &integer(3)),
+        Err(SequenceError::ZeroIndex)
+    );
+    assert_eq!(
+        ExactSequence::recover_difference(&ctx, &integer(3), 129, &integer(3)),
+        Err(SequenceError::TermLimit)
+    );
+    assert_eq!(
+        ExactSequence::recover_ratio(&ctx, &integer(8), &integer(-4)),
+        Ok(SequenceParameter::Unique(fraction(-1, 2)))
+    );
+    assert_eq!(
+        ExactSequence::recover_ratio(&ctx, &integer(0), &integer(0)),
+        Ok(SequenceParameter::AnyRational)
+    );
+    assert_eq!(
+        ExactSequence::recover_ratio(&ctx, &integer(0), &integer(1)),
+        Ok(SequenceParameter::NoSolution)
     );
 }

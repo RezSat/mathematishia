@@ -37,6 +37,13 @@ fn school_json(args: Vec<String>) -> PyResult<String> {
 }
 
 #[pyfunction]
+fn sequence_json(args: Vec<String>) -> PyResult<String> {
+    let args = args.iter().map(String::as_str).collect::<Vec<_>>();
+    mathema_frontend::sequence::evaluate_json(&EvaluationContext::default(), &args)
+        .map_err(request_error)
+}
+
+#[pyfunction]
 fn solution_json(args: Vec<String>) -> PyResult<String> {
     let args = args.iter().map(String::as_str).collect::<Vec<_>>();
     mathema_frontend::school::evaluate_solution_json(&EvaluationContext::default(), &args)
@@ -84,6 +91,7 @@ fn isolate_real_roots(source: &str, variable: &str, target_width: &str) -> PyRes
 pub(super) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(problem_json, m)?)?;
     m.add_function(wrap_pyfunction!(school_json, m)?)?;
+    m.add_function(wrap_pyfunction!(sequence_json, m)?)?;
     m.add_function(wrap_pyfunction!(solution_json, m)?)?;
     m.add_function(wrap_pyfunction!(isolate_real_roots, m)?)?;
     Ok(())

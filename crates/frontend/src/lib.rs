@@ -7,6 +7,7 @@ pub mod advanced;
 pub mod natural;
 pub mod problem;
 pub mod school;
+pub mod sequence;
 
 use std::error::Error;
 use std::fmt;

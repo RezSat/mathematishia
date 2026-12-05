@@ -41,6 +41,9 @@ Usage:
   mathematishia natural <EXPRESSION_OR_EQUATION> [VARIABLE] [--json]
   mathematishia naturalv2 <EXPRESSION_OR_EQUATION> [VARIABLE] [--json]
   mathematishia school <OPERATION> ... [--json]
+  mathematishia sequence <arithmetic|geometric> <FIRST> <PARAMETER> <TERMS>
+  mathematishia sequence difference <FIRST> <INDEX> <TERM>
+  mathematishia sequence ratio <FIRST> <SECOND>
   mathematishia solution [--alternatives] <OPERATION> ... [--json]
   mathematishia naturalv3 <INPUT> [VARIABLE] [--json]
   mathematishia groebner <VARIABLES_CSV> <GENERATOR> ...
@@ -428,7 +431,7 @@ pub fn run(args: &[&str]) -> Result<String, CliError> {
         ["natural" | "naturalv2", _] | ["natural" | "naturalv2", _, _] => {
             checked_results::json(args)
         }
-        ["school" | "solution" | "naturalv3", ..] => checked_results::json(args),
+        ["school" | "solution" | "naturalv3" | "sequence", ..] => checked_results::json(args),
         ["divisiontrace", _, _, ..] => checked_results::json(args),
         ["groebner", names, generators @ ..] => advanced_operations::basis(names, generators),
         ["idealmember", names, target, generators @ ..] => {

@@ -536,3 +536,22 @@ strategy-level traces, partial traces, local evidence and checked final
 answers. Exact values are structured, not floats. Existing v1 APIs are
 unchanged. Real-power restrictions distinguish source and derivative
 obligations; logarithmic integration retains component-specific constants.
+
+## Arithmetic and geometric sequences
+
+```python
+import mathematishia as m
+
+prefix = m.sequence("geometric", "8", "-1/2", "5")
+assert prefix["last_term"] == "1/2"
+assert prefix["sum"] == "11/2"
+assert m.sequence("difference", "3", "10", "21")["value"] == "2"
+assert m.sequence("ratio", "0", "0")["status"] == "any_rational"
+```
+
+Use the same string arguments as the CLI `sequence` command. The
+versioned result is decoded to a dictionary with exact rational strings.
+Prefix lengths range from 0 to 128. An empty prefix has `last_term=None`
+and sum `"0"`. Difference recovery takes the first term, one-based index
+and observed term. Ratio recovery takes the first two terms. An
+inconsistent pair returns `no_solution`.

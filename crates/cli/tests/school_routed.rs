@@ -714,7 +714,7 @@ fn compiled_solution_v2_independent_benchmark() {
                 .or_default() += 1;
         }
     }
-    assert_eq!(ids.len(), 31, "every fixture must run");
+    assert_eq!(ids.len(), 47, "every fixture must run");
     let mut report = std::io::stdout().lock();
     writeln!(
         report,

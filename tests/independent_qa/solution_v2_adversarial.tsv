@@ -11,3 +11,7 @@ ADV-09	input_boundary	invalid	solution¦inequality¦x<=4<=y¦x	input_refusal	-	-
 ADV-10	input_boundary	invalid	solution¦differentiate¦x+¦x	input_refusal	-	-
 ADV-11	polynomial_equation	valid	solution¦solve¦x^4-13=0¦x¦R	partial	partial_trace	answer={"known_roots":[],"unresolved_cofactor":[{"numerator":"-13","denominator":"1"},{"numerator":"0","denominator":"1"},{"numerator":"0","denominator":"1"},{"numerator":"0","denominator":"1"},{"numerator":"1","denominator":"1"}]}
 ADV-12	radical	valid	solution¦sqrt¦x+7	unsupported	none	answer=null¦evidence=null
+ADV-13	radical	valid	solution¦sqrt¦-7/3	undefined	checked_final_answer	answer=null¦evidence=null
+ADV-14	piecewise	valid	solution¦piecewise¦x¦-inf,0,0,0,1,0;0,+inf,1,0,1,1¦-inf,0,0,0,1,1;0,+inf,1,0,1,0	no_solutions	local_evidence	answer=[]
+ADV-15	inequality	valid	solution¦inequality¦x^4+2*x^2+2<=0¦x	no_solutions	complete_trace	answer=[]¦evidence/critical_points=[]¦evidence/segment_signs=[1]
+ADV-16	input_boundary	invalid	solution¦piecewise¦x¦-inf,+inf,2,0,1,0¦-inf,+inf,0,0,1,0	input_refusal	-	-

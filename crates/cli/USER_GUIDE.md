@@ -253,3 +253,21 @@ and partial results are not successful complete solutions. Use
 `solution --alternatives ...` to request available legacy alternatives.
 Natural-v3 is bounded notation, not unrestricted natural-language parsing.
 The existing v1 commands remain available.
+
+## Arithmetic and geometric sequences
+
+```sh
+mathematishia sequence arithmetic 3 2 10
+mathematishia sequence geometric 8 -1/2 5
+mathematishia sequence difference 3 10 21
+mathematishia sequence ratio 8 -4
+```
+
+The prefix commands return versioned JSON with exact rational strings for
+`last_term` and `sum`. Terms are one-based and limited to 128. A prefix of
+length zero has a null last term and sum zero. The arithmetic parameter is
+the common difference, and the geometric parameter is the common ratio.
+
+Recover a difference from the first and nth terms or a ratio from the first
+two terms. The status is `unique`, `any_rational`, or `no_solution`. Only a
+unique result includes a rational value.

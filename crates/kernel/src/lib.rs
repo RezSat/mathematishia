@@ -160,8 +160,8 @@ pub use elementary_integration::{
     PolynomialExponentialPrimitive,
 };
 pub use exact_matrix::{
-    ExactMatrix, LinearSystemSolution, MatrixError, ReducedMatrix, verify_linear_system_vector,
-    verify_matrix_inverse,
+    ExactMatrix, ExactVector, LinearSystemSolution, MatrixError, ReducedMatrix, VectorError,
+    verify_linear_system_vector, verify_matrix_inverse,
 };
 pub use expand_polynomial::{
     PolynomialExpansion, PolynomialExpansionError, PolynomialExpansionOutcome, expand_polynomial,

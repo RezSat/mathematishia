@@ -590,3 +590,152 @@ fn unified_priority_exact_answers_and_teaching_records() {
     assert_eq!(checked, ids.len());
     println!("unified_priority_exact_answers_and_checked_teaching_records={checked}");
 }
+
+const SOLUTION_PUBLIC: &str = include_str!("../../../tests/problem_corpus/solution_v2_public.tsv");
+const SOLUTION_ADVERSARIAL: &str =
+    include_str!("../../../tests/independent_qa/solution_v2_adversarial.tsv");
+const WAVE2_HELD_OUT: &str = include_str!("../../../tests/independent_qa/wave2_held_out.tsv");
+const WAVE3_HELD_OUT: &str = include_str!("../../../tests/independent_qa/wave3_w19_cases.tsv");
+
+fn solution_checks(wire: &str, expected_status: &str, coverage: &str, keys: &str) -> bool {
+    if field(wire, "schema_version") != Some("2")
+        || field(wire, "kind") != Some("\"checked_solution\"")
+        || field(wire, "outcome/status") != Some(format!("\"{expected_status}\"").as_str())
+        || field(wire, "teaching/coverage") != Some(format!("\"{coverage}\"").as_str())
+    {
+        return false;
+    }
+    let Some(steps) = field(wire, "teaching/steps").and_then(members) else {
+        return false;
+    };
+    if matches!(coverage, "complete_trace" | "partial_trace") == steps.is_empty() {
+        return false;
+    }
+    if coverage == "complete_trace" {
+        let claim = match field(wire, "operation") {
+            Some("\"equation.source_bound\"") => "claim/solutions",
+            Some("\"inequality.rational\"") => "claim/intervals",
+            Some("\"calculus.differentiate\"") => "claim/after",
+            _ => return false,
+        };
+        if field(steps.last().unwrap(), claim) != field(wire, "outcome/answer") {
+            return false;
+        }
+    }
+    let unordered_answer = matches!(
+        field(wire, "operation"),
+        Some("\"equation.source_bound\"" | "\"trig.periodic_equation\"")
+    );
+    keys.split('¦').all(|check| {
+        let (path, expected) = check.split_once('=').expect("key path and value");
+        let actual_path = if path == "answer" {
+            "outcome/answer"
+        } else {
+            path
+        };
+        field(wire, actual_path).is_some_and(|actual| {
+            matches_key(
+                actual,
+                expected,
+                if unordered_answer { "solve" } else { "" },
+                path,
+            )
+        })
+    })
+}
+
+fn solution_identity(command: &str) -> Vec<&str> {
+    let mut args = command.split('¦').peekable();
+    if args
+        .peek()
+        .is_some_and(|arg| matches!(*arg, "solution" | "school"))
+    {
+        args.next();
+    }
+    args.filter(|arg| *arg != "--json").collect()
+}
+
+#[test]
+fn compiled_solution_v2_independent_benchmark() {
+    let previous = rows(FIXTURES)
+        .map(|row| solution_identity(row[4]))
+        .chain(rows(BREADTH).map(|row| solution_identity(row[5])))
+        .chain(rows(OLD).map(|row| solution_identity(row[6])))
+        .chain(rows(WAVE2_HELD_OUT).map(|row| solution_identity(row[3])))
+        .chain(rows(WAVE3_HELD_OUT).map(|row| solution_identity(row[5])))
+        .collect::<BTreeSet<_>>();
+    let mut ids = BTreeSet::new();
+    let mut commands = BTreeSet::new();
+    let mut counts = BTreeMap::<(&str, &str, &str, &str, &str), usize>::new();
+    let mut timings = BTreeMap::<(&str, &str), Vec<u128>>::new();
+    let mut failures = Vec::new();
+    for (cohort, cases) in [
+        ("public", SOLUTION_PUBLIC),
+        ("adversarial", SOLUTION_ADVERSARIAL),
+    ] {
+        for row in rows(cases) {
+            let [id, topic, kind, command, status, coverage, keys] =
+                <[&str; 7]>::try_from(row).expect("seven v2 fixture columns");
+            assert!(ids.insert(id), "duplicate case ID {id}");
+            let identity = solution_identity(command);
+            assert!(
+                !previous.contains(&identity),
+                "{id} overlaps a previous corpus"
+            );
+            assert!(commands.insert(identity), "{id} overlaps another v2 case");
+            let args: Vec<_> = command.split('¦').collect();
+            let first = execute(&args).unwrap_or_else(|error| panic!("{id}: {error}"));
+            let second = execute(&args).unwrap_or_else(|error| panic!("{id}: {error}"));
+            timings
+                .entry((cohort, topic))
+                .or_default()
+                .push(first.micros);
+            let deterministic = first.code == second.code
+                && first.stdout == second.stdout
+                && first.stderr == second.stderr;
+            let accepted = if status == "input_refusal" {
+                kind == "invalid" && refusal(&args, &first) == status
+            } else {
+                first.code == 0
+                    && first.stderr.is_empty()
+                    && solution_checks(first.stdout.trim(), status, coverage, keys)
+            };
+            let (outcome, observed_coverage) = if !deterministic || !accepted {
+                failures.push(format!(
+                    "{id} ({command}): expected {status} {coverage} {keys}; deterministic={deterministic}, exit={}, stdout={}, stderr={}",
+                    first.code, first.stdout, first.stderr
+                ));
+                ("wrong", "-")
+            } else {
+                (status, coverage)
+            };
+            *counts
+                .entry((cohort, topic, kind, outcome, observed_coverage))
+                .or_default() += 1;
+        }
+    }
+    assert_eq!(ids.len(), 31, "every fixture must run");
+    let mut report = std::io::stdout().lock();
+    writeln!(
+        report,
+        "cohort\ttopic\tdenominator_kind\toutcome\tteaching_coverage\tcount"
+    )
+    .unwrap();
+    for ((cohort, topic, kind, outcome, coverage), count) in counts {
+        writeln!(
+            report,
+            "{cohort}\t{topic}\t{kind}\t{outcome}\t{coverage}\t{count}"
+        )
+        .unwrap();
+    }
+    writeln!(report, "cohort\ttopic\tprocesses\tp50_us\tp95_us").unwrap();
+    for ((cohort, topic), mut samples) in timings {
+        samples.sort_unstable();
+        let count = samples.len();
+        let p50 = samples[count.div_ceil(2) - 1];
+        let p95 = samples[(95 * count).div_ceil(100) - 1];
+        writeln!(report, "{cohort}\t{topic}\t{count}\t{p50}\t{p95}").unwrap();
+    }
+    drop(report);
+    assert!(failures.is_empty(), "{}", failures.join("\n"));
+}

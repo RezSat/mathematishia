@@ -716,7 +716,9 @@ fn compiled_solution_v2_independent_benchmark() {
     }
     assert_eq!(ids.len(), 203, "every fixture must run");
     assert_eq!(
-        rows(SOLUTION_PUBLIC).filter(|row| row[2] == "valid").count(),
+        rows(SOLUTION_PUBLIC)
+            .filter(|row| row[2] == "valid")
+            .count(),
         150
     );
     assert_eq!(

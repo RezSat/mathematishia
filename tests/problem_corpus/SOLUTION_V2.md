@@ -69,3 +69,7 @@ sign partitions. It includes varied coefficients, signed slopes, domain
 holes, unreachable trigonometric targets, undefined roots, unsupported
 symbolic roots and positive quartics. These are parameterized regression
 families, not statistically sampled or secret held-out examinations.
+
+## Executed regression evidence
+
+The Ubuntu Rust job in [run 47511161490](https://github.com/RezSat/mathematishia/actions/runs/47511161490) passed the expanded benchmark on `cba968e085938a192784dba0c48e1359698c3c6a` (203 fixtures, each executed twice, zero wrong classifications). The public set has 123 complete and 27 conditional outcomes. The valid adversarial set has 12 complete, 17 no-solutions, one partial, nine undefined, nine unsupported and two refused outcomes; three malformed requests were refused separately. Conditional results and empty sets remain distinct from unconditional nonempty solutions. The run logs provide the per-topic denominators, coverage categories and timings; these measurements include process launch/polling and are not performance guarantees. The corpus is 150/50 valid total, including the earlier 31/13 entries; this increment adds 119/37 valid cases.

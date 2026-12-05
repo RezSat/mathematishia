@@ -194,6 +194,81 @@ impl DomainExpression {
         })
     }
 
+    /// Substitutes into both the normalized value and its retained restrictions.
+    /// A used replacement contributes its own restrictions. When both operands
+    /// have trusted history in the same construction domain, the internally
+    /// derived restrictions retain that provenance.
+    pub fn substitute(
+        &self,
+        symbol: &Symbol,
+        replacement: &Self,
+        max_nodes: usize,
+        max_conditions: usize,
+    ) -> Result<Self, DefinednessError> {
+        let mut encountered = occurrence(&self.expression, symbol, max_nodes)?;
+        if !encountered {
+            for condition in &self.conditions {
+                if occurrence(condition.expression(), symbol, max_nodes)? {
+                    encountered = true;
+                    break;
+                }
+            }
+        }
+        if !encountered {
+            return self.rebuild_with_expression(
+                self.expression.clone(),
+                max_nodes,
+                max_conditions,
+            );
+        }
+
+        let domain = merge_domains(self.construction_domain, replacement.construction_domain)?;
+        let expression = self.expression.substitute(symbol, &replacement.expression);
+        let conditions = self
+            .conditions
+            .iter()
+            .map(|condition| substitute_condition(condition, symbol, &replacement.expression))
+            .chain(replacement.conditions.iter().cloned());
+
+        let Some(domain) = domain else {
+            return Self::with_conditions(expression, conditions, max_nodes, max_conditions);
+        };
+        let trusted = self.construction_domain == Some(domain)
+            && replacement.construction_domain == Some(domain)
+            && !self.external_history
+            && !replacement.external_history;
+        let value = Self::from_expr_in_domain(expression, domain, max_nodes, max_conditions)?;
+        let mut history = Vec::new();
+        for condition in conditions {
+            append_unique(&mut history, condition, max_conditions)?;
+        }
+        let external_history = !trusted && !history.is_empty();
+        if trusted {
+            // A guard retained after normalization can still contain the
+            // substituted symbol. Collect definedness of the new guard even
+            // when it is no longer visible in the normalized value.
+            for index in 0..history.len() {
+                let direct = definedness_obligations_in_domain(
+                    history[index].expression(),
+                    max_nodes,
+                    domain,
+                )?;
+                for condition in direct {
+                    append_unique(&mut history, condition, max_conditions)?;
+                }
+            }
+        }
+        for condition in value.conditions {
+            append_unique(&mut history, condition, max_conditions)?;
+        }
+        Ok(Self {
+            expression: value.expression,
+            conditions: history,
+            construction_domain: Some(domain),
+            external_history,
+        })
+    }
+
     pub fn add(
         parts: impl IntoIterator<Item = Self>,
         max_conditions: usize,
@@ -332,6 +407,44 @@ impl DomainExpression {
             external_history: self.external_history,
         })
     }
+}
+
+fn substitute_condition(condition: &Condition, symbol: &Symbol, replacement: &Expr) -> Condition {
+    let value = condition.expression().substitute(symbol, replacement);
+    match condition {
+        Condition::NonZero(_) => Condition::NonZero(value),
+        Condition::Positive(_) => Condition::Positive(value),
+        Condition::Real(_) => Condition::Real(value),
+        Condition::Integer(_) => Condition::Integer(value),
+        Condition::InDomain { domain, .. } => Condition::InDomain {
+            expression: value,
+            domain: *domain,
+        },
+    }
+}
+
+fn occurrence(expr: &Expr, symbol: &Symbol, max_nodes: usize) -> Result<bool, DefinednessError> {
+    let mut pending = vec![expr];
+    let mut visited = 0usize;
+    while let Some(current) = pending.pop() {
+        visited += 1;
+        if visited > max_nodes {
+            return Err(DefinednessError::NodeLimitExceeded);
+        }
+        match current.view() {
+            ExprView::Symbol(found) if found == symbol => return Ok(true),
+            ExprView::Add(children) | ExprView::Mul(children) => {
+                pending.extend(children.iter());
+            }
+            ExprView::Pow { base, exponent } => {
+                pending.push(base);
+                pending.push(exponent);
+            }
+            ExprView::Function { argument, .. } => pending.push(argument),
+            _ => {}
+        }
+    }
+    Ok(false)
 }
 
 fn merge_domains(

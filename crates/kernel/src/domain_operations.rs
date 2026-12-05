@@ -3,14 +3,13 @@
 use std::error::Error;
 use std::fmt;
 
-use mathema::{Condition, DefinednessError, DomainExpression, Expr, ExprView, Symbol};
+use mathema::{Condition, DefinednessError, DomainExpression, Symbol};
 
 use crate::analytic_semantics::check_rewrite_preconditions;
 use crate::{
     Assumptions, ConditionStatus, ConditionalRewriteOutcome, DomainPreconditionReport,
     GuardedRewriteOutcome, ProofGraph, ProofGraphBuildError, ProofGraphVerificationError,
-    ProofNodeId, cancel_composite_inverse_once, cancel_symbol_inverse_once, substitute_symbol,
-    verify_proof_graph,
+    ProofNodeId, cancel_composite_inverse_once, cancel_symbol_inverse_once, verify_proof_graph,
 };
 
 const MAX_NODES: usize = 2_048;
@@ -177,88 +176,5 @@ pub fn substitute_domain(
     max_nodes: usize,
     max_conditions: usize,
 ) -> Result<DomainExpression, DefinednessError> {
-    let mut encountered = occurrence(source.expression(), symbol, max_nodes)?;
-    if !encountered {
-        for condition in source.conditions() {
-            if occurrence(condition.expression(), symbol, max_nodes)? {
-                encountered = true;
-                break;
-            }
-        }
-    }
-
-    if !encountered {
-        return source.rebuild_with_expression(
-            source.expression().clone(),
-            max_nodes,
-            max_conditions,
-        );
-    }
-
-    let replaced = substitute_symbol(source.expression(), symbol, replacement.expression());
-    let mut conditions = Vec::new();
-    for condition in source.conditions() {
-        conditions.push(substitute_condition(
-            condition,
-            symbol,
-            replacement.expression(),
-        ));
-    }
-    conditions.extend(replacement.conditions().iter().cloned());
-
-    let domain = source
-        .construction_domain()
-        .or_else(|| replacement.construction_domain());
-    if let Some(domain) = domain {
-        replacement.check_construction_domain(domain)?;
-        let value =
-            DomainExpression::from_expr_in_domain(replaced, domain, max_nodes, max_conditions)?;
-        let history = DomainExpression::with_conditions(
-            Expr::from(0),
-            conditions,
-            max_nodes,
-            max_conditions,
-        )?;
-        DomainExpression::add([history, value], max_conditions)
-    } else {
-        DomainExpression::with_conditions(replaced, conditions, max_nodes, max_conditions)
-    }
-}
-
-fn substitute_condition(condition: &Condition, symbol: &Symbol, replacement: &Expr) -> Condition {
-    let value = substitute_symbol(condition.expression(), symbol, replacement);
-    match condition {
-        Condition::NonZero(_) => Condition::NonZero(value),
-        Condition::Positive(_) => Condition::Positive(value),
-        Condition::Real(_) => Condition::Real(value),
-        Condition::Integer(_) => Condition::Integer(value),
-        Condition::InDomain { domain, .. } => Condition::InDomain {
-            expression: value,
-            domain: *domain,
-        },
-    }
-}
-
-fn occurrence(expr: &Expr, symbol: &Symbol, max_nodes: usize) -> Result<bool, DefinednessError> {
-    let mut pending = vec![expr];
-    let mut visited = 0usize;
-    while let Some(current) = pending.pop() {
-        visited += 1;
-        if visited > max_nodes {
-            return Err(DefinednessError::NodeLimitExceeded);
-        }
-        match current.view() {
-            ExprView::Symbol(found) if found == symbol => return Ok(true),
-            ExprView::Add(children) | ExprView::Mul(children) => {
-                pending.extend(children.iter());
-            }
-            ExprView::Pow { base, exponent } => {
-                pending.push(base);
-                pending.push(exponent);
-            }
-            ExprView::Function { argument, .. } => pending.push(argument),
-            _ => {}
-        }
-    }
-    Ok(false)
+    source.substitute(symbol, replacement, max_nodes, max_conditions)
 }

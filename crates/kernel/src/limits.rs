@@ -675,6 +675,65 @@ pub struct AnalyticZeroLimit {
     pub value: LimitValue,
 }
 
+/// Exact certificate for a standard analytic limit at a rational point.
+/// The source, point and direction are bound to the verified claim.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct AnalyticFiniteLimit {
+    source: DomainExpression,
+    variable: Symbol,
+    at: Rational,
+    direction: LimitDirection,
+    shape: AnalyticShape,
+    value: LimitValue,
+}
+
+impl AnalyticFiniteLimit {
+    pub fn value(&self) -> &LimitValue {
+        &self.value
+    }
+
+    pub fn rule(&self) -> StandardLimitRule {
+        self.shape.rule
+    }
+
+    pub fn argument_scale(&self) -> &Rational {
+        &self.shape.argument_scale
+    }
+
+    pub fn outer_scale(&self) -> &Rational {
+        &self.shape.outer_scale
+    }
+
+    pub fn denominator_order(&self) -> usize {
+        self.shape.denominator_order
+    }
+
+    /// Verify the entire claim against the original request.
+    pub fn verify(
+        &self,
+        ctx: &EvaluationContext,
+        source: &DomainExpression,
+        variable: &Symbol,
+        at: &Rational,
+        direction: LimitDirection,
+    ) -> Result<(), AnalyticLimitError> {
+        if self.source != *source
+            || self.variable != *variable
+            || self.at != *at
+            || self.direction != direction
+        {
+            return Err(AnalyticLimitError::InvalidCertificate);
+        }
+        let mut work = WorkBudget::new(ctx.limits());
+        check_analytic_source(ctx, &mut work, source, variable, at)?;
+        let shape = analytic_shape(&mut work, source.expression(), variable, at)?;
+        if shape != self.shape || standard_value(&mut work, &shape)? != self.value {
+            return Err(AnalyticLimitError::InvalidCertificate);
+        }
+        Ok(())
+    }
+}
+
 fn exact_scalar(expr: &Expr) -> Option<Rational> {
     match expr.view() {
         ExprView::Integer(n) => Some(Rational::from(n.clone())),
@@ -698,12 +757,31 @@ fn polynomial(
     }
 }
 
+fn polynomial_at_target(
+    work: &mut WorkBudget,
+    polynomial: &RationalPolynomial,
+    at: &Rational,
+) -> Result<Rational, EvaluationError> {
+    if at.numerator().is_zero() {
+        return Ok(polynomial
+            .coefficients()
+            .first()
+            .cloned()
+            .unwrap_or_else(zero));
+    }
+    work.evaluate(polynomial, at)
+}
+
 fn check_analytic_source(
     ctx: &EvaluationContext,
     work: &mut WorkBudget,
     source: &DomainExpression,
     variable: &Symbol,
+    at: &Rational,
 ) -> Result<(), AnalyticLimitError> {
+    if !at.numerator().is_zero() {
+        ctx.check_rational(at)?;
+    }
     if source.construction_domain() != Some(ScalarDomain::Real) || source.has_external_history() {
         return Err(AnalyticLimitError::Unsupported);
     }
@@ -727,13 +805,11 @@ fn check_analytic_source(
         ctx.check_expression(condition.expression())?;
         let p = polynomial(work, condition.expression(), variable)?;
         // A nonzero polynomial has isolated zeros. A polynomial strictly
-        // positive at zero remains positive nearby by continuity.
+        // positive at the target remains positive nearby by continuity.
         match condition {
             Condition::NonZero(_) if !p.is_zero() => {}
             Condition::Positive(_)
-                if p.coefficients()
-                    .first()
-                    .is_some_and(|q| q.numerator() > &Integer::zero()) => {}
+                if polynomial_at_target(work, &p, at)?.numerator() > &Integer::zero() => {}
             _ => return Err(AnalyticLimitError::Unsupported),
         }
     }
@@ -811,6 +887,7 @@ fn analytic_shape(
     work: &mut WorkBudget,
     expr: &Expr,
     variable: &Symbol,
+    at: &Rational,
 ) -> Result<AnalyticShape, AnalyticLimitError> {
     let ExprView::Mul(parts) = expr.view() else {
         return Err(AnalyticLimitError::Unsupported);
@@ -830,14 +907,29 @@ fn analytic_shape(
             };
             let p = polynomial(work, base, variable)?;
             let degree = p.degree().ok_or(AnalyticLimitError::Unsupported)?;
-            if degree == 0
-                || degree > 2
-                || p.coefficients()[..degree]
+            if degree == 0 || degree > 2 || order + degree * power > 2 {
+                return Err(AnalyticLimitError::Unsupported);
+            }
+            // A polynomial of degree one or two is a pure power of
+            // (x - at), up to its leading coefficient, exactly when all
+            // lower Taylor coefficients vanish at the target.
+            if at.numerator().is_zero() {
+                if p.coefficients()[..degree]
                     .iter()
                     .any(|q| !q.numerator().is_zero())
-                || order + degree * power > 2
-            {
-                return Err(AnalyticLimitError::Unsupported);
+                {
+                    return Err(AnalyticLimitError::Unsupported);
+                }
+            } else {
+                if !work.evaluate(&p, at)?.numerator().is_zero() {
+                    return Err(AnalyticLimitError::Unsupported);
+                }
+                if degree == 2 {
+                    let derivative = work.differentiate(&p)?;
+                    if !work.evaluate(&derivative, at)?.numerator().is_zero() {
+                        return Err(AnalyticLimitError::Unsupported);
+                    }
+                }
             }
             order += degree * power;
             for _ in 0..power {
@@ -859,17 +951,14 @@ fn analytic_shape(
         return Err(AnalyticLimitError::Unsupported);
     }
     let argument = polynomial(work, argument, variable)?;
-    let constant = argument
-        .coefficients()
-        .first()
-        .cloned()
-        .unwrap_or_else(zero);
     let required_constant = if rule == StandardLimitRule::NaturalLogarithm {
         one()
     } else {
         zero()
     };
-    if argument.degree().is_some_and(|degree| degree > 1) || constant != required_constant {
+    if argument.degree().is_some_and(|degree| degree > 1)
+        || polynomial_at_target(work, &argument, at)? != required_constant
+    {
         return Err(AnalyticLimitError::Unsupported);
     }
     Ok(AnalyticShape {
@@ -900,6 +989,41 @@ fn standard_value(
 }
 
 impl EvaluationContext {
+    /// Checked real standard-limit patterns at a rational point.
+    /// The denominator is a nonzero multiple of (x - at) or its square,
+    /// and the affine analytic argument must hit the theorem's base point.
+    pub fn analytic_limit_at(
+        &self,
+        source: &DomainExpression,
+        variable: &Symbol,
+        at: &Rational,
+        direction: LimitDirection,
+    ) -> Result<AnalyticFiniteLimit, AnalyticLimitError> {
+        if !at.numerator().is_zero() {
+            self.check_expression(source.expression())?;
+            if !matches!(
+                source.expression().view(),
+                ExprView::Mul(parts) if parts.iter().any(|part| standard_numerator(part).is_some())
+            ) {
+                return Err(AnalyticLimitError::Unsupported);
+            }
+        }
+        let mut work = WorkBudget::new(self.limits());
+        check_analytic_source(self, &mut work, source, variable, at)?;
+        let shape = analytic_shape(&mut work, source.expression(), variable, at)?;
+        let value = standard_value(&mut work, &shape)?;
+        let result = AnalyticFiniteLimit {
+            source: source.clone(),
+            variable: variable.clone(),
+            at: at.clone(),
+            direction,
+            shape,
+            value,
+        };
+        result.verify(self, source, variable, at, direction)?;
+        Ok(result)
+    }
+
     /// Real standard-limit patterns at zero; all three directions agree.
     /// Unsupported compositions and unresolved conditions are not limit values.
     pub fn analytic_limit_at_zero(
@@ -909,8 +1033,8 @@ impl EvaluationContext {
         direction: LimitDirection,
     ) -> Result<AnalyticZeroLimit, AnalyticLimitError> {
         let mut work = WorkBudget::new(self.limits());
-        check_analytic_source(self, &mut work, source, variable)?;
-        let shape = analytic_shape(&mut work, source.expression(), variable)?;
+        check_analytic_source(self, &mut work, source, variable, &zero())?;
+        let shape = analytic_shape(&mut work, source.expression(), variable, &zero())?;
         let value = standard_value(&mut work, &shape)?;
         let result = AnalyticZeroLimit {
             source: source.clone(),
@@ -938,11 +1062,11 @@ impl AnalyticZeroLimit {
         direction: LimitDirection,
     ) -> Result<(), AnalyticLimitError> {
         let mut work = WorkBudget::new(ctx.limits());
-        check_analytic_source(ctx, &mut work, source, variable)?;
+        check_analytic_source(ctx, &mut work, source, variable, &zero())?;
         if self.source != *source || self.variable != *variable || self.direction != direction {
             return Err(AnalyticLimitError::InvalidCertificate);
         }
-        let shape = analytic_shape(&mut work, source.expression(), variable)?;
+        let shape = analytic_shape(&mut work, source.expression(), variable, &zero())?;
         if self.rule != shape.rule
             || self.argument_scale != shape.argument_scale
             || self.outer_scale != shape.outer_scale
@@ -1130,6 +1254,141 @@ mod extended_limit_tests {
                 );
             }
         }
+    }
+
+    #[test]
+    fn shifted_standard_limits_are_exact_in_each_direction() {
+        let ctx = EvaluationContext::default();
+        let variable = x();
+        let x = Expr::from(variable.clone());
+        let shift = Expr::add([x.clone(), Expr::from(-2)]);
+        let scaled = Expr::mul([Expr::from(-3), shift.clone()]);
+        let square = Expr::add([
+            Expr::pow(x.clone(), Expr::from(2)),
+            Expr::mul([Expr::from(-4), x]),
+            Expr::from(4),
+        ]);
+        let cases = [
+            (quotient(Expr::sin(scaled.clone()), shift.clone()), r(-3)),
+            (
+                quotient(
+                    Expr::add([Expr::exp(scaled.clone()), Expr::from(-1)]),
+                    Expr::mul([Expr::from(2), shift.clone()]),
+                ),
+                Rational::new(Integer::from(-3), Integer::from(2)).unwrap(),
+            ),
+            (
+                quotient(Expr::log(Expr::add([Expr::from(1), scaled.clone()])), shift),
+                r(-3),
+            ),
+            (
+                quotient(
+                    Expr::add([
+                        Expr::from(1),
+                        Expr::mul([Expr::from(-1), Expr::cos(scaled)]),
+                    ]),
+                    square,
+                ),
+                Rational::new(Integer::from(9), Integer::from(2)).unwrap(),
+            ),
+        ];
+        for (source, expected) in cases {
+            for direction in [
+                LimitDirection::Left,
+                LimitDirection::Right,
+                LimitDirection::TwoSided,
+            ] {
+                let result = ctx
+                    .analytic_limit_at(&source, &variable, &r(2), direction)
+                    .unwrap();
+                assert_eq!(result.value(), &LimitValue::Finite(expected.clone()));
+                assert_eq!(
+                    result.verify(&ctx, &source, &variable, &r(2), direction),
+                    Ok(())
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn shifted_logarithm_checks_local_positivity_at_rational_target() {
+        let ctx = EvaluationContext::default();
+        let variable = x();
+        let x = Expr::from(variable.clone());
+        let at = Rational::new(Integer::from(1), Integer::from(2)).unwrap();
+        let shift = Expr::add([x, Expr::from(-&at)]);
+        // The log argument is negative at zero, but equals one at 1/2.
+        let argument = Expr::add([Expr::from(1), Expr::mul([Expr::from(3), shift.clone()])]);
+        let source = quotient(Expr::log(argument), shift);
+        let direction = LimitDirection::TwoSided;
+        let result = ctx
+            .analytic_limit_at(&source, &variable, &at, direction)
+            .unwrap();
+        assert_eq!(result.value(), &LimitValue::Finite(r(3)));
+        assert_eq!(
+            result.verify(&ctx, &source, &variable, &at, direction),
+            Ok(())
+        );
+    }
+
+    #[test]
+    fn shifted_limit_checks_target_source_and_theorem_premises() {
+        let ctx = EvaluationContext::default();
+        let variable = x();
+        let x = Expr::from(variable.clone());
+        let shift = Expr::add([x.clone(), Expr::from(-2)]);
+        let direction = LimitDirection::TwoSided;
+        let at = r(2);
+        let source = quotient(Expr::sin(shift.clone()), shift.clone());
+        let good = ctx
+            .analytic_limit_at(&source, &variable, &at, direction)
+            .unwrap();
+        let hidden = bound(Expr::from(0)).divide(bound(x.clone()), 32).unwrap();
+        let restricted = DomainExpression::add([source.clone(), hidden], 32).unwrap();
+        let restricted_result = ctx
+            .analytic_limit_at(&restricted, &variable, &at, direction)
+            .unwrap();
+        assert_eq!(
+            restricted_result.source.conditions(),
+            restricted.conditions()
+        );
+        assert_eq!(
+            good.verify(&ctx, &restricted, &variable, &at, direction),
+            Err(AnalyticLimitError::InvalidCertificate)
+        );
+        assert_eq!(
+            good.verify(&ctx, &source, &variable, &r(3), direction),
+            Err(AnalyticLimitError::InvalidCertificate)
+        );
+        let mut forged = good;
+        forged.shape.outer_scale = r(-1);
+        assert_eq!(
+            forged.verify(&ctx, &source, &variable, &at, direction),
+            Err(AnalyticLimitError::InvalidCertificate)
+        );
+
+        let cosine_difference = Expr::add([
+            Expr::from(1),
+            Expr::mul([Expr::from(-1), Expr::cos(shift.clone())]),
+        ]);
+        let simple_root = Expr::add([Expr::pow(x.clone(), Expr::from(2)), Expr::from(-4)]);
+        for unsupported in [
+            quotient(cosine_difference, simple_root),
+            quotient(Expr::sin(x), shift),
+        ] {
+            assert_eq!(
+                ctx.analytic_limit_at(&unsupported, &variable, &at, direction),
+                Err(AnalyticLimitError::Unsupported)
+            );
+        }
+        let restricted = EvaluationContext::new(ResourceLimits {
+            max_work_units: 0,
+            ..ResourceLimits::default()
+        });
+        assert!(matches!(
+            restricted.analytic_limit_at(&source, &variable, &at, direction),
+            Err(AnalyticLimitError::Evaluation(EvaluationError::Limit(_)))
+        ));
     }
 
     #[test]

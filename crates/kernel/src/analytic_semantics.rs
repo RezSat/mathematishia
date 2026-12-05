@@ -943,6 +943,371 @@ impl DomainPreconditionReport {
     }
 }
 
+
+const RADICAL_FACTOR_LIMIT: i64 = 1_000_000;
+
+/// A positive square-free rational radicand and a nonnegative coefficient.
+/// Zero is uniquely represented as 0 * sqrt(1).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ScaledRadical {
+    pub coefficient: Rational,
+    pub radicand: Rational,
+}
+
+/// Separate bound operands retain restrictions even if arithmetic cancels
+/// their values. This is not an extension of the nested expression grammar.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum RadicalOperation {
+    Root(DomainExpression),
+    Quotient {
+        numerator: DomainExpression,
+        denominator: DomainExpression,
+    },
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum RadicalSimplificationValue {
+    Exact(ScaledRadical),
+    Symbolic(DomainExpression),
+    Undefined,
+    Unsupported,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct RadicalSimplificationClaim {
+    pub source: RadicalOperation,
+    pub requirements: Vec<(RealAnalyticRequirement, ConditionStatus)>,
+    pub value: RadicalSimplificationValue,
+}
+
+impl RadicalSimplificationClaim {
+    pub fn status(&self) -> DomainPreconditionStatus {
+        requirement_status(&self.requirements)
+    }
+}
+
+fn radical_requirements(
+    source: &RadicalOperation,
+    assumptions: &Assumptions,
+) -> Result<RealRequirements, DomainPreconditionError> {
+    let (numerator, denominator) = match source {
+        RadicalOperation::Root(value) => (value, None),
+        RadicalOperation::Quotient {
+            numerator,
+            denominator,
+        } => (numerator, Some(denominator)),
+    };
+    let mut operands = vec![numerator];
+    operands.extend(denominator);
+    let mut requirements = operand_requirements(&operands, assumptions)?;
+    add_real_requirement(
+        &mut requirements,
+        RealAnalyticRequirement::NonNegative(numerator.expression().clone()),
+        assumptions,
+    )?;
+    if let Some(denominator) = denominator {
+        add_real_requirement(
+            &mut requirements,
+            RealAnalyticRequirement::Condition(Condition::Positive(
+                denominator.expression().clone(),
+            )),
+            assumptions,
+        )?;
+    }
+    Ok(requirements)
+}
+
+fn radical_literal(
+    source: &RadicalOperation,
+) -> Result<Option<Rational>, DomainPreconditionError> {
+    let value = match source {
+        RadicalOperation::Root(value) => literal_rational(value.expression()),
+        RadicalOperation::Quotient {
+            numerator,
+            denominator,
+        } => {
+            let (Some(n), Some(d)) = (
+                literal_rational(numerator.expression()),
+                literal_rational(denominator.expression()),
+            ) else {
+                return Ok(None);
+            };
+            if n.numerator() < &Integer::zero() || d.numerator() <= &Integer::zero() {
+                return Ok(None);
+            }
+            Rational::new(
+                n.numerator() * d.denominator(),
+                n.denominator() * d.numerator(),
+            )
+            .ok()
+        }
+    };
+    if value.as_ref().is_some_and(|value| !bounded_scalar(value)) {
+        return Err(DomainPreconditionError::ScalarLimit);
+    }
+    Ok(value)
+}
+
+fn small_positive(value: &Integer) -> Option<i64> {
+    value
+        .try_i64()
+        .filter(|n| (1..=RADICAL_FACTOR_LIMIT).contains(n))
+}
+
+fn small_radicand(value: &Rational) -> Option<(i64, i64)> {
+    Some((
+        small_positive(value.numerator())?,
+        small_positive(value.denominator())?,
+    ))
+}
+
+fn extract_square(mut value: i64) -> (i64, i64) {
+    let mut coefficient = 1;
+    let mut divisor = 2;
+    while divisor * divisor <= value {
+        let square = divisor * divisor;
+        while value % square == 0 {
+            value /= square;
+            coefficient *= divisor;
+        }
+        divisor += 1;
+    }
+    (coefficient, value)
+}
+
+fn is_square_free(value: i64) -> bool {
+    let mut divisor = 2;
+    while divisor * divisor <= value {
+        if value % (divisor * divisor) == 0 {
+            return false;
+        }
+        divisor += 1;
+    }
+    true
+}
+
+fn factor_radical(value: &Rational) -> Option<ScaledRadical> {
+    if let Some(coefficient) = value.exact_sqrt() {
+        return Some(ScaledRadical {
+            coefficient,
+            radicand: Integer::one().into(),
+        });
+    }
+    let (n, d) = small_radicand(value)?;
+    let (a, u) = extract_square(n);
+    let (b, v) = extract_square(d);
+    Some(ScaledRadical {
+        coefficient: Rational::new(a.into(), b.into()).ok()?,
+        radicand: Rational::new(u.into(), v.into()).ok()?,
+    })
+}
+
+fn verify_radical_factor(value: &Rational, claim: &ScaledRadical) -> bool {
+    if !bounded_scalar(&claim.coefficient)
+        || !bounded_scalar(&claim.radicand)
+        || claim.coefficient.numerator() < &Integer::zero()
+    {
+        return false;
+    }
+    if claim.coefficient.numerator().is_zero() {
+        return value.numerator().is_zero()
+            && claim.radicand == Rational::from(Integer::one());
+    }
+    let Some((n, d)) = small_radicand(&claim.radicand) else {
+        return false;
+    };
+    is_square_free(n)
+        && is_square_free(d)
+        && (&claim.coefficient * &claim.coefficient) * claim.radicand.clone() == *value
+}
+
+impl DomainPreconditionReport {
+    /// Bounded real radical simplification. Exact rational square roots are
+    /// admitted within the scalar limit. For nonsquares, factor extraction
+    /// requires reduced numerator and denominator at most 1,000,000 each.
+    /// Existing exact algebraic roots remain available outside this bound.
+    pub fn simplify_radical(
+        source: &RadicalOperation,
+        assumptions: &Assumptions,
+    ) -> Result<RadicalSimplificationClaim, DomainPreconditionError> {
+        let requirements = radical_requirements(source, assumptions)?;
+        let value = if requirement_status(&requirements) == DomainPreconditionStatus::Refuted {
+            RadicalSimplificationValue::Undefined
+        } else if let Some(literal) = radical_literal(source)? {
+            factor_radical(&literal).map_or(
+                RadicalSimplificationValue::Unsupported,
+                RadicalSimplificationValue::Exact,
+            )
+        } else if let RadicalOperation::Root(radicand) = source
+            && let Some(base) = square_base(radicand.expression())
+        {
+            RadicalSimplificationValue::Symbolic(radicand.rebuild_with_expression(
+                Expr::abs(base.clone()),
+                MAX_NODES,
+                MAX_CONDITIONS,
+            )?)
+        } else {
+            RadicalSimplificationValue::Unsupported
+        };
+        Ok(RadicalSimplificationClaim {
+            source: source.clone(),
+            requirements,
+            value,
+        })
+    }
+
+    /// Verify the source requirements, positive branch, exact squared identity,
+    /// and square-freeness independently of the extraction procedure.
+    pub fn verify_radical_simplification(
+        source: &RadicalOperation,
+        assumptions: &Assumptions,
+        claim: &RadicalSimplificationClaim,
+    ) -> Result<bool, DomainPreconditionError> {
+        let requirements = radical_requirements(source, assumptions)?;
+        radical_requirements(&claim.source, assumptions)?;
+        if claim.source != *source || claim.requirements != requirements {
+            return Ok(false);
+        }
+        if requirement_status(&requirements) == DomainPreconditionStatus::Refuted {
+            return Ok(claim.value == RadicalSimplificationValue::Undefined);
+        }
+        if let Some(literal) = radical_literal(source)? {
+            return Ok(match &claim.value {
+                RadicalSimplificationValue::Exact(value) => {
+                    (literal.exact_sqrt().is_some() || small_radicand(&literal).is_some())
+                        && verify_radical_factor(&literal, value)
+                }
+                RadicalSimplificationValue::Unsupported => {
+                    literal.exact_sqrt().is_none() && small_radicand(&literal).is_none()
+                }
+                _ => false,
+            });
+        }
+        if let RadicalOperation::Root(radicand) = source
+            && let Some(base) = square_base(radicand.expression())
+        {
+            let RadicalSimplificationValue::Symbolic(value) = &claim.value else {
+                return Ok(false);
+            };
+            Self::check_bound(value, ScalarDomain::Real, assumptions)?;
+            return Ok(value.expression() == &Expr::abs(base.clone())
+                && value.conditions() == radicand.conditions());
+        }
+        Ok(claim.value == RadicalSimplificationValue::Unsupported)
+    }
+}
+
+#[cfg(test)]
+mod radical_factor_tests {
+    use super::*;
+
+    fn bound(expression: Expr) -> DomainExpression {
+        DomainExpression::from_expr_in_domain(
+            expression,
+            ScalarDomain::Real,
+            MAX_NODES,
+            MAX_CONDITIONS,
+        )
+        .unwrap()
+    }
+
+    fn q(n: i64, d: i64) -> Rational {
+        Rational::new(n.into(), d.into()).unwrap()
+    }
+
+    fn exact(n: i64, d: i64, u: i64, v: i64) -> RadicalSimplificationValue {
+        RadicalSimplificationValue::Exact(ScaledRadical {
+            coefficient: q(n, d),
+            radicand: q(u, v),
+        })
+    }
+
+    fn checked(source: &RadicalOperation) -> RadicalSimplificationClaim {
+        let assumptions = Assumptions::new();
+        let claim = DomainPreconditionReport::simplify_radical(source, &assumptions).unwrap();
+        assert!(
+            DomainPreconditionReport::verify_radical_simplification(source, &assumptions, &claim)
+                .unwrap()
+        );
+        claim
+    }
+
+    #[test]
+    fn exact_square_factors_and_quotients() {
+        for (radicand, expected) in [
+            (q(8, 1), exact(2, 1, 2, 1)),
+            (q(72, 25), exact(6, 5, 2, 1)),
+            (q(0, 1), exact(0, 1, 1, 1)),
+            (q(1_000_000, 1), exact(1000, 1, 1, 1)),
+            (q(1_000_001, 1), RadicalSimplificationValue::Unsupported),
+            (q(-2, 1), RadicalSimplificationValue::Undefined),
+        ] {
+            assert_eq!(
+                checked(&RadicalOperation::Root(bound(radicand.into()))).value,
+                expected
+            );
+        }
+        let numerator = bound(18.into());
+        for (denominator, expected) in [
+            (2, exact(3, 1, 1, 1)),
+            (0, RadicalSimplificationValue::Undefined),
+            (-2, RadicalSimplificationValue::Undefined),
+        ] {
+            assert_eq!(
+                checked(&RadicalOperation::Quotient {
+                    numerator: numerator.clone(),
+                    denominator: bound(denominator.into()),
+                })
+                .value,
+                expected
+            );
+        }
+    }
+
+    #[test]
+    fn radical_verifier_rejects_wrong_sign_square_factor_and_source_history() {
+        let x = Expr::from(mathema::Symbol::new("x").unwrap());
+        let hole = bound(0.into()).divide(bound(x.clone()), 16).unwrap();
+        let radicand = DomainExpression::add([hole, bound(8.into())], 16).unwrap();
+        let source = RadicalOperation::Root(radicand);
+        let claim = checked(&source);
+        assert_eq!(claim.value, exact(2, 1, 2, 1));
+        assert_eq!(claim.status(), DomainPreconditionStatus::Blocked);
+        let assumptions = Assumptions::new();
+        for value in [exact(-2, 1, 2, 1), exact(1, 1, 8, 1), exact(3, 1, 2, 1)] {
+            let mut forged = claim.clone();
+            forged.value = value;
+            assert!(
+                !DomainPreconditionReport::verify_radical_simplification(
+                    &source,
+                    &assumptions,
+                    &forged,
+                )
+                .unwrap()
+            );
+        }
+        let mut forged = claim;
+        forged.requirements.clear();
+        assert!(
+            !DomainPreconditionReport::verify_radical_simplification(
+                &source,
+                &assumptions,
+                &forged,
+            )
+            .unwrap()
+        );
+        let square = RadicalOperation::Root(bound(Expr::pow(x.clone(), 2.into())));
+        assert_eq!(
+            checked(&square).value,
+            RadicalSimplificationValue::Symbolic(bound(Expr::abs(x.clone())))
+        );
+        assert_eq!(
+            checked(&RadicalOperation::Root(bound(x))).value,
+            RadicalSimplificationValue::Unsupported
+        );
+    }
+}
+
 #[cfg(test)]
 mod real_analytic_domain_tests {
     use super::*;

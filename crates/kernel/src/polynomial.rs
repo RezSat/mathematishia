@@ -1,5 +1,8 @@
 use mathema::{Integer, Rational};
 
+use crate::EvaluationContext;
+use crate::budget::WorkBudget;
+
 /// An exact univariate polynomial over the rational numbers.
 ///
 /// Coefficients are stored in ascending degree order: index i is the
@@ -119,4 +122,185 @@ impl RationalPolynomial {
                 &(&value * at) + coefficient
             })
     }
+}
+
+/// Maximum number of terms in an exact sequence prefix.
+pub const MAX_SEQUENCE_TERMS: usize = 128;
+
+/// An arithmetic or geometric sequence over the rationals, indexed from one.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum ExactSequence {
+    Arithmetic {
+        first: Rational,
+        difference: Rational,
+    },
+    Geometric {
+        first: Rational,
+        ratio: Rational,
+    },
+}
+
+/// Exact claims about a finite prefix. The empty prefix has no last term and
+/// has sum zero. Use [`ExactSequence::verify_prefix`] to validate external claims.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct SequencePrefix {
+    pub last_term: Option<Rational>,
+    pub sum: Rational,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SequenceError {
+    TermLimit,
+    Evaluation(crate::EvaluationError),
+    InvalidEvidence,
+}
+
+impl std::fmt::Display for SequenceError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::TermLimit => write!(f, "sequence prefix exceeds {MAX_SEQUENCE_TERMS} terms"),
+            Self::Evaluation(error) => write!(f, "{error}"),
+            Self::InvalidEvidence => f.write_str("sequence prefix claims do not match the input"),
+        }
+    }
+}
+impl std::error::Error for SequenceError {}
+impl From<crate::EvaluationError> for SequenceError {
+    fn from(error: crate::EvaluationError) -> Self {
+        Self::Evaluation(error)
+    }
+}
+
+impl ExactSequence {
+    fn check_input(&self, ctx: &EvaluationContext, terms: usize) -> Result<(), SequenceError> {
+        if terms > MAX_SEQUENCE_TERMS {
+            return Err(SequenceError::TermLimit);
+        }
+        let (first, parameter) = match self {
+            Self::Arithmetic { first, difference } => (first, difference),
+            Self::Geometric { first, ratio } => (first, ratio),
+        };
+        ctx.check_rational(first)?;
+        ctx.check_rational(parameter)?;
+        Ok(())
+    }
+
+    /// Computes the one-based nth term and the sum of the first n terms.
+    /// Advances the defining recurrence, then checks the result using exact
+    /// closed-form identities within the same per-call arithmetic budget.
+    pub fn prefix(
+        &self,
+        ctx: &EvaluationContext,
+        terms: usize,
+    ) -> Result<SequencePrefix, SequenceError> {
+        self.check_input(ctx, terms)?;
+        let mut work = WorkBudget::new(ctx.limits());
+        let first = match self {
+            Self::Arithmetic { first, .. } | Self::Geometric { first, .. } => first,
+        };
+        let mut prefix = SequencePrefix {
+            last_term: None,
+            sum: Rational::from(Integer::zero()),
+        };
+        for _ in 0..terms {
+            let next = match (&prefix.last_term, self) {
+                (None, _) => first.clone(),
+                (Some(last), Self::Arithmetic { difference, .. }) => {
+                    work.add_scalar(last, difference)?
+                }
+                (Some(last), Self::Geometric { ratio, .. }) => work.multiply_scalar(last, ratio)?,
+            };
+            prefix.sum = work.add_scalar(&prefix.sum, &next)?;
+            prefix.last_term = Some(next);
+        }
+        self.check_claim(ctx, &mut work, terms, &prefix)?;
+        Ok(prefix)
+    }
+
+    /// Independently checks both claims against the supplied sequence and
+    /// prefix length. A correct last term alone cannot validate a forged sum.
+    pub fn verify_prefix(
+        &self,
+        ctx: &EvaluationContext,
+        terms: usize,
+        claimed: &SequencePrefix,
+    ) -> Result<(), SequenceError> {
+        self.check_input(ctx, terms)?;
+        self.check_claim(ctx, &mut WorkBudget::new(ctx.limits()), terms, claimed)
+    }
+
+    fn check_claim(
+        &self,
+        ctx: &EvaluationContext,
+        work: &mut WorkBudget,
+        terms: usize,
+        claimed: &SequencePrefix,
+    ) -> Result<(), SequenceError> {
+        ctx.check_rational(&claimed.sum)?;
+        if terms == 0 {
+            return if claimed.last_term.is_none() && claimed.sum.numerator().is_zero() {
+                Ok(())
+            } else {
+                Err(SequenceError::InvalidEvidence)
+            };
+        }
+
+        let last = claimed
+            .last_term
+            .as_ref()
+            .ok_or(SequenceError::InvalidEvidence)?;
+        ctx.check_rational(last)?;
+        let count = Rational::from(Integer::from(terms));
+        let (expected_last, sum_matches) = match self {
+            Self::Arithmetic { first, difference } => {
+                let offset = Rational::from(Integer::from(terms - 1));
+                let change = work.multiply_scalar(difference, &offset)?;
+                let expected_last = work.add_scalar(first, &change)?;
+                // Pair forward and reverse prefixes to get 2S = n(a₁ + aₙ).
+                let endpoints = work.add_scalar(first, &expected_last)?;
+                let paired_total = work.multiply_scalar(&count, &endpoints)?;
+                let twice_sum = work.add_scalar(&claimed.sum, &claimed.sum)?;
+                (expected_last, twice_sum == paired_total)
+            }
+            Self::Geometric { first, ratio } => {
+                let one = Rational::from(Integer::one());
+                let power = sequence_power(work, ratio, terms - 1)?;
+                let expected_last = work.multiply_scalar(first, &power)?;
+                let sum_matches = if ratio == &one {
+                    claimed.sum == work.multiply_scalar(first, &count)?
+                } else {
+                    // Subtract the shifted prefix: (1-r)S = a₁ - r*aₙ.
+                    let factor = work.subtract_scalar(&one, ratio)?;
+                    let scaled_sum = work.multiply_scalar(&factor, &claimed.sum)?;
+                    let next = work.multiply_scalar(ratio, &expected_last)?;
+                    scaled_sum == work.subtract_scalar(first, &next)?
+                };
+                (expected_last, sum_matches)
+            }
+        };
+        if last == &expected_last && sum_matches {
+            Ok(())
+        } else {
+            Err(SequenceError::InvalidEvidence)
+        }
+    }
+}
+
+fn sequence_power(
+    work: &mut WorkBudget,
+    base: &Rational,
+    mut exponent: usize,
+) -> Result<Rational, crate::EvaluationError> {
+    let mut result = Rational::from(Integer::one());
+    let mut factor = base.clone();
+    while exponent > 0 {
+        if exponent & 1 != 0 {
+            result = work.multiply_scalar(&result, &factor)?;
+        }
+        exponent >>= 1;
+        if exponent > 0 {
+            factor = work.multiply_scalar(&factor, &factor)?;
+        }
+    }
+    Ok(result)
 }

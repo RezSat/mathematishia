@@ -4,6 +4,7 @@
 //! original source and rule-specific evidence, never a display string.
 
 pub mod division_trace;
+pub mod quadratic;
 
 use std::{error::Error, fmt};
 

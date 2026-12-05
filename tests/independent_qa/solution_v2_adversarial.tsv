@@ -1,0 +1,13 @@
+id	topic	kind	arguments	status	teaching	checks
+ADV-01	inequality	valid	solution¦inequality¦(x^2-121)/(x-11)>=0¦x	complete	complete_trace	answer=[{"lower":{"kind":"finite","value":{"kind":"rational","value":{"numerator":"-11","denominator":"1"}}},"upper":{"kind":"finite","value":{"kind":"rational","value":{"numerator":"11","denominator":"1"}}},"lower_closed":true,"upper_closed":false},{"lower":{"kind":"finite","value":{"kind":"rational","value":{"numerator":"11","denominator":"1"}}},"upper":{"kind":"positive_infinity"},"lower_closed":false,"upper_closed":false}]¦evidence/residual/excluded_zero_sets=[[{"numerator":"-11","denominator":"1"},{"numerator":"1","denominator":"1"}]]
+ADV-02	polynomial_equation	valid	solution¦solve¦x^4+50*x^2+625=0¦x¦R	no_solutions	complete_trace	answer=[]
+ADV-03	periodic	valid	solution¦periodic¦sin¦7¦2/3¦5/4¦x	no_solutions	local_evidence	answer=[]¦evidence/excluded_poles=null
+ADV-04	periodic	valid	solution¦periodic¦cos¦3¦1/2¦-1¦x	complete	local_evidence	answer=[{"offset_pi":{"numerator":"1","denominator":"6"},"period_pi":{"numerator":"2","denominator":"3"},"parameter_domain":"Z"}]¦evidence/excluded_poles=null
+ADV-05	power_domain	valid	solution¦power_domain¦0¦1/4	complete	local_evidence	outcome/branch="even_denominator"¦restrictions/source/0/status="proven"¦restrictions/source/0/requirement/kind="nonnegative"¦restrictions/derivative/1/status="refuted"¦restrictions/derivative/1/requirement/kind="positive"
+ADV-06	power_domain	valid	solution¦power_domain¦-7¦1/4	refused	local_evidence	outcome/branch="even_denominator"¦restrictions/source/0/status="refuted"¦restrictions/source/0/requirement/kind="nonnegative"
+ADV-07	power_domain	valid	solution¦power_domain¦-7¦2/3	complete	local_evidence	outcome/branch="odd_denominator"¦restrictions/source=[]¦restrictions/derivative/0/requirement/kind="nonzero"¦restrictions/derivative/0/status="proven"
+ADV-08	power_domain	valid	solution¦power_domain¦0¦-2/3	refused	local_evidence	outcome/branch="odd_denominator"¦restrictions/source/0/requirement/kind="nonzero"¦restrictions/source/0/status="refuted"
+ADV-09	input_boundary	invalid	solution¦inequality¦x<=4<=y¦x	input_refusal	-	-
+ADV-10	input_boundary	invalid	solution¦differentiate¦x+¦x	input_refusal	-	-
+ADV-11	polynomial_equation	valid	solution¦solve¦x^4-13=0¦x¦R	partial	partial_trace	answer={"known_roots":[],"unresolved_cofactor":[{"numerator":"-13","denominator":"1"},{"numerator":"0","denominator":"1"},{"numerator":"0","denominator":"1"},{"numerator":"0","denominator":"1"},{"numerator":"1","denominator":"1"}]}
+ADV-12	radical	valid	solution¦sqrt¦x+7	unsupported	none	answer=null¦evidence=null

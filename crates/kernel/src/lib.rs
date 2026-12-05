@@ -85,8 +85,8 @@ pub use elementary_integration::polynomial_analytic::{
     PolynomialSubstitutionPrimitive, PolynomialTrigonometricPrimitive, TrigonometricPartsStep,
 };
 pub use limits::{
-    AnalyticLimitError, AnalyticZeroLimit, InfinityEnd, LimitLeadingTerm, RationalInfinityLimit,
-    StandardLimitRule,
+    AnalyticFiniteLimit, AnalyticLimitError, AnalyticZeroLimit, InfinityEnd, LimitLeadingTerm,
+    RationalInfinityLimit, StandardLimitRule,
 };
 pub use polynomial_equation_dispatch::{
     PatternExclusion, PolynomialLift, PolynomialLiftEvidence, PolynomialPatternResult,

@@ -4,6 +4,7 @@
 //! The fixed integration constant is zero. Domain conditions are retained
 //! prerequisites, never discharged or assumed true.
 
+pub mod partial_fractions;
 pub mod polynomial_analytic;
 
 use std::error::Error;
@@ -1183,19 +1184,19 @@ pub mod logarithmic {
         }
     }
 
-    struct Input<'a> {
+    pub(super) struct Input<'a> {
         argument: &'a Expr,
-        numerator: RationalPolynomial,
-        denominator: RationalPolynomial,
+        pub(super) numerator: RationalPolynomial,
+        pub(super) denominator: RationalPolynomial,
     }
 
-    fn budget(context: &EvaluationContext) -> WorkBudget {
+    pub(super) fn budget(context: &EvaluationContext) -> WorkBudget {
         let mut limits = context.limits();
         limits.max_polynomial_degree = limits.max_polynomial_degree.min(MAX_DEGREE);
         WorkBudget::new(limits)
     }
 
-    fn input<'a>(
+    pub(super) fn input<'a>(
         context: &EvaluationContext,
         source: &'a DomainExpression,
         variable: &Symbol,

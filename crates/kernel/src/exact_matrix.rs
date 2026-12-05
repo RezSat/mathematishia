@@ -161,6 +161,195 @@ impl ExactVector {
         Ok(residual.numerator().is_zero())
     }
 
+    /// Exact squared distance between two points in the same rational space.
+    pub fn squared_distance(
+        &self,
+        right: &Self,
+        ctx: &EvaluationContext,
+    ) -> Result<Rational, VectorError> {
+        self.check_pair(right, ctx)?;
+        let mut budget = WorkBudget::new(ctx.limits());
+        let mut sum = zero();
+        for (left, right) in self.coordinates.iter().zip(&right.coordinates) {
+            let difference = budget.subtract_scalar(left, right)?;
+            ctx.check_rational(&difference)?;
+            let square = budget.multiply_scalar(&difference, &difference)?;
+            sum = budget.add_scalar(&sum, &square)?;
+            ctx.check_rational(&sum)?;
+        }
+        Ok(sum)
+    }
+
+    /// Independently check distance using |a-b|²=|a|²+|b|²-2a·b.
+    pub fn verify_squared_distance(
+        &self,
+        right: &Self,
+        candidate: &Rational,
+        ctx: &EvaluationContext,
+    ) -> Result<bool, VectorError> {
+        self.check_pair(right, ctx)?;
+        ctx.check_rational(candidate)?;
+        let mut budget = WorkBudget::new(ctx.limits());
+        let aa = self.dot_metered(self, ctx, &mut budget)?;
+        let bb = right.dot_metered(right, ctx, &mut budget)?;
+        let ab = self.dot_metered(right, ctx, &mut budget)?;
+        let total = budget.add_scalar(&aa, &bb)?;
+        let twice = budget.add_scalar(&ab, &ab)?;
+        let expected = budget.subtract_scalar(&total, &twice)?;
+        ctx.check_rational(&expected)?;
+        Ok(expected == *candidate)
+    }
+
+    /// Standard oriented cross product in three dimensions.
+    pub fn cross(&self, right: &Self, ctx: &EvaluationContext) -> Result<Self, VectorError> {
+        self.check_pair(right, ctx)?;
+        if self.coordinates.len() != 3 {
+            return Err(VectorError::DimensionMismatch);
+        }
+        let mut budget = WorkBudget::new(ctx.limits());
+        let mut coordinates = Vec::with_capacity(3);
+        for (j, k) in [(1, 2), (2, 0), (0, 1)] {
+            let positive = budget.multiply_scalar(&self.coordinates[j], &right.coordinates[k])?;
+            let negative = budget.multiply_scalar(&self.coordinates[k], &right.coordinates[j])?;
+            coordinates.push(budget.subtract_scalar(&positive, &negative)?);
+        }
+        Self::new(ctx, coordinates)
+    }
+
+    /// Check each signed minor against the external candidate, not merely
+    /// orthogonality (which would also admit an incorrect scale or sign).
+    pub fn verify_cross(
+        &self,
+        right: &Self,
+        candidate: &Self,
+        ctx: &EvaluationContext,
+    ) -> Result<bool, VectorError> {
+        self.check_pair(right, ctx)?;
+        self.check_pair(candidate, ctx)?;
+        if self.coordinates.len() != 3 {
+            return Err(VectorError::DimensionMismatch);
+        }
+        let mut budget = WorkBudget::new(ctx.limits());
+        for (i, (j, k)) in [(1, 2), (2, 0), (0, 1)].into_iter().enumerate() {
+            let positive = budget.multiply_scalar(&self.coordinates[j], &right.coordinates[k])?;
+            let negative = budget.multiply_scalar(&self.coordinates[k], &right.coordinates[j])?;
+            let reconstructed = budget.add_scalar(&candidate.coordinates[i], &negative)?;
+            ctx.check_rational(&reconstructed)?;
+            if positive != reconstructed {
+                return Ok(false);
+            }
+        }
+        Ok(true)
+    }
+
+    /// Orthogonal projection onto a nonzero rational direction.
+    /// A zero direction is explicitly undefined (None).
+    pub fn projection_onto(
+        &self,
+        direction: &Self,
+        ctx: &EvaluationContext,
+    ) -> Result<Option<Self>, VectorError> {
+        self.check_pair(direction, ctx)?;
+        if direction.coordinates.iter().all(|c| c.numerator().is_zero()) {
+            return Ok(None);
+        }
+        let mut budget = WorkBudget::new(ctx.limits());
+        let numerator = self.dot_metered(direction, ctx, &mut budget)?;
+        let denominator = direction.dot_metered(direction, ctx, &mut budget)?;
+        let scale = budget.quotient(&numerator, &denominator)?;
+        ctx.check_rational(&scale)?;
+        let coordinates = direction
+            .coordinates
+            .iter()
+            .map(|c| budget.multiply_scalar(c, &scale))
+            .collect::<Result<Vec<_>, _>>()?;
+        Ok(Some(Self::new(ctx, coordinates)?))
+    }
+
+    /// A projection is unique because it lies in the direction's span and
+    /// the residual is orthogonal to that nonzero direction.
+    pub fn verify_projection(
+        &self,
+        direction: &Self,
+        candidate: &Self,
+        ctx: &EvaluationContext,
+    ) -> Result<bool, VectorError> {
+        self.check_pair(direction, ctx)?;
+        self.check_pair(candidate, ctx)?;
+        let Some(pivot) = direction
+            .coordinates
+            .iter()
+            .position(|c| !c.numerator().is_zero())
+        else {
+            return Ok(false);
+        };
+        let mut budget = WorkBudget::new(ctx.limits());
+        let mut residual_dot = zero();
+        for i in 0..self.coordinates.len() {
+            let left = budget.multiply_scalar(&candidate.coordinates[i], &direction.coordinates[pivot])?;
+            let right = budget.multiply_scalar(&candidate.coordinates[pivot], &direction.coordinates[i])?;
+            if left != right {
+                return Ok(false);
+            }
+            let residual = budget.subtract_scalar(&self.coordinates[i], &candidate.coordinates[i])?;
+            ctx.check_rational(&residual)?;
+            let term = budget.multiply_scalar(&residual, &direction.coordinates[i])?;
+            residual_dot = budget.add_scalar(&residual_dot, &term)?;
+            ctx.check_rational(&residual_dot)?;
+        }
+        Ok(residual_dot.numerator().is_zero())
+    }
+
+    /// Parallelism of nonzero direction vectors, checked by vanishing minors.
+    /// None denotes a degenerate zero direction.
+    pub fn parallel_directions(
+        &self,
+        right: &Self,
+        ctx: &EvaluationContext,
+    ) -> Result<Option<bool>, VectorError> {
+        self.check_pair(right, ctx)?;
+        let Some(pivot) = self.coordinates.iter().position(|c| !c.numerator().is_zero()) else {
+            return Ok(None);
+        };
+        if right.coordinates.iter().all(|c| c.numerator().is_zero()) {
+            return Ok(None);
+        }
+        let mut budget = WorkBudget::new(ctx.limits());
+        for i in 0..self.coordinates.len() {
+            let left = budget.multiply_scalar(&self.coordinates[pivot], &right.coordinates[i])?;
+            let right_value = budget.multiply_scalar(&self.coordinates[i], &right.coordinates[pivot])?;
+            if left != right_value {
+                return Ok(Some(false));
+            }
+        }
+        Ok(Some(true))
+    }
+
+    fn check_pair(&self, right: &Self, ctx: &EvaluationContext) -> Result<(), VectorError> {
+        if self.coordinates.len() != right.coordinates.len() {
+            return Err(VectorError::DimensionMismatch);
+        }
+        for coordinate in self.coordinates.iter().chain(&right.coordinates) {
+            ctx.check_rational(coordinate)?;
+        }
+        Ok(())
+    }
+
+    fn dot_metered(
+        &self,
+        right: &Self,
+        ctx: &EvaluationContext,
+        budget: &mut WorkBudget,
+    ) -> Result<Rational, VectorError> {
+        let products = self.checked_products(right, ctx, budget)?;
+        let mut sum = zero();
+        for product in products {
+            sum = budget.add_scalar(&sum, &product)?;
+            ctx.check_rational(&sum)?;
+        }
+        Ok(sum)
+    }
+
     fn checked_products(
         &self,
         right: &Self,

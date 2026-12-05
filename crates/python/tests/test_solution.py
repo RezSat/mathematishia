@@ -84,3 +84,17 @@ class UnifiedSolutionTests(unittest.TestCase):
         self.assertEqual(integral["evidence"]["constant_scope"], "one_arbitrary_constant_per_connected_component")
         self.assertTrue(integral["restrictions"])
         self.assertNotEqual(integral["teaching"]["coverage"], "complete_trace")
+
+    def test_checked_partial_fractions(self):
+        result = self.solution("integrate", "(2*x+3)/(x^2-1)", "x")
+        self.assertEqual(result["method"], "calculus.integrate_real_partial_fractions")
+        self.assertEqual(result["outcome"]["status"], "conditional")
+        self.assertEqual(
+            [(rational(t["pole"]), rational(t["residue"])) for t in result["evidence"]["terms"]],
+            [(-1, Fraction(-1, 2)), (1, Fraction(5, 2))],
+        )
+        self.assertEqual(
+            result["evidence"]["constant_scope"],
+            "one_arbitrary_constant_per_connected_component",
+        )
+        self.assertTrue(result["restrictions"])

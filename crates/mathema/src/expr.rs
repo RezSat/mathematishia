@@ -125,6 +125,32 @@ impl Expr {
         }
     }
 
+    /// Replaces each occurrence of a symbol and rebuilds through the canonical
+    /// constructors. The replacement itself is never rescanned.
+    pub fn substitute(&self, symbol: &Symbol, replacement: &Self) -> Self {
+        match self.view() {
+            ExprView::Symbol(found) if found == symbol => replacement.clone(),
+            ExprView::Add(children) => Self::add(
+                children
+                    .iter()
+                    .map(|child| child.substitute(symbol, replacement)),
+            ),
+            ExprView::Mul(children) => Self::mul(
+                children
+                    .iter()
+                    .map(|child| child.substitute(symbol, replacement)),
+            ),
+            ExprView::Pow { base, exponent } => Self::pow(
+                base.substitute(symbol, replacement),
+                exponent.substitute(symbol, replacement),
+            ),
+            ExprView::Function { name, argument } => {
+                Self::function(name.clone(), argument.substitute(symbol, replacement))
+            }
+            _ => self.clone(),
+        }
+    }
+
     /// Constructs an unevaluated unary symbolic call. The name is exact and
     /// case-sensitive. It does not imply that evaluation or differentiation
     /// is implemented, including for the five built-in names.

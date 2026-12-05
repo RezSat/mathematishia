@@ -81,12 +81,13 @@ pub use differentiate_expr::real_power::{
     RealPowerDerivativeError, RealPowerDerivativeEvidence,
 };
 pub use elementary_integration::logarithmic::LogarithmicPrimitive;
+pub use elementary_integration::partial_fractions::{PartialFractionPrimitive, SimplePoleTerm};
 pub use elementary_integration::polynomial_analytic::{
     PolynomialSubstitutionPrimitive, PolynomialTrigonometricPrimitive, TrigonometricPartsStep,
 };
 pub use limits::{
-    AnalyticLimitError, AnalyticZeroLimit, InfinityEnd, LimitLeadingTerm, RationalInfinityLimit,
-    StandardLimitRule,
+    AnalyticFiniteLimit, AnalyticLimitError, AnalyticZeroLimit, InfinityEnd, LimitLeadingTerm,
+    RationalInfinityLimit, StandardLimitRule,
 };
 pub use polynomial_equation_dispatch::{
     PatternExclusion, PolynomialLift, PolynomialLiftEvidence, PolynomialPatternResult,
@@ -160,8 +161,8 @@ pub use elementary_integration::{
     PolynomialExponentialPrimitive,
 };
 pub use exact_matrix::{
-    ExactMatrix, LinearSystemSolution, MatrixError, ReducedMatrix, verify_linear_system_vector,
-    verify_matrix_inverse,
+    ExactMatrix, ExactVector, LinearSystemSolution, MatrixError, ReducedMatrix, VectorError,
+    verify_linear_system_vector, verify_matrix_inverse,
 };
 pub use expand_polynomial::{
     PolynomialExpansion, PolynomialExpansionError, PolynomialExpansionOutcome, expand_polynomial,
@@ -224,7 +225,9 @@ pub use multivariate_expr::{DomainMultivariatePolynomial, MultivariateExprError}
 pub use multivariate_polynomial::{MultivariateError, MultivariateLimits, MultivariatePolynomial};
 pub use poly_convert::PolynomialConversionError;
 pub use poly_division::ZeroPolynomialDivisor;
-pub use polynomial::RationalPolynomial;
+pub use polynomial::{
+    ExactSequence, MAX_SEQUENCE_TERMS, RationalPolynomial, SequenceError, SequencePrefix,
+};
 pub use polynomial_equation_dispatch::{
     PolynomialEquationError, PolynomialEquationResult, solve_polynomial_equation,
     verify_polynomial_equation,
@@ -537,34 +540,7 @@ pub fn expand_distributively(expr: &Expr, max_steps: usize) -> DistributionResul
 /// constructors, so existing normalization may fold the result. The
 /// replacement itself is never rescanned, making substitution single-pass.
 pub fn substitute_symbol(expr: &Expr, symbol: &Symbol, replacement: &Expr) -> Expr {
-    match expr.view() {
-        ExprView::Integer(_) | ExprView::Rational(_) => expr.clone(),
-        ExprView::Symbol(found) => {
-            if found == symbol {
-                replacement.clone()
-            } else {
-                expr.clone()
-            }
-        }
-        ExprView::Add(children) => Expr::add(
-            children
-                .iter()
-                .map(|child| substitute_symbol(child, symbol, replacement)),
-        ),
-        ExprView::Mul(children) => Expr::mul(
-            children
-                .iter()
-                .map(|child| substitute_symbol(child, symbol, replacement)),
-        ),
-        ExprView::Pow { base, exponent } => Expr::pow(
-            substitute_symbol(base, symbol, replacement),
-            substitute_symbol(exponent, symbol, replacement),
-        ),
-        ExprView::Function { name, argument } => Expr::function(
-            name.clone(),
-            substitute_symbol(argument, symbol, replacement),
-        ),
-    }
+    expr.substitute(symbol, replacement)
 }
 
 #[cfg(test)]

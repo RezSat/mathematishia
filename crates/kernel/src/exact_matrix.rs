@@ -8,9 +8,11 @@ use std::fmt;
 
 use mathema::{Integer, Rational};
 
+use crate::budget::WorkBudget;
 use crate::{EvaluationContext, EvaluationError};
 
 const MAX_MATRIX_DIM: usize = 16;
+const MAX_VECTOR_DIM: usize = 16;
 
 fn zero() -> Rational {
     Rational::from(Integer::zero())
@@ -55,6 +57,130 @@ impl Error for MatrixError {}
 impl From<EvaluationError> for MatrixError {
     fn from(error: EvaluationError) -> Self {
         Self::Evaluation(error)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum VectorError {
+    Empty,
+    DimensionLimit,
+    DimensionMismatch,
+    Evaluation(EvaluationError),
+}
+
+impl fmt::Display for VectorError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Empty => f.write_str("vector must have at least one coordinate"),
+            Self::DimensionLimit => f.write_str("vector dimension exceeds the exact solver limit"),
+            Self::DimensionMismatch => f.write_str("vectors must have the same dimension"),
+            Self::Evaluation(error) => write!(f, "{error}"),
+        }
+    }
+}
+
+impl Error for VectorError {}
+
+impl From<EvaluationError> for VectorError {
+    fn from(error: EvaluationError) -> Self {
+        Self::Evaluation(error)
+    }
+}
+
+/// A rational vector of dimension 1 through 16 with the standard inner product.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ExactVector {
+    coordinates: Vec<Rational>,
+}
+
+impl ExactVector {
+    pub fn new(ctx: &EvaluationContext, coordinates: Vec<Rational>) -> Result<Self, VectorError> {
+        if coordinates.is_empty() {
+            return Err(VectorError::Empty);
+        }
+        if coordinates.len() > MAX_VECTOR_DIM {
+            return Err(VectorError::DimensionLimit);
+        }
+        for coordinate in &coordinates {
+            ctx.check_rational(coordinate)?;
+        }
+        Ok(Self { coordinates })
+    }
+
+    pub fn coordinates(&self) -> &[Rational] {
+        &self.coordinates
+    }
+
+    /// Computes the dot product, checking operands, terms and partial sums
+    /// against the supplied context even when construction used another context.
+    pub fn dot(&self, right: &Self, ctx: &EvaluationContext) -> Result<Rational, VectorError> {
+        let mut budget = WorkBudget::new(ctx.limits());
+        let products = self.checked_products(right, ctx, &mut budget)?;
+        let mut sum = zero();
+        for product in products {
+            sum = budget.add_scalar(&sum, &product)?;
+            ctx.check_rational(&sum)?;
+        }
+        Ok(sum)
+    }
+
+    /// Computes the squared Euclidean norm exactly over Q.
+    pub fn squared_norm(&self, ctx: &EvaluationContext) -> Result<Rational, VectorError> {
+        self.dot(self, ctx)
+    }
+
+    /// Tests inner-product orthogonality. The zero vector is orthogonal to
+    /// every vector in the same space.
+    pub fn is_orthogonal_to(
+        &self,
+        right: &Self,
+        ctx: &EvaluationContext,
+    ) -> Result<bool, VectorError> {
+        Ok(self.dot(right, ctx)?.numerator().is_zero())
+    }
+
+    /// Verifies a candidate by subtracting each exact term from it and
+    /// requiring a zero residual. Verification has its own work budget and
+    /// may exhaust a tight intermediate bound even when calculation succeeds.
+    pub fn verify_dot(
+        &self,
+        right: &Self,
+        candidate: &Rational,
+        ctx: &EvaluationContext,
+    ) -> Result<bool, VectorError> {
+        ctx.check_rational(candidate)?;
+        let mut budget = WorkBudget::new(ctx.limits());
+        let products = self.checked_products(right, ctx, &mut budget)?;
+        // Subtract from the end so a valid candidate retraces the same
+        // bounded partial sums in reverse.
+        let mut residual = candidate.clone();
+        for product in products.into_iter().rev() {
+            residual = budget.subtract_scalar(&residual, &product)?;
+            ctx.check_rational(&residual)?;
+        }
+        Ok(residual.numerator().is_zero())
+    }
+
+    fn checked_products(
+        &self,
+        right: &Self,
+        ctx: &EvaluationContext,
+        budget: &mut WorkBudget,
+    ) -> Result<Vec<Rational>, VectorError> {
+        if self.coordinates.len() != right.coordinates.len() {
+            return Err(VectorError::DimensionMismatch);
+        }
+        self.coordinates
+            .iter()
+            .zip(&right.coordinates)
+            .map(|(left, right)| {
+                ctx.check_rational(left)?;
+                ctx.check_rational(right)?;
+                let product = budget.multiply_scalar(left, right)?;
+                ctx.check_rational(&product)?;
+                Ok(product)
+            })
+            .collect()
     }
 }
 

@@ -757,3 +757,38 @@ fn canonical_json_is_exact_deterministic_and_bounded() {
     );
     assert_eq!(large.to_json(), Err(ProblemWireError::OutputLimit));
 }
+
+#[test]
+fn checked_result_versions_keep_exact_values_and_resource_status() {
+    let half = Rational::new(Integer::from(1), Integer::from(2)).unwrap();
+    let exact = exact_request(Expr::from(half));
+    let restricted = exact_request(Expr::sin(Expr::from(0)));
+    let default_context = EvaluationContext::default();
+    let capped = EvaluationContext::new(ResourceLimits {
+        max_work_units: 0,
+        ..ResourceLimits::default()
+    });
+
+    for (context, request, expected) in [
+        (
+            &default_context,
+            &exact,
+            r#""status":"complete","answer":{"kind":"rational","value":{"numerator":"1","denominator":"2"}}"#,
+        ),
+        (
+            &capped,
+            &restricted,
+            r#""status":"resource_refusal","reason":"work_units""#,
+        ),
+    ] {
+        let legacy = dispatch_problem(context, request)
+            .unwrap()
+            .to_json()
+            .unwrap();
+        let unified = ProblemResult::dispatch_solution_json(context, request, false).unwrap();
+        assert!(legacy.contains(r#""schema_version":1"#));
+        assert!(unified.contains(r#""schema_version":2,"kind":"checked_solution""#));
+        assert!(legacy.contains(expected), "{legacy}");
+        assert!(unified.contains(expected), "{unified}");
+    }
+}

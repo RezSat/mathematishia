@@ -172,6 +172,27 @@ fn exact_root(sign: i8, square: Rational) -> ExactQuadraticRoot {
 }
 
 fn table_value(function: TrigFunction, tick: u8) -> Result<SpecialAngleOutcome, TrigError> {
+    if function == TrigFunction::Tan {
+        // tan(pi/4 +/- pi/6) = 2 +/- sqrt(3). Periodicity and oddness
+        // supply the other residues; their sine and cosine are not quadratic.
+        let extra = match tick % 12 {
+            1 => Some((-4, QuadraticBranch::LowerReal)),
+            5 => Some((-4, QuadraticBranch::UpperReal)),
+            7 => Some((4, QuadraticBranch::LowerReal)),
+            11 => Some((4, QuadraticBranch::UpperReal)),
+            _ => None,
+        };
+        if let Some((linear, branch)) = extra {
+            return Ok(SpecialAngleOutcome::Exact(ExactQuadraticRoot::Algebraic {
+                minimal_polynomial: RationalPolynomial::new(vec![
+                    ratio(1, 1),
+                    ratio(linear, 1),
+                    ratio(1, 1),
+                ]),
+                branch,
+            }));
+        }
+    }
     let (sine_sign, sine_square) = sine_table(tick)?;
     let (cosine_sign, cosine_square) = sine_table((tick + 6) % 24)?;
     let value = match function {
@@ -189,7 +210,8 @@ fn table_value(function: TrigFunction, tick: u8) -> Result<SpecialAngleOutcome, 
 }
 
 /// Supports 0, pi/6, pi/4, pi/3, pi/2 and their quadrant reflections
-/// and full-turn translations. A tangent pole is not a real value.
+/// and full-turn translations. Tangent also supports pi/12 and 5*pi/12
+/// and their reflections and translations. A tangent pole is not a real value.
 pub fn evaluate_special_angle(
     angle: &PiMultiple,
     function: TrigFunction,
@@ -247,9 +269,44 @@ fn verify_root(value: &ExactQuadraticRoot, sign: i8, square: &Rational) -> Resul
     }
 }
 
-/// Independently checks the signed root using the double-angle identities
-/// sin²(t)=(1-cos(2t))/2 and cos²(t)=(1+cos(2t))/2, exact quadrant signs,
-/// and tan²(t)=sin²(t)/cos²(t). It never calls the value table.
+// At these odd twelfths of pi, neither t nor 3t is a pole and
+// tan(3t) is s = +/-1. Clearing the triple-angle identity gives
+// (u+s)(u^2-4su+1)=0 for u=tan(t).
+// The linear root -s occurs at an odd multiple of pi/4, excluded by the
+// supplied phase. The quadratic is irreducible over Q (discriminant 12).
+// The position relative to pi/4 and 3*pi/4 selects |u| < 1 or |u| > 1.
+fn verify_twelfth_turn_tangent(tick: u8, outcome: &SpecialAngleOutcome) -> Result<bool, TrigError> {
+    let SpecialAngleOutcome::Exact(ExactQuadraticRoot::Algebraic {
+        minimal_polynomial,
+        branch,
+    }) = outcome
+    else {
+        return Ok(false);
+    };
+    let coefficients = minimal_polynomial.coefficients();
+    if coefficients.len() != 3 {
+        return Ok(false);
+    }
+    for coefficient in coefficients {
+        admit(coefficient, MAX_EVIDENCE_BITS)?;
+    }
+    let triple_sign = if tick % 4 == 1 { 1 } else { -1 };
+    let phase = tick % 12;
+    let small_magnitude = !(3..=9).contains(&phase);
+    let expected_branch = if small_magnitude == (triple_sign == 1) {
+        QuadraticBranch::LowerReal
+    } else {
+        QuadraticBranch::UpperReal
+    };
+    Ok(
+        coefficients == [ratio(1, 1), ratio(-4 * triple_sign, 1), ratio(1, 1)]
+            && *branch == expected_branch,
+    )
+}
+
+/// Independently checks the signed root using the double-angle identities,
+/// exact quadrant signs and tan²(t)=sin²(t)/cos²(t). Tangent at the extra
+/// twelfths uses the triple-angle identity. This never calls the value table.
 pub fn verify_special_angle(
     expected_angle: &PiMultiple,
     expected_function: TrigFunction,
@@ -268,6 +325,9 @@ pub fn verify_special_angle(
     let tick = reduced_tick(expected_angle)?;
     if certificate.tick != tick {
         return Ok(false);
+    }
+    if expected_function == TrigFunction::Tan && matches!(tick % 6, 1 | 5) {
+        return verify_twelfth_turn_tangent(tick, &certificate.outcome);
     }
     let double_cosine = match tick % 12 {
         0 => ratio(1, 1),
@@ -547,7 +607,7 @@ fn principal_ticks(function: TrigFunction) -> &'static [i64] {
     match function {
         TrigFunction::Sin => &[-6, -4, -3, -2, 0, 2, 3, 4, 6],
         TrigFunction::Cos => &[0, 2, 3, 4, 6, 8, 9, 10, 12],
-        TrigFunction::Tan => &[-4, -3, -2, 0, 2, 3, 4],
+        TrigFunction::Tan => &[-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5],
     }
 }
 

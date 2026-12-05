@@ -1,0 +1,2246 @@
+{
+  "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+  "method": "Git recursive tree; not evidence of implementation correctness",
+  "files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "blob_sha": "82c9918b984e6761e2936921fc76f815c69c49d6",
+      "bytes": 2784,
+      "mode": "100644",
+      "category": "other",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": ".gitignore",
+      "blob_sha": "b83d22266ac8aa2f8df2edef68082c789727841d",
+      "bytes": 9,
+      "mode": "100644",
+      "category": "other",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "blob_sha": "f6146ff1093720380593c560e45d216b9c475df4",
+      "bytes": 1681,
+      "mode": "100644",
+      "category": "documentation",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "CAPABILITIES.md",
+      "blob_sha": "0ee8e397d26518d8d457433fa2abb99e70347d16",
+      "bytes": 26817,
+      "mode": "100644",
+      "category": "documentation",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "blob_sha": "b4c966e84413be360daa010d9ec84d6daa7dd2c7",
+      "bytes": 1475,
+      "mode": "100644",
+      "category": "documentation",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "Cargo.lock",
+      "blob_sha": "7d7f78472400039b2e868b88144ff4e2af747537",
+      "bytes": 8672,
+      "mode": "100644",
+      "category": "other",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "Cargo.toml",
+      "blob_sha": "82bd2206d64903fb2c7c72b96b3290f9b741e4ea",
+      "bytes": 239,
+      "mode": "100644",
+      "category": "configuration",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "LICENSE",
+      "blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "bytes": 11357,
+      "mode": "100644",
+      "category": "other",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "README.md",
+      "blob_sha": "47020e539910c5ffd6b35b25e0622a6e29935e24",
+      "bytes": 8843,
+      "mode": "100644",
+      "category": "documentation",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "ROADMAP.md",
+      "blob_sha": "0d803b3ce75e348f749cf2ca658daf237114519f",
+      "bytes": 9570,
+      "mode": "100644",
+      "category": "documentation",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/Cargo.toml",
+      "blob_sha": "07a825302f5c0e42ccc22f06062e5e051b48a179",
+      "bytes": 393,
+      "mode": "100644",
+      "category": "configuration",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/PARITY.md",
+      "blob_sha": "5887b02a2cf4e9f1f63b01c604dec8f44048dc56",
+      "bytes": 11337,
+      "mode": "100644",
+      "category": "documentation",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/USER_GUIDE.md",
+      "blob_sha": "717cc89a90dee427ef14dc7ba9a4d22ae80ed6dc",
+      "bytes": 16502,
+      "mode": "100644",
+      "category": "documentation",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/src/advanced_operations.rs",
+      "blob_sha": "4f175c60e9e0a805fc010a5a1fa17f53d3a19121",
+      "bytes": 6074,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/src/checked_results.rs",
+      "blob_sha": "9c61c9f54f7f89e3f2681e8a95e862ec21b3faf1",
+      "bytes": 4104,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/src/legacy_operations.rs",
+      "blob_sha": "dfde2e038970644ef743379e31c53522f821f4cb",
+      "bytes": 10773,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/src/lib.rs",
+      "blob_sha": "4dc195fea31f70d770576d0928f77f9f1876ef32",
+      "bytes": 56563,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/src/main.rs",
+      "blob_sha": "f8caf55b1592cedd9f06e9f3b068e9a71ecd74e4",
+      "bytes": 412,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/src/real_analysis.rs",
+      "blob_sha": "9b54361edeaf67fc85ee62a1f60a4ba693a61340",
+      "bytes": 13975,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/src/user_solve.rs",
+      "blob_sha": "a7fbfaac62907e8751061c13cf4dd15c44457b6a",
+      "bytes": 20000,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/tests/advanced_commands.rs",
+      "blob_sha": "ee8c7b8063dbe07517c99faa66d79ec2d5b2d185",
+      "bytes": 2910,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/tests/analytic_derivative_commands.rs",
+      "blob_sha": "79cf30714183e1f51cd1f5fb877b3e150a89799e",
+      "bytes": 712,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/tests/binary.rs",
+      "blob_sha": "c7885833208e9403a7bb2270fcb23b9a3396e63a",
+      "bytes": 4811,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/tests/checked_results.rs",
+      "blob_sha": "c3a4c6f95dbbd28fbdeba59ad44c13a5226c28a2",
+      "bytes": 3514,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/tests/commands.rs",
+      "blob_sha": "a010f9339ac699e7afacceac7ac20b1ca86673e7",
+      "bytes": 9728,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/tests/domain_commands.rs",
+      "blob_sha": "4a2fea07b7356b38714da91dfb0218154f43f843",
+      "bytes": 1517,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/tests/domain_equations.rs",
+      "blob_sha": "4d77f06a7effcfcf690c81536b592b6acaf165c1",
+      "bytes": 737,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/tests/exact_matrix_commands.rs",
+      "blob_sha": "877851d231921a9a9bc047ad179d3fc4be45df11",
+      "bytes": 1078,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/tests/expansion_integration_commands.rs",
+      "blob_sha": "cdd213d8da2e27b6169177692f6ad8912cb77d05",
+      "bytes": 7388,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/tests/extended_gcd_commands.rs",
+      "blob_sha": "966aa182b65d766b341f4fdb8f4c3c262cc9d6dc",
+      "bytes": 796,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/tests/factor_and_extension_commands.rs",
+      "blob_sha": "1fc731410f5c5b1e0b0d142cf775b6e967a92951",
+      "bytes": 1282,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/tests/legacy_operation_commands.rs",
+      "blob_sha": "c22c47134df22a74ca5b67f102e79442dbf08094",
+      "bytes": 6726,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/tests/modular_polynomial_commands.rs",
+      "blob_sha": "08a5de06e6b9a2544f543a9e5843098f6bbf821b",
+      "bytes": 872,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/tests/partial_fraction_solution.rs",
+      "blob_sha": "ea4fa50cf0d05a89310a081696e9c2e40a722596",
+      "bytes": 1808,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/tests/quadratic_field_commands.rs",
+      "blob_sha": "091acbfde056b10461a5b44ca7d1e9f97210903e",
+      "bytes": 1172,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/tests/rational_expression_commands.rs",
+      "blob_sha": "727975920eef08eed5e95d228b58f83d0d0acc2c",
+      "bytes": 1685,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/tests/real_analysis_commands.rs",
+      "blob_sha": "008d197cca3dabf287591d7dc33a2bab4f6fd5ca",
+      "bytes": 2386,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/tests/real_world_corpus.rs",
+      "blob_sha": "e735c46bece5dcaaceea5795a26f98a4142d1384",
+      "bytes": 10954,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/tests/school_routed.rs",
+      "blob_sha": "d223f973b0fd8dd2c6f2b3bb2734189295a2691a",
+      "bytes": 27163,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/tests/school_strategies.rs",
+      "blob_sha": "a8f45724622085fc0417363e5218618ec1057911",
+      "bytes": 3070,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/tests/sequence_commands.rs",
+      "blob_sha": "4351adfa52f1e4a1055a55a471b6f13190d35420",
+      "bytes": 1551,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/tests/sturm_commands.rs",
+      "blob_sha": "03a4495d35a55569123e4c89a5d39692215a2a7f",
+      "bytes": 3221,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/tests/twelfth_tangent_solution.rs",
+      "blob_sha": "b317407e95e14bf1352ae51d15ed12b95df8a0ad",
+      "bytes": 803,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/tests/user_solve_commands.rs",
+      "blob_sha": "de5bf31314f251654d4ff0ceba3e8ebc37155afd",
+      "bytes": 8206,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/tests/wave2_independent_cli.rs",
+      "blob_sha": "a52d554000f856ca1e0b5c800aa06b704fec87d5",
+      "bytes": 4065,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/cli/tests/wave3_w19_school.rs",
+      "blob_sha": "a47eb23624fb90bb866f30b20541541647873e10",
+      "bytes": 4965,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/frontend/Cargo.toml",
+      "blob_sha": "146b77b78df72ff81992e1a9aa6624eb6a234f16",
+      "bytes": 304,
+      "mode": "100644",
+      "category": "configuration",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/frontend/src/advanced.rs",
+      "blob_sha": "53b66ecfb345b47ea71d031844de0a7ea02d2e3a",
+      "bytes": 21977,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/frontend/src/lib.rs",
+      "blob_sha": "199b3ed96a8eb698e38c576efc96d41290f86549",
+      "bytes": 34255,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/frontend/src/natural.rs",
+      "blob_sha": "3a1054ff28f542584bab00f41ee4c5014dd6eced",
+      "bytes": 56132,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/frontend/src/problem.rs",
+      "blob_sha": "bb880009b0e3df097df28e46aba06b5ed5d18681",
+      "bytes": 17323,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/frontend/src/school.rs",
+      "blob_sha": "666704492e0eeb92e1e5e5882a0b872c4fd8f70e",
+      "bytes": 22257,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/frontend/src/sequence.rs",
+      "blob_sha": "50c1414ebd37b2b5058623f66289f8bda4cb89a4",
+      "bytes": 4053,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/frontend/tests/continuous_calculus_notation.rs",
+      "blob_sha": "0b7cfa0d1fb1d73ff883f299db2fc18fa6ad146d",
+      "bytes": 3006,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/frontend/tests/continuous_student_input.rs",
+      "blob_sha": "9422747dc579c90c10b9dc75dae2547cc2e4694c",
+      "bytes": 3059,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/frontend/tests/definedness.rs",
+      "blob_sha": "f030acd6f57ac236de59907650bc8957aa91f235",
+      "bytes": 3278,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/frontend/tests/natural_input.rs",
+      "blob_sha": "9e068177a09544beaa35627265505e825f20d1ad",
+      "bytes": 8156,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/frontend/tests/parser.rs",
+      "blob_sha": "39eccf58e9d309d7ca1f7c6b79aa9afcff0d3187",
+      "bytes": 5344,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/frontend/tests/real_comparisons.rs",
+      "blob_sha": "7e4691011f1641fd492468b766e15683cbf5a00d",
+      "bytes": 1297,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/Cargo.toml",
+      "blob_sha": "4cf78a25575c6281ba71d4c61c6cfc81bf8d85bf",
+      "bytes": 260,
+      "mode": "100644",
+      "category": "configuration",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/absolute_equations.rs",
+      "blob_sha": "f1fdacc1bb030ce324b96e1e9191038c1c99142c",
+      "bytes": 50595,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/algebraic.rs",
+      "blob_sha": "3e3bf1b809132912a33d91c46558013b531ce084",
+      "bytes": 15144,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/algebraic_extension.rs",
+      "blob_sha": "78b152d59c46b9412b2065d48668df4c37bc7efa",
+      "bytes": 7250,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/analytic_constants.rs",
+      "blob_sha": "4b43b1ead2f83001b771f37e381707108803cb13",
+      "bytes": 18762,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/analytic_semantics.rs",
+      "blob_sha": "70a3cb5365f5b0df61c756552afce09323fb1374",
+      "bytes": 58791,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/assumptions.rs",
+      "blob_sha": "8ed9f9b44b83ce99b4d5b19a110088407c142eaa",
+      "bytes": 6738,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/budget.rs",
+      "blob_sha": "87ac8c48c39efd48192b36c1aeb568d2c0186f27",
+      "bytes": 28068,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/calculus_rule_checks.rs",
+      "blob_sha": "8ced9d6a86932f2153bb97d9b44e7c19f62c24e4",
+      "bytes": 33075,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/conditional_rewrite.rs",
+      "blob_sha": "17090de9e839ac727968b336f9237ba2d78a59bf",
+      "bytes": 9232,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/context.rs",
+      "blob_sha": "6dda324caf1496169e2b6be532cf1777a4aedcdf",
+      "bytes": 31429,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/derivation_render.rs",
+      "blob_sha": "741a37a34aae7b41c5686fc8e6a6b99a1b316d2b",
+      "bytes": 20148,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/differentiate_expr.rs",
+      "blob_sha": "b9150c3544655d4fdef17d45e5bc0e75cf8e673d",
+      "bytes": 29700,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/differentiate_expr/real_power.rs",
+      "blob_sha": "f07117cdfa9a858186c0035ede7b2ff5443b0b8d",
+      "bytes": 27893,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/domain_operations.rs",
+      "blob_sha": "d55d120c4a1b9c0b44d54f904d2c50c46af4cd0f",
+      "bytes": 6422,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/elementary_integration.rs",
+      "blob_sha": "fab04e0968170a2c0a99f2537b8c8aa513e3ce5e",
+      "bytes": 60752,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/elementary_integration/partial_fractions.rs",
+      "blob_sha": "de06f03b2ba045ee3d5e3c67b1161c2c111e038e",
+      "bytes": 24510,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/elementary_integration/polynomial_analytic.rs",
+      "blob_sha": "6c375f00d2e39880f1bd505d24825f48a323855c",
+      "bytes": 24102,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/exact_matrix.rs",
+      "blob_sha": "991dfafb907535a032831b8c1c7c650a5511142c",
+      "bytes": 24767,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/expand_polynomial.rs",
+      "blob_sha": "b634b02339e8a07314d94a21651e9f89ead5ccbd",
+      "bytes": 7900,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/extended_gcd.rs",
+      "blob_sha": "8496e0efb89f3d40462f61bdcdf18b3cac586f51",
+      "bytes": 9302,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/extension_minimal.rs",
+      "blob_sha": "0a6e9b22c82f4464889c975e0fac646c78ed7cbd",
+      "bytes": 5288,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/finite_field.rs",
+      "blob_sha": "512903d66db222523263aadfc142a5614fde4f81",
+      "bytes": 11937,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/finite_field_factorization.rs",
+      "blob_sha": "ba1318fdb017ea212e9046fdb9915a3a891f5fae",
+      "bytes": 8644,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/groebner.rs",
+      "blob_sha": "23e457fac5c08f75b998573a98082b504de95625",
+      "bytes": 25198,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/guarded_rewrite.rs",
+      "blob_sha": "ecd5796b287eebb48464d69970a15a528ba0a0fc",
+      "bytes": 7850,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/hensel_lift.rs",
+      "blob_sha": "7805019c8130bc3bd948b996f9e3159201b9d66b",
+      "bytes": 13826,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/inequalities.rs",
+      "blob_sha": "92cbb386a4c78fc7d8155972467548ab4b147f2f",
+      "bytes": 39876,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/integration.rs",
+      "blob_sha": "5400055427d7fc82dd352ac8007f3235a6b3967e",
+      "bytes": 12293,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/integration_dispatch.rs",
+      "blob_sha": "cd2c6dfb9378653c34d43d0a6835f4cab9b0c519",
+      "bytes": 21539,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/lib.rs",
+      "blob_sha": "79703ee5282d5c8727a40acbbaaace90e1c976f1",
+      "bytes": 21787,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/limits.rs",
+      "blob_sha": "e046acbfa676abb520ffc1514764c17ee2b70ab8",
+      "bytes": 50394,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/linear_system_expr.rs",
+      "blob_sha": "780f70fbd02e2092e964366adb841240b3972404",
+      "bytes": 15718,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/modular_irreducibility.rs",
+      "blob_sha": "2f36b83040a17619bb5ca8434bc63c8d40c34286",
+      "bytes": 4345,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/modular_reconstruction.rs",
+      "blob_sha": "dc4f546e6f07dc6dc7ca20fdd15d5000ebde819b",
+      "bytes": 6863,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/multivariate_derivation.rs",
+      "blob_sha": "c3c2bf0843bd963d9e6e30771d4dd3893964abef",
+      "bytes": 13266,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/multivariate_division.rs",
+      "blob_sha": "093a0c4d8d3a11dd68ef1001d0060cd7dc631ff9",
+      "bytes": 10665,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/multivariate_expr.rs",
+      "blob_sha": "dbefee0620d5590cb93b7b46fbb3cef5482ded6b",
+      "bytes": 15805,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/multivariate_polynomial.rs",
+      "blob_sha": "61e12ec7f74e03341036ccafc48ade88208cfa7c",
+      "bytes": 20770,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/poly_convert.rs",
+      "blob_sha": "263c19c4e3895b9b65c8914ad5fbf7a37528bec0",
+      "bytes": 6509,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/poly_division.rs",
+      "blob_sha": "a3ed5a243f9ba213a625901f0c543d13fc683da2",
+      "bytes": 3504,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/polynomial.rs",
+      "blob_sha": "235e350c2cf82b1caa5fa82f1eee385caffa54fa",
+      "bytes": 13179,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/polynomial_equation_dispatch.rs",
+      "blob_sha": "3d637ecbac9cbbac043652385eca2323a29bde7e",
+      "bytes": 46614,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/polynomial_residue.rs",
+      "blob_sha": "417a6c87614fae87332e56fd5bdbf5d3257638f8",
+      "bytes": 6220,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/polynomial_solution_set.rs",
+      "blob_sha": "98618bffb141a4fc0d698a6e40cef0c2f9a43821",
+      "bytes": 14195,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/problem_result.rs",
+      "blob_sha": "0acfcc30860b34162ace016c94a991993789ea1b",
+      "bytes": 69015,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/problem_result/README.md",
+      "blob_sha": "256c9f3ee407c59f6cdf105cf456c291ea1bfc01",
+      "bytes": 16689,
+      "mode": "100644",
+      "category": "documentation",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/problem_result/methods.rs",
+      "blob_sha": "33934fa02c52c5105c681809a64c73b54c5a633e",
+      "bytes": 15293,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/problem_result/native.rs",
+      "blob_sha": "7255088fffe7aeb7976f8578f8e68bf91a474f49",
+      "bytes": 17316,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/problem_result/wire.rs",
+      "blob_sha": "d16cb56a72998a80d9a313706b7d5db78485c07f",
+      "bytes": 42621,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/problem_result/wire/school.rs",
+      "blob_sha": "5cf0d1762e16a83fb28bdaedc5e7e68d960ecfe7",
+      "bytes": 56536,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/problem_result/wire/school/analytic.rs",
+      "blob_sha": "22888faa6a4e01986f5fcd52b5298ba7acb044e5",
+      "bytes": 9048,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/problem_result/wire/school/teaching.rs",
+      "blob_sha": "b1694070ed84625f8b4633688e74921a922a73a4",
+      "bytes": 13682,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/problem_result/wire/solution.rs",
+      "blob_sha": "e67a4ab17ede25c27573062bdc478bb87c48e216",
+      "bytes": 15261,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/proof_graph.rs",
+      "blob_sha": "e58eb53a89270d5de504a12d6e56d075b373c816",
+      "bytes": 13197,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/quadratic.rs",
+      "blob_sha": "35654b7ee49b71122154496ad9c5e88757cd18e4",
+      "bytes": 8000,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/quadratic_field.rs",
+      "blob_sha": "558742952fc7ff9bd4e81fb0f2af84c1f589888b",
+      "bytes": 11863,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/quartic_factor.rs",
+      "blob_sha": "d99dc66318d1b928f4441036c0a2613b9eb1b8f0",
+      "bytes": 4776,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/rational_equation.rs",
+      "blob_sha": "198cd35513b7f5b76baee55acae8f1072c60b2a9",
+      "bytes": 6113,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/rational_expression.rs",
+      "blob_sha": "bd3e1762b04fadb9f9ff375ae12041a7ae6370be",
+      "bytes": 6319,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/rational_factorization.rs",
+      "blob_sha": "3cbab7f5fcfffa811c93d27e44603317b33dcce6",
+      "bytes": 17154,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/rational_function.rs",
+      "blob_sha": "36e2c69adbe455d4f2435eee24a04c3da9d9a073",
+      "bytes": 12897,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/rational_quadratic.rs",
+      "blob_sha": "65c89a86875546f001c75dec224c61e3024e0b8d",
+      "bytes": 4384,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/real_root_isolation.rs",
+      "blob_sha": "7ba79d6725508dbb74302a86674129d720c89007",
+      "bytes": 20267,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/root_isolation.rs",
+      "blob_sha": "89b6c3da6bf1cf6e96764bad02fee7cd4767c2d8",
+      "bytes": 14159,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/solution_certificates.rs",
+      "blob_sha": "1f9c331529ed5876a1d52c76ade9a261ee8d9c2c",
+      "bytes": 17215,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/solve_linear.rs",
+      "blob_sha": "d7fb4a44f61b6d015b17d3f9e7ef7b620fccb4fd",
+      "bytes": 8456,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/square_free.rs",
+      "blob_sha": "9ec7bd7087362221b6d2c5c0c17d62363e5f6b13",
+      "bytes": 11773,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/step_records.rs",
+      "blob_sha": "daa968cd9b9fda51827be62f69fe16d84c43dd27",
+      "bytes": 73719,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/step_records/division_trace.rs",
+      "blob_sha": "c984360dfad1e3966d55da4e680353ff2db786ab",
+      "bytes": 10696,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/step_records/quadratic.rs",
+      "blob_sha": "b278b1743c41b0457e2bbd414196f7625e10d22b",
+      "bytes": 4304,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/sturm_count.rs",
+      "blob_sha": "239b36c1691b583af427484356bae007bd2257a6",
+      "bytes": 17231,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/trigonometry.rs",
+      "blob_sha": "af24a6b9192f74a32b47a8cdee79646d2f5aa5b1",
+      "bytes": 36371,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/src/verification.rs",
+      "blob_sha": "fa6d1edb8bbc6eca20fda999b497211ed567ad98",
+      "bytes": 10765,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/absolute_equations.rs",
+      "blob_sha": "44981a612db33ca23111e4156713afd3ef03dd08",
+      "bytes": 11481,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/algebraic.rs",
+      "blob_sha": "8d38bc163851c0f34724161223a8d945b7df0631",
+      "bytes": 5412,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/algebraic_extension.rs",
+      "blob_sha": "93b55ad8f8afd11e7d1e7c423dc0a4cdfb0a8d3c",
+      "bytes": 5092,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/analytic_constants.rs",
+      "blob_sha": "e83e8a111388e258c82bc424e07259a4ce516b07",
+      "bytes": 16143,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/analytic_differentiation.rs",
+      "blob_sha": "eb8ec15937424fbe5e6cc796573bb143932fca80",
+      "bytes": 4351,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/assumptions.rs",
+      "blob_sha": "18c2d694b1c9c68d806fd820f5367d46dec5719d",
+      "bytes": 4473,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/bound_substitution.rs",
+      "blob_sha": "51f3d338e95056216bee5ed6d73a0b5c45bb4ef4",
+      "bytes": 4228,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/calculus_rule_checks.rs",
+      "blob_sha": "f2d5c78887a140788ec08b4b705b796bdec7c957",
+      "bytes": 13894,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/conditional_rewrite.rs",
+      "blob_sha": "5593829dd38b4029187132b2d2abc8ab5896c78f",
+      "bytes": 5500,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/context.rs",
+      "blob_sha": "ebdf6f5dd2f0e1cc7b0022339eaea8893d0022ab",
+      "bytes": 5136,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/continuous_equations.rs",
+      "blob_sha": "32f07de9de7fdfdaedeb48a270eae46a3702fa25",
+      "bytes": 6371,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/continuous_sequences.rs",
+      "blob_sha": "5fc42cfdc8ae30c324fd2a7592f4c214090b58fa",
+      "bytes": 6614,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/continuous_solution_wire.rs",
+      "blob_sha": "68f74b33bf359fa39c47a522a29925fe8c376038",
+      "bytes": 2946,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/continuous_teaching.rs",
+      "blob_sha": "d64569e40aabf044290626887a5bc182a676f98b",
+      "bytes": 6099,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/continuous_trig.rs",
+      "blob_sha": "194c461ccf138a75714fc7162ce56777d6f209b3",
+      "bytes": 5188,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/continuous_vectors.rs",
+      "blob_sha": "19ed815fce720f0d1577062e3eedc51dfb2dc5f2",
+      "bytes": 9091,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/definedness.rs",
+      "blob_sha": "9ef9bbe3fd6b958ced2d6fa44e939d7ca461e08d",
+      "bytes": 3796,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/derivation_render.rs",
+      "blob_sha": "c5e6d065b35d17bfd171183756e4c313ea46575e",
+      "bytes": 11651,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/differentiation.rs",
+      "blob_sha": "8654dea6e1c073dba3b43259d1b2a45f4e9f7b37",
+      "bytes": 3354,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/distribute.rs",
+      "blob_sha": "18b503390a98d5c4a239609c241518d40c4595a8",
+      "bytes": 5614,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/division_trace.rs",
+      "blob_sha": "5cbdf66e71826e61d13de48189b453f673dd588a",
+      "bytes": 6865,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/domain_operations.rs",
+      "blob_sha": "780a95cac64c2bd077e1edca659c53485cbd5284",
+      "bytes": 5801,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/domain_preconditions.rs",
+      "blob_sha": "9e66e62fb6bf7ad72d84c8021e37a83211ab0ebf",
+      "bytes": 8807,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/domain_provenance.rs",
+      "blob_sha": "0d53e16c91e247814c601ac0ffb681ba2dc966f3",
+      "bytes": 12344,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/elementary_integration.rs",
+      "blob_sha": "9bb2a6c231e35d1ca3be52bfa98c8e3ee7dca309",
+      "bytes": 17487,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/exact_matrix.rs",
+      "blob_sha": "e58330254d6976b68ac405f2782e44de13c76405",
+      "bytes": 4136,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/expand_polynomial.rs",
+      "blob_sha": "09205f9ecf551aab73e30b01fbd9f8dd1ae8c289",
+      "bytes": 7228,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/expansion.rs",
+      "blob_sha": "5103eacf93b174000427871b463867b1e86fbdca",
+      "bytes": 6439,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/extended_gcd.rs",
+      "blob_sha": "6f2783fcf2245989f74f3437bb3bd6ad4f8af778",
+      "bytes": 2375,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/extension_minimal.rs",
+      "blob_sha": "1d2e3b4eec4ac4f75be9a9752bc8b26361137cd4",
+      "bytes": 3153,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/forged_evidence.rs",
+      "blob_sha": "3b484f37ce5a80bb51c4bc4b14ee48fdce144321",
+      "bytes": 12939,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/groebner.rs",
+      "blob_sha": "124eae16b4b321a016f81af8b65eba5e44db9c97",
+      "bytes": 15439,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/inequalities.rs",
+      "blob_sha": "4f6cb07f734565269bc05e9a4998892978f27d72",
+      "bytes": 12802,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/integration.rs",
+      "blob_sha": "e0b6d2d5a32ea5e7fb607603d7f25c5c1163a21f",
+      "bytes": 11639,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/integration_dispatch.rs",
+      "blob_sha": "86242ade8f11a7f4b79cb94c3665e142a18a8fad",
+      "bytes": 14803,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/limits.rs",
+      "blob_sha": "502c10137bdfedbfe0582d0ffedeeec4aaae32b9",
+      "bytes": 10927,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/linear_system_expr.rs",
+      "blob_sha": "a1b254fb6551356f78a8d132799c81f81686e65e",
+      "bytes": 6881,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/metamorphic_regressions.rs",
+      "blob_sha": "e11073906b5f467b9005e27a49daaca367c93767",
+      "bytes": 14437,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/modular_reconstruction.rs",
+      "blob_sha": "9b7b886162eb128f52b9cb3c233e49ae5a3e857c",
+      "bytes": 1788,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/multivariate_derivation.rs",
+      "blob_sha": "9adf2e904dc83c569193adc220fe5a4bcd538802",
+      "bytes": 14724,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/multivariate_division.rs",
+      "blob_sha": "fcbe1eb224b64758bda31268c0209fe484d84390",
+      "bytes": 4332,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/multivariate_expr.rs",
+      "blob_sha": "75451d9707df526ae232937f58c273cc3bbba9b5",
+      "bytes": 15066,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/multivariate_polynomial.rs",
+      "blob_sha": "c85dcea2c02bc98cecf5c0cbe6240bcbebeab281",
+      "bytes": 7597,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/poly_convert.rs",
+      "blob_sha": "414c57ee857c8ec4994f05a87dfe9aee89897682",
+      "bytes": 3992,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/poly_division.rs",
+      "blob_sha": "eb8a1e9a75267eb45c456766a6f091c527b06822",
+      "bytes": 4981,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/polynomial.rs",
+      "blob_sha": "f4dbc265a7e44303ac394e141bf268e9d6a05672",
+      "bytes": 4969,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/polynomial_equation_dispatch.rs",
+      "blob_sha": "c254e19ed31616fb04fed57fc04d79b7122e1f0e",
+      "bytes": 10709,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/polynomial_residue.rs",
+      "blob_sha": "1746b9f9644a21aa8453ab5561008a3c2fe48eec",
+      "bytes": 3429,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/polynomial_solution_set.rs",
+      "blob_sha": "5c928c20a768dcff3bc6fc6ed8e2ef7197930b15",
+      "bytes": 12958,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/problem_result.rs",
+      "blob_sha": "d3b52212203eaf2941b2969ab55566d11f553ed2",
+      "bytes": 26905,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/problem_result_native.rs",
+      "blob_sha": "d3fedc58c70e1d031827181b57e85a11cc3cf7a9",
+      "bytes": 10566,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/proof_graph.rs",
+      "blob_sha": "13275d3b7e398b1bc5694d177bda01c64a2c7199",
+      "bytes": 7213,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/quadratic.rs",
+      "blob_sha": "107e83c8aa7aeb0a752cf5ff536ade81e3c3f3cf",
+      "bytes": 3322,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/quadratic_field.rs",
+      "blob_sha": "6c1c183dbb71e4808ebd3b4f88178e72b03fd3a9",
+      "bytes": 6071,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/quartic_factorization.rs",
+      "blob_sha": "e95282f0c0c889176edb68386e3d738ac780f5d6",
+      "bytes": 1978,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/rational_equation.rs",
+      "blob_sha": "456252e8c0851bdc93d795c02f9179f7b61035e0",
+      "bytes": 3724,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/rational_expression.rs",
+      "blob_sha": "b53a018249400889f2235498c297f91961d3ddc2",
+      "bytes": 3380,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/rational_factorization.rs",
+      "blob_sha": "8fe1bae2f2871348ae4172724d9414e9413d51c6",
+      "bytes": 3816,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/rational_function.rs",
+      "blob_sha": "8735eaf8f0e2f57a25b99869b2b3e48d6a3cf950",
+      "bytes": 4423,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/rational_quadratic.rs",
+      "blob_sha": "3fc4d554a39d5419052a2a050ea697e1d188655c",
+      "bytes": 3585,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/root_isolation.rs",
+      "blob_sha": "db611fdeba9f4ce35d0aad2a877a5e8053e16bb3",
+      "bytes": 7537,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/semantic_function_integration.rs",
+      "blob_sha": "90861f2130e12c64e6413c91ccb5639e78eff5cf",
+      "bytes": 1780,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/solution_certificates.rs",
+      "blob_sha": "02a4e0665e6cc6aa0d8448c04d831614ad4188e9",
+      "bytes": 20606,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/solve_linear.rs",
+      "blob_sha": "2bc70d763230db256647ef33da256503cf8b6653",
+      "bytes": 9089,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/square_free.rs",
+      "blob_sha": "a800a043ad927ce2752304ee8310f4d6f4ce4d63",
+      "bytes": 6217,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/step_records.rs",
+      "blob_sha": "c9ec3db3df514cd0b46d33ee260f2c9e3ebec641",
+      "bytes": 15422,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/sturm_count.rs",
+      "blob_sha": "c1e4ebc91f43f884fa45e7903a5a458c6ef85e1b",
+      "bytes": 9054,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/substitution.rs",
+      "blob_sha": "852967b1e9e3c5e6abd5884f26119e7cd18846ce",
+      "bytes": 4250,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/symbolic_derivative.rs",
+      "blob_sha": "de1e99fe2604288e255774aae859ff18b21edf1a",
+      "bytes": 6734,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/trigonometry.rs",
+      "blob_sha": "5190aeeeef66e7592279d3b0402bdea0325b468f",
+      "bytes": 13092,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/verification.rs",
+      "blob_sha": "56365f3f8c0d697fd95cb4a0bae9ae1ed3fd5599",
+      "bytes": 3085,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/wave2_independent_certificates.rs",
+      "blob_sha": "f791d35917ed8da998deb02390bbf58af2cf7f7b",
+      "bytes": 7400,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/wave3_w19_mutations.rs",
+      "blob_sha": "9afa17d8d13475bfc5de7acbd14bc43459e9c97b",
+      "bytes": 5876,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/kernel/tests/work_budget.rs",
+      "blob_sha": "2b7ee3ef31f1682748e6f8fbc40d9aacda724181",
+      "bytes": 6130,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/mathema/Cargo.toml",
+      "blob_sha": "31c200839da692294e7ab56a13c6ec04d838f39f",
+      "bytes": 360,
+      "mode": "100644",
+      "category": "configuration",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/mathema/src/condition.rs",
+      "blob_sha": "ac480d18a4437884a554a490023d519bbc2612ca",
+      "bytes": 1083,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/mathema/src/definedness.rs",
+      "blob_sha": "e7a80e8f428d02c3f29e180c4dccedf07daeccf1",
+      "bytes": 20822,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/mathema/src/equation.rs",
+      "blob_sha": "c4e33520182f5be74f5f749410bf7c3eb01184b4",
+      "bytes": 482,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/mathema/src/expr.rs",
+      "blob_sha": "6d24d60f2743898d7bd18d6740811a4fc9463556",
+      "bytes": 16671,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/mathema/src/expr/tests.rs",
+      "blob_sha": "90991b6f18076347148d86ff189e16edd794d349",
+      "bytes": 19613,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/mathema/src/lib.rs",
+      "blob_sha": "32da8fbd747faca0211ca43cc71b2d0ecd1f8261",
+      "bytes": 738,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/mathema/src/number/integer.rs",
+      "blob_sha": "7005696d91c9717dc93af4c9b91f4ca9f5a925b2",
+      "bytes": 7585,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/mathema/src/number/mod.rs",
+      "blob_sha": "273cd023e6d69fbfb23c6a4c5dfafce047840b85",
+      "bytes": 101,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/mathema/src/number/rational.rs",
+      "blob_sha": "7befaddfa422aa8426fcf660794f9f65e2c67e30",
+      "bytes": 5390,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/mathema/src/symbol.rs",
+      "blob_sha": "fb9ac16e7c10349200ffbfaef5734bd2c83e0b70",
+      "bytes": 1148,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/mathema/tests/analytic_domain.rs",
+      "blob_sha": "d28b392892ec69309f7807785b43e6559f1551f6",
+      "bytes": 1953,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/mathema/tests/scalars.rs",
+      "blob_sha": "260ac3de8f7d23aa1aa48729c6d7bc7ac4f9e3a4",
+      "bytes": 10731,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/mathema/tests/views.rs",
+      "blob_sha": "cbccc57c25f1c72a15ab206bf3fd03329435723c",
+      "bytes": 1982,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/python/Cargo.toml",
+      "blob_sha": "e8337e0aa46c67768a81799ae719a58988b4749a",
+      "bytes": 463,
+      "mode": "100644",
+      "category": "configuration",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/python/README.md",
+      "blob_sha": "ff2571740bb1ee4659a85622f31f51edb5d76023",
+      "bytes": 29487,
+      "mode": "100644",
+      "category": "documentation",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/python/pyproject.toml",
+      "blob_sha": "13bfce54d5a9414ed3798fc96f16f6c4e02a37ea",
+      "bytes": 1126,
+      "mode": "100644",
+      "category": "configuration",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/python/python/mathematishia/__init__.py",
+      "blob_sha": "3fcf4728994573342bea0a26f9d0c05625709365",
+      "bytes": 46560,
+      "mode": "100644",
+      "category": "python_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/python/src/advanced_operations.rs",
+      "blob_sha": "a9e6452bb9fe84a1ea2c2a40ca1ed2062e75f883",
+      "bytes": 6877,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/python/src/checked_results.rs",
+      "blob_sha": "9c0c21d528512beadb5774eae597f9dc9160de88",
+      "bytes": 3933,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/python/src/legacy_parity.rs",
+      "blob_sha": "c9916bed502ff5d1a00471c3841c4e8cb685923a",
+      "bytes": 9593,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/python/src/lib.rs",
+      "blob_sha": "00eef31d2fee22d7c8afc3d175aa228c5bdffb6d",
+      "bytes": 77246,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/python/src/real_analysis.rs",
+      "blob_sha": "f696395dbf14a234edcdec7a2ba7de5f7a5050d1",
+      "bytes": 8727,
+      "mode": "100644",
+      "category": "rust_source",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/python/tests/test_advanced_operations.py",
+      "blob_sha": "d707070ca85df89c83ef0b0db62fdee9b1c554c3",
+      "bytes": 3500,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/python/tests/test_checked_results.py",
+      "blob_sha": "9e4d2b83ba13525b202de74b6e587e02d4345f9c",
+      "bytes": 3669,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/python/tests/test_delivery_api.py",
+      "blob_sha": "e4c97c48d7e48770153aefa743e43d1d98f4b456",
+      "bytes": 9261,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/python/tests/test_expansion_integration.py",
+      "blob_sha": "85c09165bc213261629888aecf98962945a3f274",
+      "bytes": 9154,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/python/tests/test_factored_inequality_acceptance.py",
+      "blob_sha": "98338a32f32df1f819bc378b0552134a42257cff",
+      "bytes": 1441,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/python/tests/test_legacy_parity.py",
+      "blob_sha": "aaccbe502c2bd5e2e99705fd86cc7962ceab2421",
+      "bytes": 4593,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/python/tests/test_package.py",
+      "blob_sha": "ee693fb9a86b11873287331c396ab69098492579",
+      "bytes": 28678,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/python/tests/test_real_analysis.py",
+      "blob_sha": "15766c21407fbee145d1628d2692d3715262274e",
+      "bytes": 4154,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/python/tests/test_school_strategies.py",
+      "blob_sha": "1a17191749ceb53a7d1b81dd3f4dd56be797859a",
+      "bytes": 8025,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/python/tests/test_sequences.py",
+      "blob_sha": "16b3ac50329dd5e4645eae6e58f3cc5b3bd8e5f9",
+      "bytes": 1183,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "crates/python/tests/test_solution.py",
+      "blob_sha": "07b14774213172266ee4e10abee972a27bee22bd",
+      "bytes": 5909,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "docs/design/algebraic-extensions.md",
+      "blob_sha": "8fc462421e4da9a174524736f4cd9d6b59069518",
+      "bytes": 1645,
+      "mode": "100644",
+      "category": "documentation",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "docs/design/analytic-calculus.md",
+      "blob_sha": "4d5b543360a173738536dbe40cb1040c44854c17",
+      "bytes": 2192,
+      "mode": "100644",
+      "category": "documentation",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "docs/design/assumptions.md",
+      "blob_sha": "63faf8648dc3ed38c3cf24069a1e4a4cd64133f9",
+      "bytes": 1344,
+      "mode": "100644",
+      "category": "documentation",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "docs/design/cas-platform.md",
+      "blob_sha": "27e148a2bc9cc4aa2d2f36d496b2d81c5fc322dd",
+      "bytes": 4648,
+      "mode": "100644",
+      "category": "documentation",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "docs/design/checked-result-contract.md",
+      "blob_sha": "d9a012f38a19e99a5de9dd0c07c5b51cd74ba863",
+      "bytes": 2651,
+      "mode": "100644",
+      "category": "documentation",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "docs/design/definedness.md",
+      "blob_sha": "2d160924f87e30e1e151a185eeeda464f6b13c81",
+      "bytes": 3993,
+      "mode": "100644",
+      "category": "documentation",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "docs/design/derivations.md",
+      "blob_sha": "7416893786a2f8b81b1f8234efea54e684bb3f2f",
+      "bytes": 3177,
+      "mode": "100644",
+      "category": "documentation",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "docs/design/determinism.md",
+      "blob_sha": "04729bfa8a4a5fcee538cc03d45d9c424626f981",
+      "bytes": 646,
+      "mode": "100644",
+      "category": "documentation",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "docs/design/domains.md",
+      "blob_sha": "bc86c943f9102e0a2c4afbf78ad7168b15b8e981",
+      "bytes": 7079,
+      "mode": "100644",
+      "category": "documentation",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "docs/design/evaluation.md",
+      "blob_sha": "3bdd9c96294f0f498c46c324c6cbcacdf17ff73c",
+      "bytes": 1366,
+      "mode": "100644",
+      "category": "documentation",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "docs/design/exact-matrices.md",
+      "blob_sha": "ce9f82a7a5cb0df3276c144aa15f3fb4a2e2a889",
+      "bytes": 1633,
+      "mode": "100644",
+      "category": "documentation",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "docs/design/expressions.md",
+      "blob_sha": "29d743b4622878b503308544f3672bb07f34a4c3",
+      "bytes": 4136,
+      "mode": "100644",
+      "category": "documentation",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "docs/design/finite-field-polynomials.md",
+      "blob_sha": "42debefdbc394ad2ff92afb89f06c14a83c38351",
+      "bytes": 1330,
+      "mode": "100644",
+      "category": "documentation",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "docs/design/hensel-lifting.md",
+      "blob_sha": "bf24e8d3ab235ba660e547008a31ed87ec7542a0",
+      "bytes": 1397,
+      "mode": "100644",
+      "category": "documentation",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "docs/design/mathema-surface.md",
+      "blob_sha": "df25fb6a492c1b475c3e33f5f1ab60f29b56205c",
+      "bytes": 1995,
+      "mode": "100644",
+      "category": "documentation",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "docs/design/multivariate-division.md",
+      "blob_sha": "2367a595b1a1001270f5167a8e2bf39c8ea65e91",
+      "bytes": 1840,
+      "mode": "100644",
+      "category": "documentation",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "docs/design/polynomial-bezout.md",
+      "blob_sha": "9c3c923168b8f18dd48a95addae8ef336a90fb24",
+      "bytes": 1421,
+      "mode": "100644",
+      "category": "documentation",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "docs/design/polynomial-quotients.md",
+      "blob_sha": "c4dd5268d5e5a422bd169e7f0709739f059d7003",
+      "bytes": 1358,
+      "mode": "100644",
+      "category": "documentation",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "docs/design/quadratic-fields.md",
+      "blob_sha": "ad94d11838c85ec447be0808c319a94b41de118a",
+      "bytes": 1473,
+      "mode": "100644",
+      "category": "documentation",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "docs/design/rational-expressions.md",
+      "blob_sha": "4464b162cb0a4f908131473162a4b8635a85bae1",
+      "bytes": 2674,
+      "mode": "100644",
+      "category": "documentation",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "docs/design/rational-factorization.md",
+      "blob_sha": "08e43a4d439cbdc872327a11798c65794fc86c71",
+      "bytes": 2288,
+      "mode": "100644",
+      "category": "documentation",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "docs/release/pypi.md",
+      "blob_sha": "8c1cd4b1e0b316c64e239ad74fccb6535f86ea7c",
+      "bytes": 1472,
+      "mode": "100644",
+      "category": "documentation",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "docs/research/architecture-survey.md",
+      "blob_sha": "3759ef81345325f165cc3cbd6e957d8cfbd66f3f",
+      "bytes": 2076,
+      "mode": "100644",
+      "category": "documentation",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "docs/research/licensing.md",
+      "blob_sha": "7a677c42d8a0855b9ec1bdb54fa4ef4444af699d",
+      "bytes": 721,
+      "mode": "100644",
+      "category": "documentation",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "rust-toolchain.toml",
+      "blob_sha": "c3f67b6771b777215340531caf051bc25cef066c",
+      "bytes": 86,
+      "mode": "100644",
+      "category": "configuration",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "tests/independent_qa/README.md",
+      "blob_sha": "65ad131de1ef352127348a790fc5bdf2e696b5c1",
+      "bytes": 1699,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "tests/independent_qa/solution_v2_adversarial.tsv",
+      "blob_sha": "58d09a92cce0f7b77a1df70010addaea939d3682",
+      "bytes": 11700,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "tests/independent_qa/wave2_held_out.tsv",
+      "blob_sha": "f3463041f095d68022ecb14535dd1d51d16e09a6",
+      "bytes": 22613,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "tests/independent_qa/wave3_w19_README.md",
+      "blob_sha": "346e84ee8bd0f686d83e839bb9a65bec8df508fb",
+      "bytes": 2066,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "tests/independent_qa/wave3_w19_cases.tsv",
+      "blob_sha": "162c383abbe51d11993eb025a25cfa269b3d439b",
+      "bytes": 28768,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "tests/problem_corpus/SCHOOL_BREADTH.md",
+      "blob_sha": "9352bb3dbf930c367d9745e9717ea0d658970185",
+      "bytes": 5510,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "tests/problem_corpus/SOLUTION_V2.md",
+      "blob_sha": "de3130b3c84a36d72c6f256807711a6df42a6ea2",
+      "bytes": 5046,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "tests/problem_corpus/school_breadth.rs",
+      "blob_sha": "29fb2f747837f6ab7dec738ab29d48e3dd5ab466",
+      "bytes": 10673,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "tests/problem_corpus/school_breadth.tsv",
+      "blob_sha": "eb8b1baf7cf0a9b603be68c5de21b25d0b883312",
+      "bytes": 38030,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "tests/problem_corpus/school_breadth_oracle.mjs",
+      "blob_sha": "3e579a8a7eb7b2f741126e9d8a66ce2f2d16a68c",
+      "bytes": 2671,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "tests/problem_corpus/school_breadth_partial.tsv",
+      "blob_sha": "d1955e7f39b885d170280c9bc3ca8d3ffb110252",
+      "bytes": 1025,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "tests/problem_corpus/school_routed.tsv",
+      "blob_sha": "40406f22be8b43b4c8e5bd1965a96a75d950144c",
+      "bytes": 59327,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "tests/problem_corpus/solution_v2_public.tsv",
+      "blob_sha": "68947258863de452213eeeef4214bf0020a4f472",
+      "bytes": 40958,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    },
+    {
+      "path": "tests/problem_corpus/user_questions.tsv",
+      "blob_sha": "936eac734a80881673f33a7afe8afeac39e6c41d",
+      "bytes": 28328,
+      "mode": "100644",
+      "category": "test_or_corpus",
+      "inspection": "tree_metadata_only_unless_listed_in_checkpoint"
+    }
+  ]
+}

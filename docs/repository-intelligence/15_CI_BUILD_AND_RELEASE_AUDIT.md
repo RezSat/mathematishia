@@ -1,0 +1,5 @@
+# CI build and release
+
+Audited implementation revision: `3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50`. Status: initial source-backed checkpoint, not a complete validation.
+
+[.github/workflows/ci.yml](https://github.com/RezSat/mathematishia/blob/3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50/.github/workflows/ci.yml) push and PR; contents read-only; ubuntu/windows fmt, check, clippy -D warnings, locked workspace tests, all targets/features for check/lint; 4 wheel jobs ubuntu 3.10/3.12, windows/macOS 3.12; install wheels, pip check, unittest; ubuntu 3.12 sdist rebuild. [rust-toolchain.toml](https://github.com/RezSat/mathematishia/blob/3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50/rust-toolchain.toml) Rust 1.98.1 minimal + fmt/clippy; workspace edition 2024 resolver 3. No publication workflow in recursive tree; docs/release/pypi.md present; package/version details pending. Strict seven checks in active ruleset. Exact head run 47514219788 seven successes; individual durations manifest. Review policy stricter than approval count in ruleset. No benchmark timing inferred from job duration; no local compilation claimed.

@@ -1,0 +1,5 @@
+# Audit checkpoint
+
+Audited implementation revision: `3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50`. Status: initial source-backed checkpoint, not a complete validation.
+
+State: PARTIAL. Pinned SHA and complete tree metadata acquired; exact-head CI jobs and active ruleset acquired; priority issues and final #6 comments reviewed; root architecture, contributing, workspace, workflow, mathema types and selected result/certificate/teaching/public paths inspected. Remaining: full bodies of all source and test modules, caller/exposure resolution, corpus counts, issue/PR history pagination, independent verification, all representation invariants and algorithm-by-algorithm review. No tests personally executed: local container cannot resolve GitHub and has no cargo; authorized remote attempt pending. No confirmed defect. Next: inventory symbols and test names from all tracked source, then inspect each algorithm and compare source conditions, verification and exposure; record precise limits and counterexamples. Do not treat this checkpoint as completed audit.

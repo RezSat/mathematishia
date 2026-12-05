@@ -1,0 +1,175 @@
+{
+  "repository": "RezSat/mathematishia",
+  "revision": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+  "tree": "29c847f0ea253debad1a0207efd3a525956609b5",
+  "default_branch": "main",
+  "license": "Apache-2.0",
+  "visibility": "public",
+  "releases": [],
+  "open_issues_and_prs": 0,
+  "branches": [
+    {
+      "name": "main",
+      "sha": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+      "protected": true
+    },
+    {
+      "name": "research/master-2026-12-05",
+      "sha": "3eba2a90012305a3987b96dc2e1b2029fa7e8548",
+      "protected": false
+    },
+    {
+      "name": "work/coordination-6",
+      "sha": "9792859268d8672a84a9c993d8d712c5d51c19f1",
+      "protected": false
+    }
+  ],
+  "ci": {
+    "run": 47514219788,
+    "jobs": [
+      {
+        "name": "wheel (ubuntu-latest, Python 3.10)",
+        "conclusion": "success",
+        "started_at": "2026-12-05T11:23:26Z",
+        "completed_at": "2026-12-05T11:23:55Z",
+        "url": "https://github.com/RezSat/mathematishia/actions/runs/47514219788/job/145656025608"
+      },
+      {
+        "name": "wheel (windows-latest, Python 3.12)",
+        "conclusion": "success",
+        "started_at": "2026-12-05T11:23:26Z",
+        "completed_at": "2026-12-05T11:24:27Z",
+        "url": "https://github.com/RezSat/mathematishia/actions/runs/47514219788/job/145656025723"
+      },
+      {
+        "name": "checks (ubuntu-latest)",
+        "conclusion": "success",
+        "started_at": "2026-12-05T11:23:26Z",
+        "completed_at": "2026-12-05T11:24:09Z",
+        "url": "https://github.com/RezSat/mathematishia/actions/runs/47514219788/job/145656025800"
+      },
+      {
+        "name": "source distribution rebuild (Python 3.12)",
+        "conclusion": "success",
+        "started_at": "2026-12-05T11:23:26Z",
+        "completed_at": "2026-12-05T11:24:04Z",
+        "url": "https://github.com/RezSat/mathematishia/actions/runs/47514219788/job/145656025813"
+      },
+      {
+        "name": "checks (windows-latest)",
+        "conclusion": "success",
+        "started_at": "2026-12-05T11:23:26Z",
+        "completed_at": "2026-12-05T11:25:22Z",
+        "url": "https://github.com/RezSat/mathematishia/actions/runs/47514219788/job/145656025859"
+      },
+      {
+        "name": "wheel (ubuntu-latest, Python 3.12)",
+        "conclusion": "success",
+        "started_at": "2026-12-05T11:23:26Z",
+        "completed_at": "2026-12-05T11:23:54Z",
+        "url": "https://github.com/RezSat/mathematishia/actions/runs/47514219788/job/145656025960"
+      },
+      {
+        "name": "wheel (macos-latest, Python 3.12)",
+        "conclusion": "success",
+        "started_at": "2026-12-05T11:23:26Z",
+        "completed_at": "2026-12-05T11:23:59Z",
+        "url": "https://github.com/RezSat/mathematishia/actions/runs/47514219788/job/145656025971"
+      }
+    ]
+  },
+  "ruleset": {
+    "id": 27368047,
+    "name": "Protect main",
+    "target": "branch",
+    "source_type": "Repository",
+    "source": "RezSat/mathematishia",
+    "enforcement": "active",
+    "conditions": {
+      "ref_name": {
+        "exclude": [],
+        "include": [
+          "~DEFAULT_BRANCH"
+        ]
+      }
+    },
+    "rules": [
+      {
+        "type": "deletion"
+      },
+      {
+        "type": "non_fast_forward"
+      },
+      {
+        "type": "pull_request",
+        "parameters": {
+          "required_approving_review_count": 0,
+          "dismiss_stale_reviews_on_push": false,
+          "required_reviewers": [],
+          "require_code_owner_review": false,
+          "require_last_push_approval": false,
+          "required_review_thread_resolution": false,
+          "require_extra_approval_for_unattributed_changes": true,
+          "allowed_merge_methods": [
+            "merge",
+            "squash",
+            "rebase"
+          ]
+        }
+      },
+      {
+        "type": "required_status_checks",
+        "parameters": {
+          "strict_required_status_checks_policy": true,
+          "do_not_enforce_on_create": false,
+          "required_status_checks": [
+            {
+              "context": "checks (ubuntu-latest)",
+              "integration_id": 15368
+            },
+            {
+              "context": "checks (windows-latest)",
+              "integration_id": 15368
+            },
+            {
+              "context": "wheel (macos-latest, Python 3.12)",
+              "integration_id": 15368
+            },
+            {
+              "context": "wheel (ubuntu-latest, Python 3.10)",
+              "integration_id": 15368
+            },
+            {
+              "context": "wheel (ubuntu-latest, Python 3.12)",
+              "integration_id": 15368
+            },
+            {
+              "context": "wheel (windows-latest, Python 3.12)",
+              "integration_id": 15368
+            },
+            {
+              "context": "source distribution rebuild (Python 3.12)",
+              "integration_id": 15368
+            }
+          ]
+        }
+      }
+    ],
+    "node_id": "RRS_lACqUmVwb3NpdG9yec5S4qo7zgGhmm8",
+    "created_at": "2026-11-16T16:53:56.415+05:30",
+    "updated_at": "2026-11-16T16:59:10.733+05:30",
+    "bypass_actors": [],
+    "current_user_can_bypass": "never",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/RezSat/mathematishia/rulesets/27368047"
+      },
+      "html": {
+        "href": "https://github.com/RezSat/mathematishia/rules/27368047"
+      }
+    }
+  },
+  "tree_entry_count": 315,
+  "blob_count": 280,
+  "tree_truncated": false
+}

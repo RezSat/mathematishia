@@ -1,0 +1,5 @@
+# Risk register — first pass
+
+Audited implementation revision: `3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50`. Status: initial source-backed checkpoint, not a complete validation.
+
+RISK-001 (high, static): raw Expr versus DomainExpression provenance can erase historical exclusions if a public route lowers incorrectly. Evidence definedness.rs 52–172, problem_result.rs 1281–1495; audit every caller before relaxing strict-source guards. RISK-002 (medium/high, static): canonical replay teaching verifier depends on record generator; mutation checks not equivalent to independently proving every displayed claim. step_records.rs 1663–1675. RISK-003 (medium, static): common solution-set classify and rational conversion are shared between generator and verifier; independent oracle tests needed. solution_certificates.rs 378–461. RISK-004 (high engineering, documented): shared lib.rs, context, result schemas and command dispatch create merge contention. #6 + CONTRIBUTING.md. No confirmed defects established.

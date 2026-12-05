@@ -4,6 +4,7 @@
 //! The fixed integration constant is zero. Domain conditions are retained
 //! prerequisites, never discharged or assumed true.
 
+pub mod partial_fractions;
 pub mod polynomial_analytic;
 
 use std::error::Error;
@@ -1183,19 +1184,19 @@ pub mod logarithmic {
         }
     }
 
-    struct Input<'a> {
+    pub(super) struct Input<'a> {
         argument: &'a Expr,
-        numerator: RationalPolynomial,
-        denominator: RationalPolynomial,
+        pub(super) numerator: RationalPolynomial,
+        pub(super) denominator: RationalPolynomial,
     }
 
-    fn budget(context: &EvaluationContext) -> WorkBudget {
+    pub(super) fn budget(context: &EvaluationContext) -> WorkBudget {
         let mut limits = context.limits();
         limits.max_polynomial_degree = limits.max_polynomial_degree.min(MAX_DEGREE);
         WorkBudget::new(limits)
     }
 
-    fn input<'a>(
+    pub(super) fn input<'a>(
         context: &EvaluationContext,
         source: &'a DomainExpression,
         variable: &Symbol,
@@ -1311,6 +1312,15 @@ pub mod logarithmic {
                     .last()
                     .ok_or(Failure::UnsupportedForm)?,
             )?;
+            // Matching degree alone does not imply the remainder is a
+            // scalar multiple of D'. A nonproportional remainder needs a
+            // different method, before any logarithmic claim is constructed.
+            if input.denominator.degree() != Some(1)
+                && work.multiply(&derivative, &RationalPolynomial::new(vec![scale.clone()]))?
+                    != remainder
+            {
+                return Err(Failure::UnsupportedForm);
+            }
             let mut coefficients = vec![Rational::from(Integer::zero())];
             for (degree, coefficient) in quotient.coefficients().iter().enumerate() {
                 coefficients
@@ -1542,6 +1552,19 @@ pub mod logarithmic {
                         .is_err()
                 );
             }
+        }
+
+        #[test]
+        fn same_degree_nonproportional_remainder_is_unsupported() {
+            let context = EvaluationContext::default();
+            let expression = ratio(
+                Expr::add([Expr::mul([Expr::from(2), x()]), Expr::from(3)]),
+                Expr::add([Expr::pow(x(), Expr::from(2)), Expr::from(-1)]),
+            );
+            assert_eq!(
+                context.integrate_real_logarithmic(&source(expression), &variable()),
+                Err(Failure::UnsupportedForm)
+            );
         }
 
         #[test]

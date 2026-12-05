@@ -1,0 +1,193 @@
+# Live issue and PR index
+
+Pinned implementation 3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50. Issue/PR listing is a live snapshot; see JSON for bodies and pagination.
+
+## Issues (74)
+- [#4](https://github.com/RezSat/mathematishia/issues/4) closed — Task 19 — Bounded intermediate arithmetic and explicit computation budgets
+- [#5](https://github.com/RezSat/mathematishia/issues/5) closed — Task 20 — Verified symbolic differentiation beyond Q[x]
+- [#6](https://github.com/RezSat/mathematishia/issues/6) closed — CAS integration queue and subsystem ownership
+- [#7](https://github.com/RezSat/mathematishia/issues/7) closed — Semantic IR: analytic function nodes and parser contracts
+- [#8](https://github.com/RezSat/mathematishia/issues/8) closed — Algebra: canonical multivariate polynomials over Q
+- [#9](https://github.com/RezSat/mathematishia/issues/9) closed — Calculus: verified polynomial primitives and analytic-rule integration
+- [#10](https://github.com/RezSat/mathematishia/issues/10) closed — Solvers: exact multivariable linear equation systems
+- [#11](https://github.com/RezSat/mathematishia/issues/11) closed — Derivations: checked step records and frontend-oriented rendering
+- [#12](https://github.com/RezSat/mathematishia/issues/12) closed — Numerics: certified real-root brackets and interval refinement
+- [#19](https://github.com/RezSat/mathematishia/issues/19) closed — Algebra follow-up: bounded multivariate division and canonical reduction
+- [#28](https://github.com/RezSat/mathematishia/issues/28) closed — Analytic semantics: checked exact-value identities with preserved domains
+- [#29](https://github.com/RezSat/mathematishia/issues/29) closed — Exact Expr ↔ multivariate polynomial bridge with explicit ambient ring
+- [#30](https://github.com/RezSat/mathematishia/issues/30) closed — Verified elementary antiderivatives for affine sin/cos/exp arguments
+- [#31](https://github.com/RezSat/mathematishia/issues/31) closed — Verified partial exact root sets for rational polynomials with unresolved cofactors
+- [#32](https://github.com/RezSat/mathematishia/issues/32) closed — Proof-checked explanation records for ordered multivariate division
+- [#33](https://github.com/RezSat/mathematishia/issues/33) closed — Exact Sturm root counting on rational intervals with independent certification
+- [#41](https://github.com/RezSat/mathematishia/issues/41) closed — Strengthen domain and assumption contracts for symbolic rewriting
+- [#42](https://github.com/RezSat/mathematishia/issues/42) closed — Implement bounded Gröbner bases with ideal-membership certificates
+- [#43](https://github.com/RezSat/mathematishia/issues/43) closed — Verify calculus rules and derivative equivalence
+- [#44](https://github.com/RezSat/mathematishia/issues/44) closed — Verify equation solution sets and completeness
+- [#45](https://github.com/RezSat/mathematishia/issues/45) closed — Record and verify structured mathematical derivations
+- [#46](https://github.com/RezSat/mathematishia/issues/46) closed — Isolate real polynomial roots with certified intervals
+- [#47](https://github.com/RezSat/mathematishia/issues/47) closed — Cycle 4 • Breadth W7: natural school-math input syntax and parser usability
+- [#48](https://github.com/RezSat/mathematishia/issues/48) closed — Cycle 4 • Breadth W8: complete bounded polynomial expansion from Expr
+- [#49](https://github.com/RezSat/mathematishia/issues/49) closed — Cycle 4 • Breadth W9: exact real polynomial and rational inequalities
+- [#50](https://github.com/RezSat/mathematishia/issues/50) closed — Evaluate exact trigonometric constants and supported equations
+- [#51](https://github.com/RezSat/mathematishia/issues/51) closed — Cycle 4 • Breadth W11: verifiable rational-function limits
+- [#52](https://github.com/RezSat/mathematishia/issues/52) closed — Cycle 4 • Breadth W12: accessible exact integration dispatcher
+- [#53](https://github.com/RezSat/mathematishia/issues/53) closed — Extend checked polynomial equation dispatch
+- [#54](https://github.com/RezSat/mathematishia/issues/54) closed — Solve bounded real absolute-value and piecewise-linear equations
+- [#55](https://github.com/RezSat/mathematishia/issues/55) closed — Cycle 4 • Delivery W15: unified CLI solve experience and kernel exposure
+- [#56](https://github.com/RezSat/mathematishia/issues/56) closed — Cycle 4 • Delivery W16: typed Python math-solving bindings parity
+- [#57](https://github.com/RezSat/mathematishia/issues/57) closed — Cycle 4 • Delivery W17: unified typed result and operation dispatcher contracts
+- [#58](https://github.com/RezSat/mathematishia/issues/58) closed — Cycle 4 • QA W18: executable student-problem benchmark and regression gates
+- [#59](https://github.com/RezSat/mathematishia/issues/59) closed — Cycle 4 • QA W19: property, mutation and differential correctness testing
+- [#67](https://github.com/RezSat/mathematishia/issues/67) closed — Cycle 4 follow-up: expose checked polynomial expansion and combined integration in CLI
+- [#68](https://github.com/RezSat/mathematishia/issues/68) closed — Cycle 4 follow-up: Python expansion and combined integration parity
+- [#75](https://github.com/RezSat/mathematishia/issues/75) closed — Complete Wave 2 frontend parity for exact limits and inequalities
+- [#77](https://github.com/RezSat/mathematishia/issues/77) closed — Complete CLI access to existing checked mathematical operations
+- [#78](https://github.com/RezSat/mathematishia/issues/78) closed — Complete Python access to existing checked mathematical operations
+- [#79](https://github.com/RezSat/mathematishia/issues/79) closed — Unify checked problem dispatch and the public result schema
+- [#96](https://github.com/RezSat/mathematishia/issues/96) closed — Cycle 5 W7: Natural mathematical input with explicit semantic admission
+- [#97](https://github.com/RezSat/mathematishia/issues/97) closed — Cycle 5 W4: Certify complete bounded rational-equation solutions
+- [#98](https://github.com/RezSat/mathematishia/issues/98) closed — Cycle 5 W12: Verify bounded logarithmic and polynomial-exponential primitives
+- [#99](https://github.com/RezSat/mathematishia/issues/99) closed — Cycle 5 W17: Extend shared checked results and deterministic wire contracts
+- [#107](https://github.com/RezSat/mathematishia/issues/107) closed — Cycle 5 Wave 2 W7: Natural input and school notation admission
+- [#108](https://github.com/RezSat/mathematishia/issues/108) closed — Cycle 5 Wave 2 W3: Checked differentiation for rational and real analytic powers
+- [#109](https://github.com/RezSat/mathematishia/issues/109) closed — Cycle 5 Wave 2 W9: Higher-degree exact rational inequalities
+- [#110](https://github.com/RezSat/mathematishia/issues/110) closed — Cycle 5 Wave 2 W10: Complete bounded periodic trigonometric solutions and identities
+- [#111](https://github.com/RezSat/mathematishia/issues/111) closed — Cycle 5 Wave 2 W11: Certified infinity and elementary analytic limits
+- [#112](https://github.com/RezSat/mathematishia/issues/112) closed — Cycle 5 Wave 2 W13: Pattern-selected polynomial equation methods
+- [#113](https://github.com/RezSat/mathematishia/issues/113) closed — Cycle 5 Wave 2 W14: Broader absolute-value and piecewise equations
+- [#114](https://github.com/RezSat/mathematishia/issues/114) closed — Cycle 5 Wave 2 W17: Shared checked result and mathematical method contracts
+- [#115](https://github.com/RezSat/mathematishia/issues/115) closed — Cycle 5 Wave 2 W18: Syllabus-tagged executable breadth benchmark
+- [#116](https://github.com/RezSat/mathematishia/issues/116) closed — Cycle 5 Wave 2 W19: Independent mathematical adversarial and held-out verification
+- [#130](https://github.com/RezSat/mathematishia/issues/130) closed — Cycle 5 Wave 3 W3: Checked real-power and logarithmic differentiation
+- [#131](https://github.com/RezSat/mathematishia/issues/131) closed — Cycle 5 Wave 3 W5: Verified teaching traces for school strategies
+- [#132](https://github.com/RezSat/mathematishia/issues/132) closed — Cycle 5 Wave 3 W7: Student-facing natural input and precise operation recognition
+- [#133](https://github.com/RezSat/mathematishia/issues/133) closed — Cycle 5 Wave 3 W17: Versioned checked solution and teaching-step delivery
+- [#134](https://github.com/RezSat/mathematishia/issues/134) closed — Cycle 5 Wave 3 W18: Benchmark actual school solver routes and teaching coverage
+- [#135](https://github.com/RezSat/mathematishia/issues/135) closed — Cycle 5 Wave 3 W19: Independent adversarial QA for student-facing solution paths
+- [#145](https://github.com/RezSat/mathematishia/issues/145) closed — Continuous cloud worker assignment registry
+- [#147](https://github.com/RezSat/mathematishia/issues/147) closed — Continuous: Extend exact radical arithmetic and simplification
+- [#148](https://github.com/RezSat/mathematishia/issues/148) closed — Continuous: Broaden checked quadratic and structured polynomial equations
+- [#149](https://github.com/RezSat/mathematishia/issues/149) closed — Continuous: Extend certified higher-degree inequality endpoints
+- [#150](https://github.com/RezSat/mathematishia/issues/150) closed — Continuous: Extend complete periodic trigonometric equation methods
+- [#151](https://github.com/RezSat/mathematishia/issues/151) closed — Continuous: Extend exact analytic limit strategies
+- [#152](https://github.com/RezSat/mathematishia/issues/152) closed — Continuous: Implement checked rational partial fraction integration
+- [#153](https://github.com/RezSat/mathematishia/issues/153) closed — Continuous: Add exact arithmetic and geometric sequence calculations
+- [#154](https://github.com/RezSat/mathematishia/issues/154) closed — Continuous: Add exact vector and coordinate geometry calculations
+- [#155](https://github.com/RezSat/mathematishia/issues/155) closed — Continuous: Expand complete checked teaching records for common equations and calculus
+- [#156](https://github.com/RezSat/mathematishia/issues/156) closed — Continuous: Improve unambiguous student notation and routing
+- [#157](https://github.com/RezSat/mathematishia/issues/157) closed — Continuous: Improve checked solution rendering and alternative method metadata
+- [#158](https://github.com/RezSat/mathematishia/issues/158) closed — Continuous: Measure actual public solution coverage and adversarial correctness
+
+## Pull requests (110)
+- [#1](https://github.com/RezSat/mathematishia/pull/1) merged — Tasks 14–16: verified derivations, checked evaluation, and Python bindings; 9d79a21904e2d98bffd830bfda6597a1f9f3ea7c
+- [#2](https://github.com/RezSat/mathematishia/pull/2) merged — Task 17: exact rational-polynomial differentiation; 8b64c39549b777d860a2ccf21c9776ad3dffaec4
+- [#3](https://github.com/RezSat/mathematishia/pull/3) merged — Task 18: verified square-free decomposition over Q[x]; ccf0816dd1e09e7d3353f8fd34a29dfa478d807f
+- [#13](https://github.com/RezSat/mathematishia/pull/13) merged — Semantic IR: add symbolic analytic function nodes and call parsing (#7); 171e5c0a33c287bd609f5b0560a5269544a3c481
+- [#14](https://github.com/RezSat/mathematishia/pull/14) merged — feat(kernel): exact affine expression systems and verified solution sets (#10); 6f03073afc281c8756ce1af41747278d31496f61
+- [#15](https://github.com/RezSat/mathematishia/pull/15) merged — Numerics: bounded exact rational root brackets with verification (#12); 33420ce455cb9ab410cbdbdd12b488794d3634c0
+- [#16](https://github.com/RezSat/mathematishia/pull/16) merged — Calculus: verified exact polynomial integration (#9); bbdc09194032db232c3c019cf3962339c2720a1c
+- [#17](https://github.com/RezSat/mathematishia/pull/17) merged — feat(kernel): canonical bounded multivariate polynomials over Q (#8); 331579e67440bd4b08c1bdb3bec9ddb486c5ba62
+- [#18](https://github.com/RezSat/mathematishia/pull/18) merged — feat(kernel): independently checked derivation step rendering (#11); d5ec8ae7fd924b86929ea53aa98a3eb126705947
+- [#20](https://github.com/RezSat/mathematishia/pull/20) merged — Integrate function expressions across existing kernel consumers (#13); cfd1ba27c155f7e24631c5472be2bf229e9ad8c5
+- [#21](https://github.com/RezSat/mathematishia/pull/21) merged — Record semantic function support and domain boundaries; 946146433353725c10a5e513a85e8c9ab0f819a4
+- [#22](https://github.com/RezSat/mathematishia/pull/22) merged — Record merged CAS domain modules and supported limits; a47d1299a9d87beacc3c7ec422eb5100f46ef78b
+- [#23](https://github.com/RezSat/mathematishia/pull/23) merged — Exact ordered multivariate division and independent recomposition (#19); 8029533e8b77a68bdf8ff191d1b4c43536d4b482
+- [#24](https://github.com/RezSat/mathematishia/pull/24) merged — Propagate analytic function domain conditions in real and complex expressions (#9); fcaf2bffc81cf820bb4fbb545129f7c61871875a
+- [#25](https://github.com/RezSat/mathematishia/pull/25) merged — Checked analytic chain rules with explicit real and complex domains (#9); a9e5b3d305e2036fff513aeaac3a206b481fa010
+- [#26](https://github.com/RezSat/mathematishia/pull/26) merged — Expose domain-checked real calculus in CLI and Python; db0c2481e20571554572cd140b51872a617dd4fd
+- [#27](https://github.com/RezSat/mathematishia/pull/27) merged — Update CAS capabilities and analytic calculus documentation; 46b612292a6dbd6f288bbfb9e0e65205e0d9fb8c
+- [#34](https://github.com/RezSat/mathematishia/pull/34) merged — feat(kernel): certified partial polynomial zero sets (#31); 9d2a37a18da9bad9c72602c03afb3f5b6e9267b8
+- [#35](https://github.com/RezSat/mathematishia/pull/35) merged — Numerics: verified bounded Sturm root counting over Q (#33); 0aee676cb919552a629dfc83a4359e255100e0d9
+- [#36](https://github.com/RezSat/mathematishia/pull/36) merged — feat(kernel): exact bounded Expr ↔ multivariate Q-polynomial bridge (#29); d47286531a176c18a6e289762d584d45a81f0b9a
+- [#37](https://github.com/RezSat/mathematishia/pull/37) merged — feat(kernel): proof-checked multivariate division explanations (#32); 721f720d26906060bec6fdb06d4f2ec4755082e6
+- [#38](https://github.com/RezSat/mathematishia/pull/38) merged — Analytic semantics: exact constant identities with checked domain provenance (#28); ac080ba8fd6f5d676809a31cff877cbe82ec0fa4
+- [#39](https://github.com/RezSat/mathematishia/pull/39) merged — Calculus: verify elementary affine sin/cos/exp antiderivatives (#30); 1e41f2b277138f1d45ca2d3a1ff1743a3c96a25d
+- [#40](https://github.com/RezSat/mathematishia/pull/40) merged — Docs: synchronize verified Cycle 3 CAS capabilities and limitations; bb2c94023e798c248bcf79225a63c7b5283b1356
+- [#60](https://github.com/RezSat/mathematishia/pull/60) merged — Accept exact decimal and implicit multiplication input; 8c272dccae9eec413221006a28dc7e8a772c002d
+- [#61](https://github.com/RezSat/mathematishia/pull/61) merged — Dispatch certified polynomial and affine antiderivatives; f153fbf095718a9ab1e05380f4a9440ab2ebf371
+- [#62](https://github.com/RezSat/mathematishia/pull/62) merged — Unify checked mathematical problem results; 101b7f925fe1f54cfa34a23fb21fd9767fbf2642
+- [#63](https://github.com/RezSat/mathematishia/pull/63) merged — Expose verified root sets, integrals and analytic constants in Python; 9f552a99c0602623a90748b6e070bcc0e245f26f
+- [#64](https://github.com/RezSat/mathematishia/pull/64) merged — Expose checked CLI solving, roots, integration and exact constants; 00c49fa5ca9050c9f65c03e747b6d0e1b3c70251
+- [#65](https://github.com/RezSat/mathematishia/pull/65) merged — Add bounded certified polynomial expansion; 7936bac3cdad1ef671aafa0ecf630ee09bd5d65a
+- [#66](https://github.com/RezSat/mathematishia/pull/66) merged — Record the newly exposed math operations and remaining limits; 7a18c6ebb9ceb67e59badac877ef60449f6ded10
+- [#69](https://github.com/RezSat/mathematishia/pull/69) merged — Expose certified polynomial expansion and mixed integration in the CLI; faefa82ec8c9818ee5af735fc7ece1b6886a6fd1
+- [#70](https://github.com/RezSat/mathematishia/pull/70) merged — Benchmark 133 real student problems against the compiled CLI; 194decdf8793c4c5f9bd6ca11addcbc17baa6376
+- [#71](https://github.com/RezSat/mathematishia/pull/71) merged — Expose verified polynomial expansion and integral sums in Python; 0c1d5bcff091856665fbc24780cd0cb738ba80ff
+- [#72](https://github.com/RezSat/mathematishia/pull/72) merged — Implement verified exact rational-function limits; 7f208ebc060d4bd19ab9cd95e47b555d6c8e29de
+- [#73](https://github.com/RezSat/mathematishia/pull/73) merged — Add independent mathematical property and forged-evidence regressions; 89c2d5fefa9094c1c2520dc71f3277cc61af0497
+- [#74](https://github.com/RezSat/mathematishia/pull/74) merged — Solve exact real quadratic and rational inequalities; bee58765138581fc4776e4d15c88b262c2066183
+- [#76](https://github.com/RezSat/mathematishia/pull/76) merged — Complete Wave 2 limit and inequality support in both frontends; a284d79c08520dffff5793792a80a175d8eb4bbe
+- [#80](https://github.com/RezSat/mathematishia/pull/80) merged — Clarify contribution standards and name regression tests by feature; 3686e8c472b480327431a163781e07dc209b6c8e
+- [#81](https://github.com/RezSat/mathematishia/pull/81) merged — Certify complete real root isolation with dyadic intervals; 7fb26ce154bcc7670c50a6dce40510a10b0676f8
+- [#82](https://github.com/RezSat/mathematishia/pull/82) merged — Certify domain-aware equation solution sets independently; 7fb26ce154bcc7670c50a6dce40510a10b0676f8
+- [#83](https://github.com/RezSat/mathematishia/pull/83) merged — Expose checked legacy operations through Python; 7fb26ce154bcc7670c50a6dce40510a10b0676f8
+- [#84](https://github.com/RezSat/mathematishia/pull/84) merged — Check symbolic domain preconditions and retained restrictions; 7fb26ce154bcc7670c50a6dce40510a10b0676f8
+- [#85](https://github.com/RezSat/mathematishia/pull/85) merged — Expose checked Sturm counts and legacy kernel operations; 7fb26ce154bcc7670c50a6dce40510a10b0676f8
+- [#86](https://github.com/RezSat/mathematishia/pull/86) merged — Unify checked problem dispatch and versioned results; 7fb26ce154bcc7670c50a6dce40510a10b0676f8
+- [#87](https://github.com/RezSat/mathematishia/pull/87) merged — Integrate checked mathematics and complete the frontend adapters; 7fb26ce154bcc7670c50a6dce40510a10b0676f8
+- [#88](https://github.com/RezSat/mathematishia/pull/88) merged — Dispatch checked higher-degree polynomial equations; 150f400952d0ef7ff0688094f1e8c3919021147f
+- [#89](https://github.com/RezSat/mathematishia/pull/89) merged — Verify rational calculus identities and derivatives; 150f400952d0ef7ff0688094f1e8c3919021147f
+- [#90](https://github.com/RezSat/mathematishia/pull/90) merged — Preserve construction domains across scalar composition; 150f400952d0ef7ff0688094f1e8c3919021147f
+- [#91](https://github.com/RezSat/mathematishia/pull/91) merged — Record independently checked mathematical derivations; 150f400952d0ef7ff0688094f1e8c3919021147f
+- [#92](https://github.com/RezSat/mathematishia/pull/92) merged — Solve bounded real absolute-value equations with checked evidence; 150f400952d0ef7ff0688094f1e8c3919021147f
+- [#93](https://github.com/RezSat/mathematishia/pull/93) merged — Evaluate exact unit-circle angles with checked evidence; 150f400952d0ef7ff0688094f1e8c3919021147f
+- [#94](https://github.com/RezSat/mathematishia/pull/94) merged — Certify bounded Groebner bases and ideal membership; 150f400952d0ef7ff0688094f1e8c3919021147f
+- [#95](https://github.com/RezSat/mathematishia/pull/95) merged — Integrate checked algebra, calculus and domain certificates; 150f400952d0ef7ff0688094f1e8c3919021147f
+- [#100](https://github.com/RezSat/mathematishia/pull/100) merged — Check rational equation residuals and source domains; 41d78278c50ca9f42c6050592613473bee1cfb6c
+- [#101](https://github.com/RezSat/mathematishia/pull/101) merged — Add opt-in natural input for exact angles and affine absolute equations; 41d78278c50ca9f42c6050592613473bee1cfb6c
+- [#102](https://github.com/RezSat/mathematishia/pull/102) merged — Verify bounded polynomial-exponential primitives; 41d78278c50ca9f42c6050592613473bee1cfb6c
+- [#103](https://github.com/RezSat/mathematishia/pull/103) merged — Record and independently verify ordered polynomial reductions; 41d78278c50ca9f42c6050592613473bee1cfb6c
+- [#104](https://github.com/RezSat/mathematishia/pull/104) merged — Preserve external domain provenance and check cancellation prerequisites; 41d78278c50ca9f42c6050592613473bee1cfb6c
+- [#105](https://github.com/RezSat/mathematishia/pull/105) merged — Extend checked problem results for native mathematical operations; 41d78278c50ca9f42c6050592613473bee1cfb6c
+- [#106](https://github.com/RezSat/mathematishia/pull/106) merged — Integrate checked solving and mathematical derivation contracts; 41d78278c50ca9f42c6050592613473bee1cfb6c
+- [#117](https://github.com/RezSat/mathematishia/pull/117) merged — Admit bounded natural school notation through checked requests; 74e951ceeea609fca76133e3b7613908a4ee67ae
+- [#118](https://github.com/RezSat/mathematishia/pull/118) merged — Generate checked source-bound rational derivatives; 74e951ceeea609fca76133e3b7613908a4ee67ae
+- [#119](https://github.com/RezSat/mathematishia/pull/119) merged — Certify higher-degree rational inequality sign charts; 74e951ceeea609fca76133e3b7613908a4ee67ae
+- [#120](https://github.com/RezSat/mathematishia/pull/120) merged — Verify polynomial trigonometric products and polynomial substitution; 74e951ceeea609fca76133e3b7613908a4ee67ae
+- [#121](https://github.com/RezSat/mathematishia/pull/121) merged — Certify rational infinity and elementary analytic limits; 74e951ceeea609fca76133e3b7613908a4ee67ae
+- [#122](https://github.com/RezSat/mathematishia/pull/122) merged — Complete bounded periodic trigonometric solutions and identities; 74e951ceeea609fca76133e3b7613908a4ee67ae
+- [#123](https://github.com/RezSat/mathematishia/pull/123) merged — Check principal real square roots and absolute logarithm domains; 74e951ceeea609fca76133e3b7613908a4ee67ae
+- [#124](https://github.com/RezSat/mathematishia/pull/124) merged — Extend exact piecewise affine equations; 74e951ceeea609fca76133e3b7613908a4ee67ae
+- [#125](https://github.com/RezSat/mathematishia/pull/125) merged — Add checked repeated-power polynomial equation strategies; 74e951ceeea609fca76133e3b7613908a4ee67ae
+- [#126](https://github.com/RezSat/mathematishia/pull/126) merged — Add independent mathematical QA and held-out regressions; 74e951ceeea609fca76133e3b7613908a4ee67ae
+- [#127](https://github.com/RezSat/mathematishia/pull/127) merged — Add bounded checked mathematical method results; 74e951ceeea609fca76133e3b7613908a4ee67ae
+- [#128](https://github.com/RezSat/mathematishia/pull/128) merged — Add syllabus-tagged executable school mathematics breadth benchmark; 74e951ceeea609fca76133e3b7613908a4ee67ae
+- [#129](https://github.com/RezSat/mathematishia/pull/129) merged — Integrate checked school mathematics strategies and benchmarks; 74e951ceeea609fca76133e3b7613908a4ee67ae
+- [#136](https://github.com/RezSat/mathematishia/pull/136) merged — W03: Checked real-power and logarithmic differentiation (#130); 17aed1b74e0b92b0a9fd0f935924719143800cda
+- [#137](https://github.com/RezSat/mathematishia/pull/137) merged — Check bounded real power and logarithm domains; 17aed1b74e0b92b0a9fd0f935924719143800cda
+- [#138](https://github.com/RezSat/mathematishia/pull/138) merged — Check source-bound real logarithmic primitives; 17aed1b74e0b92b0a9fd0f935924719143800cda
+- [#139](https://github.com/RezSat/mathematishia/pull/139) merged — Admit bounded student notation through natural v3 routes; 17aed1b74e0b92b0a9fd0f935924719143800cda
+- [#140](https://github.com/RezSat/mathematishia/pull/140) merged — Project verified school certificates into teaching traces; 17aed1b74e0b92b0a9fd0f935924719143800cda
+- [#141](https://github.com/RezSat/mathematishia/pull/141) merged — Independent Wave 3 adversarial school mathematics QA; 17aed1b74e0b92b0a9fd0f935924719143800cda
+- [#142](https://github.com/RezSat/mathematishia/pull/142) merged — Benchmark routed school mathematics against independent exact keys; 17aed1b74e0b92b0a9fd0f935924719143800cda
+- [#143](https://github.com/RezSat/mathematishia/pull/143) merged — Add a versioned checked solution projection; 17aed1b74e0b92b0a9fd0f935924719143800cda
+- [#144](https://github.com/RezSat/mathematishia/pull/144) merged — Integrate checked teaching traces and student mathematics; 17aed1b74e0b92b0a9fd0f935924719143800cda
+- [#146](https://github.com/RezSat/mathematishia/pull/146) closed — Introduce continuous engineering coordination and worker dispatch; d6037907dba5dd0a3a1c8cf750e0563242465a33
+- [#159](https://github.com/RezSat/mathematishia/pull/159) merged — Preserve provenance for unused substitutions; 0758a4d6988c491bce9c5566f7a02981742534a6
+- [#160](https://github.com/RezSat/mathematishia/pull/160) merged — Add checked exact sequence prefixes; b0545b8b093f5547bded1b5df37e1f82424985a3
+- [#161](https://github.com/RezSat/mathematishia/pull/161) merged — Accept reversed periodic equations in natural-v3; 5f1b873c921ac662755234d9768eb690e7b09bbc
+- [#162](https://github.com/RezSat/mathematishia/pull/162) merged — Add exact rational vector inner products; 8393c9a0c5a3749b415e18c8096e2f0bc8a49d79
+- [#163](https://github.com/RezSat/mathematishia/pull/163) merged — Verify shifted standard limits at rational points; 986929633a0b3b98293f43a1802ab6079edac099
+- [#164](https://github.com/RezSat/mathematishia/pull/164) merged — Certify rootless factors in exact sign charts; a827e889d5dec6cc616c27bb3f11bc24102b91d3
+- [#165](https://github.com/RezSat/mathematishia/pull/165) merged — Check grouped quartic equation factors; 3616e284e5ff95a18a491e976481bef33ddd93c1
+- [#166](https://github.com/RezSat/mathematishia/pull/166) merged — Verify additional exact tangent families; 9b56f3f3f6e33f1e8f93fd72ee6132f8ab0127e0
+- [#167](https://github.com/RezSat/mathematishia/pull/167) merged — Expand independent v2 solution-route regression coverage; 17b82d722f3fef3824b1ca81e9b3f568bb348a5e
+- [#168](https://github.com/RezSat/mathematishia/pull/168) merged — Use primitive endpoints for bounded rational-root search; aa2cf356f69b52c3b29b69289dc13f627d7cd7a2
+- [#169](https://github.com/RezSat/mathematishia/pull/169) merged — Verify real partial fractions for two simple poles; 14da67afbb477fdaf7bb944ae9d649d7164557d5
+- [#170](https://github.com/RezSat/mathematishia/pull/170) merged — Record checked quadratic completing-the-square steps; 11e70019d8b265cd4ad716f0110348a7220a2c63
+- [#171](https://github.com/RezSat/mathematishia/pull/171) merged — Specify compatibility of checked result projections; 192a9f3667dca8c0c64f8c7b54296f54611925b1
+- [#172](https://github.com/RezSat/mathematishia/pull/172) merged — Document integrated checked mathematics increments; 696ba7e08a56c02644e9fa93f42e02b360710ec2
+- [#173](https://github.com/RezSat/mathematishia/pull/173) merged — Retain trusted guards through bound substitution; e3ac1d87b5d290358d4e66d7a4d874231fabea9f
+- [#174](https://github.com/RezSat/mathematishia/pull/174) merged — Expand independent v2 benchmark fixtures; 696ba7e08a56c02644e9fa93f42e02b360710ec2
+- [#175](https://github.com/RezSat/mathematishia/pull/175) merged — Admit explicit natural-v3 calculus notation; 696ba7e08a56c02644e9fa93f42e02b360710ec2
+- [#176](https://github.com/RezSat/mathematishia/pull/176) merged — Render verified rational-calculus teaching expressions; 696ba7e08a56c02644e9fa93f42e02b360710ec2
+- [#177](https://github.com/RezSat/mathematishia/pull/177) merged — Expose checked sequences and basic inverse parameters; 696ba7e08a56c02644e9fa93f42e02b360710ec2
+- [#178](https://github.com/RezSat/mathematishia/pull/178) merged — Cover exact factored inequality acceptance cases; 696ba7e08a56c02644e9fa93f42e02b360710ec2
+- [#179](https://github.com/RezSat/mathematishia/pull/179) merged — Integrate reviewed mathematics and public-route increments; 696ba7e08a56c02644e9fa93f42e02b360710ec2
+- [#180](https://github.com/RezSat/mathematishia/pull/180) merged — Extend exact rational vector geometry and independent checks; 7678996d911e678f365fa1738ded515be612ec4b
+- [#181](https://github.com/RezSat/mathematishia/pull/181) merged — Complete the independently keyed v2 regression cohorts; eebc41c9ff45f270eb04aa9244eb8829e634f803
+- [#182](https://github.com/RezSat/mathematishia/pull/182) merged — Certify real rational integrals with a repeated quadratic pole; 0598a284fa892b74c10b7f30d91c1144f9ba8f76
+- [#183](https://github.com/RezSat/mathematishia/pull/183) merged — Certify bounded real radical factors and quotients; 05a576f40432392f22324f4a3d1f1678d43042d1
+- [#184](https://github.com/RezSat/mathematishia/pull/184) merged — Project checked equation and repeated-pole teaching strategies; 3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50
+
+Incomplete endpoints: [].

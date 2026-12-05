@@ -177,6 +177,9 @@ partial records. This is not a claim of complete pedagogical coverage.
 Legacy v1 school and problem interfaces remain unchanged.
 
 The [compiled v2 regression corpus](tests/problem_corpus/SOLUTION_V2.md)
-includes 31 public valid inputs, 13 disjoint adversarial valid inputs and three
-malformed requests. It checks exact results, source restrictions and trace
-coverage and reports outcome categories and process-level timing in CI.
+includes 150 public valid inputs, 50 command-disjoint adversarial valid inputs
+and three malformed requests. It checks exact results, source restrictions,
+trace coverage and deterministic output, and reports outcome categories and
+per-topic process-level p50/p95 timing in CI. These parameterized, independently
+keyed regression families are not statistically representative or secret holdouts;
+expected partial results, unsupported cases and refusals are not complete solves.

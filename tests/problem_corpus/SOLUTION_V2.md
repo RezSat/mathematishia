@@ -1,7 +1,7 @@
 # Compiled v2 solution benchmark
 
 This slice of #158 exercises the built CLI through the `solution` route. It
-contains 31 public valid inputs and a separate adversarial file with 13 valid
+contains 150 public valid inputs and a separate adversarial file with 50 valid
 inputs and three malformed requests. The original v1 breadth, routed,
 legacy and held-out corpora remain intact. The test rejects duplicate
 argument lists across those fixtures, ignoring the school/solution
@@ -61,4 +61,15 @@ nearest-rank p50/p95 elapsed microseconds including process startup and
 polling overhead. Each invocation also runs a second time to assert
 determinism. The runner retains a five-second process deadline.
 These fixed regression samples do not estimate overall coverage. The
-150 public and 50 disjoint adversarial expansion in #158 remains open.
+150 public and 50 disjoint valid adversarial regression targets are met.
+The third increment uses independently computed exact keys across six
+families: standard limits, rational differentiation, rational infinity
+limits, periodic families, principal radicals, and rational primitives and
+sign partitions. It includes varied coefficients, signed slopes, domain
+holes, unreachable trigonometric targets, undefined roots, unsupported
+symbolic roots and positive quartics. These are parameterized regression
+families, not statistically sampled or secret held-out examinations.
+
+## Executed regression evidence
+
+The Ubuntu Rust job in [run 47511161490](https://github.com/RezSat/mathematishia/actions/runs/47511161490) passed the expanded benchmark on `cba968e085938a192784dba0c48e1359698c3c6a` (203 fixtures, each executed twice, zero wrong classifications). The public set has 123 complete and 27 conditional outcomes. The valid adversarial set has 12 complete, 17 no-solutions, one partial, nine undefined, nine unsupported and two refused outcomes; three malformed requests were refused separately. Conditional results and empty sets remain distinct from unconditional nonempty solutions. The run logs provide the per-topic denominators, coverage categories and timings; these measurements include process launch/polling and are not performance guarantees. The corpus is 150/50 valid total, including the earlier 31/13 entries; this increment adds 119/37 valid cases.

@@ -525,6 +525,36 @@ fn integral_json(
                 other => return Err(other),
             },
         }
+        match context.integrate_real_partial_fractions(source, variable) {
+            Ok(proof) => {
+                context
+                    .verify_real_partial_fraction_primitive(source, variable, &proof)
+                    .map_err(integration_error)?;
+                return Ok(Some(school_response(
+                    projection,
+                    request,
+                    conditional(source),
+                    proof.stable_id(),
+                    |w| w.domain_expression(proof.primitive()),
+                    |w| {
+                        object!(w,
+                            "numerator" => |w| w.polynomial(proof.numerator()),
+                            "denominator" => |w| w.polynomial(proof.denominator()),
+                            "polynomial_part" => |w| w.polynomial(proof.polynomial_part()),
+                            "terms" => |w| w.array(proof.terms(), |w, term| object!(w,
+                                "pole" => |w| w.rational(&term.pole),
+                                "residue" => |w| w.rational(&term.residue),
+                            )),
+                            "constant_scope" => |w| w.string("one_arbitrary_constant_per_connected_component"),
+                        )
+                    },
+                )?));
+            }
+            Err(error) => match integration_error(error) {
+                SchoolError::Unsupported(_) => {}
+                other => return Err(other),
+            },
+        }
     }
     match context.integrate_polynomial_substitution(source, variable, request.domain) {
         Ok(proof) => {

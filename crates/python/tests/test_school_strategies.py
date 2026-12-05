@@ -68,10 +68,25 @@ class SchoolStrategiesTests(unittest.TestCase):
         self.assertEqual(rational(finite["answer"]["value"]), 3)
         cosine = self.check_school("calculus.standard_limit", ("limit", "(1-cos(2*x))/x^2", "x", "0"))
         self.assertEqual(rational(cosine["answer"]["value"]), 2)
+        shifted = self.check_school(
+            "calculus.standard_limit",
+            ("limit", "log(1+3*(x-1/2))/(x-1/2)", "x", "1/2"),
+        )
+        self.assertEqual(rational(shifted["answer"]["value"]), 3)
         infinity = self.check_school("calculus.rational_infinity_limit", ("limit", "(3*x^2+1)/(2*x^2-1)", "x", "+infinity"))
         self.assertEqual(rational(infinity["answer"]["value"]), Fraction(3, 2))
         negative = self.check_school("calculus.rational_infinity_limit", ("limit", "x^3/(x^2+1)", "x", "-infinity"))
         self.assertEqual(negative["answer"]["kind"], "negative_infinity")
+
+    def test_twelfth_turn_tangent(self):
+        result = self.check_school(
+            "trig.periodic_families",
+            ("periodic", "tan", "-2/3", "1/6", "tan(pi/12)", "x"),
+        )
+        self.assertEqual(len(result["answer"]), 1)
+        self.assertEqual(rational(result["answer"][0]["offset_pi"]), Fraction(1, 8))
+        self.assertEqual(rational(result["answer"][0]["period_pi"]), Fraction(3, 2))
+        self.assertEqual(rational(result["evidence"]["excluded_poles"]["offset_pi"]), Fraction(-1, 2))
 
     def test_periodic(self):
         result = self.check_school("trig.periodic_families", ("periodic", "sin", "2", "0", "1/2", "x"))

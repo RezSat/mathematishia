@@ -81,12 +81,13 @@ pub use differentiate_expr::real_power::{
     RealPowerDerivativeError, RealPowerDerivativeEvidence,
 };
 pub use elementary_integration::logarithmic::LogarithmicPrimitive;
+pub use elementary_integration::partial_fractions::{PartialFractionPrimitive, SimplePoleTerm};
 pub use elementary_integration::polynomial_analytic::{
     PolynomialSubstitutionPrimitive, PolynomialTrigonometricPrimitive, TrigonometricPartsStep,
 };
 pub use limits::{
-    AnalyticLimitError, AnalyticZeroLimit, InfinityEnd, LimitLeadingTerm, RationalInfinityLimit,
-    StandardLimitRule,
+    AnalyticFiniteLimit, AnalyticLimitError, AnalyticZeroLimit, InfinityEnd, LimitLeadingTerm,
+    RationalInfinityLimit, StandardLimitRule,
 };
 pub use polynomial_equation_dispatch::{
     PatternExclusion, PolynomialLift, PolynomialLiftEvidence, PolynomialPatternResult,
@@ -160,8 +161,8 @@ pub use elementary_integration::{
     PolynomialExponentialPrimitive,
 };
 pub use exact_matrix::{
-    ExactMatrix, LinearSystemSolution, MatrixError, ReducedMatrix, verify_linear_system_vector,
-    verify_matrix_inverse,
+    ExactMatrix, ExactVector, LinearSystemSolution, MatrixError, ReducedMatrix, VectorError,
+    verify_linear_system_vector, verify_matrix_inverse,
 };
 pub use expand_polynomial::{
     PolynomialExpansion, PolynomialExpansionError, PolynomialExpansionOutcome, expand_polynomial,
@@ -224,7 +225,9 @@ pub use multivariate_expr::{DomainMultivariatePolynomial, MultivariateExprError}
 pub use multivariate_polynomial::{MultivariateError, MultivariateLimits, MultivariatePolynomial};
 pub use poly_convert::PolynomialConversionError;
 pub use poly_division::ZeroPolynomialDivisor;
-pub use polynomial::RationalPolynomial;
+pub use polynomial::{
+    ExactSequence, MAX_SEQUENCE_TERMS, RationalPolynomial, SequenceError, SequencePrefix,
+};
 pub use polynomial_equation_dispatch::{
     PolynomialEquationError, PolynomialEquationResult, solve_polynomial_equation,
     verify_polynomial_equation,

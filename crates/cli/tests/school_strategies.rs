@@ -77,3 +77,23 @@ fn compiled_school_strategies_are_deterministic_and_checked() {
         assert_eq!(expected, run(args).unwrap());
     }
 }
+
+#[test]
+fn compiled_school_limit_checks_a_shifted_analytic_point() {
+    let output = Command::new(env!("CARGO_BIN_EXE_mathematishia"))
+        .args(["school", "limit", "sin(3*(x-2))/(x-2)", "x", "2"])
+        .output()
+        .unwrap();
+    assert!(output.status.success(), "{:?}", output.stderr);
+    let result = String::from_utf8(output.stdout).unwrap();
+    assert!(result.contains(r#""status":"complete""#), "{result}");
+    assert!(
+        result.contains(r#""method":"calculus.standard_limit""#),
+        "{result}"
+    );
+    assert!(
+        result
+            .contains(r#""answer":{"kind":"finite","value":{"numerator":"3","denominator":"1"}}"#),
+        "{result}"
+    );
+}

@@ -187,6 +187,14 @@ pub fn substitute_domain(
         }
     }
 
+    if !encountered {
+        return source.rebuild_with_expression(
+            source.expression().clone(),
+            max_nodes,
+            max_conditions,
+        );
+    }
+
     let replaced = substitute_symbol(source.expression(), symbol, replacement.expression());
     let mut conditions = Vec::new();
     for condition in source.conditions() {
@@ -196,21 +204,13 @@ pub fn substitute_domain(
             replacement.expression(),
         ));
     }
-    if encountered {
-        conditions.extend(replacement.conditions().iter().cloned());
-    }
+    conditions.extend(replacement.conditions().iter().cloned());
 
-    let domain = source.construction_domain().or_else(|| {
-        if encountered {
-            replacement.construction_domain()
-        } else {
-            None
-        }
-    });
+    let domain = source
+        .construction_domain()
+        .or_else(|| replacement.construction_domain());
     if let Some(domain) = domain {
-        if encountered {
-            replacement.check_construction_domain(domain)?;
-        }
+        replacement.check_construction_domain(domain)?;
         let value =
             DomainExpression::from_expr_in_domain(replaced, domain, max_nodes, max_conditions)?;
         let history = DomainExpression::with_conditions(

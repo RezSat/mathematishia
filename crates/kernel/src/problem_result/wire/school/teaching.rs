@@ -67,6 +67,15 @@ fn teaching_index(w: &mut Encoder, index: TeachingEvidenceIndex) -> WireResult {
     )
 }
 
+// Presentation is derived from the same expressions as the typed claim.
+// The caller emits these records only after source-bound teaching verification.
+fn calculus_display(w: &mut Encoder, before: &Expr, after: &Expr) -> WireResult {
+    object!(w,
+        "before" => |w| w.string(&before.to_string()),
+        "after" => |w| w.string(&after.to_string()),
+    )
+}
+
 pub(super) fn teaching_record(w: &mut Encoder, record: &TeachingRecord) -> WireResult {
     use TeachingClaim as C;
     object!(w,
@@ -132,6 +141,7 @@ pub(super) fn teaching_record(w: &mut Encoder, record: &TeachingRecord) -> WireR
                 "before" => |w| w.domain_expression(&value.source),
                 "after" => |w| w.domain_expression(&value.candidate),
                 "value" => |w| w.rational_function(&value.value),
+                "display" => |w| calculus_display(w, value.source.expression(), value.candidate.expression()),
             ),
             C::CriticalPoint(point) => object!(w,
                 "kind" => |w| w.string("critical_point"),
@@ -159,4 +169,24 @@ pub(super) fn teaching_record(w: &mut Encoder, record: &TeachingRecord) -> WireR
             ),
         },
     )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn calculus_display_obeys_the_remaining_wire_budget() {
+        let before = Expr::from(123);
+        let after = Expr::from(4);
+        let mut complete = Encoder::default();
+        calculus_display(&mut complete, &before, &after).unwrap();
+        let mut almost_full = Encoder {
+            text: " ".repeat(MAX_BYTES - complete.text.len() + 1),
+        };
+        assert_eq!(
+            calculus_display(&mut almost_full, &before, &after),
+            Err(ProblemWireError::OutputLimit)
+        );
+    }
 }

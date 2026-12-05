@@ -14,7 +14,7 @@ use crate::budget::WorkBudget;
 use crate::{
     AlgebraicRootSet, EvaluationContext, EvaluationError, ExactQuadraticRoot, QuadraticBranch,
     RationalExpressionError, RationalFactorizationError, RationalFunction, RationalPolynomial,
-    ResourceLimitKind,
+    ResourceLimitKind, SturmCountError, SturmVerificationError,
 };
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -348,6 +348,47 @@ fn factorization_error(error: RationalFactorizationError) -> InequalityError {
     }
 }
 
+/// Checks that a square-free factor contributes no endpoints even when the
+/// result type cannot represent its roots. Cauchy's bound contains every
+/// real root strictly inside the counted interval.
+fn verify_no_real_roots(
+    context: &EvaluationContext,
+    factor: &RationalPolynomial,
+    work: &mut WorkBudget,
+) -> Result<(), InequalityError> {
+    let Some((leading, coefficients)) = factor.coefficients().split_last() else {
+        return Err(InequalityError::IncorrectCertificate);
+    };
+    let mut largest = zero();
+    for coefficient in coefficients {
+        let ratio = work.quotient(coefficient, leading)?;
+        let magnitude = if ratio.numerator() < &Integer::zero() {
+            -ratio
+        } else {
+            ratio
+        };
+        if work.subtract_scalar(&magnitude, &largest)?.numerator() > &Integer::zero() {
+            largest = magnitude;
+        }
+    }
+    // Every root has modulus at most 1 + max |a_i/a_n|.
+    let bound = work.add_scalar(&largest, &Rational::from(Integer::from(2)))?;
+    let count = context
+        .count_real_roots_sturm(factor, &(-&bound), &bound)
+        .map_err(|error| match error {
+            SturmCountError::Evaluation(error)
+            | SturmCountError::Verification(SturmVerificationError::Evaluation(error)) => {
+                InequalityError::Evaluation(error)
+            }
+            _ => InequalityError::IncorrectCertificate,
+        })?;
+    if count.root_count() == 0 {
+        Ok(())
+    } else {
+        Err(InequalityError::UnsupportedDegree)
+    }
+}
+
 fn collect_factored_roots(
     context: &EvaluationContext,
     polynomial: &RationalPolynomial,
@@ -362,22 +403,25 @@ fn collect_factored_roots(
         return Err(EvaluationError::Limit(ResourceLimitKind::PolynomialDegree).into());
     }
     work.charge(1)?;
-    // The native factorizer checks the exact product, scalar unit, factor
-    // multiplicities and irreducibility. A certified but unrepresentable
-    // higher-degree factor is still not a complete root classification.
+    // Exact recomposition certifies which factors can affect the sign chart.
+    // Real-root exclusion for a cofactor does not require its irreducibility.
     let factorization = context
         .factor_rational_polynomial(polynomial)
         .map_err(factorization_error)?;
-    if !factorization.is_complete()
-        || factorization
-            .factors()
-            .iter()
-            .any(|factor| factor.polynomial().degree().is_none_or(|d| d > 2))
+    for factor in factorization
+        .factors()
+        .iter()
+        .chain(factorization.unresolved())
     {
-        return Err(InequalityError::UnsupportedDegree);
-    }
-    for factor in factorization.factors() {
         work.charge(1)?;
+        if factor
+            .polynomial()
+            .degree()
+            .is_some_and(|degree| degree > 2)
+        {
+            verify_no_real_roots(context, factor.polynomial(), work)?;
+            continue;
+        }
         let multiplicity = u8::try_from(factor.multiplicity())
             .map_err(|_| InequalityError::IncorrectCertificate)?;
         let proof = context.algebraic_roots(factor.polynomial())?;
@@ -707,8 +751,8 @@ impl EvaluationContext {
         verify_inequality_result(self, result)
     }
 
-    /// Opt-in higher-degree sign chart. Every nonconstant factor must have
-    /// certified rational or quadratic roots; unresolved factors are refused.
+    /// Opt-in higher-degree sign chart. Each factor must have certified
+    /// rational or quadratic endpoints, or a certificate of no real roots.
     /// The existing degree-two entry point remains unchanged.
     pub fn solve_factored_rational_inequality(
         &self,
@@ -959,6 +1003,77 @@ mod certificate_tests {
                 interval(finite(-1), finite(1), true, false),
                 interval(finite(1), RealBound::PositiveInfinity, false, false),
             ]
+        );
+    }
+
+    #[test]
+    fn rootless_quartic_cofactors_keep_real_endpoints_and_original_holes() {
+        let ctx = EvaluationContext::default();
+        // x⁴ + 1 is strictly positive, so the sign is that of x - 1.
+        // The canceled source restriction (x⁴ + 1)(x - 2) removes only x = 2.
+        let quartic = polynomial(&[1, 0, 0, 0, 1]);
+        let numerator = quartic.multiply(&polynomial(&[-1, 1]));
+        let restriction = quartic.multiply(&polynomial(&[-2, 1]));
+        let function = RationalFunction::from_polynomial(numerator)
+            .restrict_nonzero(restriction)
+            .unwrap();
+        let result = ctx
+            .solve_factored_rational_inequality(&function, ComparisonOperator::GreaterOrEqual)
+            .unwrap();
+
+        assert_eq!(result.segment_signs(), &[-1, 1, 1]);
+        assert_eq!(
+            result.intervals(),
+            &[
+                interval(finite(1), finite(2), true, false),
+                interval(finite(2), RealBound::PositiveInfinity, false, false),
+            ]
+        );
+        assert_eq!(result.critical_points().len(), 2);
+        assert!(result.critical_points()[1].is_excluded());
+        assert_eq!(verify_inequality_result(&ctx, &result), Ok(true));
+
+        let mut forged = result;
+        forged.critical_points[1].excluded = false;
+        assert_eq!(verify_inequality_result(&ctx, &forged), Ok(false));
+    }
+
+    #[test]
+    fn repeated_rootless_factors_do_not_create_roots() {
+        let ctx = EvaluationContext::default();
+        // -(x⁴ + 1)² is negative on the whole real line.
+        let quartic = polynomial(&[1, 0, 0, 0, 1]);
+        let negative_square = polynomial(&[0]).subtract(&quartic.multiply(&quartic));
+        let function = RationalFunction::from_polynomial(negative_square);
+        let result = ctx
+            .solve_factored_rational_inequality(&function, ComparisonOperator::Less)
+            .unwrap();
+        assert!(result.critical_points().is_empty());
+        assert_eq!(result.segment_signs(), &[-1]);
+        assert_eq!(
+            result.intervals(),
+            &[interval(
+                RealBound::NegativeInfinity,
+                RealBound::PositiveInfinity,
+                false,
+                false,
+            )]
+        );
+        assert_eq!(verify_inequality_result(&ctx, &result), Ok(true));
+        assert_eq!(
+            ctx.solve_rational_inequality(&function, ComparisonOperator::Less),
+            Err(InequalityError::UnsupportedDegree)
+        );
+    }
+
+    #[test]
+    fn a_quartic_with_unrepresentable_real_roots_refuses() {
+        let ctx = EvaluationContext::default();
+        // x⁴ - 2 has both positive and negative real fourth roots of 2.
+        let function = RationalFunction::from_polynomial(polynomial(&[-2, 0, 0, 0, 1]));
+        assert_eq!(
+            ctx.solve_factored_rational_inequality(&function, ComparisonOperator::Greater),
+            Err(InequalityError::UnsupportedDegree)
         );
     }
 

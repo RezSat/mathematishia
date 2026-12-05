@@ -555,6 +555,35 @@ fn integral_json(
                 other => return Err(other),
             },
         }
+        match context.integrate_real_repeated_pole(source, variable) {
+            Ok(proof) => {
+                context
+                    .verify_real_repeated_pole_primitive(source, variable, &proof)
+                    .map_err(integration_error)?;
+                return Ok(Some(school_response(
+                    projection,
+                    request,
+                    conditional(source),
+                    proof.stable_id(),
+                    |w| w.domain_expression(proof.primitive()),
+                    |w| {
+                        object!(w,
+                            "numerator" => |w| w.polynomial(proof.numerator()),
+                            "denominator" => |w| w.polynomial(proof.denominator()),
+                            "polynomial_part" => |w| w.polynomial(proof.polynomial_part()),
+                            "pole" => |w| w.rational(proof.pole()),
+                            "log_residue" => |w| w.rational(proof.log_residue()),
+                            "double_residue" => |w| w.rational(proof.double_residue()),
+                            "constant_scope" => |w| w.string("one_arbitrary_constant_per_connected_component"),
+                        )
+                    },
+                )?));
+            }
+            Err(error) => match integration_error(error) {
+                SchoolError::Unsupported(_) => {}
+                other => return Err(other),
+            },
+        }
     }
     match context.integrate_polynomial_substitution(source, variable, request.domain) {
         Ok(proof) => {

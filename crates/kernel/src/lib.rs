@@ -81,7 +81,7 @@ pub use differentiate_expr::real_power::{
     RealPowerDerivativeError, RealPowerDerivativeEvidence,
 };
 pub use elementary_integration::logarithmic::LogarithmicPrimitive;
-pub use elementary_integration::partial_fractions::{PartialFractionPrimitive, SimplePoleTerm};
+pub use elementary_integration::partial_fractions::{PartialFractionPrimitive, RepeatedPolePrimitive, SimplePoleTerm};
 pub use elementary_integration::polynomial_analytic::{
     PolynomialSubstitutionPrimitive, PolynomialTrigonometricPrimitive, TrigonometricPartsStep,
 };

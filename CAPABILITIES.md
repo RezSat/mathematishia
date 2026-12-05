@@ -185,3 +185,5 @@ trace coverage and deterministic output, and reports outcome categories and
 per-topic process-level p50/p95 timing in CI. These parameterized, independently
 keyed regression families are not statistically representative or secret holdouts;
 expected partial results, unsupported cases and refusals are not complete solves.
+
+The unified real integration route additionally admits a certified repeated rational pole of order two, with denominator `a(x-r)^2`, exact polynomial quotient, logarithmic residue and double-pole residue. The checked primitive is `P + c log(abs(x-r)) - d/(x-r)`; recomposition verifies the derivative and retains all original exclusions. Constants remain independent on each connected component. Higher multiplicities, general multi-pole decomposition and unresolved irreducible factors are not claimed.

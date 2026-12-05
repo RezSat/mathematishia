@@ -17,3 +17,16 @@ fn compiled_solution_projects_verified_simple_poles() {
         "{result}"
     );
 }
+
+#[test]
+fn compiled_solution_projects_verified_double_pole() {
+    let output = Command::new(env!("CARGO_BIN_EXE_mathematishia"))
+        .args(["solution", "integrate", "1/(x-2)^2", "x"])
+        .output()
+        .unwrap();
+    assert!(output.status.success(), "{:?}", output.stderr);
+    let result = String::from_utf8(output.stdout).unwrap();
+    assert!(result.contains(r#""method":"calculus.integrate_real_repeated_pole""#), "{result}");
+    assert!(result.contains(r#""pole":{"numerator":"2","denominator":"1"}"#), "{result}");
+    assert!(result.contains(r#""double_residue":{"numerator":"1","denominator":"1"}"#), "{result}");
+}

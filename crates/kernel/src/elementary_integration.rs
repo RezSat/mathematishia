@@ -1202,6 +1202,16 @@ pub mod logarithmic {
         variable: &Symbol,
         work: &mut WorkBudget,
     ) -> Result<Input<'a>, Failure> {
+        input_with_square(context, source, variable, work, false)
+    }
+
+    pub(super) fn input_with_square<'a>(
+        context: &EvaluationContext,
+        source: &'a DomainExpression,
+        variable: &Symbol,
+        work: &mut WorkBudget,
+        allow_square: bool,
+    ) -> Result<Input<'a>, Failure> {
         if source.construction_domain() != Some(ScalarDomain::Real) || source.has_external_history()
         {
             return Err(Failure::SourceMismatch);
@@ -1222,11 +1232,14 @@ pub mod logarithmic {
         };
         let mut numerator = RationalPolynomial::new(vec![Rational::from(Integer::one())]);
         let mut argument = None;
+        let mut squared = false;
         for factor in factors {
             work.charge(1)?;
             if let ExprView::Pow { base, exponent } = factor.view()
-                && *exponent == Expr::from(-1)
+                && (*exponent == Expr::from(-1)
+                    || (allow_square && *exponent == Expr::from(-2)))
             {
+                squared = *exponent == Expr::from(-2);
                 if argument.replace(base).is_some() {
                     return Err(Failure::UnsupportedForm);
                 }
@@ -1243,6 +1256,11 @@ pub mod logarithmic {
             return Err(Failure::MissingDomainCondition);
         }
         let denominator = work.convert(argument, variable).map_err(map_conversion)?;
+        let denominator = if squared {
+            work.multiply(&denominator, &denominator)?
+        } else {
+            denominator
+        };
         if denominator.degree().is_none_or(|degree| degree == 0) || numerator.is_zero() {
             return Err(Failure::UnsupportedForm);
         }

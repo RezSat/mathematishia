@@ -1,7 +1,7 @@
-use mathema::{Condition, DomainExpression, Expr, Symbol};
+use mathema::{Condition, DefinednessError, DomainExpression, Expr, ScalarDomain, Symbol};
 use mathematishia_kernel::{
-    Assumptions, ConditionStatus, DomainRewriteOutcome, rewrite_domain_once, substitute_domain,
-    verify_proof_graph,
+    Assumptions, ConditionStatus, DomainPreconditionReport, DomainRewriteOutcome,
+    rewrite_domain_once, substitute_domain, verify_proof_graph,
 };
 
 fn sym(name: &str) -> Expr {
@@ -125,4 +125,44 @@ fn unused_replacement_does_not_shrink_domain() {
     let updated = substitute_domain(&original, &x, &replacement, 128, 32).unwrap();
     assert_eq!(updated.expression(), &Expr::from(2));
     assert!(updated.conditions().is_empty());
+}
+
+#[test]
+fn unused_substitution_preserves_bound_source_provenance() {
+    let x = sym("x");
+    let unused = Symbol::new("z").unwrap();
+    let inverse = DomainExpression::from_expr_in_domain(
+        Expr::pow(x, (-1).into()),
+        ScalarDomain::Real,
+        128,
+        32,
+    )
+    .unwrap();
+    let original = DomainExpression::multiply([domain(Expr::from(0)), inverse], 32).unwrap();
+    let replacement =
+        DomainExpression::from_expr_in_domain(Expr::from(1), ScalarDomain::Complex, 128, 32)
+            .unwrap();
+
+    let updated = substitute_domain(&original, &unused, &replacement, 128, 32).unwrap();
+    assert_eq!(updated, original);
+    assert!(
+        DomainPreconditionReport::check_bound(&updated, ScalarDomain::Real, &Assumptions::new())
+            .is_ok()
+    );
+    assert_eq!(
+        substitute_domain(&original, &unused, &replacement, 128, 0),
+        Err(DefinednessError::ConditionLimitExceeded)
+    );
+}
+
+#[test]
+fn unused_substitution_does_not_certify_external_history() {
+    let external =
+        DomainExpression::with_conditions(Expr::from(0), [Condition::NonZero(sym("x"))], 128, 32)
+            .unwrap();
+    let unused = Symbol::new("z").unwrap();
+
+    let updated = substitute_domain(&external, &unused, &domain(Expr::from(1)), 128, 32).unwrap();
+    assert_eq!(updated, external);
+    assert!(updated.has_external_history());
 }

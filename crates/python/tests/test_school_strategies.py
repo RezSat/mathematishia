@@ -68,6 +68,11 @@ class SchoolStrategiesTests(unittest.TestCase):
         self.assertEqual(rational(finite["answer"]["value"]), 3)
         cosine = self.check_school("calculus.standard_limit", ("limit", "(1-cos(2*x))/x^2", "x", "0"))
         self.assertEqual(rational(cosine["answer"]["value"]), 2)
+        shifted = self.check_school(
+            "calculus.standard_limit",
+            ("limit", "log(1+3*(x-1/2))/(x-1/2)", "x", "1/2"),
+        )
+        self.assertEqual(rational(shifted["answer"]["value"]), 3)
         infinity = self.check_school("calculus.rational_infinity_limit", ("limit", "(3*x^2+1)/(2*x^2-1)", "x", "+infinity"))
         self.assertEqual(rational(infinity["answer"]["value"]), Fraction(3, 2))
         negative = self.check_school("calculus.rational_infinity_limit", ("limit", "x^3/(x^2+1)", "x", "-infinity"))

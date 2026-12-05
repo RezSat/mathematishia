@@ -73,6 +73,38 @@ fn teaching_index(w: &mut Encoder, index: TeachingEvidenceIndex) -> WireResult {
 
 // Presentation is derived from the same expressions as the typed claim.
 // The caller emits these records only after source-bound teaching verification.
+fn root_display(root: &ExactQuadraticRoot, variable: &Symbol) -> String {
+    match root {
+        ExactQuadraticRoot::Rational(value) => value.to_string(),
+        ExactQuadraticRoot::Algebraic {
+            minimal_polynomial,
+            branch,
+        } => format!(
+            "{} root of {} = 0",
+            branch.stable_id(),
+            minimal_polynomial.to_expr(variable)
+        ),
+    }
+}
+
+fn bound_display(bound: &RealBound, variable: &Symbol) -> String {
+    match bound {
+        RealBound::NegativeInfinity => "-infinity".into(),
+        RealBound::PositiveInfinity => "infinity".into(),
+        RealBound::Finite(root) => root_display(root, variable),
+    }
+}
+
+fn interval_display(interval: &RealInterval, variable: &Symbol) -> String {
+    format!(
+        "{}{}, {}{}",
+        if interval.lower_closed { "[" } else { "(" },
+        bound_display(&interval.lower, variable),
+        bound_display(&interval.upper, variable),
+        if interval.upper_closed { "]" } else { ")" }
+    )
+}
+
 fn calculus_display(w: &mut Encoder, before: &Expr, after: &Expr) -> WireResult {
     object!(w,
         "before" => |w| w.string(&before.to_string()),
@@ -131,7 +163,7 @@ pub(super) fn teaching_record(
                 "original" => |w| w.polynomial(original),
                 "power" => |w| w.count(*power),
                 "reduced" => |w| w.polynomial(reduced),
-                "display" => |w| w.string(&format!("{} = 0; substitute t = {}^{}", original.to_expr(variable), variable.name(), power)),
+                "display" => |w| w.string(&format!("{} = 0; substitute an auxiliary variable for {}^{}", original.to_expr(variable), variable.name(), power)),
             ),
             C::Roots(proof) => object!(w,
                 "kind" => |w| w.string("roots"),
@@ -194,6 +226,7 @@ pub(super) fn teaching_record(
                 "numerator_multiplicity" => |w| w.count(usize::from(point.numerator_multiplicity())),
                 "denominator_multiplicity" => |w| w.count(usize::from(point.denominator_multiplicity())),
                 "excluded" => |w| w.boolean(point.is_excluded()),
+                "display" => |w| w.string(&format!("{} = {}", variable.name(), root_display(point.root(), variable))),
             ),
             C::OpenCell { lower, upper, sign, included } => object!(w,
                 "kind" => |w| w.string("open_cell"),
@@ -201,6 +234,7 @@ pub(super) fn teaching_record(
                 "upper" => |w| w.bound(upper),
                 "sign" => |w| w.raw(&sign.to_string()),
                 "included" => |w| w.boolean(*included),
+                "display" => |w| w.string(&format!("({}, {}): residual sign {}", bound_display(lower, variable), bound_display(upper, variable), sign)),
             ),
             C::Endpoint { root, sign, included } => object!(w,
                 "kind" => |w| w.string("endpoint"),
@@ -211,6 +245,7 @@ pub(super) fn teaching_record(
             C::IntervalUnion(intervals) => object!(w,
                 "kind" => |w| w.string("interval_union"),
                 "intervals" => |w| w.array(intervals, Encoder::interval),
+                "display" => |w| w.string(&if intervals.is_empty() { "empty set".into() } else { intervals.iter().map(|interval| interval_display(interval, variable)).collect::<Vec<_>>().join(" union ") }),
             ),
         },
     )

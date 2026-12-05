@@ -105,6 +105,13 @@ impl super::super::methods::MethodEnvelope {
     ) -> Result<String, ProblemWireError> {
         use crate::step_records::teaching::TeachingCoverage;
         let primary = self.primary();
+        let trace = trace.filter(|_| {
+            primary.checked_by().is_some()
+                && !matches!(
+                    primary.outcome(),
+                    ProblemOutcome::Partial { .. } | ProblemOutcome::PartialScope { .. }
+                )
+        });
         let coverage = if primary.checked_by().is_none() {
             "none"
         } else if matches!(

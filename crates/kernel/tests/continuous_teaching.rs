@@ -125,3 +125,36 @@ fn checked_source_equation_records_reject_missing_reordered_and_forged_claims() 
         );
     }
 }
+
+#[test]
+fn repeated_pole_records_preserve_source_and_reject_forged_primitive() {
+    use mathematishia_kernel::step_records::teaching::{
+        TeachingClaim, TeachingCoverage, TeachingEvidence, record_teaching_steps,
+        verify_teaching_steps,
+    };
+    let variable = Symbol::new("x").unwrap();
+    let source = operand(&[1], &variable)
+        .divide(operand(&[4, -4, 1], &variable), 32)
+        .unwrap();
+    let context = EvaluationContext::default();
+    let proof = context
+        .integrate_real_repeated_pole(&source, &variable)
+        .unwrap();
+    let evidence = TeachingEvidence::RepeatedPoleIntegral {
+        source: &source,
+        variable: &variable,
+        result: &proof,
+    };
+    let limits = StepLimits::default();
+    let trace = record_teaching_steps(evidence, limits).unwrap();
+    assert_eq!(trace.coverage, TeachingCoverage::CompleteTrace);
+    assert_eq!(trace.records.len(), 2);
+    assert_eq!(
+        trace.records[1].claim,
+        TeachingClaim::RepeatedPolePrimitive(proof.primitive().clone())
+    );
+    assert_eq!(verify_teaching_steps(evidence, &trace, limits), Ok(()));
+    let mut forged = trace;
+    forged.records[1].claim = TeachingClaim::RepeatedPolePrimitive(operand(&[0], &variable));
+    assert!(verify_teaching_steps(evidence, &forged, limits).is_err());
+}

@@ -189,3 +189,12 @@ expected partial results, unsupported cases and refusals are not complete solves
 The unified real integration route additionally admits a certified repeated rational pole of order two, with denominator `a(x-r)^2`, exact polynomial quotient, logarithmic residue and double-pole residue. The checked primitive is `P + c log(abs(x-r)) - d/(x-r)`; recomposition verifies the derivative and retains all original exclusions. Constants remain independent on each connected component. Higher multiplicities, general multi-pole decomposition and unresolved irreducible factors are not claimed.
 
 The native Rust `RadicalOperation`/`RadicalSimplificationClaim` API provides verified real square-factor extraction and quotient simplification for separately bound radicands. It retains both operands' original requirements, enforces the nonnegative branch and a strictly positive quotient denominator, and independently checks the squared identity and square-freeness. Reduced nonsquare numerators and denominators are limited to 1,000,000 each; exact rational squares within the existing scalar limit are admitted. Outside that extraction bound, the existing principal-root algebraic result remains available; arbitrary nested or symbolic radical arithmetic is not admitted. This typed operation does not reinterpret the legacy expression grammar.
+
+The unified solution route also projects verified strategy-level records for
+total source-bound linear and quadratic equations (isolation or completing
+the square), and certified repeated-pole integration. Display payloads are
+additive and derived from the typed polynomial, rational, inequality and
+derivative claims; they do not confer proof status. Restricted equations,
+unsupported strategies and incomplete evidence are not promoted to complete
+teaching traces. Legacy v1 encoding and independently checked alternative
+methods retain their existing contracts.

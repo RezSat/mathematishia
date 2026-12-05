@@ -73,8 +73,9 @@ pub use absolute_equations::{
     WeightedAbsoluteTerm,
 };
 pub use analytic_semantics::{
-    PrincipalSquareRootClaim, PrincipalSquareRootValue, RealAnalyticBranch,
-    RealAnalyticDomainClaim, RealAnalyticOperation, RealAnalyticRequirement,
+    PrincipalSquareRootClaim, PrincipalSquareRootValue, RadicalOperation,
+    RadicalSimplificationClaim, RadicalSimplificationValue, RealAnalyticBranch,
+    RealAnalyticDomainClaim, RealAnalyticOperation, RealAnalyticRequirement, ScaledRadical,
 };
 pub use differentiate_expr::real_power::{
     PowerDerivativeRequirement, RealPowerDerivative, RealPowerDerivativeBranch,

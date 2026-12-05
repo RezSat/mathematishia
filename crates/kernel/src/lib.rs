@@ -224,7 +224,9 @@ pub use multivariate_expr::{DomainMultivariatePolynomial, MultivariateExprError}
 pub use multivariate_polynomial::{MultivariateError, MultivariateLimits, MultivariatePolynomial};
 pub use poly_convert::PolynomialConversionError;
 pub use poly_division::ZeroPolynomialDivisor;
-pub use polynomial::RationalPolynomial;
+pub use polynomial::{
+    ExactSequence, MAX_SEQUENCE_TERMS, RationalPolynomial, SequenceError, SequencePrefix,
+};
 pub use polynomial_equation_dispatch::{
     PolynomialEquationError, PolynomialEquationResult, solve_polynomial_equation,
     verify_polynomial_equation,

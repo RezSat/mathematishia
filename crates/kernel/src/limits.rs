@@ -999,6 +999,14 @@ impl EvaluationContext {
         at: &Rational,
         direction: LimitDirection,
     ) -> Result<AnalyticFiniteLimit, AnalyticLimitError> {
+        if !at.numerator().is_zero()
+            && !matches!(
+                source.expression().view(),
+                ExprView::Mul(parts) if parts.iter().any(|part| standard_numerator(part).is_some())
+            )
+        {
+            return Err(AnalyticLimitError::Unsupported);
+        }
         let mut work = WorkBudget::new(self.limits());
         check_analytic_source(self, &mut work, source, variable, at)?;
         let shape = analytic_shape(&mut work, source.expression(), variable, at)?;

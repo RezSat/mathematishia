@@ -800,6 +800,23 @@ fn school_factors(
                 )));
             }
         }
+        // For (x² + a)(x² + b*x + c), a nonzero cubic coefficient
+        // gives b directly. The linear coefficient is a*b, and the
+        // quadratic coefficient is a+c. Check the remaining constant.
+        if !monic[3].numerator().is_zero() {
+            let a = work.quotient(&monic[1], &monic[3])?;
+            let c = work.subtract_scalar(&monic[2], &a)?;
+            if work.multiply_scalar(&a, &c)? == monic[0] {
+                return Ok(Some((
+                    SchoolFactorRule::GroupedBlocks,
+                    unit,
+                    vec![
+                        RationalPolynomial::new(vec![a, pattern_zero(), pattern_one()]),
+                        RationalPolynomial::new(vec![c, monic[3].clone(), pattern_one()]),
+                    ],
+                )));
+            }
+        }
     }
     Ok(None)
 }
@@ -815,12 +832,17 @@ fn school_rule_shape(rule: SchoolFactorRule, factors: &[RationalPolynomial]) -> 
                 && preceding.iter().all(|factor| factor == &variable)
                 && matches!(last.degree(), Some(1 | 2))
         }
-        SchoolFactorRule::GroupedBlocks => {
-            factors.len() == 2
-                && factors[0].degree() == Some(1)
-                && factors[1].degree() == Some(2)
-                && factors[1].coefficients()[1].numerator().is_zero()
-        }
+        SchoolFactorRule::GroupedBlocks => match factors {
+            [first, second] if second.degree() == Some(2) => match first.degree() {
+                Some(1) => second.coefficients()[1].numerator().is_zero(),
+                Some(2) => {
+                    first.coefficients()[1].numerator().is_zero()
+                        && !second.coefficients()[1].numerator().is_zero()
+                }
+                _ => false,
+            },
+            _ => false,
+        },
         SchoolFactorRule::DifferenceOfSquares => {
             factors.len() == 2
                 && factors[0].degree() == Some(2)

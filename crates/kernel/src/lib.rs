@@ -85,8 +85,8 @@ pub use elementary_integration::polynomial_analytic::{
     PolynomialSubstitutionPrimitive, PolynomialTrigonometricPrimitive, TrigonometricPartsStep,
 };
 pub use limits::{
-    AnalyticLimitError, AnalyticZeroLimit, InfinityEnd, LimitLeadingTerm, RationalInfinityLimit,
-    StandardLimitRule,
+    AnalyticFiniteLimit, AnalyticLimitError, AnalyticZeroLimit, InfinityEnd, LimitLeadingTerm,
+    RationalInfinityLimit, StandardLimitRule,
 };
 pub use polynomial_equation_dispatch::{
     PatternExclusion, PolynomialLift, PolynomialLiftEvidence, PolynomialPatternResult,
@@ -224,7 +224,9 @@ pub use multivariate_expr::{DomainMultivariatePolynomial, MultivariateExprError}
 pub use multivariate_polynomial::{MultivariateError, MultivariateLimits, MultivariatePolynomial};
 pub use poly_convert::PolynomialConversionError;
 pub use poly_division::ZeroPolynomialDivisor;
-pub use polynomial::RationalPolynomial;
+pub use polynomial::{
+    ExactSequence, MAX_SEQUENCE_TERMS, RationalPolynomial, SequenceError, SequencePrefix,
+};
 pub use polynomial_equation_dispatch::{
     PolynomialEquationError, PolynomialEquationResult, solve_polynomial_equation,
     verify_polynomial_equation,

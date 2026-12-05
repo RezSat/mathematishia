@@ -1312,6 +1312,15 @@ pub mod logarithmic {
                     .last()
                     .ok_or(Failure::UnsupportedForm)?,
             )?;
+            // Matching degree alone does not imply the remainder is a
+            // scalar multiple of D'. A nonproportional remainder needs a
+            // different method, before any logarithmic claim is constructed.
+            if input.denominator.degree() != Some(1)
+                && work.multiply(&derivative, &RationalPolynomial::new(vec![scale.clone()]))?
+                    != remainder
+            {
+                return Err(Failure::UnsupportedForm);
+            }
             let mut coefficients = vec![Rational::from(Integer::zero())];
             for (degree, coefficient) in quotient.coefficients().iter().enumerate() {
                 coefficients
@@ -1543,6 +1552,19 @@ pub mod logarithmic {
                         .is_err()
                 );
             }
+        }
+
+        #[test]
+        fn same_degree_nonproportional_remainder_is_unsupported() {
+            let context = EvaluationContext::default();
+            let expression = ratio(
+                Expr::add([Expr::mul([Expr::from(2), x()]), Expr::from(3)]),
+                Expr::add([Expr::pow(x(), Expr::from(2)), Expr::from(-1)]),
+            );
+            assert_eq!(
+                context.integrate_real_logarithmic(&source(expression), &variable()),
+                Err(Failure::UnsupportedForm)
+            );
         }
 
         #[test]

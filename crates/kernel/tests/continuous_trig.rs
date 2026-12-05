@@ -1,7 +1,8 @@
 use mathema::{Integer, Rational, ScalarDomain};
 use mathematishia_kernel::{
-    ExactQuadraticRoot, PiMultiple, QuadraticBranch, RationalPolynomial, SpecialAngleOutcome,
-    TrigError, TrigFunction, TrigLimits, evaluate_special_angle, verify_special_angle,
+    ExactQuadraticRoot, PiMultiple, QuadraticBranch, RationalPolynomial, SpecialAngleCertificate,
+    SpecialAngleOutcome, TrigError, TrigFunction, TrigLimits, evaluate_special_angle,
+    verify_special_angle,
 };
 
 fn q(numerator: i64, denominator: i64) -> Rational {
@@ -67,7 +68,7 @@ fn tangent_twelfths_reject_wrong_polynomial_branch_source_and_large_evidence() {
     let limits = TrigLimits::default();
     let proof =
         evaluate_special_angle(&source, TrigFunction::Tan, ScalarDomain::Real, limits).unwrap();
-    let verify = |source, proof| {
+    let verify = |source: &PiMultiple, proof: &SpecialAngleCertificate| {
         verify_special_angle(source, TrigFunction::Tan, ScalarDomain::Real, proof, limits)
     };
     assert!(!verify(&angle(13, 12), &proof).unwrap());

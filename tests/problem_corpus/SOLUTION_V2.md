@@ -1,0 +1,47 @@
+# Compiled v2 solution benchmark
+
+This slice of #158 exercises the built CLI through the `solution` route. It
+adds 19 public valid inputs and a separate adversarial file with 10 valid
+inputs and two malformed requests. The original v1 breadth, routed,
+legacy and held-out corpora remain intact. The test rejects duplicate
+argument lists across those fixtures, ignoring the school/solution
+launcher and the optional JSON flag. Different spellings of equivalent
+problems can still overlap mathematically.
+
+The checked fields are keyed independently from mathematical identities:
+
+- Standard limits use the first-order sine, exponential and logarithm
+  limits and the second-order cosine limit, with exact argument and
+  outer scaling.
+- Logarithmic primitives use polynomial division. The key checks the
+  polynomial primitive, the remainder's exact multiple of the
+  denominator derivative, the source exclusions and the constant on
+  each connected component.
+- Periodic families come from unit-circle preimages, then solving the
+  affine argument for the input variable. Tangent poles use the same
+  affine conversion. The cosine extremum has one family.
+- Substitution with \(u=x^2\) gives the quartic factors and
+  multiplicities. Negative \(u\) cannot be lifted over the reals.
+  The partial quartic keeps its unresolved cofactor explicit.
+- Polynomial division before differentiation gives the derivative keys,
+  with the canceled holes retained. Inequality keys use a sign partition
+  and exclude the source hole even where the reduced expression is
+  nonnegative.
+- The real power cases check source and derivative restrictions
+  separately at zero and at negative scalars.
+
+The runner compares exact answer fields and checks the last checked
+claim against the solution when the route reports a complete strategy
+trace. It reports local evidence, partial traces and complete traces
+separately. The corpus does not establish completeness for all supported
+inputs. A correct partial result, unsupported outcome or refusal is
+recorded in its own category without receiving complete-solve credit.
+
+GitHub CI's workspace test command runs
+`compiled_solution_v2_independent_benchmark` in the `school_routed`
+test target. The report records per-cohort and per-topic counts and
+nearest-rank p50/p95 elapsed microseconds including process startup and
+polling overhead. Each invocation also runs a second time to assert
+determinism. The runner retains a five-second process deadline.
+These fixed regression samples do not estimate overall coverage. The
+150 public and 50 disjoint adversarial expansion in #158 remains open.

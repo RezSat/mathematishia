@@ -525,6 +525,36 @@ fn integral_json(
                 other => return Err(other),
             },
         }
+        match context.integrate_real_partial_fractions(source, variable) {
+            Ok(proof) => {
+                context
+                    .verify_real_partial_fraction_primitive(source, variable, &proof)
+                    .map_err(integration_error)?;
+                return Ok(Some(school_response(
+                    projection,
+                    request,
+                    conditional(source),
+                    proof.stable_id(),
+                    |w| w.domain_expression(proof.primitive()),
+                    |w| {
+                        object!(w,
+                            "numerator" => |w| w.polynomial(proof.numerator()),
+                            "denominator" => |w| w.polynomial(proof.denominator()),
+                            "polynomial_part" => |w| w.polynomial(proof.polynomial_part()),
+                            "terms" => |w| w.array(proof.terms(), |w, term| object!(w,
+                                "pole" => |w| w.rational(&term.pole),
+                                "residue" => |w| w.rational(&term.residue),
+                            )),
+                            "constant_scope" => |w| w.string("one_arbitrary_constant_per_connected_component"),
+                        )
+                    },
+                )?));
+            }
+            Err(error) => match integration_error(error) {
+                SchoolError::Unsupported(_) => {}
+                other => return Err(other),
+            },
+        }
     }
     match context.integrate_polynomial_substitution(source, variable, request.domain) {
         Ok(proof) => {
@@ -765,30 +795,35 @@ fn school_json(
                 at,
                 direction,
             },
-        ) if at.numerator().is_zero() => {
-            bound(context, source, request.domain)?;
-            match context.analytic_limit_at_zero(source, variable, *direction) {
+        ) => {
+            if at.numerator().is_zero() {
+                bound(context, source, request.domain)?;
+            }
+            match context.analytic_limit_at(source, variable, at, *direction) {
                 Ok(proof) => {
+                    if !at.numerator().is_zero() {
+                        bound(context, source, request.domain)?;
+                    }
                     proof
-                        .verify(context, source, variable, *direction)
+                        .verify(context, source, variable, at, *direction)
                         .map_err(analytic_error)?;
                     return school_response(
                         projection,
                         request,
                         "complete",
                         "calculus.standard_limit",
-                        |w| w.limit_value(&proof.value),
+                        |w| w.limit_value(proof.value()),
                         |w| {
                             object!(w,
-                                "rule" => |w| w.string(match proof.rule {
+                                "rule" => |w| w.string(match proof.rule() {
                                     StandardLimitRule::Sine => "sine",
                                     StandardLimitRule::OneMinusCosine => "one_minus_cosine",
                                     StandardLimitRule::ExponentialMinusOne => "exponential_minus_one",
                                     StandardLimitRule::NaturalLogarithm => "natural_logarithm",
                                 }),
-                                "argument_scale" => |w| w.rational(&proof.argument_scale),
-                                "outer_scale" => |w| w.rational(&proof.outer_scale),
-                                "denominator_order" => |w| w.count(proof.denominator_order),
+                                "argument_scale" => |w| w.rational(proof.argument_scale()),
+                                "outer_scale" => |w| w.rational(proof.outer_scale()),
+                                "denominator_order" => |w| w.count(proof.denominator_order()),
                             )
                         },
                     );

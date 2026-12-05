@@ -36,6 +36,9 @@ pub(super) fn json(args: &[&str]) -> Result<String, CliError> {
                 .collect::<Vec<_>>();
             mathema_frontend::school::evaluate_json(&context, &args).map_err(request_error)
         }
+        ["sequence", rest @ ..] => {
+            mathema_frontend::sequence::evaluate_json(&context, rest).map_err(request_error)
+        }
         ["school", rest @ ..] => {
             mathema_frontend::school::evaluate_json(&context, rest).map_err(request_error)
         }

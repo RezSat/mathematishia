@@ -151,6 +151,7 @@ pub struct SequencePrefix {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum SequenceError {
     TermLimit,
+    ZeroIndex,
     Evaluation(crate::EvaluationError),
     InvalidEvidence,
 }
@@ -159,6 +160,7 @@ impl std::fmt::Display for SequenceError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::TermLimit => write!(f, "sequence prefix exceeds {MAX_SEQUENCE_TERMS} terms"),
+            Self::ZeroIndex => f.write_str("sequence term indices start at one"),
             Self::Evaluation(error) => write!(f, "{error}"),
             Self::InvalidEvidence => f.write_str("sequence prefix claims do not match the input"),
         }
@@ -171,7 +173,45 @@ impl From<crate::EvaluationError> for SequenceError {
     }
 }
 
+/// Complete rational solution set for one missing sequence parameter.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum SequenceParameter {
+    Unique(Rational),
+    AnyRational,
+    NoSolution,
+}
+
 impl ExactSequence {
+    /// Infers the arithmetic difference from the first and nth terms.
+    pub fn recover_difference(
+        ctx: &EvaluationContext,
+        first: &Rational,
+        index: usize,
+        observed: &Rational,
+    ) -> Result<SequenceParameter, SequenceError> {
+        if index > MAX_SEQUENCE_TERMS {
+            return Err(SequenceError::TermLimit);
+        }
+        let offset = index.checked_sub(1).ok_or(SequenceError::ZeroIndex)?;
+        ctx.check_rational(first)?;
+        ctx.check_rational(observed)?;
+        let mut work = WorkBudget::new(ctx.limits());
+        let delta = work.subtract_scalar(observed, first)?;
+        let coefficient = Rational::from(Integer::from(offset));
+        solve_parameter(ctx, &mut work, &coefficient, &delta)
+    }
+
+    /// Infers the geometric ratio from its first two terms.
+    pub fn recover_ratio(
+        ctx: &EvaluationContext,
+        first: &Rational,
+        second: &Rational,
+    ) -> Result<SequenceParameter, SequenceError> {
+        ctx.check_rational(first)?;
+        ctx.check_rational(second)?;
+        solve_parameter(ctx, &mut WorkBudget::new(ctx.limits()), first, second)
+    }
+
     fn check_input(&self, ctx: &EvaluationContext, terms: usize) -> Result<(), SequenceError> {
         if terms > MAX_SEQUENCE_TERMS {
             return Err(SequenceError::TermLimit);
@@ -284,6 +324,29 @@ impl ExactSequence {
             Err(SequenceError::InvalidEvidence)
         }
     }
+}
+
+// A nonzero rational coefficient gives a unique parameter. Check the
+// candidate by multiplication, independently of its construction by division.
+fn solve_parameter(
+    ctx: &EvaluationContext,
+    work: &mut WorkBudget,
+    coefficient: &Rational,
+    target: &Rational,
+) -> Result<SequenceParameter, SequenceError> {
+    if coefficient.numerator().is_zero() {
+        return Ok(if target.numerator().is_zero() {
+            SequenceParameter::AnyRational
+        } else {
+            SequenceParameter::NoSolution
+        });
+    }
+    let parameter = work.quotient(target, coefficient)?;
+    ctx.check_rational(&parameter)?;
+    if work.multiply_scalar(coefficient, &parameter)? != *target {
+        return Err(SequenceError::InvalidEvidence);
+    }
+    Ok(SequenceParameter::Unique(parameter))
 }
 
 fn sequence_power(

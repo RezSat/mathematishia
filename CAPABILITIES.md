@@ -131,7 +131,7 @@ It does not claim a unique normal form for arbitrary divisors.
 
 Explicit construction-domain provenance is retained on bound values and
 checked in the shared dispatcher and selected calculus, substitution and
-rewrite paths. Strict source-bound provenance rejects external or unbound history; legacy unbound expressions cannot attest a lost construction domain. Cancellation requires checked source conditions. The ordinary symbol pi is not silently reinterpreted. Opt-in natural input
+rewrite paths. Substituting a symbol absent from both the value and its retained restrictions preserves the original source provenance. Strict source-bound provenance rejects external or unbound history; legacy unbound expressions cannot attest a lost construction domain. Cancellation requires checked source conditions. The ordinary symbol pi is not silently reinterpreted. Opt-in natural input
 supports selected special angles and total affine absolute-value equations. Unrestricted periodic solution families, arbitrary piecewise
 or absolute-value expressions, general analytic calculus and universal result
 serialization remain unsupported; the bounded school routes below extend this scope.
@@ -143,8 +143,8 @@ The `school` CLI and Python `school(*args)` / `school_json(*args)` expose the fo
 | Operation | Checked scope | Evidence |
 | --- | --- | --- |
 | `school sqrt` | Real principal roots of rational constants, exact quadratic irrational roots, and syntactic squares | Exact branch / absolute-value result; not a general radical simplifier |
-| `school solve` | Selected repeated-power substitution and school polynomial factorizations over Q/R/C, with legacy dispatch otherwise | Factor or substitution certificate, root completeness or unresolved factor |
-| `school inequality` | Rational inequalities whose critical factors are certified linear/quadratic factors | Ordered critical points and exact sign chart |
+| `school solve` | Selected repeated-power substitution and polynomial factorizations over Q/R/C, including grouped quartics `(x²+a)(x²+bx+c)` with nonzero `b` | Factor or substitution certificate, root completeness or unresolved factor |
+| `school inequality` | Rational inequalities with certified linear/quadratic endpoint factors and higher-degree factors proved to have no real roots | Ordered critical points and exact sign chart |
 | `school differentiate` | Source-bound rational derivatives | Quotient-rule and simplification certificates |
 | `school integrate` | Polynomial times affine sine/cosine, and polynomial substitution into sine/cosine/exponential | Native parts reductions or substitution certificate |
 | `school limit` | Selected standard analytic zero limits and rational limits at signed infinity | Exact theorem/leading-term evidence |
@@ -161,7 +161,8 @@ The public W18 breadth corpus has 292 independently keyed valid cases plus four 
 
 The additive `solution` route exposes checked results and native teaching
 records. It supports natural-v3 input (bounded square roots, periodic
-trigonometric equations, affine absolute sums and finite/infinite limits),
+trigonometric equations with the exact target on either side of equality,
+affine absolute sums and finite/infinite limits),
 typed real-power differentiation and domain reports, and verified real
 logarithmic primitives of supported polynomial ratios. Original operand
 conditions remain attached; real-power source and derivative obligations
@@ -174,3 +175,8 @@ sign-chart inequalities. Partial factor searches remain partial traces.
 Other methods may expose only checked final answers, local evidence or
 partial records. This is not a claim of complete pedagogical coverage.
 Legacy v1 school and problem interfaces remain unchanged.
+
+The [compiled v2 regression corpus](tests/problem_corpus/SOLUTION_V2.md)
+includes 31 public valid inputs, 13 disjoint adversarial valid inputs and three
+malformed requests. It checks exact results, source restrictions and trace
+coverage and reports outcome categories and process-level timing in CI.

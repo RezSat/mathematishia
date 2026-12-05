@@ -76,3 +76,10 @@ and sign charts. Extend teaching coverage to other calculus, equation
 and algebraic strategies; add independently checked alternatives rather
 than inferred explanatory steps. Keep the original-source restrictions
 and explicit coverage/refusal contracts when adding broader mathematics.
+
+The next verified increments preserve source provenance for unused-symbol
+substitution, admit reversed periodic equalities in natural-v3, check grouped
+quartics, and admit higher-degree sign-chart factors with a verified zero real
+root count. The [compiled v2 corpus](tests/problem_corpus/SOLUTION_V2.md)
+adds independently keyed regressions for the unified public route. Broader
+provenance, endpoint representation, and benchmark coverage remain open.

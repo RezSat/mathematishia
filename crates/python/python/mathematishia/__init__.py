@@ -1177,6 +1177,12 @@ def school_json(*args: str) -> str:
     return _native.school_json(list(args))
 
 
+def sequence(*args: str) -> dict:
+    """Evaluate a checked arithmetic or geometric sequence command."""
+    import json
+    return json.loads(_native.sequence_json(list(args)))
+
+
 def solution_json(*args: str, alternatives: bool = False) -> str:
     """Return opt-in v2 checked solution JSON, including verified teaching records where available."""
     commands = ["--alternatives", *args] if alternatives else list(args)
@@ -1329,7 +1335,7 @@ __all__ = [
     "special_angle", "AbsoluteInterval", "solve_absolute", "solve_polynomial_in_domain",
     "check_calculus", "DerivationRecord", "DerivationRecords", "derivation_records",
     "derivation_records_json", "division_trace_json",
-    "ProblemResult", "problem", "school", "school_json", "solution", "solution_json", "solveauto", "evalexact", "PolynomialExponentialEvidence",
+    "ProblemResult", "problem", "school", "school_json", "sequence", "solution", "solution_json", "solveauto", "evalexact", "PolynomialExponentialEvidence",
     "IsolatedRealRoot", "isolate_real_roots",
     "AffineSystemResult", "solve_linear_system", "MultivariateDivisionResult",
     "divide_multivariate", "RootBracketResult", "refine_real_root_bracket",

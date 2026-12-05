@@ -1,8 +1,8 @@
 # Compiled v2 solution benchmark
 
 This slice of #158 exercises the built CLI through the `solution` route. It
-adds 19 public valid inputs and a separate adversarial file with 10 valid
-inputs and two malformed requests. The original v1 breadth, routed,
+contains 31 public valid inputs and a separate adversarial file with 13 valid
+inputs and three malformed requests. The original v1 breadth, routed,
 legacy and held-out corpora remain intact. The test rejects duplicate
 argument lists across those fixtures, ignoring the school/solution
 launcher and the optional JSON flag. Different spellings of equivalent
@@ -29,6 +29,23 @@ The checked fields are keyed independently from mathematical identities:
   nonnegative.
 - The real power cases check source and derivative restrictions
   separately at zero and at negative scalars.
+
+The second increment adds independently keyed cases for these operations:
+
+- Principal roots use the positive rational root or the upper root of the
+  monic quadratic. The symbolic square retains the original denominator
+  exclusion, and a negative real radicand is undefined.
+- Absolute and explicit piecewise equations compare affine formulas on each
+  cell of the common partition. Keys include an endpoint at a sign change,
+  isolated roots, and two intervals with different closure rules.
+- Infinity limits divide the leading coefficients when the degrees agree,
+  and account for the sign of odd growth at negative infinity. The canceled
+  factor still excludes its original root.
+- A non-even quartic factors as `(x²−16)(x²+7x+10)`. The strictly positive
+  cofactors `x⁴+1` and `(x²+1)²+1` supply no real partition points.
+- For shifted limits set `t=x−3` or `t=x+2` and use
+  `sin(5t)/t → 5` or `(1−cos(4t))/t² → 8`, respectively. The
+  second-order denominator is checked in its expanded form.
 
 The runner compares exact answer fields and checks the last checked
 claim against the solution when the route reports a complete strategy

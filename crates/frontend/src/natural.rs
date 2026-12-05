@@ -1175,10 +1175,49 @@ fn v3_limit(
     })))
 }
 
+// The notation must name the same variable as the operation request. Lower
+// only the markers, leaving the operand for the normal v3 source parser.
+fn v3_calculus_notation<'a>(
+    input: &'a str,
+    variable: &Symbol,
+) -> Result<Option<(&'static str, &'a str)>, AdvancedError> {
+    if let Some(integral) = input.strip_prefix('∫') {
+        let (integrand, differential) = integral
+            .trim()
+            .rsplit_once(char::is_whitespace)
+            .ok_or_else(|| invalid("expected ∫ expression dvariable"))?;
+        if differential.strip_prefix('d') != Some(variable.name()) {
+            return Err(invalid(
+                "integral differential differs from the selected variable",
+            ));
+        }
+        return Ok(Some(("integrate", integrand.trim())));
+    }
+    if let Some(derivative) = input.strip_prefix("d/d")
+        && let Some(end) = derivative.find(|c: char| c == ':' || c.is_whitespace())
+        && end != 0
+    {
+        let (name, rest) = derivative.split_at(end);
+        if name != variable.name() {
+            return Err(invalid(
+                "derivative variable differs from the selected variable",
+            ));
+        }
+        let rest = rest.trim_start();
+        return Ok(Some((
+            "differentiate",
+            rest.strip_prefix(':').unwrap_or(rest).trim(),
+        )));
+    }
+    Ok(None)
+}
+
 /// Parse the additive v3 grammar. Familiar operation words may be followed
 /// by a colon or whitespace. New routes are real-only and opt-in. Explicit
 /// differentiation of top-level real powers uses separately bound operands.
-/// Logarithm calls are admitted for explicit differentiation only.
+/// The calculus forms `d/dx expression` and `∫ expression dx` explicitly
+/// name the selected variable. Logarithm calls are admitted for explicit
+/// differentiation only.
 /// Periodic equations accept a rational target on either side; pi shifts are
 /// signed integer multiples of pi divided by a positive integer. Absolute
 /// terms are affine with rational prefix weights. This parser never solves a
@@ -1237,6 +1276,12 @@ pub fn parse_v3(
                 break;
             }
         }
+    }
+    if operation.is_empty()
+        && let Some((calculus, expression)) = v3_calculus_notation(input, &variable)?
+    {
+        operation = calculus;
+        input = expression;
     }
     if operation == "limit" {
         return v3_limit(context, input, variable);

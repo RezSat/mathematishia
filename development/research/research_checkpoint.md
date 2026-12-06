@@ -1,0 +1,19 @@
+# Consolidated research checkpoint — tranche 2
+Date 2026-12-05. Research only. Preserve existing IDs and do not duplicate completed research or implementation. Main first pinned `986929633a0b3b98293f43a1802ab6079edac099`; second pinned `696ba7e08a56c02644e9fa93f42e02b360710ec2` (47 ahead, 315 tree entries, 280 blobs, untruncated; CI run 47502816482 all seven successful and selected logs inspected). Final observed `05a576f40432392f22324f4a3d1f1678d43042d1` (15 ahead of second; run 47513183639 successful overall). See 28 and 40; do not assume these remain latest.
+
+## Work preserved
+Original 00–27 and stable metadata preserved and supplemented; 28–40 add deep domain/provenance, algebraic roots/embeddings, finite-field and rational factorization, Gröbner/CAD, rational/elementary integration, certified numerics, undergraduate/applied domains, infrastructure and acceptance, competitor operation matrix, linear algebra/geometry/optimization, remaining domains, coordinator readiness and final delta. ALG-001–080, F-001–037, A-001–010, G-001–027. Sources 107 records; access states explicit. 25 original exact reference checks preserved, 180 new examples and 25 targeted SymPy/SciPy probes executed (all passed stated predicates after comparator correction). These are research examples, not independent engine tests or hidden holdout. Source registry and metadata updated, index and handoff appended.
+
+## Coordinator planning entry
+Read 39 and 27, then 40 and 28, then relevant detailed dossier and algorithm_catalog.json/dependencies. Existing v2 regression target now 150 valid public / 50 valid adversarial + 3 malformed. Final reported CI outcomes distinguished; don't duplicate 150/50 target. New bounded radical quotient/extraction, repeated double pole, vector operations implemented. Preserve provenance and exact result semantics. A-002/A-004/A-003/A-005 and A-009/A-010 require explicit decisions before broad work. Coordinator owns architecture/tasks/worker prompt; this research branch is not implementation. All production math remains native Rust. No paid fallback authorized.
+
+## Remaining specific gates (not a request to repeat research)
+1. Independent Rust checkout/build unavailable in current sandbox (DNS/absence of compiler); run pinned tests/fixtures in authorized host and keep separate trusted acceptance. Existing CI only is not independent research execution.
+2. Complete advanced theorem review (CAD projection/lifting, general Risch towers, complex algebraic embeddings, nonmonic/LLL and F5 proof details, certified special functions/stiff ODEs). Narrow staged methods are usable for planning now; do not assign general algorithms with unresolved proof hypotheses to inexpensive workers.
+3. Reconcile all public caller paths and full source audit, especially raw Expr binding, not proven CLI bug. Full inventory available, not every file deeply read.
+4. Competitor documentation and SymPy local probes useful; other competitor runtime/source/license audits not complete. No cross-system performance claims.
+5. Validate candidate dependency exact license/advisories/platform/rounding and live account/provider capacity. Deploy only authorized worker controller, no assumed 12/20 free slots. Independent teacher quality and data licensing require external review.
+6. Original 30-point rubric not fully satisfied for all algorithms; use research_readiness.json and 26 dispositions. Do not declare exhaustive completion. Library designed to be useful without another broad research run; remaining gates are focused mathematical and empirical validation.
+
+## Persistence
+Dedicated branch `research/master-2026-12-05`, path `docs/research/research_checkpoint.md`. Full research archive is local downloadable output, not full repo mirror. Preserve prior original ZIP. No main, implementation, assignment, automation or workflow mutations. Next stable identifiers ALG-081, F-038, A-011, G-028, S-102, R-014.

@@ -1,0 +1,845 @@
+{
+  "schema_version": 1,
+  "baseline": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+  "tasks": [
+    {
+      "id": "MAT-COV-0001",
+      "title": "Reconcile and decompose: Mathematical foundations",
+      "subsystem": "foundations",
+      "type": "research",
+      "priority": 76,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read",
+        "trusted-test-host"
+      ],
+      "status": "research_required",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-RES-0001"
+      ],
+      "research_ids": [
+        "ALG-001",
+        "ALG-002",
+        "ALG-003",
+        "ALG-004",
+        "ALG-009",
+        "ALG-037",
+        "ALG-044",
+        "ALG-045",
+        "ALG-046",
+        "ALG-047",
+        "ALG-048",
+        "ALG-049",
+        "ALG-050",
+        "ALG-059"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/acceptance.md"
+      ],
+      "spec": "development/tasks/pending/MAT-COV-0001.md",
+      "owns": [
+        "development/capability-audit/areas/A.json"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source and independent capability verification; this is a coordinator research/review task, never worker implementation"
+      ]
+    },
+    {
+      "id": "MAT-COV-0002",
+      "title": "Reconcile and decompose: Arithmetic and elementary mathematics",
+      "subsystem": "arithmetic",
+      "type": "research",
+      "priority": 76,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read",
+        "trusted-test-host"
+      ],
+      "status": "research_required",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-RES-0001"
+      ],
+      "research_ids": [
+        "ALG-001",
+        "ALG-003",
+        "ALG-033",
+        "ALG-035",
+        "ALG-040",
+        "ALG-047",
+        "ALG-076",
+        "ALG-077",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/acceptance.md"
+      ],
+      "spec": "development/tasks/pending/MAT-COV-0002.md",
+      "owns": [
+        "development/capability-audit/areas/B.json"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source and independent capability verification; this is a coordinator research/review task, never worker implementation"
+      ]
+    },
+    {
+      "id": "MAT-COV-0003",
+      "title": "Reconcile and decompose: Symbolic algebra",
+      "subsystem": "algebra",
+      "type": "research",
+      "priority": 76,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read",
+        "trusted-test-host"
+      ],
+      "status": "research_required",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-RES-0001"
+      ],
+      "research_ids": [
+        "ALG-002",
+        "ALG-005",
+        "ALG-006",
+        "ALG-008",
+        "ALG-016",
+        "ALG-044",
+        "ALG-047",
+        "ALG-048",
+        "ALG-049",
+        "ALG-051",
+        "ALG-052",
+        "ALG-053",
+        "ALG-054",
+        "ALG-055",
+        "ALG-056",
+        "ALG-057"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/acceptance.md"
+      ],
+      "spec": "development/tasks/pending/MAT-COV-0003.md",
+      "owns": [
+        "development/capability-audit/areas/C.json"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source and independent capability verification; this is a coordinator research/review task, never worker implementation"
+      ]
+    },
+    {
+      "id": "MAT-COV-0004",
+      "title": "Reconcile and decompose: Equations and inequalities",
+      "subsystem": "equations",
+      "type": "research",
+      "priority": 76,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read",
+        "trusted-test-host"
+      ],
+      "status": "research_required",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-RES-0001"
+      ],
+      "research_ids": [
+        "ALG-004",
+        "ALG-007",
+        "ALG-009",
+        "ALG-010",
+        "ALG-011",
+        "ALG-024",
+        "ALG-044",
+        "ALG-046",
+        "ALG-048",
+        "ALG-050",
+        "ALG-053",
+        "ALG-054",
+        "ALG-061",
+        "ALG-072",
+        "ALG-077"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/acceptance.md"
+      ],
+      "spec": "development/tasks/pending/MAT-COV-0004.md",
+      "owns": [
+        "development/capability-audit/areas/D.json"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source and independent capability verification; this is a coordinator research/review task, never worker implementation"
+      ]
+    },
+    {
+      "id": "MAT-COV-0005",
+      "title": "Reconcile and decompose: Trigonometry",
+      "subsystem": "trigonometry",
+      "type": "research",
+      "priority": 75,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read",
+        "trusted-test-host"
+      ],
+      "status": "research_required",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-RES-0001"
+      ],
+      "research_ids": [
+        "ALG-011",
+        "ALG-012",
+        "ALG-044",
+        "ALG-060",
+        "ALG-065",
+        "ALG-072"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/acceptance.md"
+      ],
+      "spec": "development/tasks/pending/MAT-COV-0005.md",
+      "owns": [
+        "development/capability-audit/areas/E.json"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source and independent capability verification; this is a coordinator research/review task, never worker implementation"
+      ]
+    },
+    {
+      "id": "MAT-COV-0006",
+      "title": "Reconcile and decompose: Single-variable calculus",
+      "subsystem": "calculus",
+      "type": "research",
+      "priority": 75,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read",
+        "trusted-test-host"
+      ],
+      "status": "research_required",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-RES-0001"
+      ],
+      "research_ids": [
+        "ALG-013",
+        "ALG-014",
+        "ALG-015",
+        "ALG-016",
+        "ALG-044",
+        "ALG-055",
+        "ALG-056",
+        "ALG-057",
+        "ALG-058",
+        "ALG-060",
+        "ALG-062",
+        "ALG-065"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/acceptance.md"
+      ],
+      "spec": "development/tasks/pending/MAT-COV-0006.md",
+      "owns": [
+        "development/capability-audit/areas/F.json"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source and independent capability verification; this is a coordinator research/review task, never worker implementation"
+      ]
+    },
+    {
+      "id": "MAT-COV-0007",
+      "title": "Reconcile and decompose: Multivariate calculus and vector analysis",
+      "subsystem": "multivariate",
+      "type": "research",
+      "priority": 75,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read",
+        "trusted-test-host"
+      ],
+      "status": "research_required",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-RES-0001"
+      ],
+      "research_ids": [
+        "ALG-018",
+        "ALG-019",
+        "ALG-029",
+        "ALG-036",
+        "ALG-044",
+        "ALG-062",
+        "ALG-066",
+        "ALG-070",
+        "ALG-071"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/acceptance.md"
+      ],
+      "spec": "development/tasks/pending/MAT-COV-0007.md",
+      "owns": [
+        "development/capability-audit/areas/G.json"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source and independent capability verification; this is a coordinator research/review task, never worker implementation"
+      ]
+    },
+    {
+      "id": "MAT-COV-0008",
+      "title": "Reconcile and decompose: Sequences, series and transforms",
+      "subsystem": "series",
+      "type": "research",
+      "priority": 75,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read",
+        "trusted-test-host"
+      ],
+      "status": "research_required",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-RES-0001"
+      ],
+      "research_ids": [
+        "ALG-020",
+        "ALG-021",
+        "ALG-022",
+        "ALG-023",
+        "ALG-039",
+        "ALG-060",
+        "ALG-063",
+        "ALG-064",
+        "ALG-065"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/acceptance.md"
+      ],
+      "spec": "development/tasks/pending/MAT-COV-0008.md",
+      "owns": [
+        "development/capability-audit/areas/H.json"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source and independent capability verification; this is a coordinator research/review task, never worker implementation"
+      ]
+    },
+    {
+      "id": "MAT-COV-0009",
+      "title": "Reconcile and decompose: Differential equations",
+      "subsystem": "differential-equations",
+      "type": "research",
+      "priority": 74,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read",
+        "trusted-test-host"
+      ],
+      "status": "research_required",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-RES-0001"
+      ],
+      "research_ids": [
+        "ALG-024",
+        "ALG-025",
+        "ALG-044",
+        "ALG-062",
+        "ALG-073"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/acceptance.md"
+      ],
+      "spec": "development/tasks/pending/MAT-COV-0009.md",
+      "owns": [
+        "development/capability-audit/areas/I.json"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source and independent capability verification; this is a coordinator research/review task, never worker implementation"
+      ]
+    },
+    {
+      "id": "MAT-COV-0010",
+      "title": "Reconcile and decompose: Linear algebra",
+      "subsystem": "linear-algebra",
+      "type": "research",
+      "priority": 74,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read",
+        "trusted-test-host"
+      ],
+      "status": "research_required",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-RES-0001"
+      ],
+      "research_ids": [
+        "ALG-026",
+        "ALG-027",
+        "ALG-028",
+        "ALG-029",
+        "ALG-037",
+        "ALG-067",
+        "ALG-068",
+        "ALG-069"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/acceptance.md"
+      ],
+      "spec": "development/tasks/pending/MAT-COV-0010.md",
+      "owns": [
+        "development/capability-audit/areas/J.json"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source and independent capability verification; this is a coordinator research/review task, never worker implementation"
+      ]
+    },
+    {
+      "id": "MAT-COV-0011",
+      "title": "Reconcile and decompose: Geometry",
+      "subsystem": "geometry",
+      "type": "research",
+      "priority": 74,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read",
+        "trusted-test-host"
+      ],
+      "status": "research_required",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-RES-0001"
+      ],
+      "research_ids": [
+        "ALG-029",
+        "ALG-030",
+        "ALG-042",
+        "ALG-043",
+        "ALG-070",
+        "ALG-079"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/acceptance.md"
+      ],
+      "spec": "development/tasks/pending/MAT-COV-0011.md",
+      "owns": [
+        "development/capability-audit/areas/K.json"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source and independent capability verification; this is a coordinator research/review task, never worker implementation"
+      ]
+    },
+    {
+      "id": "MAT-COV-0012",
+      "title": "Reconcile and decompose: Probability and statistics",
+      "subsystem": "statistics",
+      "type": "research",
+      "priority": 74,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read",
+        "trusted-test-host"
+      ],
+      "status": "research_required",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-RES-0001"
+      ],
+      "research_ids": [
+        "ALG-028",
+        "ALG-031",
+        "ALG-032",
+        "ALG-037",
+        "ALG-069",
+        "ALG-074",
+        "ALG-075",
+        "ALG-079"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/acceptance.md"
+      ],
+      "spec": "development/tasks/pending/MAT-COV-0012.md",
+      "owns": [
+        "development/capability-audit/areas/L.json"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source and independent capability verification; this is a coordinator research/review task, never worker implementation"
+      ]
+    },
+    {
+      "id": "MAT-COV-0013",
+      "title": "Reconcile and decompose: Advanced mathematics",
+      "subsystem": "advanced",
+      "type": "research",
+      "priority": 73,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read",
+        "trusted-test-host"
+      ],
+      "status": "research_required",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-RES-0001"
+      ],
+      "research_ids": [
+        "ALG-008",
+        "ALG-033",
+        "ALG-034",
+        "ALG-046",
+        "ALG-049",
+        "ALG-050",
+        "ALG-051",
+        "ALG-052",
+        "ALG-053",
+        "ALG-054",
+        "ALG-065",
+        "ALG-077"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/acceptance.md"
+      ],
+      "spec": "development/tasks/pending/MAT-COV-0013.md",
+      "owns": [
+        "development/capability-audit/areas/M.json"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source and independent capability verification; this is a coordinator research/review task, never worker implementation"
+      ]
+    },
+    {
+      "id": "MAT-COV-0014",
+      "title": "Reconcile and decompose: Applied mathematics",
+      "subsystem": "applied",
+      "type": "research",
+      "priority": 73,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read",
+        "trusted-test-host"
+      ],
+      "status": "research_required",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-RES-0001"
+      ],
+      "research_ids": [
+        "ALG-035",
+        "ALG-036",
+        "ALG-039",
+        "ALG-062",
+        "ALG-071",
+        "ALG-076",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/acceptance.md"
+      ],
+      "spec": "development/tasks/pending/MAT-COV-0014.md",
+      "owns": [
+        "development/capability-audit/areas/N.json"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source and independent capability verification; this is a coordinator research/review task, never worker implementation"
+      ]
+    },
+    {
+      "id": "MAT-COV-0015",
+      "title": "Reconcile and decompose: Numerical computation",
+      "subsystem": "numerics",
+      "type": "research",
+      "priority": 73,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read",
+        "trusted-test-host"
+      ],
+      "status": "research_required",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-RES-0001"
+      ],
+      "research_ids": [
+        "ALG-028",
+        "ALG-037",
+        "ALG-038",
+        "ALG-039",
+        "ALG-059",
+        "ALG-060",
+        "ALG-061",
+        "ALG-062",
+        "ALG-069",
+        "ALG-071"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/acceptance.md"
+      ],
+      "spec": "development/tasks/pending/MAT-COV-0015.md",
+      "owns": [
+        "development/capability-audit/areas/O.json"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source and independent capability verification; this is a coordinator research/review task, never worker implementation"
+      ]
+    },
+    {
+      "id": "MAT-COV-0016",
+      "title": "Reconcile and decompose: Educational mathematics",
+      "subsystem": "education",
+      "type": "research",
+      "priority": 73,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read",
+        "trusted-test-host"
+      ],
+      "status": "research_required",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-RES-0001"
+      ],
+      "research_ids": [
+        "ALG-009",
+        "ALG-012",
+        "ALG-013",
+        "ALG-017",
+        "ALG-041",
+        "ALG-044",
+        "ALG-078",
+        "ALG-080"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/acceptance.md"
+      ],
+      "spec": "development/tasks/pending/MAT-COV-0016.md",
+      "owns": [
+        "development/capability-audit/areas/P.json"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source and independent capability verification; this is a coordinator research/review task, never worker implementation"
+      ]
+    },
+    {
+      "id": "MAT-COV-0017",
+      "title": "Reconcile and decompose: Mathematical input and output",
+      "subsystem": "input-output",
+      "type": "research",
+      "priority": 72,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read",
+        "trusted-test-host"
+      ],
+      "status": "research_required",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-RES-0001"
+      ],
+      "research_ids": [
+        "ALG-002",
+        "ALG-040",
+        "ALG-041",
+        "ALG-044",
+        "ALG-045",
+        "ALG-072",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/acceptance.md"
+      ],
+      "spec": "development/tasks/pending/MAT-COV-0017.md",
+      "owns": [
+        "development/capability-audit/areas/Q.json"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source and independent capability verification; this is a coordinator research/review task, never worker implementation"
+      ]
+    },
+    {
+      "id": "MAT-COV-0018",
+      "title": "Reconcile and decompose: Mathematical visualization",
+      "subsystem": "visualization",
+      "type": "research",
+      "priority": 72,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read",
+        "trusted-test-host"
+      ],
+      "status": "research_required",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-RES-0001"
+      ],
+      "research_ids": [
+        "ALG-037",
+        "ALG-038",
+        "ALG-042",
+        "ALG-043",
+        "ALG-059",
+        "ALG-061",
+        "ALG-070",
+        "ALG-079"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/acceptance.md"
+      ],
+      "spec": "development/tasks/pending/MAT-COV-0018.md",
+      "owns": [
+        "development/capability-audit/areas/R.json"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source and independent capability verification; this is a coordinator research/review task, never worker implementation"
+      ]
+    },
+    {
+      "id": "MAT-COV-0019",
+      "title": "Reconcile and decompose: Public interfaces and infrastructure",
+      "subsystem": "public-infrastructure",
+      "type": "research",
+      "priority": 72,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read",
+        "trusted-test-host"
+      ],
+      "status": "research_required",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-RES-0001"
+      ],
+      "research_ids": [
+        "ALG-017",
+        "ALG-040",
+        "ALG-041",
+        "ALG-078",
+        "ALG-080"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/acceptance.md"
+      ],
+      "spec": "development/tasks/pending/MAT-COV-0019.md",
+      "owns": [
+        "development/capability-audit/areas/S.json"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source and independent capability verification; this is a coordinator research/review task, never worker implementation"
+      ]
+    }
+  ]
+}

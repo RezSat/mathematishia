@@ -1,0 +1,929 @@
+{
+  "schema_version": 1,
+  "baseline": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+  "algorithms": [
+    {
+      "id": "ALG-001",
+      "title": "normalized exact rationals",
+      "document": "04_MATHEMATICAL_FOUNDATIONS.md",
+      "task_ids": [
+        "MAT-COV-0001",
+        "MAT-COV-0002"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-002",
+      "title": "definedness-preserving rewriting",
+      "document": "04_MATHEMATICAL_FOUNDATIONS.md",
+      "task_ids": [
+        "MAT-COV-0001",
+        "MAT-COV-0003",
+        "MAT-COV-0017"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-003",
+      "title": "exact principal square roots and radicals",
+      "document": "04_MATHEMATICAL_FOUNDATIONS.md",
+      "task_ids": [
+        "MAT-COV-0001",
+        "MAT-COV-0002",
+        "MAT-SEM-0101"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-004",
+      "title": "real algebraic numbers (proposal)",
+      "document": "04_MATHEMATICAL_FOUNDATIONS.md",
+      "task_ids": [
+        "MAT-COV-0001",
+        "MAT-COV-0004"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-005",
+      "title": "polynomial Euclidean algorithm and rational functions",
+      "document": "05_SYMBOLIC_ALGEBRA.md",
+      "task_ids": [
+        "MAT-COV-0003"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-006",
+      "title": "square-free and modular factorization",
+      "document": "05_SYMBOLIC_ALGEBRA.md",
+      "task_ids": [
+        "MAT-ALG-0101",
+        "MAT-COV-0003"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-007",
+      "title": "Sturm root isolation and multiplicities",
+      "document": "06_EQUATION_SOLVING.md",
+      "task_ids": [
+        "MAT-COV-0004",
+        "MAT-NUM-0104",
+        "MAT-SOL-0101"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-008",
+      "title": "Buchberger and ideal certificates",
+      "document": "05_SYMBOLIC_ALGEBRA.md",
+      "task_ids": [
+        "MAT-COV-0003",
+        "MAT-COV-0013"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-009",
+      "title": "solution-set semantics and reversible algebra",
+      "document": "06_EQUATION_SOLVING.md",
+      "task_ids": [
+        "MAT-COV-0001",
+        "MAT-COV-0004",
+        "MAT-COV-0016",
+        "MAT-EDU-0102"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-010",
+      "title": "exact rational inequality sign charts",
+      "document": "06_EQUATION_SOLVING.md",
+      "task_ids": [
+        "MAT-COV-0004",
+        "MAT-SOL-0101",
+        "MAT-VIS-0101"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-011",
+      "title": "complete affine periodic solving over R",
+      "document": "07_TRIGONOMETRY.md",
+      "task_ids": [
+        "MAT-COV-0004",
+        "MAT-COV-0005",
+        "MAT-TRI-0101"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-012",
+      "title": "trigonometric identity verification",
+      "document": "07_TRIGONOMETRY.md",
+      "task_ids": [
+        "MAT-COV-0005",
+        "MAT-COV-0016",
+        "MAT-TRI-0101"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-013",
+      "title": "symbolic differentiation with domain tracking",
+      "document": "08_CALCULUS.md",
+      "task_ids": [
+        "MAT-COV-0006",
+        "MAT-COV-0016"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-014",
+      "title": "rational limits and shifted standard limits",
+      "document": "08_CALCULUS.md",
+      "task_ids": [
+        "MAT-COV-0006",
+        "MAT-VIS-0101"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-015",
+      "title": "substitution and polynomial-times-elementary integration",
+      "document": "08_CALCULUS.md",
+      "task_ids": [
+        "MAT-COV-0006"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-016",
+      "title": "partial fractions and Hermite reduction (priority #152)",
+      "document": "08_CALCULUS.md",
+      "task_ids": [
+        "MAT-CAL-0101",
+        "MAT-CAL-0102",
+        "MAT-COV-0003",
+        "MAT-COV-0006"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-017",
+      "title": "checked derivations",
+      "document": "18_TEACHING_AND_PROOFS.md",
+      "task_ids": [
+        "MAT-COV-0016",
+        "MAT-COV-0019",
+        "MAT-EDU-0101",
+        "MAT-EDU-0102"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-018",
+      "title": "multivariate derivatives and stationary-point classification",
+      "document": "09_MULTIVARIATE_MATHEMATICS.md",
+      "task_ids": [
+        "MAT-COV-0007",
+        "MAT-MVC-0101",
+        "MAT-MVC-0102"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-019",
+      "title": "constrained extrema and coordinate transformations",
+      "document": "09_MULTIVARIATE_MATHEMATICS.md",
+      "task_ids": [
+        "MAT-COV-0007",
+        "MAT-MVC-0102",
+        "MAT-MVC-0103"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-020",
+      "title": "exact finite sequences and sums",
+      "document": "10_SERIES_AND_TRANSFORMS.md",
+      "task_ids": [
+        "MAT-COV-0008",
+        "MAT-SER-0102",
+        "MAT-SER-0103"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-021",
+      "title": "finite power series and convergence",
+      "document": "10_SERIES_AND_TRANSFORMS.md",
+      "task_ids": [
+        "MAT-COV-0008",
+        "MAT-SER-0101",
+        "MAT-SER-0103"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-022",
+      "title": "transform contracts",
+      "document": "10_SERIES_AND_TRANSFORMS.md",
+      "task_ids": [
+        "MAT-COV-0008",
+        "MAT-TRN-0101"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-023",
+      "title": "Gamma/Beta exact values and numerical branch requirements",
+      "document": "10_SERIES_AND_TRANSFORMS.md",
+      "task_ids": [
+        "MAT-COV-0008",
+        "MAT-SER-0104"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-024",
+      "title": "separable and first-order linear ODEs",
+      "document": "11_DIFFERENTIAL_EQUATIONS.md",
+      "task_ids": [
+        "MAT-COV-0004",
+        "MAT-COV-0009",
+        "MAT-ODE-0101"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-025",
+      "title": "constant-coefficient linear ODE and numerical IVP",
+      "document": "11_DIFFERENTIAL_EQUATIONS.md",
+      "task_ids": [
+        "MAT-COV-0009",
+        "MAT-ODE-0101"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-026",
+      "title": "exact linear systems, determinant, rank",
+      "document": "12_LINEAR_ALGEBRA.md",
+      "task_ids": [
+        "MAT-COV-0010",
+        "MAT-LIN-0101"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-027",
+      "title": "eigenvalues and eigenvectors",
+      "document": "12_LINEAR_ALGEBRA.md",
+      "task_ids": [
+        "MAT-COV-0010",
+        "MAT-LIN-0101"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-028",
+      "title": "numerical least squares and stability",
+      "document": "12_LINEAR_ALGEBRA.md",
+      "task_ids": [
+        "MAT-COV-0010",
+        "MAT-COV-0012",
+        "MAT-COV-0015",
+        "MAT-STA-0104"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-029",
+      "title": "rational vectors and affine intersections",
+      "document": "13_GEOMETRY.md",
+      "task_ids": [
+        "MAT-COV-0007",
+        "MAT-COV-0010",
+        "MAT-COV-0011",
+        "MAT-GEO-0101",
+        "MAT-GEO-0102"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-030",
+      "title": "geometric predicates and construction certificates",
+      "document": "13_GEOMETRY.md",
+      "task_ids": [
+        "MAT-COV-0011",
+        "MAT-GEO-0102",
+        "MAT-GEO-0103"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-031",
+      "title": "discrete distributions and combinatorics",
+      "document": "14_PROBABILITY_STATISTICS.md",
+      "task_ids": [
+        "MAT-COV-0012",
+        "MAT-STA-0101",
+        "MAT-STA-0102"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-032",
+      "title": "stable moments, regression, inference contracts",
+      "document": "14_PROBABILITY_STATISTICS.md",
+      "task_ids": [
+        "MAT-COV-0012",
+        "MAT-STA-0103",
+        "MAT-STA-0104"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-033",
+      "title": "exact modular arithmetic and CRT",
+      "document": "15_ADVANCED_MATHEMATICS.md",
+      "task_ids": [
+        "MAT-COV-0002",
+        "MAT-COV-0013",
+        "MAT-NTH-0101",
+        "MAT-NTH-0102",
+        "MAT-STA-0101"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-034",
+      "title": "discrete graph algorithms and verification",
+      "document": "15_ADVANCED_MATHEMATICS.md",
+      "task_ids": [
+        "MAT-COV-0013",
+        "MAT-DIS-0101",
+        "MAT-DIS-0102"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-035",
+      "title": "units, financial mathematics and cash-flow verification",
+      "document": "16_APPLIED_MATHEMATICS.md",
+      "task_ids": [
+        "MAT-APP-0101",
+        "MAT-APP-0102",
+        "MAT-APP-0103",
+        "MAT-COV-0002",
+        "MAT-COV-0014"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-036",
+      "title": "linear programming contract",
+      "document": "16_APPLIED_MATHEMATICS.md",
+      "task_ids": [
+        "MAT-COV-0007",
+        "MAT-COV-0014",
+        "MAT-OPT-0101"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-037",
+      "title": "interval and ball arithmetic",
+      "document": "17_NUMERICAL_METHODS.md",
+      "task_ids": [
+        "MAT-COV-0001",
+        "MAT-COV-0010",
+        "MAT-COV-0012",
+        "MAT-COV-0015",
+        "MAT-COV-0018",
+        "MAT-NUM-0101"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-038",
+      "title": "root finding and certified uniqueness",
+      "document": "17_NUMERICAL_METHODS.md",
+      "task_ids": [
+        "MAT-COV-0015",
+        "MAT-COV-0018",
+        "MAT-NUM-0104"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-039",
+      "title": "interpolation, integration and optimization",
+      "document": "17_NUMERICAL_METHODS.md",
+      "task_ids": [
+        "MAT-COV-0008",
+        "MAT-COV-0014",
+        "MAT-COV-0015",
+        "MAT-NUM-0105",
+        "MAT-NUM-0106"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-040",
+      "title": "bounded parsing and semantic lowering",
+      "document": "19_INPUT_OUTPUT_SYSTEMS.md",
+      "task_ids": [
+        "MAT-COV-0002",
+        "MAT-COV-0017",
+        "MAT-COV-0019",
+        "MAT-IO-0101"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-041",
+      "title": "exact output and wire contracts",
+      "document": "19_INPUT_OUTPUT_SYSTEMS.md",
+      "task_ids": [
+        "MAT-COV-0016",
+        "MAT-COV-0017",
+        "MAT-COV-0019",
+        "MAT-GEO-0101",
+        "MAT-SEM-0101"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-042",
+      "title": "discontinuity-aware explicit function plots",
+      "document": "20_GRAPHING_AND_VISUALIZATION.md",
+      "task_ids": [
+        "MAT-COV-0011",
+        "MAT-COV-0018",
+        "MAT-VIS-0101"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-043",
+      "title": "implicit curves and inequality regions",
+      "document": "20_GRAPHING_AND_VISUALIZATION.md",
+      "task_ids": [
+        "MAT-COV-0011",
+        "MAT-COV-0018"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-044",
+      "title": "partial-function semantics and checked domain preservation",
+      "document": "29_DOMAIN_LOGIC_AND_PROVENANCE.md",
+      "task_ids": [
+        "MAT-COV-0001",
+        "MAT-COV-0003",
+        "MAT-COV-0004",
+        "MAT-COV-0005",
+        "MAT-COV-0006",
+        "MAT-COV-0007",
+        "MAT-COV-0009",
+        "MAT-COV-0016",
+        "MAT-COV-0017",
+        "MAT-IO-0101",
+        "MAT-SEM-0101"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-045",
+      "title": "capture-avoiding substitution and guard composition",
+      "document": "29_DOMAIN_LOGIC_AND_PROVENANCE.md",
+      "task_ids": [
+        "MAT-COV-0001",
+        "MAT-COV-0017"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-046",
+      "title": "bounded assumption reasoning and logical certificates",
+      "document": "29_DOMAIN_LOGIC_AND_PROVENANCE.md",
+      "task_ids": [
+        "MAT-COV-0001",
+        "MAT-COV-0004",
+        "MAT-COV-0013"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-047",
+      "title": "exact scalar efficiency and safe root extraction",
+      "document": "29_DOMAIN_LOGIC_AND_PROVENANCE.md",
+      "task_ids": [
+        "MAT-COV-0001",
+        "MAT-COV-0002",
+        "MAT-COV-0003",
+        "MAT-SEM-0101"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-048",
+      "title": "canonical real algebraic numbers and order",
+      "document": "30_ALGEBRAIC_NUMBERS_AND_CERTIFIED_ROOTS.md",
+      "task_ids": [
+        "MAT-COV-0001",
+        "MAT-COV-0003",
+        "MAT-COV-0004",
+        "MAT-SOL-0101"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-049",
+      "title": "arithmetic across algebraic fields with selected embeddings",
+      "document": "30_ALGEBRAIC_NUMBERS_AND_CERTIFIED_ROOTS.md",
+      "task_ids": [
+        "MAT-COV-0001",
+        "MAT-COV-0003",
+        "MAT-COV-0013"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-050",
+      "title": "complex algebraic root isolation by argument principle",
+      "document": "30_ALGEBRAIC_NUMBERS_AND_CERTIFIED_ROOTS.md",
+      "task_ids": [
+        "MAT-COV-0001",
+        "MAT-COV-0004",
+        "MAT-COV-0013"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-051",
+      "title": "finite-field factorization beyond divisor enumeration",
+      "document": "31_FACTORING_GROEBNER_AND_ELIMINATION.md",
+      "task_ids": [
+        "MAT-ALG-0101",
+        "MAT-ALG-0102",
+        "MAT-COV-0003",
+        "MAT-COV-0013"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-052",
+      "title": "complete modular rational factoring (Zassenhaus-style) and lattice alternative",
+      "document": "31_FACTORING_GROEBNER_AND_ELIMINATION.md",
+      "task_ids": [
+        "MAT-ALG-0102",
+        "MAT-COV-0003",
+        "MAT-COV-0013"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-053",
+      "title": "semialgebraic equations, inequalities and cylindrical algebraic decomposition",
+      "document": "31_FACTORING_GROEBNER_AND_ELIMINATION.md",
+      "task_ids": [
+        "MAT-COV-0003",
+        "MAT-COV-0004",
+        "MAT-COV-0013",
+        "MAT-SOL-0101"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-054",
+      "title": "scalable Gröbner bases, F4/F5/FGLM and ideal certificates",
+      "document": "31_FACTORING_GROEBNER_AND_ELIMINATION.md",
+      "task_ids": [
+        "MAT-COV-0003",
+        "MAT-COV-0004",
+        "MAT-COV-0013"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-055",
+      "title": "general real rational integration via exact partial fractions",
+      "document": "32_RATIONAL_AND_ELEMENTARY_INTEGRATION.md",
+      "task_ids": [
+        "MAT-ADV-0101",
+        "MAT-CAL-0101",
+        "MAT-CAL-0102",
+        "MAT-CAL-0103",
+        "MAT-COV-0003",
+        "MAT-COV-0006",
+        "MAT-EDU-0101"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-056",
+      "title": "Hermite reduction over characteristic-zero rational functions",
+      "document": "32_RATIONAL_AND_ELEMENTARY_INTEGRATION.md",
+      "task_ids": [
+        "MAT-CAL-0102",
+        "MAT-CAL-0103",
+        "MAT-COV-0003",
+        "MAT-COV-0006"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-057",
+      "title": "logarithmic part by Rothstein–Trager (RT), LRT alternative",
+      "document": "32_RATIONAL_AND_ELEMENTARY_INTEGRATION.md",
+      "task_ids": [
+        "MAT-COV-0003",
+        "MAT-COV-0006"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-058",
+      "title": "elementary integrability and Risch-style dispatch",
+      "document": "32_RATIONAL_AND_ELEMENTARY_INTEGRATION.md",
+      "task_ids": [
+        "MAT-COV-0006"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-059",
+      "title": "exact interval and directed-rounding arithmetic",
+      "document": "33_CERTIFIED_NUMERICAL_ANALYSIS.md",
+      "task_ids": [
+        "MAT-COV-0001",
+        "MAT-COV-0015",
+        "MAT-COV-0018",
+        "MAT-NUM-0101",
+        "MAT-NUM-0102"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-060",
+      "title": "certified elementary functions and constants",
+      "document": "33_CERTIFIED_NUMERICAL_ANALYSIS.md",
+      "task_ids": [
+        "MAT-CAL-0103",
+        "MAT-COV-0005",
+        "MAT-COV-0006",
+        "MAT-COV-0008",
+        "MAT-COV-0015",
+        "MAT-NUM-0102",
+        "MAT-NUM-0103"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-061",
+      "title": "numerical root-finding with existence, uniqueness and completeness",
+      "document": "33_CERTIFIED_NUMERICAL_ANALYSIS.md",
+      "task_ids": [
+        "MAT-COV-0004",
+        "MAT-COV-0015",
+        "MAT-COV-0018",
+        "MAT-NUM-0104"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-062",
+      "title": "certified quadrature and numerical ODE building blocks",
+      "document": "33_CERTIFIED_NUMERICAL_ANALYSIS.md",
+      "task_ids": [
+        "MAT-COV-0006",
+        "MAT-COV-0007",
+        "MAT-COV-0009",
+        "MAT-COV-0014",
+        "MAT-COV-0015",
+        "MAT-NUM-0105"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-063",
+      "title": "finite and symbolic sums, hypergeometric telescoping and recurrence verification",
+      "document": "34_UNDERGRADUATE_AND_APPLIED_ALGORITHMS.md",
+      "task_ids": [
+        "MAT-COV-0008",
+        "MAT-SER-0102",
+        "MAT-SER-0103"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-064",
+      "title": "formal power series vs analytic convergence",
+      "document": "34_UNDERGRADUATE_AND_APPLIED_ALGORITHMS.md",
+      "task_ids": [
+        "MAT-COV-0008",
+        "MAT-SER-0101"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-065",
+      "title": "Laplace, Fourier and special-function algorithms with domains",
+      "document": "34_UNDERGRADUATE_AND_APPLIED_ALGORITHMS.md",
+      "task_ids": [
+        "MAT-ADV-0101",
+        "MAT-COV-0005",
+        "MAT-COV-0006",
+        "MAT-COV-0008",
+        "MAT-COV-0013",
+        "MAT-SER-0104",
+        "MAT-TRN-0101"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-066",
+      "title": "multivariate differentiation, constrained extrema and coordinate transformations",
+      "document": "34_UNDERGRADUATE_AND_APPLIED_ALGORITHMS.md",
+      "task_ids": [
+        "MAT-COV-0007",
+        "MAT-MVC-0101",
+        "MAT-MVC-0102",
+        "MAT-MVC-0103"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-067",
+      "title": "fraction-free elimination, exact rank and linear-system certificates",
+      "document": "37_LINEAR_ALGEBRA_GEOMETRY_AND_OPTIMIZATION.md",
+      "task_ids": [
+        "MAT-COV-0010"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-068",
+      "title": "characteristic polynomials, eigenspaces and matrix functions",
+      "document": "37_LINEAR_ALGEBRA_GEOMETRY_AND_OPTIMIZATION.md",
+      "task_ids": [
+        "MAT-COV-0010",
+        "MAT-LIN-0101"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-069",
+      "title": "stable numerical linear algebra and least squares",
+      "document": "37_LINEAR_ALGEBRA_GEOMETRY_AND_OPTIMIZATION.md",
+      "task_ids": [
+        "MAT-COV-0010",
+        "MAT-COV-0012",
+        "MAT-COV-0015"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-070",
+      "title": "exact Euclidean/coordinate geometry and robust predicates",
+      "document": "37_LINEAR_ALGEBRA_GEOMETRY_AND_OPTIMIZATION.md",
+      "task_ids": [
+        "MAT-COV-0007",
+        "MAT-COV-0011",
+        "MAT-COV-0018",
+        "MAT-GEO-0101",
+        "MAT-GEO-0102",
+        "MAT-GEO-0103"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-071",
+      "title": "exact linear programming and convex optimization certificates",
+      "document": "37_LINEAR_ALGEBRA_GEOMETRY_AND_OPTIMIZATION.md",
+      "task_ids": [
+        "MAT-COV-0007",
+        "MAT-COV-0014",
+        "MAT-COV-0015",
+        "MAT-OPT-0101"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-072",
+      "title": "inverse trigonometric and parametric equation sets",
+      "document": "38_REMAINING_DOMAIN_ALGORITHMS.md",
+      "task_ids": [
+        "MAT-COV-0004",
+        "MAT-COV-0005",
+        "MAT-COV-0017",
+        "MAT-TRI-0101"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-073",
+      "title": "differential equations — symbolic classifications and verified solutions",
+      "document": "38_REMAINING_DOMAIN_ALGORITHMS.md",
+      "task_ids": [
+        "MAT-COV-0009",
+        "MAT-ODE-0101"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-074",
+      "title": "distributions, tails and exact probability",
+      "document": "38_REMAINING_DOMAIN_ALGORITHMS.md",
+      "task_ids": [
+        "MAT-COV-0012",
+        "MAT-STA-0102"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-075",
+      "title": "statistical inference, regression and estimation",
+      "document": "38_REMAINING_DOMAIN_ALGORITHMS.md",
+      "task_ids": [
+        "MAT-COV-0012",
+        "MAT-STA-0103",
+        "MAT-STA-0104"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-076",
+      "title": "applied mathematics — units, finance and mechanics",
+      "document": "38_REMAINING_DOMAIN_ALGORITHMS.md",
+      "task_ids": [
+        "MAT-APP-0101",
+        "MAT-APP-0102",
+        "MAT-APP-0103",
+        "MAT-COV-0002",
+        "MAT-COV-0014"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-077",
+      "title": "integer equations, finite groups and graph algorithms",
+      "document": "38_REMAINING_DOMAIN_ALGORITHMS.md",
+      "task_ids": [
+        "MAT-ADV-0101",
+        "MAT-COV-0002",
+        "MAT-COV-0004",
+        "MAT-COV-0013",
+        "MAT-DIS-0101",
+        "MAT-DIS-0102",
+        "MAT-DIS-0103",
+        "MAT-NTH-0101",
+        "MAT-NTH-0102"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-078",
+      "title": "robust parsing, typed wire and mathematical image input",
+      "document": "38_REMAINING_DOMAIN_ALGORITHMS.md",
+      "task_ids": [
+        "MAT-COV-0002",
+        "MAT-COV-0014",
+        "MAT-COV-0016",
+        "MAT-COV-0017",
+        "MAT-COV-0019",
+        "MAT-IO-0101",
+        "MAT-SEM-0101"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-079",
+      "title": "certified graphing and geometry visualization",
+      "document": "38_REMAINING_DOMAIN_ALGORITHMS.md",
+      "task_ids": [
+        "MAT-COV-0011",
+        "MAT-COV-0012",
+        "MAT-COV-0018",
+        "MAT-VIS-0101"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "ALG-080",
+      "title": "independent teaching traces, hints and answer checking",
+      "document": "38_REMAINING_DOMAIN_ALGORITHMS.md",
+      "task_ids": [
+        "MAT-COV-0016",
+        "MAT-COV-0019",
+        "MAT-EDU-0101",
+        "MAT-EDU-0102"
+      ],
+      "status": "review_required"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+name: Development library validation
+on:
+  push:
+    paths:
+      - 'development/**'
+      - '.github/workflows/development-validation.yml'
+  pull_request:
+    paths:
+      - 'development/**'
+      - '.github/workflows/development-validation.yml'
+permissions:
+  contents: read
+jobs:
+  registry-and-dispatcher:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 development/dispatcher/verify_import.py
+      - run: python3 development/dispatcher/controller.py validate
+      - run: python3 -m unittest discover -s development/dispatcher -p 'test_*.py' -v
+      - run: python3 development/dispatcher/launcher.py

@@ -13,7 +13,7 @@
         "coordinator",
         "github-read"
       ],
-      "status": "research_required",
+      "status": "verification_pending",
       "spec_version": 1,
       "issue": 185,
       "depends_on": [],
@@ -30,7 +30,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Full 55-file archive not in GitHub; authorized upload path and manifest validation required"
+        "55 research files and master directive hash verified on PR branch; independent review and verified integration pending"
       ]
     },
     {
@@ -45,7 +45,7 @@
         "github-read",
         "trusted-test-host"
       ],
-      "status": "research_required",
+      "status": "research_in_progress",
       "spec_version": 1,
       "issue": 185,
       "depends_on": [
@@ -67,7 +67,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Complete source inventory and independent Rust execution unavailable"
+        "315-entry inventory and targeted source delta audited; full symbol/public-route audit and independent Rust execution pending"
       ]
     },
     {
@@ -132,7 +132,7 @@
         "development/standards/ENGINEERING.md",
         "development/architecture/FOUNDATIONS.md"
       ],
-      "spec": null,
+      "spec": "development/tasks/pending/MAT-ALG-0001.md",
       "owns": [
         "development/contracts/representations.md"
       ],
@@ -167,7 +167,7 @@
         "development/standards/ENGINEERING.md",
         "development/architecture/FOUNDATIONS.md"
       ],
-      "spec": null,
+      "spec": "development/tasks/pending/MAT-NUM-0001.md",
       "owns": [
         "development/contracts/numerical.md"
       ],
@@ -237,7 +237,7 @@
         "development/standards/ENGINEERING.md",
         "development/architecture/FOUNDATIONS.md"
       ],
-      "spec": null,
+      "spec": "development/tasks/pending/MAT-VER-0001.md",
       "owns": [
         "development/contracts/acceptance.md"
       ],
@@ -257,7 +257,7 @@
         "coordinator",
         "github-read"
       ],
-      "status": "blocked",
+      "status": "verification_pending",
       "spec_version": 1,
       "issue": 185,
       "depends_on": [
@@ -273,13 +273,13 @@
         "development/standards/ENGINEERING.md",
         "development/architecture/FOUNDATIONS.md"
       ],
-      "spec": null,
+      "spec": "development/tasks/pending/MAT-OPS-0002.md",
       "owns": [
         "development/dispatcher"
       ],
       "risk": "high",
       "blockers": [
-        "No reviewed interfaces or execution-ready spec"
+        "Prototype and 18 local tests committed; design, security, external host, independent review, real CI and integration qualification pending"
       ]
     },
     {
@@ -308,13 +308,13 @@
         "development/standards/ENGINEERING.md",
         "development/architecture/FOUNDATIONS.md"
       ],
-      "spec": null,
+      "spec": "development/tasks/pending/MAT-OPS-0003.md",
       "owns": [
         "development/verification"
       ],
       "risk": "high",
       "blockers": [
-        "Controller not implemented; actual host/provider capacity unknown"
+        "Synthetic local claims/recovery tests passed; no qualified real worker host, provider or independent integration trial"
       ]
     },
     {
@@ -328,7 +328,7 @@
         "coordinator",
         "github-read"
       ],
-      "status": "blocked",
+      "status": "specification_drafted",
       "spec_version": 1,
       "issue": 185,
       "depends_on": [
@@ -344,13 +344,13 @@
         "development/standards/ENGINEERING.md",
         "development/architecture/FOUNDATIONS.md"
       ],
-      "spec": null,
+      "spec": "development/tasks/pending/MAT-REL-0001.md",
       "owns": [
         "development/releases"
       ],
       "risk": "high",
       "blockers": [
-        "No independent baseline or reviewed status taxonomy"
+        "337 requirements indexed and draft release gates; independent coverage and release evidence pending"
       ]
     },
     {
@@ -372,16 +372,15 @@
         "MAT-AUD-0001"
       ],
       "research_ids": [
-        "ALG-048",
-        "ALG-049",
-        "ALG-050",
-        "ALG-051"
+        "ALG-006",
+        "ALG-051",
+        "ALG-052"
       ],
       "contracts": [
         "development/standards/ENGINEERING.md",
         "development/architecture/FOUNDATIONS.md"
       ],
-      "spec": null,
+      "spec": "development/tasks/pending/MAT-ALG-0002.md",
       "owns": [
         "development/algorithms/factorization"
       ],
@@ -417,7 +416,7 @@
         "development/standards/ENGINEERING.md",
         "development/architecture/FOUNDATIONS.md"
       ],
-      "spec": null,
+      "spec": "development/tasks/pending/MAT-CAL-0001.md",
       "owns": [
         "development/algorithms/rational-integration"
       ],

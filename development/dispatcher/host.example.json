@@ -1,0 +1,12 @@
+{
+  "sandbox_runner": "/trusted/NOT-QUALIFIED/sandbox-runner",
+  "approved_free_models": [],
+  "model": "REPLACE-WITH-VERIFIED-FREE-MODEL",
+  "provider_verified_at": 0,
+  "sandbox_qualification": "",
+  "workspace_root": "/trusted/mat/worktrees",
+  "log_root": "/trusted/mat/logs",
+  "max_workers": 12,
+  "timeout_seconds": 1800,
+  "capabilities": ["rust", "local-shell"]
+}

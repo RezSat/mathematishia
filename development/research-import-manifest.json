@@ -1,0 +1,341 @@
+{
+  "source": "mathematishia-research-v2.zip and original master directive",
+  "files": [
+    {
+      "name": "00_RESEARCH_INDEX.md",
+      "bytes": 8025,
+      "git_blob": "ceba089660e9698671cbcb5261beb426792dd3d8",
+      "sha256": "7aeea0a2a6d362f7753eac4eeaeed93f9c05094a50bef6139d74c17d9025e6b2"
+    },
+    {
+      "name": "01_REPOSITORY_AUDIT.md",
+      "bytes": 14282,
+      "git_blob": "e133f01b1b0b4f2f2943828ab363dd8804cd064f",
+      "sha256": "3ac4f79870dd4a5eddf3b44f32fd3d0d796493424725cb900bb058f9ed33d23a"
+    },
+    {
+      "name": "02_COMPETITOR_CAPABILITIES.md",
+      "bytes": 7888,
+      "git_blob": "750446465358ca25d8edb29a5b325faafbe752aa",
+      "sha256": "48a17a9a624e84759e50495f66feffa0df650daa306ec419aa830c2e3941739a"
+    },
+    {
+      "name": "03_CAS_ARCHITECTURES.md",
+      "bytes": 6052,
+      "git_blob": "9abf99c36c8d0edad10f3188ba128c9f85f1ac52",
+      "sha256": "e1ee59ab5eae686f316045f20abd7dc248242bac059f5f2234fad8d93907daf9"
+    },
+    {
+      "name": "04_MATHEMATICAL_FOUNDATIONS.md",
+      "bytes": 6129,
+      "git_blob": "925d7db6db8d41a564eb477622ba48eaeb8282ec",
+      "sha256": "f93c69aead06a77cd1b1fb78eb3945b41cf02cc6f7a80ec37dd9d307d1dd4217"
+    },
+    {
+      "name": "05_SYMBOLIC_ALGEBRA.md",
+      "bytes": 6427,
+      "git_blob": "c57dc0ba7aa456685003322468a502e4f6cb1253",
+      "sha256": "fc354348cf01f70b868c6c04ec94c5e8bd6212d2bf0e715c459510a64ab15297"
+    },
+    {
+      "name": "06_EQUATION_SOLVING.md",
+      "bytes": 5643,
+      "git_blob": "db8e899180f1f15591e412feca2dd9353a5daa65",
+      "sha256": "2abcbfe43b04f13cc7c09fbe7f400aab6e339a078299e03b878ff1e28f5b3c40"
+    },
+    {
+      "name": "07_TRIGONOMETRY.md",
+      "bytes": 3366,
+      "git_blob": "e8275a867a882e59a3bb632e02b9474a6e1785c3",
+      "sha256": "e3066138fac7b962b35d4db9c1834e8e54945feee5b7fa143a3615d9d3a15b5d"
+    },
+    {
+      "name": "08_CALCULUS.md",
+      "bytes": 8308,
+      "git_blob": "f2c0a2ac1e2c7cd223d9fafb8d7fdf05b2f728a4",
+      "sha256": "df3b477a7bd92f0b319a3e3d06856a9c7f16ea5f72234302e6bd485f1e4458c6"
+    },
+    {
+      "name": "09_MULTIVARIATE_MATHEMATICS.md",
+      "bytes": 4204,
+      "git_blob": "e8b9716d56bfeb4bf666cf6580a5552601348a2c",
+      "sha256": "e0ef0975b791235e1c426674dcce92626fb97413c7d3e5923f4baa30d5cd13d7"
+    },
+    {
+      "name": "10_SERIES_AND_TRANSFORMS.md",
+      "bytes": 4979,
+      "git_blob": "05d633b813daa57b5a58930e07b67a24afc00a93",
+      "sha256": "2fcc7609dffcee1a2702f5fcf0ce7d69af863020a6f75049a486980f65c0935a"
+    },
+    {
+      "name": "11_DIFFERENTIAL_EQUATIONS.md",
+      "bytes": 3335,
+      "git_blob": "d580cf4292e9c706b2f917aee40c1d87a95766fb",
+      "sha256": "6767edb002eada6c848b688f04f62a7f6820b1fe307f41fb2cafbb275b213d05"
+    },
+    {
+      "name": "12_LINEAR_ALGEBRA.md",
+      "bytes": 4031,
+      "git_blob": "403b17ceef12147b6f757d24068550d1ce7dd30e",
+      "sha256": "af885909ea0e5f67d4d15301bcbb90c1de047338eaa53cf659f766173ed5b002"
+    },
+    {
+      "name": "13_GEOMETRY.md",
+      "bytes": 2935,
+      "git_blob": "30388c424420c1ae044da71565847a32960cbb1c",
+      "sha256": "b4cc9ab011b6dff5530011a87c93181227599bc51b11e37e6c5ddf0b6652155c"
+    },
+    {
+      "name": "14_PROBABILITY_STATISTICS.md",
+      "bytes": 3240,
+      "git_blob": "6330fcf72e4a52f7d06327c045a54aea79917ecb",
+      "sha256": "7356be8c27835dd40d1ce68b45622e9ecf9f3cb5361d66949065fb46f5935762"
+    },
+    {
+      "name": "15_ADVANCED_MATHEMATICS.md",
+      "bytes": 3640,
+      "git_blob": "053967ed1eed9d94c2c6705464f9c85fd62471fa",
+      "sha256": "19916987ca5957a3f29df1aff92da41822ad61cc86486af1c248b8ef65730e66"
+    },
+    {
+      "name": "16_APPLIED_MATHEMATICS.md",
+      "bytes": 4323,
+      "git_blob": "b44ede1d7c04066d53cfd3426c146404aea71ad2",
+      "sha256": "b6a9f0a0ba873434fad68458f362994113ba3bc41d64c5bedb28e153c117f7ae"
+    },
+    {
+      "name": "17_NUMERICAL_METHODS.md",
+      "bytes": 4596,
+      "git_blob": "0cc975447a0c0fbbdea06b099ef90be015fa9a7b",
+      "sha256": "aeedf521874627f96fdede238e75a8edc5967c5358259ef2cbd6d9ce64ed1ae3"
+    },
+    {
+      "name": "18_TEACHING_AND_PROOFS.md",
+      "bytes": 3845,
+      "git_blob": "9fd7ca994a9ea4a12acfe18506c77bfabdfd4f53",
+      "sha256": "9f1e8fc2560ceb91ff1cdbb5195981e548013819b5ac163973e4192fb9188cf7"
+    },
+    {
+      "name": "19_INPUT_OUTPUT_SYSTEMS.md",
+      "bytes": 4240,
+      "git_blob": "c081650c0ef9badb0fcb4be0416efae2fe1dea06",
+      "sha256": "f7a57bf462d93bd257fe9d49f0bb1c5ef49e74258b8f3f634fff2554455b5129"
+    },
+    {
+      "name": "20_GRAPHING_AND_VISUALIZATION.md",
+      "bytes": 3121,
+      "git_blob": "2356699bac20379a3182dec860ba2c45fe6ecc86",
+      "sha256": "86fb83dd17ae6fc123304726f2661a77411be25e535f32d3c403bd3c82a763ca"
+    },
+    {
+      "name": "21_VERIFICATION_AND_BENCHMARKS.md",
+      "bytes": 6039,
+      "git_blob": "ad3e5a33ea4323faca55511bd0f61781fd075f1b",
+      "sha256": "7dd04dbd65873f3c592c34d721fdd116137acee29cb0fa5b1beca92d5255ea73"
+    },
+    {
+      "name": "22_RUST_ECOSYSTEM.md",
+      "bytes": 3984,
+      "git_blob": "a71f32c7c65573efa53297cb33d173e6ff38ebec",
+      "sha256": "7c2cf59eb85398a9e17072d2c76602ad9b26c992c3b16998bbbd6d301ccf4920"
+    },
+    {
+      "name": "23_LICENSING_AND_SECURITY.md",
+      "bytes": 3732,
+      "git_blob": "449064be961c9f8db87b41c04ccf676428cff1ff",
+      "sha256": "c0a4211327e56584472c82c38d338299f737d13b7784905caa9636716c228910"
+    },
+    {
+      "name": "24_AI_WORKER_INFRASTRUCTURE.md",
+      "bytes": 9449,
+      "git_blob": "73040b25212fead6d7c0ead76f5bdec64431201f",
+      "sha256": "c36597eddfd68890cbc3499dc03831ce44afff275d54fc89e9fe2be2865e9415"
+    },
+    {
+      "name": "25_RELEASE_AND_DISTRIBUTION.md",
+      "bytes": 2879,
+      "git_blob": "849784395569fce6798ee27d5a28f9f925fde74d",
+      "sha256": "b751f4eba3e9a39ba92a83ce08306edbda26dc9ff8a26fa178d107273e579b55"
+    },
+    {
+      "name": "26_RESEARCH_GAPS.md",
+      "bytes": 9388,
+      "git_blob": "f5fbc54a04fc7ac47e9970664a1130b26ff0792e",
+      "sha256": "8bf0ad3ebd48242b77532be51bdd844eac028d4146a075256efd3e6ec5b3844b"
+    },
+    {
+      "name": "27_COORDINATOR_HANDOFF.md",
+      "bytes": 6098,
+      "git_blob": "4679d2e682e62949d1d5c951723d8deb3745f84a",
+      "sha256": "13702142eb0133ba9614e714dda515ace5e45e07c0feec87ac114cd188917940"
+    },
+    {
+      "name": "28_REPOSITORY_DELTA_AND_TRUST_AUDIT.md",
+      "bytes": 15592,
+      "git_blob": "251d2ce55b2d0076c8f3b697e206863876620344",
+      "sha256": "7c0e28b0359a4c6b906a6d8f966187e4a669ed37eb48c3a25d3d89fe66f44ed3"
+    },
+    {
+      "name": "29_DOMAIN_LOGIC_AND_PROVENANCE.md",
+      "bytes": 15275,
+      "git_blob": "9798355499dcf68f48076879ae5c46937bbe0862",
+      "sha256": "0a5794ac51d879d278fbd023f033033954cbb5a527a60c8db082b63f8835ac37"
+    },
+    {
+      "name": "30_ALGEBRAIC_NUMBERS_AND_CERTIFIED_ROOTS.md",
+      "bytes": 11785,
+      "git_blob": "10da2f47833b10aa99bb5a83a22fe98bcaed9e98",
+      "sha256": "f4d4281212bd0e167063d445378aa7378555743cc071d709ec7948851a9f425b"
+    },
+    {
+      "name": "31_FACTORING_GROEBNER_AND_ELIMINATION.md",
+      "bytes": 19475,
+      "git_blob": "3c66bdd57e2f3ee58b3ba6ae018e52068efc045d",
+      "sha256": "aa9f7f2e531380a9b0356d534075259ee4412f2fd0344ee514c9203f464b79a0"
+    },
+    {
+      "name": "32_RATIONAL_AND_ELEMENTARY_INTEGRATION.md",
+      "bytes": 14211,
+      "git_blob": "b7bda5b3963995e116608a3360c9eae1c89796a0",
+      "sha256": "41853fae692bf81ab897391be70fe2762558191ea072796e1ca869e69eed120d"
+    },
+    {
+      "name": "33_CERTIFIED_NUMERICAL_ANALYSIS.md",
+      "bytes": 12141,
+      "git_blob": "e85e4d19692e1e09dc6f0a50eec1585a37efb110",
+      "sha256": "bb4b1123256f027e76fa9d6cc3d0b1f125bdc351db8c69a9130cf088c1b4ebcf"
+    },
+    {
+      "name": "34_UNDERGRADUATE_AND_APPLIED_ALGORITHMS.md",
+      "bytes": 16218,
+      "git_blob": "3595042379a32bf7eb69fb9508102bd85fa95724",
+      "sha256": "b065869774ab802e70a6305bed8e37a6e97b3dd69a8174cf19b279fcf9b7bd70"
+    },
+    {
+      "name": "35_ENGINEERING_AND_ACCEPTANCE.md",
+      "bytes": 19395,
+      "git_blob": "8551b38e8c96faa03c7b5e6a4d55142ce3a8d7c2",
+      "sha256": "d00e382fe9a4c9ad55f6371993070c1b07b6ddc5d87e9ef2bd4f74ec67f8f544"
+    },
+    {
+      "name": "36_COMPETITOR_RUNTIME_AND_OPERATION_MATRIX.md",
+      "bytes": 7781,
+      "git_blob": "c052d9e7b69d348cd0dea702ba152f67eb2d7552",
+      "sha256": "6f6a1ed9e9acbe8b2de59648f826dd06eba1cbbbd6375a24e7ce576fbc70fabb"
+    },
+    {
+      "name": "37_LINEAR_ALGEBRA_GEOMETRY_AND_OPTIMIZATION.md",
+      "bytes": 13532,
+      "git_blob": "42c43c994b273c8ae9ef8fdfdc6404e4b93a1b69",
+      "sha256": "dd86917053a1b85b5a27408d15f230273b90d9e7a6a20943c87465b67b9c1f62"
+    },
+    {
+      "name": "38_REMAINING_DOMAIN_ALGORITHMS.md",
+      "bytes": 19140,
+      "git_blob": "c4e6893c1c04c4292c8169a602e4272d9578b4dd",
+      "sha256": "d3f7bd6e7b158a6f9ae823837970d02362d3da9f9ec7e0705d733666cb55ae55"
+    },
+    {
+      "name": "39_COORDINATOR_RESEARCH_READINESS.md",
+      "bytes": 5823,
+      "git_blob": "631177a4e82111169e5776f8cbe3d4f10ebd1a41",
+      "sha256": "2021bb306527a9da979b5a581108d2ff86eddef13f555e691a2fcdd07102f226"
+    },
+    {
+      "name": "40_FINAL_REPOSITORY_OBSERVATION.md",
+      "bytes": 5387,
+      "git_blob": "ac38bd872ec9786c1a638d570bac96158ea9f667",
+      "sha256": "b03a2b0478c4858836c0b4da991f2cb6988c2fdb1d71c7b0e2ee6541b6097599"
+    },
+    {
+      "name": "algorithm_catalog.json",
+      "bytes": 29148,
+      "git_blob": "f97384f1326d12bef8d530432bb0ec4182452262",
+      "sha256": "fed67c08e852f8b19aa22f4be24075f20d3e2985b5c358ad6a7828b3c51edea8"
+    },
+    {
+      "name": "architecture_questions.json",
+      "bytes": 1867,
+      "git_blob": "da7b6ea279c7ee9f39e437451fdbc1f3db270d2e",
+      "sha256": "da939e8bb15375cf6e6e3282e3dfdfd23586534c6cb2391f0bb23c020fac78ca"
+    },
+    {
+      "name": "capability_matrix.json",
+      "bytes": 17698,
+      "git_blob": "f6411020f6c37ba96a449f84126d09e406ad6f72",
+      "sha256": "4fd737a74355ab4acae7257f3408e1f07cd3f90f2f87115e5be537992afe3e39"
+    },
+    {
+      "name": "competitor_probes.json",
+      "bytes": 7540,
+      "git_blob": "4f218cee493e3da8ba6d7d70fdcaf925b7e2e523",
+      "sha256": "19bf598568a4b2e4b2c8ac923b1b8bb8efa456ea1bff33ffbb9f9f1ae8b2555b"
+    },
+    {
+      "name": "fixture_validation.py",
+      "bytes": 4277,
+      "git_blob": "bc5887ad54212eb627f11cb5a0eebd1a55c5576d",
+      "sha256": "b407376ad4a0ad75cc7d662739ccc2d14b2070a699887064bca0f084e7735f9a"
+    },
+    {
+      "name": "fixture_validation_results.json",
+      "bytes": 5754,
+      "git_blob": "0687949e851499b5ba3c0281cc21cfc40e4ce1a3",
+      "sha256": "95d3bbefce422e4c6aec50680cbfc9dbf93654c03b7cc06a43ee865463ff4f72"
+    },
+    {
+      "name": "independent_fixtures.json",
+      "bytes": 4163,
+      "git_blob": "b0f9645022480a94744a6933b79880dd10662481",
+      "sha256": "8f13089b5bb637c33e19ff17dec4ab8caaa19d1d42663fbdda488f90d122f769"
+    },
+    {
+      "name": "mathematical_dependencies.json",
+      "bytes": 9803,
+      "git_blob": "fa959c806e30cb5dd9b7dd9737ea740c3531c3da",
+      "sha256": "76875c3d79d3d2ad85ee173222b98a49a427558f68a6df3497c5c5e190af4dc0"
+    },
+    {
+      "name": "research_checkpoint.md",
+      "bytes": 3950,
+      "git_blob": "13a4fef386bc5f3bdcbfb88c620f4bfc4a164fff",
+      "sha256": "7268503f1df6aa73b4671e19817490fd16e3fca526550fb1f165e9bc7dc1b24b"
+    },
+    {
+      "name": "research_manifest.json",
+      "bytes": 10887,
+      "git_blob": "87af662d02382a2662b73a0571756a7d85053aa5",
+      "sha256": "8453836850463f9984ebcce46284c3e0915e657d0b2bb19c4c18917defb7df89"
+    },
+    {
+      "name": "research_readiness.json",
+      "bytes": 56311,
+      "git_blob": "bc561b8118c9b78249c681192b8478431d5fd3bf",
+      "sha256": "4636ad7266c72bf3f4a51495fe233a2597c56cd98def88eaee32f9bd857599a6"
+    },
+    {
+      "name": "research_reference_checks.py",
+      "bytes": 9743,
+      "git_blob": "414305c2998bdd70c40ebdc037531ab0fd86dd9b",
+      "sha256": "a1b06f72fb2ade2cce4df024ae248e95f309f6991ee03c4bd5c0332648225b20"
+    },
+    {
+      "name": "research_reference_results.json",
+      "bytes": 45870,
+      "git_blob": "d57c903368f4538118abc60ce96037aef3ed6e6f",
+      "sha256": "81ff80c44b8212d491c0c996a5992450efcf1980b9279fa814225619940ca65e"
+    },
+    {
+      "name": "source_registry.json",
+      "bytes": 42636,
+      "git_blob": "6951f4c2e55e9f59d05dd6aa1b2721e6401d16c6",
+      "sha256": "c12c82c447afb80d00930e852a7776260349da7b1022362bc0be6d7aa570145c"
+    },
+    {
+      "name": "MASTER_DIRECTIVE.txt",
+      "bytes": 50579,
+      "git_blob": "e455cc86d097c3f270cd356d95c93e8a8b269791",
+      "sha256": "49546f4eeb59167ffddeaefbf03efc72e57c5d3837893b2b0f97df3385662028"
+    }
+  ]
+}

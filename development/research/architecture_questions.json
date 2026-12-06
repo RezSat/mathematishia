@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "questions": [
+    {
+      "id": "A-001",
+      "question": "structural and mathematical equivalence",
+      "document": "03_CAS_ARCHITECTURES.md",
+      "status": "open"
+    },
+    {
+      "id": "A-002",
+      "question": "domains, branch semantics and provenance",
+      "document": "03_CAS_ARCHITECTURES.md",
+      "status": "open"
+    },
+    {
+      "id": "A-003",
+      "question": "multi-representation dispatch",
+      "document": "03_CAS_ARCHITECTURES.md",
+      "status": "open"
+    },
+    {
+      "id": "A-004",
+      "question": "proof and result types",
+      "document": "03_CAS_ARCHITECTURES.md",
+      "status": "open"
+    },
+    {
+      "id": "A-005",
+      "question": "numerical policy",
+      "document": "03_CAS_ARCHITECTURES.md",
+      "status": "open"
+    },
+    {
+      "id": "A-006",
+      "question": "resources and parallelism",
+      "document": "03_CAS_ARCHITECTURES.md",
+      "status": "open"
+    },
+    {
+      "id": "A-007",
+      "question": "Execution host and controller trust boundary",
+      "document": "24_AI_WORKER_INFRASTRUCTURE.md",
+      "status": "open"
+    },
+    {
+      "id": "A-008",
+      "question": "Atomic reservations, path ownership and lease persistence",
+      "document": "24_AI_WORKER_INFRASTRUCTURE.md",
+      "status": "open"
+    },
+    {
+      "id": "A-009",
+      "question": "Exact-head review, acceptance and capacity budget",
+      "document": "24_AI_WORKER_INFRASTRUCTURE.md",
+      "status": "open"
+    },
+    {
+      "id": "A-010",
+      "question": "Atomic lease protocol, fencing generation, independent state transition and exact-head acceptance ownership",
+      "document": "35_ENGINEERING_AND_ACCEPTANCE.md",
+      "status": "open"
+    }
+  ],
+  "decision_authority": "Master Engineering Coordinator; owner approval for paid or materially changed trust boundaries"
+}

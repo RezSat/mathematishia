@@ -1,0 +1,1076 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "S-01",
+      "author": "SymPy contributors",
+      "title": "Solveset documentation",
+      "url": "https://docs.sympy.org/latest/modules/solvers/solveset.html",
+      "access_date": "2026-12-05",
+      "access_status": "opened",
+      "relevant_section": "Set-valued solving and domains",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-02",
+      "author": "SymPy contributors",
+      "title": "Polynomial manipulation internals",
+      "url": "https://docs.sympy.org/latest/modules/polys/internals.html",
+      "access_date": "2026-12-05",
+      "access_status": "opened",
+      "relevant_section": "Polynomial representation and domains",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-03",
+      "author": "FLINT contributors",
+      "title": "FLINT documentation",
+      "url": "https://flintlib.org/doc/",
+      "access_date": "2026-12-05",
+      "access_status": "opened",
+      "relevant_section": "Module index, rings and licensing",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-04",
+      "author": "Symbolab",
+      "title": "Symbolab calculators and practice",
+      "url": "https://www.symbolab.com/",
+      "access_date": "2026-12-05",
+      "access_status": "opened",
+      "relevant_section": "Product features, not algorithm internals",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-05",
+      "author": "Wolfram Research",
+      "title": "WolframAlpha FAQs",
+      "url": "https://www.wolframalpha.com/faqs",
+      "access_date": "2026-12-05",
+      "access_status": "search_excerpt",
+      "relevant_section": "Product capabilities and knowledge engine; tour https://www.wolframalpha.com/tour",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-06",
+      "author": "GeoGebra",
+      "title": "CAS View manual",
+      "url": "https://geogebra.github.io/docs/manual/en/CAS_View/",
+      "access_date": "2026-12-05",
+      "access_status": "search_excerpt",
+      "relevant_section": "CAS input and dynamic views; license https://www.geogebra.org/license",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-07",
+      "author": "SageMath contributors",
+      "title": "Sage reference manual",
+      "url": "https://doc.sagemath.org/html/en/reference/",
+      "access_date": "2026-12-05",
+      "access_status": "search_excerpt",
+      "relevant_section": "Subsystem index and interfaces https://doc.sagemath.org/html/en/reference/interfaces/",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-07L",
+      "author": "SageMath contributors",
+      "title": "History and license",
+      "url": "https://doc.sagemath.org/html/en/reference/history_and_license/index.html",
+      "access_date": "2026-12-05",
+      "access_status": "search_excerpt",
+      "relevant_section": "License scope; verify component-specific terms",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-08",
+      "author": "Aaron Meurer et al.",
+      "title": "SymPy: symbolic computing in Python (PeerJ Computer Science 3:e103, 2017)",
+      "url": "https://doi.org/10.7717/peerj-cs.103",
+      "access_date": "2026-12-05",
+      "access_status": "search_excerpt",
+      "relevant_section": "Architecture publication; detailed reading pending",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-09",
+      "author": "Maxima project",
+      "title": "Maxima computer algebra system",
+      "url": "https://maxima.sourceforge.io/",
+      "access_date": "2026-12-05",
+      "access_status": "search_excerpt",
+      "relevant_section": "Documented features; FAQ https://maxima.sourceforge.io/faq.html",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-10",
+      "author": "Wolfram Research",
+      "title": "Reduce documentation",
+      "url": "https://reference.wolfram.com/language/ref/Reduce.html",
+      "access_date": "2026-12-05",
+      "access_status": "search_excerpt",
+      "relevant_section": "Explicit domains; symbolic calculations tutorial https://reference.wolfram.com/language/tutorial/SymbolicCalculations.html",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-11",
+      "author": "FriCAS contributors",
+      "title": "FriCAS project",
+      "url": "https://fricas.github.io/",
+      "access_date": "2026-12-05",
+      "access_status": "opened",
+      "relevant_section": "Typed SPAD and algebra system; repo https://github.com/fricas/fricas",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-12",
+      "author": "PARI/GP team",
+      "title": "PARI/GP project",
+      "url": "https://pari.math.u-bordeaux.fr/",
+      "access_date": "2026-12-05",
+      "access_status": "opened",
+      "relevant_section": "Number theory and GPL license",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-13",
+      "author": "Singular team",
+      "title": "Singular CAS",
+      "url": "https://www.singular.uni-kl.de/",
+      "access_date": "2026-12-05",
+      "access_status": "search_excerpt_direct_open_failed",
+      "relevant_section": "Polynomial algebra and geometry; direct site fetch failed",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-14",
+      "author": "SymPy contributors",
+      "title": "Integrals documentation",
+      "url": "https://docs.sympy.org/latest/modules/integrals/integrals.html",
+      "access_date": "2026-12-05",
+      "access_status": "opened",
+      "relevant_section": "Documented manual and algorithmic integration routes",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-14M",
+      "author": "Maplesoft",
+      "title": "Student packages",
+      "url": "https://www.maplesoft.com/support/help/Maple/view.aspx?cid=988&path=Student",
+      "access_date": "2026-12-05",
+      "access_status": "search_excerpt",
+      "relevant_section": "Education features, not proprietary internal algorithms",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-15",
+      "author": "Fredrik Johansson",
+      "title": "Arb: Efficient Arbitrary-Precision Midpoint-Radius Interval Arithmetic (2016 preprint)",
+      "url": "https://arxiv.org/abs/1611.02831",
+      "access_date": "2026-12-05",
+      "access_status": "opened",
+      "relevant_section": "Ball arithmetic and precision; full-text source retrieved",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-16",
+      "author": "Fredrik Johansson",
+      "title": "Numerical integration in arbitrary-precision ball arithmetic (2018 preprint)",
+      "url": "https://arxiv.org/abs/1802.07942",
+      "access_date": "2026-12-05",
+      "access_status": "search_excerpt",
+      "relevant_section": "Certified quadrature research lead",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-17",
+      "author": "R. A. Askey and R. Roy; NIST DLMF",
+      "title": "Chapter 5 Gamma Function",
+      "url": "https://dlmf.nist.gov/5",
+      "access_date": "2026-12-05",
+      "access_status": "opened",
+      "relevant_section": "Definitions, recurrence, asymptotics and beta functions; section-level review pending",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-18",
+      "author": "NIST DLMF contributors",
+      "title": "Section 4.2 Definitions",
+      "url": "https://dlmf.nist.gov/4.2",
+      "access_date": "2026-12-05",
+      "access_status": "search_excerpt",
+      "relevant_section": "Logarithm and power branches",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-19",
+      "author": "Eric W. Weisstein",
+      "title": "Sturm Theorem, MathWorld",
+      "url": "https://mathworld.wolfram.com/SturmTheorem.html",
+      "access_date": "2026-12-05",
+      "access_status": "search_excerpt",
+      "relevant_section": "Root counting theorem",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-20",
+      "author": "Manuel Bronstein",
+      "title": "Symbolic Integration Tutorial (ISSAC 1998)",
+      "url": "https://www.math.kobe-u.ac.jp/HOME/taka/2007/knx/bronstein-tutorial-issac98.pdf",
+      "access_date": "2026-12-05",
+      "access_status": "search_excerpt_only",
+      "relevant_section": "Bibliographic lead, PDF not analyzed; companion book Symbolic Integration I not read",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-21",
+      "author": "OpenCode contributors",
+      "title": "CLI documentation",
+      "url": "https://opencode.ai/docs/cli/",
+      "access_date": "2026-12-05",
+      "access_status": "opened",
+      "relevant_section": "Noninteractive run/session/JSON options",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-22",
+      "author": "OpenCode contributors",
+      "title": "Zen documentation",
+      "url": "https://opencode.ai/docs/zen/",
+      "access_date": "2026-12-05",
+      "access_status": "opened",
+      "relevant_section": "Cached provider listing; live authenticated quotas unknown",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-23",
+      "author": "OpenAI",
+      "title": "Connecting GitHub to ChatGPT",
+      "url": "https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt",
+      "access_date": "2026-12-05",
+      "access_status": "search_excerpt",
+      "relevant_section": "General GitHub app capability; session-specific tools separately verified",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-24",
+      "author": "Git project",
+      "title": "git-worktree manual",
+      "url": "https://git-scm.com/docs/git-worktree",
+      "access_date": "2026-12-05",
+      "access_status": "opened",
+      "relevant_section": "Worktree mechanics",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-25",
+      "author": "GitHub",
+      "title": "Secure use of Actions",
+      "url": "https://docs.github.com/en/actions/reference/security/secure-use",
+      "access_date": "2026-12-05",
+      "access_status": "opened",
+      "relevant_section": "Security and untrusted inputs",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-25R",
+      "author": "GitHub",
+      "title": "REST API endpoints for Git references",
+      "url": "https://docs.github.com/en/rest/git/refs",
+      "access_date": "2026-12-05",
+      "access_status": "opened",
+      "relevant_section": "Ref updates force false and fast-forward semantics",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-26",
+      "author": "GitHub",
+      "title": "Control workflow concurrency",
+      "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency",
+      "access_date": "2026-12-05",
+      "access_status": "opened",
+      "relevant_section": "Concurrency group queue and cancellation semantics",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-27",
+      "author": "Max Willsey et al.",
+      "title": "egg: Fast and Extensible Equality Saturation (2020 preprint; POPL 2021)",
+      "url": "https://arxiv.org/abs/2004.03082",
+      "access_date": "2026-12-05",
+      "access_status": "search_excerpt",
+      "relevant_section": "E-graph research lead",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-28",
+      "author": "Bernard Parisse and Giac contributors",
+      "title": "Giac/Xcas",
+      "url": "https://xcas.univ-grenoble-alpes.fr/en.html",
+      "access_date": "2026-12-05",
+      "access_status": "search_excerpt",
+      "relevant_section": "CAS and ODE docs; https://wfourier.u-ga.fr/~parisse/english ; old URL fetch failed",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-29",
+      "author": "num-bigint contributors",
+      "title": "num-bigint 0.4.6 documentation",
+      "url": "https://docs.rs/crate/num-bigint/0.4.6",
+      "access_date": "2026-12-05",
+      "access_status": "search_excerpt",
+      "relevant_section": "Native big integer and licensing",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-30",
+      "author": "Rust project",
+      "title": "Cargo Book: cargo package",
+      "url": "https://doc.rust-lang.org/cargo/commands/cargo-package.html",
+      "access_date": "2026-12-05",
+      "access_status": "search_excerpt",
+      "relevant_section": "Package and release workflow",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-31",
+      "author": "Dashu contributors",
+      "title": "dashu crate documentation",
+      "url": "https://docs.rs/dashu/latest/dashu/",
+      "access_date": "2026-12-05",
+      "access_status": "opened",
+      "relevant_section": "Integer/rational/float screening",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-32",
+      "author": "nalgebra contributors",
+      "title": "nalgebra crate documentation",
+      "url": "https://docs.rs/nalgebra/latest/nalgebra/",
+      "access_date": "2026-12-05",
+      "access_status": "opened",
+      "relevant_section": "Linear algebra screening",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-33",
+      "author": "faer contributors",
+      "title": "faer crate documentation",
+      "url": "https://docs.rs/faer/latest/faer/",
+      "access_date": "2026-12-05",
+      "access_status": "opened",
+      "relevant_section": "Numerical linear algebra screening",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-34",
+      "author": "proptest contributors",
+      "title": "proptest crate documentation",
+      "url": "https://docs.rs/proptest/latest/proptest/",
+      "access_date": "2026-12-05",
+      "access_status": "opened",
+      "relevant_section": "Property testing screening",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-35",
+      "author": "num-bigint contributors",
+      "title": "num-bigint README comparison",
+      "url": "https://docs.rs/crate/num-bigint/latest/source/README.md",
+      "access_date": "2026-12-05",
+      "access_status": "search_excerpt",
+      "relevant_section": "Rug/GMP comparison; Rug-specific license and build audit pending",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-36",
+      "author": "Rust project",
+      "title": "Cargo Book: cargo tree",
+      "url": "https://doc.rust-lang.org/cargo/commands/cargo-tree.html",
+      "access_date": "2026-12-05",
+      "access_status": "search_excerpt",
+      "relevant_section": "Dependency graph and features",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-37",
+      "author": "GitHub",
+      "title": "Actions billing and usage",
+      "url": "https://docs.github.com/en/actions/concepts/billing-and-usage",
+      "access_date": "2026-12-05",
+      "access_status": "search_excerpt",
+      "relevant_section": "Runner costs and public repository conditions",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-38",
+      "author": "GitHub",
+      "title": "Actions limits",
+      "url": "https://docs.github.com/en/actions/reference/limits",
+      "access_date": "2026-12-05",
+      "access_status": "opened",
+      "relevant_section": "Runner and workflow limits; actual account quotas not checked",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-39",
+      "author": "GitHub",
+      "title": "REST API rate limits",
+      "url": "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api",
+      "access_date": "2026-12-05",
+      "access_status": "search_excerpt",
+      "relevant_section": "Auth and secondary limits",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "S-40",
+      "author": "SymPy contributors",
+      "title": "SymPy source repository",
+      "url": "https://github.com/sympy/sympy",
+      "access_date": "2026-12-05",
+      "access_status": "opened",
+      "relevant_section": "Source organization and license lead; no pinned source tree audit",
+      "publication": "See title and source; living docs not version-pinned unless stated"
+    },
+    {
+      "id": "R-001",
+      "author": "RezSat / Mathematishia contributors",
+      "title": "Pinned repository",
+      "url": "https://github.com/RezSat/mathematishia/tree/986929633a0b3b98293f43a1802ab6079edac099",
+      "access_date": "2026-12-05",
+      "access_status": "authorized_connector",
+      "relevant_section": "Selected source files in audit; not full tree",
+      "publication": "Repository record"
+    },
+    {
+      "id": "R-002",
+      "author": "RezSat / Mathematishia contributors",
+      "title": "Coordination issue #6",
+      "url": "https://github.com/RezSat/mathematishia/issues/6",
+      "access_date": "2026-12-05",
+      "access_status": "authorized_connector",
+      "relevant_section": "Issue and comments",
+      "publication": "Repository record"
+    },
+    {
+      "id": "R-003",
+      "author": "RezSat / Mathematishia contributors",
+      "title": "Domain provenance issue #41",
+      "url": "https://github.com/RezSat/mathematishia/issues/41",
+      "access_date": "2026-12-05",
+      "access_status": "authorized_connector",
+      "relevant_section": "Issue and status",
+      "publication": "Repository record"
+    },
+    {
+      "id": "R-004",
+      "author": "RezSat / Mathematishia contributors",
+      "title": "Worker registry #145",
+      "url": "https://github.com/RezSat/mathematishia/issues/145",
+      "access_date": "2026-12-05",
+      "access_status": "authorized_connector",
+      "relevant_section": "Historical record, not live slot guarantee",
+      "publication": "Repository record"
+    },
+    {
+      "id": "R-005",
+      "author": "RezSat / Mathematishia contributors",
+      "title": "Continuous issues and PRs",
+      "url": "https://github.com/RezSat/mathematishia/issues",
+      "access_date": "2026-12-05",
+      "access_status": "authorized_connector",
+      "relevant_section": "Issues 147–158 and PR159–178 retrieved individually; see audit",
+      "publication": "Repository record"
+    },
+    {
+      "id": "R-006",
+      "author": "RezSat / Mathematishia contributors",
+      "title": "Pinned CI run",
+      "url": "https://github.com/RezSat/mathematishia/actions/runs/47500307278",
+      "access_date": "2026-12-05",
+      "access_status": "authorized_connector",
+      "relevant_section": "Seven job results success; logs not inspected",
+      "publication": "Repository record"
+    },
+    {
+      "id": "R-007",
+      "author": "RezSat / Mathematishia contributors",
+      "title": "Later observed main",
+      "url": "https://github.com/RezSat/mathematishia/commit/14da67afbb477fdaf7bb944ae9d649d7164557d5",
+      "access_date": "2026-12-05",
+      "access_status": "authorized_connector",
+      "relevant_section": "PR169 merge; metadata, not complete source audit",
+      "publication": "Repository record"
+    },
+    {
+      "id": "S-51",
+      "author": "Saugata Basu, Richard Pollack, Marie-Françoise Roy",
+      "title": "Algorithms in Real Algebraic Geometry",
+      "url": "https://doi.org/10.1007/3-540-33099-2",
+      "access_date": "2026-12-05",
+      "access_status": "publisher contents",
+      "publication": "2nd ed., Springer 2006",
+      "relevant_section": "real root isolation, sign determination, CAD"
+    },
+    {
+      "id": "S-52",
+      "author": "SymPy contributors",
+      "title": "Number fields documentation",
+      "url": "https://docs.sympy.org/latest/modules/polys/numberfields.html",
+      "access_date": "2026-12-05",
+      "access_status": "documentation excerpts",
+      "publication": "SymPy documentation",
+      "relevant_section": "number fields, primitive element, embeddings"
+    },
+    {
+      "id": "S-53",
+      "author": "A. K. Lenstra, H. W. Lenstra Jr., L. Lovász",
+      "title": "Factoring polynomials with rational coefficients",
+      "url": "https://doi.org/10.1007/BF01457454",
+      "access_date": "2026-12-05",
+      "access_status": "metadata/abstract",
+      "publication": "Math. Ann. 261 (1982), 515–534",
+      "relevant_section": "LLL factorization"
+    },
+    {
+      "id": "S-54",
+      "author": "D. G. Cantor, H. Zassenhaus",
+      "title": "A new algorithm for factoring polynomials over finite fields",
+      "url": "https://doi.org/10.1090/S0025-5718-1981-0606517-5",
+      "access_date": "2026-12-05",
+      "access_status": "metadata/abstract",
+      "publication": "Math. Comp. 36 (1981), 587–592",
+      "relevant_section": "finite-field factorization"
+    },
+    {
+      "id": "S-55",
+      "author": "George E. Collins",
+      "title": "Quantifier elimination for real closed fields by cylindrical algebraic decomposition",
+      "url": "https://doi.org/10.1007/3-540-07407-4_17",
+      "access_date": "2026-12-05",
+      "access_status": "abstract",
+      "publication": "Lecture Notes in Computer Science 33 (1975)",
+      "relevant_section": "CAD"
+    },
+    {
+      "id": "S-56",
+      "author": "D. S. Arnon, G. E. Collins, S. McCallum",
+      "title": "Cylindrical algebraic decomposition I: The basic algorithm",
+      "url": "https://doi.org/10.1137/0213054",
+      "access_date": "2026-12-05",
+      "access_status": "abstract",
+      "publication": "SIAM J. Comput. 13 (1984), 865–877",
+      "relevant_section": "CAD algorithm"
+    },
+    {
+      "id": "S-57",
+      "author": "Jean-Charles Faugère",
+      "title": "A new efficient algorithm for computing Gröbner bases (F4)",
+      "url": "https://doi.org/10.1016/S0022-4049(99)00005-5",
+      "access_date": "2026-12-05",
+      "access_status": "abstract",
+      "publication": "J. Pure Appl. Algebra 139 (1999), 61–88",
+      "relevant_section": "F4"
+    },
+    {
+      "id": "S-58",
+      "author": "Christian Eder, Jean-Charles Faugère",
+      "title": "A survey on signature-based algorithms for computing Gröbner bases",
+      "url": "https://doi.org/10.1016/j.jsc.2016.07.031",
+      "access_date": "2026-12-05",
+      "access_status": "abstract and retrieved excerpts",
+      "publication": "J. Symbolic Computation 80 (2017), 719–784",
+      "relevant_section": "signature methods; termination literature"
+    },
+    {
+      "id": "S-59",
+      "author": "J. C. Faugère, P. Gianni, D. Lazard, T. Mora",
+      "title": "Efficient computation of zero-dimensional Gröbner bases by change of ordering",
+      "url": "https://doi.org/10.1006/jsco.1993.1051",
+      "access_date": "2026-12-05",
+      "access_status": "bibliographic reference via survey; DOI not independently opened",
+      "publication": "J. Symbolic Computation 16 (1993), 329–344",
+      "relevant_section": "FGLM"
+    },
+    {
+      "id": "S-60",
+      "author": "Magma contributors",
+      "title": "Gröbner Bases handbook",
+      "url": "https://docs.magma-maths.org/CommutativeAlgebra/GrobnerBases/groebner.html",
+      "access_date": "2026-12-05",
+      "access_status": "documentation excerpt",
+      "publication": "Magma handbook",
+      "relevant_section": "documented F4, Buchberger and FGLM methods"
+    },
+    {
+      "id": "S-61",
+      "author": "Manuel Bronstein",
+      "title": "Symbolic Integration I: Transcendental Functions",
+      "url": "https://doi.org/10.1007/b138171",
+      "access_date": "2026-12-05",
+      "access_status": "publisher contents preview",
+      "publication": "2nd ed., Springer 2005",
+      "relevant_section": "Hermite, logarithmic integration, differential fields"
+    },
+    {
+      "id": "S-62",
+      "author": "Fredrik Johansson",
+      "title": "Arb: Efficient Arbitrary-Precision Midpoint-Radius Interval Arithmetic",
+      "url": "https://doi.org/10.1109/TC.2017.2690633",
+      "access_date": "2026-12-05",
+      "access_status": "abstract",
+      "publication": "IEEE Trans. Computers 66 (2017)",
+      "relevant_section": "ball arithmetic"
+    },
+    {
+      "id": "S-63",
+      "author": "Marko Petkovšek, Herbert Wilf, Doron Zeilberger",
+      "title": "A=B",
+      "url": "https://www2.math.upenn.edu/~wilf/AeqB.html",
+      "access_date": "2026-12-05",
+      "access_status": "author site excerpt",
+      "publication": "A K Peters 1996",
+      "relevant_section": "hypergeometric summation"
+    },
+    {
+      "id": "S-64",
+      "author": "Wolfram Koepf",
+      "title": "Hypergeometric Summation",
+      "url": "https://doi.org/10.1007/978-1-4471-6464-7",
+      "access_date": "2026-12-05",
+      "access_status": "publisher contents",
+      "publication": "2nd ed., Springer 2014",
+      "relevant_section": "Gosper and Zeilberger"
+    },
+    {
+      "id": "S-65",
+      "author": "NIST DLMF editors",
+      "title": "Gamma function: Asymptotic Expansions",
+      "url": "https://dlmf.nist.gov/5.11",
+      "access_date": "2026-12-05",
+      "access_status": "documentation excerpt",
+      "publication": "DLMF §5.11",
+      "relevant_section": "Gamma asymptotics"
+    },
+    {
+      "id": "S-66",
+      "author": "Nicholas J. Higham",
+      "title": "Accuracy and Stability of Numerical Algorithms",
+      "url": "https://doi.org/10.1137/1.9780898718027",
+      "access_date": "2026-12-05",
+      "access_status": "publisher metadata",
+      "publication": "2nd ed., SIAM 2002",
+      "relevant_section": "backward stability"
+    },
+    {
+      "id": "S-67",
+      "author": "Jonathan Richard Shewchuk",
+      "title": "Adaptive Precision Floating-Point Arithmetic and Fast Robust Geometric Predicates",
+      "url": "https://www.cs.cmu.edu/~quake/robust.html",
+      "access_date": "2026-12-05",
+      "access_status": "author page excerpts",
+      "publication": "Discrete Comput. Geom. 18 (1997), 305–363",
+      "relevant_section": "orientation/incircle predicates"
+    },
+    {
+      "id": "S-68",
+      "author": "OpenCode maintainers",
+      "title": "Console inference API",
+      "url": "https://opencode.ai/docs/console/api/inference/",
+      "access_date": "2026-12-05",
+      "access_status": "search excerpt; open failed",
+      "publication": "official documentation",
+      "relevant_section": "inference API; see also CLI/model docs in 35"
+    },
+    {
+      "id": "S-69",
+      "author": "OpenAI",
+      "title": "Scheduled Tasks in ChatGPT",
+      "url": "https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt",
+      "access_date": "2026-12-05",
+      "access_status": "opened; account capacity not verified",
+      "publication": "Help Center",
+      "relevant_section": "availability and task limits"
+    },
+    {
+      "id": "S-70",
+      "author": "OpenAI",
+      "title": "ChatGPT Work and Codex",
+      "url": "https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex",
+      "access_date": "2026-12-05",
+      "access_status": "search excerpt",
+      "publication": "Help Center",
+      "relevant_section": "execution boundary"
+    },
+    {
+      "id": "S-71",
+      "author": "GitHub",
+      "title": "Actions limits",
+      "url": "https://docs.github.com/en/actions/reference/limits",
+      "access_date": "2026-12-05",
+      "access_status": "opened",
+      "publication": "official documentation",
+      "relevant_section": "job limits and concurrency"
+    },
+    {
+      "id": "S-72",
+      "author": "GitHub",
+      "title": "Actions billing and usage",
+      "url": "https://docs.github.com/en/actions/concepts/billing-and-usage",
+      "access_date": "2026-12-05",
+      "access_status": "search excerpt",
+      "publication": "official documentation",
+      "relevant_section": "billing; no account entitlement inferred"
+    },
+    {
+      "id": "S-73",
+      "author": "GitHub",
+      "title": "REST API rate limits",
+      "url": "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api",
+      "access_date": "2026-12-05",
+      "access_status": "opened",
+      "publication": "official documentation",
+      "relevant_section": "primary/secondary limits"
+    },
+    {
+      "id": "S-74",
+      "author": "GitHub",
+      "title": "Available rules for rulesets",
+      "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets",
+      "access_date": "2026-12-05",
+      "access_status": "search excerpt",
+      "publication": "official documentation",
+      "relevant_section": "required PR and checks"
+    },
+    {
+      "id": "S-75",
+      "author": "SageMath contributors",
+      "title": "Multivariate polynomial ideals",
+      "url": "https://doc.sagemath.org/html/en/reference/polynomial_rings/sage/rings/polynomial/multi_polynomial_ideal.html",
+      "access_date": "2026-12-05",
+      "access_status": "documentation excerpt",
+      "publication": "Sage reference",
+      "relevant_section": "Singular backend, toy Buchberger, FGLM"
+    },
+    {
+      "id": "S-76",
+      "author": "GeoGebra",
+      "title": "Solve, NSolve and Integral commands",
+      "url": "https://geogebra.github.io/docs/manual/en/commands/Solve/",
+      "access_date": "2026-12-05",
+      "access_status": "documentation excerpts",
+      "publication": "GeoGebra manual",
+      "relevant_section": "Solve and related commands"
+    },
+    {
+      "id": "S-77",
+      "author": "Maxima contributors",
+      "title": "Maxima manual",
+      "url": "https://maxima.sourceforge.io/docs/manual/maxima.html",
+      "access_date": "2026-12-05",
+      "access_status": "documentation excerpts",
+      "publication": "5.49.0 documentation observed",
+      "relevant_section": "integration and differential equations"
+    },
+    {
+      "id": "S-78",
+      "author": "FriCAS contributors",
+      "title": "Features",
+      "url": "https://fricas.github.io/features.html",
+      "access_date": "2026-12-05",
+      "access_status": "documentation excerpt",
+      "publication": "official project",
+      "relevant_section": "domain system and integration claims"
+    },
+    {
+      "id": "S-79",
+      "author": "FriCAS contributors",
+      "title": "IntegrationResult",
+      "url": "https://fricas.github.io/api/IntegrationResult.html",
+      "access_date": "2026-12-05",
+      "access_status": "documentation excerpt",
+      "publication": "API reference",
+      "relevant_section": "typed integration components"
+    },
+    {
+      "id": "S-80",
+      "author": "PARI/GP developers",
+      "title": "Polynomials and power series",
+      "url": "https://pari.math.u-bordeaux.fr/dochtml/html/Polynomials_and_power_series.html",
+      "access_date": "2026-12-05",
+      "access_status": "documentation excerpt",
+      "publication": "manual",
+      "relevant_section": "polroots algorithm description"
+    },
+    {
+      "id": "S-81",
+      "author": "PARI/GP developers",
+      "title": "General number fields",
+      "url": "https://pari.math.u-bordeaux.fr/dochtml/ref/General_number_fields.html",
+      "access_date": "2026-12-05",
+      "access_status": "documentation excerpt",
+      "publication": "manual",
+      "relevant_section": "number field structures"
+    },
+    {
+      "id": "S-82",
+      "author": "FLINT contributors",
+      "title": "fmpz_poly",
+      "url": "https://flintlib.org/doc/fmpz_poly/index.html",
+      "access_date": "2026-12-05",
+      "access_status": "documentation excerpt",
+      "publication": "official docs",
+      "relevant_section": "integer polynomial normalization"
+    },
+    {
+      "id": "S-83",
+      "author": "FLINT contributors",
+      "title": "arb_fmpz_poly roots",
+      "url": "https://flintlib.org/doc/arb_fmpz_poly/roots.html",
+      "access_date": "2026-12-05",
+      "access_status": "documentation excerpt",
+      "publication": "official docs",
+      "relevant_section": "real root isolation"
+    },
+    {
+      "id": "S-84",
+      "author": "FLINT contributors",
+      "title": "acb_poly find roots",
+      "url": "https://flintlib.org/doc/acb_poly/find_roots.html",
+      "access_date": "2026-12-05",
+      "access_status": "documentation excerpt",
+      "publication": "official docs",
+      "relevant_section": "complex roots and requirements"
+    },
+    {
+      "id": "S-85",
+      "author": "Singular contributors",
+      "title": "std",
+      "url": "https://www.singular.uni-kl.de/Manual/latest/sing_364.htm",
+      "access_date": "2026-12-05",
+      "access_status": "documentation excerpt",
+      "publication": "manual",
+      "relevant_section": "Buchberger/Mora and coefficient warning"
+    },
+    {
+      "id": "S-86",
+      "author": "Singular contributors",
+      "title": "Gröbner basis routines",
+      "url": "https://www.singular.uni-kl.de/Manual/latest/sing_266.htm",
+      "access_date": "2026-12-05",
+      "access_status": "documentation excerpt",
+      "publication": "manual",
+      "relevant_section": "std/slimgb, hilb/fglm"
+    },
+    {
+      "id": "S-87",
+      "author": "Maplesoft",
+      "title": "SolveTools/PolynomialSystem",
+      "url": "https://www.maplesoft.com/support/help/maple/view.aspx?path=SolveTools/PolynomialSystem",
+      "access_date": "2026-12-05",
+      "access_status": "documentation excerpt",
+      "publication": "Maple help",
+      "relevant_section": "documented methods and restrictions"
+    },
+    {
+      "id": "S-88",
+      "author": "Maplesoft",
+      "title": "RootOf",
+      "url": "https://www.maplesoft.com/support/help/maple/view.aspx?path=RootOf",
+      "access_date": "2026-12-05",
+      "access_status": "documentation excerpt",
+      "publication": "Maple help",
+      "relevant_section": "root representation"
+    },
+    {
+      "id": "S-89",
+      "author": "Wolfram Research",
+      "title": "Reduce",
+      "url": "https://reference.wolfram.com/language/ref/Reduce.html",
+      "access_date": "2026-12-05",
+      "access_status": "documentation excerpt",
+      "publication": "Wolfram Language docs",
+      "relevant_section": "logical solution constraints"
+    },
+    {
+      "id": "S-90",
+      "author": "Wolfram Research",
+      "title": "Solve",
+      "url": "https://reference.wolfram.com/language/ref/Solve.html",
+      "access_date": "2026-12-05",
+      "access_status": "documentation excerpt",
+      "publication": "Wolfram Language docs",
+      "relevant_section": "solution rules and conditions"
+    },
+    {
+      "id": "S-91",
+      "author": "Wolfram Research",
+      "title": "VerifySolutions",
+      "url": "https://reference.wolfram.com/language/ref/VerifySolutions.html",
+      "access_date": "2026-12-05",
+      "access_status": "documentation excerpt",
+      "publication": "Wolfram Language docs",
+      "relevant_section": "solution verification option"
+    },
+    {
+      "id": "S-92",
+      "author": "NIST DLMF editors",
+      "title": "Error Functions, Dawson’s and Fresnel Integrals",
+      "url": "https://dlmf.nist.gov/7",
+      "access_date": "2026-12-05",
+      "access_status": "documentation excerpt",
+      "publication": "DLMF ch. 7",
+      "relevant_section": "erf/erfc"
+    },
+    {
+      "id": "S-93",
+      "author": "NIST DLMF editors",
+      "title": "Incomplete Gamma and Related Functions",
+      "url": "https://dlmf.nist.gov/8",
+      "access_date": "2026-12-05",
+      "access_status": "documentation excerpt",
+      "publication": "DLMF ch. 8",
+      "relevant_section": "gamma and beta ratios"
+    },
+    {
+      "id": "S-94",
+      "author": "NIST/SEMATECH",
+      "title": "e-Handbook of Statistical Methods: Least Squares",
+      "url": "https://www.itl.nist.gov/div898/handbook/pmd/section4/pmd431.htm",
+      "access_date": "2026-12-05",
+      "access_status": "documentation excerpt",
+      "publication": "e-Handbook §4.4.3.1",
+      "relevant_section": "regression criterion"
+    },
+    {
+      "id": "S-95",
+      "author": "Dashu contributors",
+      "title": "Dashu documentation",
+      "url": "https://docs.rs/crate/dashu/latest",
+      "access_date": "2026-12-05",
+      "access_status": "documentation excerpt",
+      "publication": "0.6.2 observed",
+      "relevant_section": "pure Rust arbitrary precision"
+    },
+    {
+      "id": "S-96",
+      "author": "Malachite contributors",
+      "title": "Malachite",
+      "url": "https://www.malachite.rs/",
+      "access_date": "2026-12-05",
+      "access_status": "documentation excerpt",
+      "publication": "official project; cached versions differ",
+      "relevant_section": "rounding and arbitrary precision"
+    },
+    {
+      "id": "S-97",
+      "author": "Rug contributors",
+      "title": "Rug documentation",
+      "url": "https://docs.rs/crate/rug/latest",
+      "access_date": "2026-12-05",
+      "access_status": "documentation excerpt",
+      "publication": "1.30.0 observed",
+      "relevant_section": "LGPL and GMP/MPFR/MPC FFI"
+    },
+    {
+      "id": "S-98",
+      "author": "Inari contributors",
+      "title": "Inari documentation",
+      "url": "https://docs.rs/crate/inari/latest",
+      "access_date": "2026-12-05",
+      "access_status": "documentation excerpt",
+      "publication": "2.0.0 observed",
+      "relevant_section": "interval arithmetic, CPU flags"
+    },
+    {
+      "id": "S-99",
+      "author": "Faer contributors",
+      "title": "Faer documentation",
+      "url": "https://docs.rs/faer/latest/faer/",
+      "access_date": "2026-12-05",
+      "access_status": "documentation excerpt",
+      "publication": "official docs",
+      "relevant_section": "matrix workload"
+    },
+    {
+      "id": "S-100",
+      "author": "Nalgebra contributors",
+      "title": "Nalgebra documentation",
+      "url": "https://docs.rs/nalgebra/latest/nalgebra/",
+      "access_date": "2026-12-05",
+      "access_status": "documentation excerpt",
+      "publication": "official docs",
+      "relevant_section": "linear algebra"
+    },
+    {
+      "id": "S-101",
+      "author": "RustSec contributors",
+      "title": "RustSec Advisory Database",
+      "url": "https://rustsec.org/",
+      "access_date": "2026-12-05",
+      "access_status": "documentation excerpt",
+      "publication": "official project",
+      "relevant_section": "cargo-audit/advisory data"
+    },
+    {
+      "id": "R-008",
+      "author": "Mathematishia contributors",
+      "title": "Active repository ruleset",
+      "url": "https://api.github.com/repos/RezSat/mathematishia/rulesets/27368047",
+      "access_date": "2026-12-05",
+      "access_status": "authorized_connector",
+      "relevant_section": "PR requirement, required checks, zero approving reviews",
+      "publication": "Repository record"
+    },
+    {
+      "id": "R-009",
+      "author": "Mathematishia contributors",
+      "title": "Second pinned main",
+      "url": "https://github.com/RezSat/mathematishia/commit/696ba7e08a56c02644e9fa93f42e02b360710ec2",
+      "access_date": "2026-12-05",
+      "access_status": "authorized_connector",
+      "relevant_section": "actual source and merge metadata",
+      "publication": "Repository record"
+    },
+    {
+      "id": "R-010",
+      "author": "Mathematishia contributors",
+      "title": "Exact head CI",
+      "url": "https://github.com/RezSat/mathematishia/actions/runs/47502816482",
+      "access_date": "2026-12-05",
+      "access_status": "authorized_connector",
+      "relevant_section": "7 jobs success; selected actual job logs inspected",
+      "publication": "Repository record"
+    },
+    {
+      "id": "R-011",
+      "author": "Mathematishia contributors",
+      "title": "Recursive tree and compare",
+      "url": "https://api.github.com/repos/RezSat/mathematishia/git/trees/696ba7e08a56c02644e9fa93f42e02b360710ec2?recursive=1",
+      "access_date": "2026-12-05",
+      "access_status": "authorized_connector",
+      "relevant_section": "untruncated inventory, compare 47 ahead",
+      "publication": "Repository record"
+    },
+    {
+      "id": "R-012",
+      "author": "Mathematishia contributors",
+      "title": "Integrated PR #179 and open #180",
+      "url": "https://github.com/RezSat/mathematishia/pull/179",
+      "access_date": "2026-12-05",
+      "access_status": "authorized_connector",
+      "relevant_section": "merge metadata; PR180 inspected separately",
+      "publication": "Repository record"
+    },
+    {
+      "id": "R-013",
+      "author": "Mathematishia contributors",
+      "title": "Final later main and regression evidence",
+      "url": "https://github.com/RezSat/mathematishia/commit/05a576f40432392f22324f4a3d1f1678d43042d1",
+      "access_date": "2026-12-05",
+      "access_status": "authorized_connector",
+      "publication": "Repository record",
+      "relevant_section": "Later source excerpts, compare 15 ahead, run 47513183639 conclusion and actual TSV counts"
+    }
+  ],
+  "caveat": "Access status explicitly distinguishes excerpts, bibliographic records, opened docs and actual connector evidence. No claim of full primary literature or source audit."
+}

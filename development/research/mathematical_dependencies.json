@@ -1,0 +1,642 @@
+{
+  "schema_version": 1,
+  "edge_semantics": "Algorithm depends_on is a proposed prerequisite for broad implementation, not a mathematical necessity for every special case. Architecture gates separate.",
+  "nodes": [
+    {
+      "id": "ALG-001",
+      "depends_on": []
+    },
+    {
+      "id": "ALG-002",
+      "depends_on": [
+        "ALG-001"
+      ]
+    },
+    {
+      "id": "ALG-003",
+      "depends_on": [
+        "ALG-001",
+        "ALG-002"
+      ]
+    },
+    {
+      "id": "ALG-004",
+      "depends_on": [
+        "ALG-001",
+        "ALG-005",
+        "ALG-007"
+      ]
+    },
+    {
+      "id": "ALG-005",
+      "depends_on": [
+        "ALG-001"
+      ]
+    },
+    {
+      "id": "ALG-006",
+      "depends_on": [
+        "ALG-005",
+        "ALG-033"
+      ]
+    },
+    {
+      "id": "ALG-007",
+      "depends_on": [
+        "ALG-005"
+      ]
+    },
+    {
+      "id": "ALG-008",
+      "depends_on": [
+        "ALG-005"
+      ]
+    },
+    {
+      "id": "ALG-009",
+      "depends_on": [
+        "ALG-002",
+        "ALG-005",
+        "ALG-007"
+      ]
+    },
+    {
+      "id": "ALG-010",
+      "depends_on": [
+        "ALG-002",
+        "ALG-005",
+        "ALG-007",
+        "ALG-009"
+      ]
+    },
+    {
+      "id": "ALG-011",
+      "depends_on": [
+        "ALG-002",
+        "ALG-009"
+      ]
+    },
+    {
+      "id": "ALG-012",
+      "depends_on": [
+        "ALG-002"
+      ]
+    },
+    {
+      "id": "ALG-013",
+      "depends_on": [
+        "ALG-002",
+        "ALG-005"
+      ]
+    },
+    {
+      "id": "ALG-014",
+      "depends_on": [
+        "ALG-002",
+        "ALG-005"
+      ]
+    },
+    {
+      "id": "ALG-015",
+      "depends_on": [
+        "ALG-002",
+        "ALG-013"
+      ]
+    },
+    {
+      "id": "ALG-016",
+      "depends_on": [
+        "ALG-005",
+        "ALG-006",
+        "ALG-013"
+      ]
+    },
+    {
+      "id": "ALG-017",
+      "depends_on": [
+        "ALG-002",
+        "ALG-009"
+      ]
+    },
+    {
+      "id": "ALG-018",
+      "depends_on": [
+        "ALG-013",
+        "ALG-026"
+      ]
+    },
+    {
+      "id": "ALG-019",
+      "depends_on": [
+        "ALG-018",
+        "ALG-009"
+      ]
+    },
+    {
+      "id": "ALG-020",
+      "depends_on": [
+        "ALG-001"
+      ]
+    },
+    {
+      "id": "ALG-021",
+      "depends_on": [
+        "ALG-013",
+        "ALG-020"
+      ]
+    },
+    {
+      "id": "ALG-022",
+      "depends_on": [
+        "ALG-015",
+        "ALG-021"
+      ]
+    },
+    {
+      "id": "ALG-023",
+      "depends_on": [
+        "ALG-015",
+        "ALG-037"
+      ]
+    },
+    {
+      "id": "ALG-024",
+      "depends_on": [
+        "ALG-009",
+        "ALG-013",
+        "ALG-015"
+      ]
+    },
+    {
+      "id": "ALG-025",
+      "depends_on": [
+        "ALG-024",
+        "ALG-026",
+        "ALG-038"
+      ]
+    },
+    {
+      "id": "ALG-026",
+      "depends_on": [
+        "ALG-001"
+      ]
+    },
+    {
+      "id": "ALG-027",
+      "depends_on": [
+        "ALG-007",
+        "ALG-026"
+      ]
+    },
+    {
+      "id": "ALG-028",
+      "depends_on": [
+        "ALG-026",
+        "ALG-037"
+      ]
+    },
+    {
+      "id": "ALG-029",
+      "depends_on": [
+        "ALG-026"
+      ]
+    },
+    {
+      "id": "ALG-030",
+      "depends_on": [
+        "ALG-029",
+        "ALG-004"
+      ]
+    },
+    {
+      "id": "ALG-031",
+      "depends_on": [
+        "ALG-001",
+        "ALG-020"
+      ]
+    },
+    {
+      "id": "ALG-032",
+      "depends_on": [
+        "ALG-031",
+        "ALG-028"
+      ]
+    },
+    {
+      "id": "ALG-033",
+      "depends_on": [
+        "ALG-001"
+      ]
+    },
+    {
+      "id": "ALG-034",
+      "depends_on": []
+    },
+    {
+      "id": "ALG-035",
+      "depends_on": [
+        "ALG-001",
+        "ALG-007",
+        "ALG-020"
+      ]
+    },
+    {
+      "id": "ALG-036",
+      "depends_on": [
+        "ALG-026"
+      ]
+    },
+    {
+      "id": "ALG-037",
+      "depends_on": [
+        "ALG-001"
+      ]
+    },
+    {
+      "id": "ALG-038",
+      "depends_on": [
+        "ALG-037"
+      ]
+    },
+    {
+      "id": "ALG-039",
+      "depends_on": [
+        "ALG-037",
+        "ALG-038"
+      ]
+    },
+    {
+      "id": "ALG-040",
+      "depends_on": [
+        "ALG-002"
+      ]
+    },
+    {
+      "id": "ALG-041",
+      "depends_on": [
+        "ALG-002",
+        "ALG-017",
+        "ALG-040"
+      ]
+    },
+    {
+      "id": "ALG-042",
+      "depends_on": [
+        "ALG-010",
+        "ALG-014",
+        "ALG-037"
+      ]
+    },
+    {
+      "id": "ALG-043",
+      "depends_on": [
+        "ALG-029",
+        "ALG-037",
+        "ALG-038",
+        "ALG-042"
+      ]
+    },
+    {
+      "id": "ALG-044",
+      "depends_on": [
+        "ALG-002",
+        "ALG-009"
+      ]
+    },
+    {
+      "id": "ALG-045",
+      "depends_on": [
+        "ALG-044",
+        "ALG-040"
+      ]
+    },
+    {
+      "id": "ALG-046",
+      "depends_on": [
+        "ALG-044",
+        "ALG-007",
+        "ALG-010"
+      ]
+    },
+    {
+      "id": "ALG-047",
+      "depends_on": [
+        "ALG-001",
+        "ALG-002",
+        "ALG-003"
+      ]
+    },
+    {
+      "id": "ALG-048",
+      "depends_on": [
+        "ALG-003",
+        "ALG-004",
+        "ALG-005",
+        "ALG-007",
+        "ALG-047"
+      ]
+    },
+    {
+      "id": "ALG-049",
+      "depends_on": [
+        "ALG-048",
+        "ALG-006",
+        "ALG-008"
+      ]
+    },
+    {
+      "id": "ALG-050",
+      "depends_on": [
+        "ALG-048",
+        "ALG-059",
+        "ALG-060"
+      ]
+    },
+    {
+      "id": "ALG-051",
+      "depends_on": [
+        "ALG-005",
+        "ALG-006"
+      ]
+    },
+    {
+      "id": "ALG-052",
+      "depends_on": [
+        "ALG-005",
+        "ALG-051"
+      ]
+    },
+    {
+      "id": "ALG-053",
+      "depends_on": [
+        "ALG-007",
+        "ALG-008",
+        "ALG-010",
+        "ALG-044",
+        "ALG-048"
+      ]
+    },
+    {
+      "id": "ALG-054",
+      "depends_on": [
+        "ALG-008",
+        "ALG-051"
+      ]
+    },
+    {
+      "id": "ALG-055",
+      "depends_on": [
+        "ALG-005",
+        "ALG-016",
+        "ALG-044",
+        "ALG-048"
+      ]
+    },
+    {
+      "id": "ALG-056",
+      "depends_on": [
+        "ALG-005",
+        "ALG-055"
+      ]
+    },
+    {
+      "id": "ALG-057",
+      "depends_on": [
+        "ALG-056",
+        "ALG-049"
+      ]
+    },
+    {
+      "id": "ALG-058",
+      "depends_on": [
+        "ALG-013",
+        "ALG-015",
+        "ALG-056",
+        "ALG-057"
+      ]
+    },
+    {
+      "id": "ALG-059",
+      "depends_on": [
+        "ALG-001",
+        "ALG-037"
+      ]
+    },
+    {
+      "id": "ALG-060",
+      "depends_on": [
+        "ALG-059",
+        "ALG-021"
+      ]
+    },
+    {
+      "id": "ALG-061",
+      "depends_on": [
+        "ALG-007",
+        "ALG-014",
+        "ALG-059",
+        "ALG-060"
+      ]
+    },
+    {
+      "id": "ALG-062",
+      "depends_on": [
+        "ALG-039",
+        "ALG-059",
+        "ALG-060",
+        "ALG-061"
+      ]
+    },
+    {
+      "id": "ALG-063",
+      "depends_on": [
+        "ALG-020",
+        "ALG-005",
+        "ALG-044"
+      ]
+    },
+    {
+      "id": "ALG-064",
+      "depends_on": [
+        "ALG-013",
+        "ALG-021",
+        "ALG-044",
+        "ALG-060"
+      ]
+    },
+    {
+      "id": "ALG-065",
+      "depends_on": [
+        "ALG-022",
+        "ALG-023",
+        "ALG-064",
+        "ALG-059"
+      ]
+    },
+    {
+      "id": "ALG-066",
+      "depends_on": [
+        "ALG-018",
+        "ALG-019",
+        "ALG-044",
+        "ALG-053",
+        "ALG-062"
+      ]
+    },
+    {
+      "id": "ALG-067",
+      "depends_on": [
+        "ALG-026",
+        "ALG-001",
+        "ALG-005"
+      ]
+    },
+    {
+      "id": "ALG-068",
+      "depends_on": [
+        "ALG-027",
+        "ALG-048",
+        "ALG-067"
+      ]
+    },
+    {
+      "id": "ALG-069",
+      "depends_on": [
+        "ALG-028",
+        "ALG-059",
+        "ALG-067"
+      ]
+    },
+    {
+      "id": "ALG-070",
+      "depends_on": [
+        "ALG-029",
+        "ALG-030",
+        "ALG-044",
+        "ALG-048"
+      ]
+    },
+    {
+      "id": "ALG-071",
+      "depends_on": [
+        "ALG-036",
+        "ALG-067",
+        "ALG-069"
+      ]
+    },
+    {
+      "id": "ALG-072",
+      "depends_on": [
+        "ALG-011",
+        "ALG-012",
+        "ALG-044",
+        "ALG-048",
+        "ALG-060"
+      ]
+    },
+    {
+      "id": "ALG-073",
+      "depends_on": [
+        "ALG-024",
+        "ALG-025",
+        "ALG-013",
+        "ALG-055",
+        "ALG-062",
+        "ALG-068"
+      ]
+    },
+    {
+      "id": "ALG-074",
+      "depends_on": [
+        "ALG-031",
+        "ALG-023",
+        "ALG-060",
+        "ALG-065"
+      ]
+    },
+    {
+      "id": "ALG-075",
+      "depends_on": [
+        "ALG-032",
+        "ALG-069",
+        "ALG-074"
+      ]
+    },
+    {
+      "id": "ALG-076",
+      "depends_on": [
+        "ALG-035",
+        "ALG-063",
+        "ALG-048",
+        "ALG-074"
+      ]
+    },
+    {
+      "id": "ALG-077",
+      "depends_on": [
+        "ALG-033",
+        "ALG-034",
+        "ALG-005",
+        "ALG-067"
+      ]
+    },
+    {
+      "id": "ALG-078",
+      "depends_on": [
+        "ALG-040",
+        "ALG-041",
+        "ALG-044",
+        "ALG-045"
+      ]
+    },
+    {
+      "id": "ALG-079",
+      "depends_on": [
+        "ALG-042",
+        "ALG-043",
+        "ALG-059",
+        "ALG-061",
+        "ALG-070"
+      ]
+    },
+    {
+      "id": "ALG-080",
+      "depends_on": [
+        "ALG-017",
+        "ALG-044",
+        "ALG-046",
+        "ALG-078"
+      ]
+    }
+  ],
+  "architecture_gates": {
+    "A-002": [
+      "ALG-002",
+      "ALG-009",
+      "ALG-013",
+      "ALG-040"
+    ],
+    "A-003": [
+      "ALG-004",
+      "ALG-005",
+      "ALG-006",
+      "ALG-008",
+      "ALG-026"
+    ],
+    "A-004": [
+      "ALG-017",
+      "ALG-041"
+    ],
+    "A-005": [
+      "ALG-037",
+      "ALG-038",
+      "ALG-039",
+      "ALG-042"
+    ],
+    "A-006": [
+      "ALG-040",
+      "ALG-041",
+      "ALG-043"
+    ]
+  }
+}

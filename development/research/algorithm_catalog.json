@@ -1,0 +1,932 @@
+{
+  "schema_version": 1,
+  "algorithms": [
+    {
+      "id": "ALG-001",
+      "title": "normalized exact rationals",
+      "document": "04_MATHEMATICAL_FOUNDATIONS.md",
+      "section": "ALG-001: normalized exact rationals",
+      "status": "initial_research_requires_review",
+      "depends_on": []
+    },
+    {
+      "id": "ALG-002",
+      "title": "definedness-preserving rewriting",
+      "document": "04_MATHEMATICAL_FOUNDATIONS.md",
+      "section": "ALG-002: definedness-preserving rewriting",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-001"
+      ]
+    },
+    {
+      "id": "ALG-003",
+      "title": "exact principal square roots and radicals",
+      "document": "04_MATHEMATICAL_FOUNDATIONS.md",
+      "section": "ALG-003: exact principal square roots and radicals",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-001",
+        "ALG-002"
+      ]
+    },
+    {
+      "id": "ALG-004",
+      "title": "real algebraic numbers (proposal)",
+      "document": "04_MATHEMATICAL_FOUNDATIONS.md",
+      "section": "ALG-004: real algebraic numbers (proposal)",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-001",
+        "ALG-005",
+        "ALG-007"
+      ]
+    },
+    {
+      "id": "ALG-005",
+      "title": "polynomial Euclidean algorithm and rational functions",
+      "document": "05_SYMBOLIC_ALGEBRA.md",
+      "section": "ALG-005: polynomial Euclidean algorithm and rational functions",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-001"
+      ]
+    },
+    {
+      "id": "ALG-006",
+      "title": "square-free and modular factorization",
+      "document": "05_SYMBOLIC_ALGEBRA.md",
+      "section": "ALG-006: square-free and modular factorization",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-005",
+        "ALG-033"
+      ]
+    },
+    {
+      "id": "ALG-007",
+      "title": "Sturm root isolation and multiplicities",
+      "document": "06_EQUATION_SOLVING.md",
+      "section": "ALG-007: Sturm root isolation and multiplicities",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-005"
+      ]
+    },
+    {
+      "id": "ALG-008",
+      "title": "Buchberger and ideal certificates",
+      "document": "05_SYMBOLIC_ALGEBRA.md",
+      "section": "ALG-008: Buchberger and ideal certificates",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-005"
+      ]
+    },
+    {
+      "id": "ALG-009",
+      "title": "solution-set semantics and reversible algebra",
+      "document": "06_EQUATION_SOLVING.md",
+      "section": "ALG-009: solution-set semantics and reversible algebra",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-002",
+        "ALG-005",
+        "ALG-007"
+      ]
+    },
+    {
+      "id": "ALG-010",
+      "title": "exact rational inequality sign charts",
+      "document": "06_EQUATION_SOLVING.md",
+      "section": "ALG-010: exact rational inequality sign charts",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-002",
+        "ALG-005",
+        "ALG-007",
+        "ALG-009"
+      ]
+    },
+    {
+      "id": "ALG-011",
+      "title": "complete affine periodic solving over R",
+      "document": "07_TRIGONOMETRY.md",
+      "section": "ALG-011: complete affine periodic solving over R",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-002",
+        "ALG-009"
+      ]
+    },
+    {
+      "id": "ALG-012",
+      "title": "trigonometric identity verification",
+      "document": "07_TRIGONOMETRY.md",
+      "section": "ALG-012: trigonometric identity verification",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-002"
+      ]
+    },
+    {
+      "id": "ALG-013",
+      "title": "symbolic differentiation with domain tracking",
+      "document": "08_CALCULUS.md",
+      "section": "ALG-013: symbolic differentiation with domain tracking",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-002",
+        "ALG-005"
+      ]
+    },
+    {
+      "id": "ALG-014",
+      "title": "rational limits and shifted standard limits",
+      "document": "08_CALCULUS.md",
+      "section": "ALG-014: rational limits and shifted standard limits",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-002",
+        "ALG-005"
+      ]
+    },
+    {
+      "id": "ALG-015",
+      "title": "substitution and polynomial-times-elementary integration",
+      "document": "08_CALCULUS.md",
+      "section": "ALG-015: substitution and polynomial-times-elementary integration",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-002",
+        "ALG-013"
+      ]
+    },
+    {
+      "id": "ALG-016",
+      "title": "partial fractions and Hermite reduction (priority #152)",
+      "document": "08_CALCULUS.md",
+      "section": "ALG-016: partial fractions and Hermite reduction (priority #152)",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-005",
+        "ALG-006",
+        "ALG-013"
+      ]
+    },
+    {
+      "id": "ALG-017",
+      "title": "checked derivations",
+      "document": "18_TEACHING_AND_PROOFS.md",
+      "section": "ALG-017: checked derivations",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-002",
+        "ALG-009"
+      ]
+    },
+    {
+      "id": "ALG-018",
+      "title": "multivariate derivatives and stationary-point classification",
+      "document": "09_MULTIVARIATE_MATHEMATICS.md",
+      "section": "ALG-018: multivariate derivatives and stationary-point classification",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-013",
+        "ALG-026"
+      ]
+    },
+    {
+      "id": "ALG-019",
+      "title": "constrained extrema and coordinate transformations",
+      "document": "09_MULTIVARIATE_MATHEMATICS.md",
+      "section": "ALG-019: constrained extrema and coordinate transformations",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-018",
+        "ALG-009"
+      ]
+    },
+    {
+      "id": "ALG-020",
+      "title": "exact finite sequences and sums",
+      "document": "10_SERIES_AND_TRANSFORMS.md",
+      "section": "ALG-020: exact finite sequences and sums",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-001"
+      ]
+    },
+    {
+      "id": "ALG-021",
+      "title": "finite power series and convergence",
+      "document": "10_SERIES_AND_TRANSFORMS.md",
+      "section": "ALG-021: finite power series and convergence",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-013",
+        "ALG-020"
+      ]
+    },
+    {
+      "id": "ALG-022",
+      "title": "transform contracts",
+      "document": "10_SERIES_AND_TRANSFORMS.md",
+      "section": "ALG-022: transform contracts",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-015",
+        "ALG-021"
+      ]
+    },
+    {
+      "id": "ALG-023",
+      "title": "Gamma/Beta exact values and numerical branch requirements",
+      "document": "10_SERIES_AND_TRANSFORMS.md",
+      "section": "ALG-023: Gamma/Beta exact values and numerical branch requirements",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-015",
+        "ALG-037"
+      ]
+    },
+    {
+      "id": "ALG-024",
+      "title": "separable and first-order linear ODEs",
+      "document": "11_DIFFERENTIAL_EQUATIONS.md",
+      "section": "ALG-024: separable and first-order linear ODEs",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-009",
+        "ALG-013",
+        "ALG-015"
+      ]
+    },
+    {
+      "id": "ALG-025",
+      "title": "constant-coefficient linear ODE and numerical IVP",
+      "document": "11_DIFFERENTIAL_EQUATIONS.md",
+      "section": "ALG-025: constant-coefficient linear ODE and numerical IVP",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-024",
+        "ALG-026",
+        "ALG-038"
+      ]
+    },
+    {
+      "id": "ALG-026",
+      "title": "exact linear systems, determinant, rank",
+      "document": "12_LINEAR_ALGEBRA.md",
+      "section": "ALG-026: exact linear systems, determinant, rank",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-001"
+      ]
+    },
+    {
+      "id": "ALG-027",
+      "title": "eigenvalues and eigenvectors",
+      "document": "12_LINEAR_ALGEBRA.md",
+      "section": "ALG-027: eigenvalues and eigenvectors",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-007",
+        "ALG-026"
+      ]
+    },
+    {
+      "id": "ALG-028",
+      "title": "numerical least squares and stability",
+      "document": "12_LINEAR_ALGEBRA.md",
+      "section": "ALG-028: numerical least squares and stability",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-026",
+        "ALG-037"
+      ]
+    },
+    {
+      "id": "ALG-029",
+      "title": "rational vectors and affine intersections",
+      "document": "13_GEOMETRY.md",
+      "section": "ALG-029: rational vectors and affine intersections",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-026"
+      ]
+    },
+    {
+      "id": "ALG-030",
+      "title": "geometric predicates and construction certificates",
+      "document": "13_GEOMETRY.md",
+      "section": "ALG-030: geometric predicates and construction certificates",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-029",
+        "ALG-004"
+      ]
+    },
+    {
+      "id": "ALG-031",
+      "title": "discrete distributions and combinatorics",
+      "document": "14_PROBABILITY_STATISTICS.md",
+      "section": "ALG-031: discrete distributions and combinatorics",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-001",
+        "ALG-020"
+      ]
+    },
+    {
+      "id": "ALG-032",
+      "title": "stable moments, regression, inference contracts",
+      "document": "14_PROBABILITY_STATISTICS.md",
+      "section": "ALG-032: stable moments, regression, inference contracts",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-031",
+        "ALG-028"
+      ]
+    },
+    {
+      "id": "ALG-033",
+      "title": "exact modular arithmetic and CRT",
+      "document": "15_ADVANCED_MATHEMATICS.md",
+      "section": "ALG-033: exact modular arithmetic and CRT",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-001"
+      ]
+    },
+    {
+      "id": "ALG-034",
+      "title": "discrete graph algorithms and verification",
+      "document": "15_ADVANCED_MATHEMATICS.md",
+      "section": "ALG-034: discrete graph algorithms and verification",
+      "status": "initial_research_requires_review",
+      "depends_on": []
+    },
+    {
+      "id": "ALG-035",
+      "title": "units, financial mathematics and cash-flow verification",
+      "document": "16_APPLIED_MATHEMATICS.md",
+      "section": "ALG-035: units, financial mathematics and cash-flow verification",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-001",
+        "ALG-007",
+        "ALG-020"
+      ]
+    },
+    {
+      "id": "ALG-036",
+      "title": "linear programming contract",
+      "document": "16_APPLIED_MATHEMATICS.md",
+      "section": "ALG-036: linear programming contract",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-026"
+      ]
+    },
+    {
+      "id": "ALG-037",
+      "title": "interval and ball arithmetic",
+      "document": "17_NUMERICAL_METHODS.md",
+      "section": "ALG-037: interval and ball arithmetic",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-001"
+      ]
+    },
+    {
+      "id": "ALG-038",
+      "title": "root finding and certified uniqueness",
+      "document": "17_NUMERICAL_METHODS.md",
+      "section": "ALG-038: root finding and certified uniqueness",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-037"
+      ]
+    },
+    {
+      "id": "ALG-039",
+      "title": "interpolation, integration and optimization",
+      "document": "17_NUMERICAL_METHODS.md",
+      "section": "ALG-039: interpolation, integration and optimization",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-037",
+        "ALG-038"
+      ]
+    },
+    {
+      "id": "ALG-040",
+      "title": "bounded parsing and semantic lowering",
+      "document": "19_INPUT_OUTPUT_SYSTEMS.md",
+      "section": "ALG-040: bounded parsing and semantic lowering",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-002"
+      ]
+    },
+    {
+      "id": "ALG-041",
+      "title": "exact output and wire contracts",
+      "document": "19_INPUT_OUTPUT_SYSTEMS.md",
+      "section": "ALG-041: exact output and wire contracts",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-002",
+        "ALG-017",
+        "ALG-040"
+      ]
+    },
+    {
+      "id": "ALG-042",
+      "title": "discontinuity-aware explicit function plots",
+      "document": "20_GRAPHING_AND_VISUALIZATION.md",
+      "section": "ALG-042: discontinuity-aware explicit function plots",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-010",
+        "ALG-014",
+        "ALG-037"
+      ]
+    },
+    {
+      "id": "ALG-043",
+      "title": "implicit curves and inequality regions",
+      "document": "20_GRAPHING_AND_VISUALIZATION.md",
+      "section": "ALG-043: implicit curves and inequality regions",
+      "status": "initial_research_requires_review",
+      "depends_on": [
+        "ALG-029",
+        "ALG-037",
+        "ALG-038",
+        "ALG-042"
+      ]
+    },
+    {
+      "id": "ALG-044",
+      "title": "partial-function semantics and checked domain preservation",
+      "document": "29_DOMAIN_LOGIC_AND_PROVENANCE.md",
+      "section": "ALG-044: partial-function semantics and checked domain preservation",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-002",
+        "ALG-009"
+      ]
+    },
+    {
+      "id": "ALG-045",
+      "title": "capture-avoiding substitution and guard composition",
+      "document": "29_DOMAIN_LOGIC_AND_PROVENANCE.md",
+      "section": "ALG-045: capture-avoiding substitution and guard composition",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-044",
+        "ALG-040"
+      ]
+    },
+    {
+      "id": "ALG-046",
+      "title": "bounded assumption reasoning and logical certificates",
+      "document": "29_DOMAIN_LOGIC_AND_PROVENANCE.md",
+      "section": "ALG-046: bounded assumption reasoning and logical certificates",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-044",
+        "ALG-007",
+        "ALG-010"
+      ]
+    },
+    {
+      "id": "ALG-047",
+      "title": "exact scalar efficiency and safe root extraction",
+      "document": "29_DOMAIN_LOGIC_AND_PROVENANCE.md",
+      "section": "ALG-047: exact scalar efficiency and safe root extraction",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-001",
+        "ALG-002",
+        "ALG-003"
+      ]
+    },
+    {
+      "id": "ALG-048",
+      "title": "canonical real algebraic numbers and order",
+      "document": "30_ALGEBRAIC_NUMBERS_AND_CERTIFIED_ROOTS.md",
+      "section": "ALG-048: canonical real algebraic numbers and order",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-003",
+        "ALG-004",
+        "ALG-005",
+        "ALG-007",
+        "ALG-047"
+      ]
+    },
+    {
+      "id": "ALG-049",
+      "title": "arithmetic across algebraic fields with selected embeddings",
+      "document": "30_ALGEBRAIC_NUMBERS_AND_CERTIFIED_ROOTS.md",
+      "section": "ALG-049: arithmetic across algebraic fields with selected embeddings",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-048",
+        "ALG-006",
+        "ALG-008"
+      ]
+    },
+    {
+      "id": "ALG-050",
+      "title": "complex algebraic root isolation by argument principle",
+      "document": "30_ALGEBRAIC_NUMBERS_AND_CERTIFIED_ROOTS.md",
+      "section": "ALG-050: complex algebraic root isolation by argument principle",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-048",
+        "ALG-059",
+        "ALG-060"
+      ]
+    },
+    {
+      "id": "ALG-051",
+      "title": "finite-field factorization beyond divisor enumeration",
+      "document": "31_FACTORING_GROEBNER_AND_ELIMINATION.md",
+      "section": "ALG-051: finite-field factorization beyond divisor enumeration",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-005",
+        "ALG-006"
+      ]
+    },
+    {
+      "id": "ALG-052",
+      "title": "complete modular rational factoring (Zassenhaus-style) and lattice alternative",
+      "document": "31_FACTORING_GROEBNER_AND_ELIMINATION.md",
+      "section": "ALG-052: complete modular rational factoring (Zassenhaus-style) and lattice alternative",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-005",
+        "ALG-051"
+      ]
+    },
+    {
+      "id": "ALG-053",
+      "title": "semialgebraic equations, inequalities and cylindrical algebraic decomposition",
+      "document": "31_FACTORING_GROEBNER_AND_ELIMINATION.md",
+      "section": "ALG-053: semialgebraic equations, inequalities and cylindrical algebraic decomposition",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-007",
+        "ALG-008",
+        "ALG-010",
+        "ALG-044",
+        "ALG-048"
+      ]
+    },
+    {
+      "id": "ALG-054",
+      "title": "scalable Gröbner bases, F4/F5/FGLM and ideal certificates",
+      "document": "31_FACTORING_GROEBNER_AND_ELIMINATION.md",
+      "section": "ALG-054: scalable Gröbner bases, F4/F5/FGLM and ideal certificates",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-008",
+        "ALG-051"
+      ]
+    },
+    {
+      "id": "ALG-055",
+      "title": "general real rational integration via exact partial fractions",
+      "document": "32_RATIONAL_AND_ELEMENTARY_INTEGRATION.md",
+      "section": "ALG-055: general real rational integration via exact partial fractions",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-005",
+        "ALG-016",
+        "ALG-044",
+        "ALG-048"
+      ]
+    },
+    {
+      "id": "ALG-056",
+      "title": "Hermite reduction over characteristic-zero rational functions",
+      "document": "32_RATIONAL_AND_ELEMENTARY_INTEGRATION.md",
+      "section": "ALG-056: Hermite reduction over characteristic-zero rational functions",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-005",
+        "ALG-055"
+      ]
+    },
+    {
+      "id": "ALG-057",
+      "title": "logarithmic part by Rothstein–Trager (RT), LRT alternative",
+      "document": "32_RATIONAL_AND_ELEMENTARY_INTEGRATION.md",
+      "section": "ALG-057: logarithmic part by Rothstein–Trager (RT), LRT alternative",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-056",
+        "ALG-049"
+      ]
+    },
+    {
+      "id": "ALG-058",
+      "title": "elementary integrability and Risch-style dispatch",
+      "document": "32_RATIONAL_AND_ELEMENTARY_INTEGRATION.md",
+      "section": "ALG-058: elementary integrability and Risch-style dispatch",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-013",
+        "ALG-015",
+        "ALG-056",
+        "ALG-057"
+      ]
+    },
+    {
+      "id": "ALG-059",
+      "title": "exact interval and directed-rounding arithmetic",
+      "document": "33_CERTIFIED_NUMERICAL_ANALYSIS.md",
+      "section": "ALG-059: exact interval and directed-rounding arithmetic",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-001",
+        "ALG-037"
+      ]
+    },
+    {
+      "id": "ALG-060",
+      "title": "certified elementary functions and constants",
+      "document": "33_CERTIFIED_NUMERICAL_ANALYSIS.md",
+      "section": "ALG-060: certified elementary functions and constants",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-059",
+        "ALG-021"
+      ]
+    },
+    {
+      "id": "ALG-061",
+      "title": "numerical root-finding with existence, uniqueness and completeness",
+      "document": "33_CERTIFIED_NUMERICAL_ANALYSIS.md",
+      "section": "ALG-061: numerical root-finding with existence, uniqueness and completeness",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-007",
+        "ALG-014",
+        "ALG-059",
+        "ALG-060"
+      ]
+    },
+    {
+      "id": "ALG-062",
+      "title": "certified quadrature and numerical ODE building blocks",
+      "document": "33_CERTIFIED_NUMERICAL_ANALYSIS.md",
+      "section": "ALG-062: certified quadrature and numerical ODE building blocks",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-039",
+        "ALG-059",
+        "ALG-060",
+        "ALG-061"
+      ]
+    },
+    {
+      "id": "ALG-063",
+      "title": "finite and symbolic sums, hypergeometric telescoping and recurrence verification",
+      "document": "34_UNDERGRADUATE_AND_APPLIED_ALGORITHMS.md",
+      "section": "ALG-063: finite and symbolic sums, hypergeometric telescoping and recurrence verification",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-020",
+        "ALG-005",
+        "ALG-044"
+      ]
+    },
+    {
+      "id": "ALG-064",
+      "title": "formal power series vs analytic convergence",
+      "document": "34_UNDERGRADUATE_AND_APPLIED_ALGORITHMS.md",
+      "section": "ALG-064: formal power series vs analytic convergence",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-013",
+        "ALG-021",
+        "ALG-044",
+        "ALG-060"
+      ]
+    },
+    {
+      "id": "ALG-065",
+      "title": "Laplace, Fourier and special-function algorithms with domains",
+      "document": "34_UNDERGRADUATE_AND_APPLIED_ALGORITHMS.md",
+      "section": "ALG-065: Laplace, Fourier and special-function algorithms with domains",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-022",
+        "ALG-023",
+        "ALG-064",
+        "ALG-059"
+      ]
+    },
+    {
+      "id": "ALG-066",
+      "title": "multivariate differentiation, constrained extrema and coordinate transformations",
+      "document": "34_UNDERGRADUATE_AND_APPLIED_ALGORITHMS.md",
+      "section": "ALG-066: multivariate differentiation, constrained extrema and coordinate transformations",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-018",
+        "ALG-019",
+        "ALG-044",
+        "ALG-053",
+        "ALG-062"
+      ]
+    },
+    {
+      "id": "ALG-067",
+      "title": "fraction-free elimination, exact rank and linear-system certificates",
+      "document": "37_LINEAR_ALGEBRA_GEOMETRY_AND_OPTIMIZATION.md",
+      "section": "ALG-067: fraction-free elimination, exact rank and linear-system certificates",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-026",
+        "ALG-001",
+        "ALG-005"
+      ]
+    },
+    {
+      "id": "ALG-068",
+      "title": "characteristic polynomials, eigenspaces and matrix functions",
+      "document": "37_LINEAR_ALGEBRA_GEOMETRY_AND_OPTIMIZATION.md",
+      "section": "ALG-068: characteristic polynomials, eigenspaces and matrix functions",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-027",
+        "ALG-048",
+        "ALG-067"
+      ]
+    },
+    {
+      "id": "ALG-069",
+      "title": "stable numerical linear algebra and least squares",
+      "document": "37_LINEAR_ALGEBRA_GEOMETRY_AND_OPTIMIZATION.md",
+      "section": "ALG-069: stable numerical linear algebra and least squares",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-028",
+        "ALG-059",
+        "ALG-067"
+      ]
+    },
+    {
+      "id": "ALG-070",
+      "title": "exact Euclidean/coordinate geometry and robust predicates",
+      "document": "37_LINEAR_ALGEBRA_GEOMETRY_AND_OPTIMIZATION.md",
+      "section": "ALG-070: exact Euclidean/coordinate geometry and robust predicates",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-029",
+        "ALG-030",
+        "ALG-044",
+        "ALG-048"
+      ]
+    },
+    {
+      "id": "ALG-071",
+      "title": "exact linear programming and convex optimization certificates",
+      "document": "37_LINEAR_ALGEBRA_GEOMETRY_AND_OPTIMIZATION.md",
+      "section": "ALG-071: exact linear programming and convex optimization certificates",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-036",
+        "ALG-067",
+        "ALG-069"
+      ]
+    },
+    {
+      "id": "ALG-072",
+      "title": "inverse trigonometric and parametric equation sets",
+      "document": "38_REMAINING_DOMAIN_ALGORITHMS.md",
+      "section": "ALG-072: inverse trigonometric and parametric equation sets",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-011",
+        "ALG-012",
+        "ALG-044",
+        "ALG-048",
+        "ALG-060"
+      ]
+    },
+    {
+      "id": "ALG-073",
+      "title": "differential equations — symbolic classifications and verified solutions",
+      "document": "38_REMAINING_DOMAIN_ALGORITHMS.md",
+      "section": "ALG-073: differential equations — symbolic classifications and verified solutions",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-024",
+        "ALG-025",
+        "ALG-013",
+        "ALG-055",
+        "ALG-062",
+        "ALG-068"
+      ]
+    },
+    {
+      "id": "ALG-074",
+      "title": "distributions, tails and exact probability",
+      "document": "38_REMAINING_DOMAIN_ALGORITHMS.md",
+      "section": "ALG-074: distributions, tails and exact probability",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-031",
+        "ALG-023",
+        "ALG-060",
+        "ALG-065"
+      ]
+    },
+    {
+      "id": "ALG-075",
+      "title": "statistical inference, regression and estimation",
+      "document": "38_REMAINING_DOMAIN_ALGORITHMS.md",
+      "section": "ALG-075: statistical inference, regression and estimation",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-032",
+        "ALG-069",
+        "ALG-074"
+      ]
+    },
+    {
+      "id": "ALG-076",
+      "title": "applied mathematics — units, finance and mechanics",
+      "document": "38_REMAINING_DOMAIN_ALGORITHMS.md",
+      "section": "ALG-076: applied mathematics — units, finance and mechanics",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-035",
+        "ALG-063",
+        "ALG-048",
+        "ALG-074"
+      ]
+    },
+    {
+      "id": "ALG-077",
+      "title": "integer equations, finite groups and graph algorithms",
+      "document": "38_REMAINING_DOMAIN_ALGORITHMS.md",
+      "section": "ALG-077: integer equations, finite groups and graph algorithms",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-033",
+        "ALG-034",
+        "ALG-005",
+        "ALG-067"
+      ]
+    },
+    {
+      "id": "ALG-078",
+      "title": "robust parsing, typed wire and mathematical image input",
+      "document": "38_REMAINING_DOMAIN_ALGORITHMS.md",
+      "section": "ALG-078: robust parsing, typed wire and mathematical image input",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-040",
+        "ALG-041",
+        "ALG-044",
+        "ALG-045"
+      ]
+    },
+    {
+      "id": "ALG-079",
+      "title": "certified graphing and geometry visualization",
+      "document": "38_REMAINING_DOMAIN_ALGORITHMS.md",
+      "section": "ALG-079: certified graphing and geometry visualization",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-042",
+        "ALG-043",
+        "ALG-059",
+        "ALG-061",
+        "ALG-070"
+      ]
+    },
+    {
+      "id": "ALG-080",
+      "title": "independent teaching traces, hints and answer checking",
+      "document": "38_REMAINING_DOMAIN_ALGORITHMS.md",
+      "section": "ALG-080: independent teaching traces, hints and answer checking",
+      "status": "expanded_research_review_gated",
+      "depends_on": [
+        "ALG-017",
+        "ALG-044",
+        "ALG-046",
+        "ALG-078"
+      ]
+    }
+  ],
+  "status": "80 research records; bounded slices readiness differentiated in 39 and research_readiness.json, not complete 30-point coverage"
+}

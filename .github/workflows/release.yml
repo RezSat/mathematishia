@@ -142,7 +142,8 @@ jobs:
         shell: bash
         run: |
           python -m pip install 'maturin==1.11.5'
-          python -m maturin sdist --manifest-path crates/python/Cargo.toml --out sdist --locked
+          cargo metadata --locked --format-version 1 > /dev/null
+          python -m maturin sdist --manifest-path crates/python/Cargo.toml --out sdist
           MATURIN_PEP517_ARGS=--locked python -m pip wheel --no-deps --no-build-isolation --wheel-dir rebuilt sdist/*.tar.gz
           python scripts/release/test_wheel.py rebuilt ${{ needs.validate.outputs.version }}
       - uses: actions/upload-artifact@v4

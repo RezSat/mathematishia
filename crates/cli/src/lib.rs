@@ -29,6 +29,7 @@ use mathematishia_kernel::{
 
 pub const HELP: &str = "Mathematishia (early exact-math CLI)
 Usage:
+  mathematishia --version
   mathematishia expr <EXPRESSION>
   mathematishia domain <EXPRESSION_OR_EQUATION>
   mathematishia subdomain <EXPRESSION> <SYMBOL> <REPLACEMENT>
@@ -424,6 +425,7 @@ fn show_equation(equation: &Equation) -> String {
 pub fn run(args: &[&str]) -> Result<String, CliError> {
     match args {
         [] | ["--help" | "-h" | "help"] => Ok(HELP.to_owned()),
+        ["--version" | "-V"] => Ok(format!("mathematishia {}", env!("CARGO_PKG_VERSION"))),
         [commands @ .., "--json"] => checked_results::json(commands),
         [..] if args.contains(&"--json") => Err(invalid("--json must be the final argument")),
         ["isolate", input, name, width] => checked_results::isolate(input, name, width),

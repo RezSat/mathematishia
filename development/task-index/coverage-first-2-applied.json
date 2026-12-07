@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "baseline": "35a70963130ca49beca2fb3de0117ff974a65898",
+  "tasks": [
+    {
+      "id": "MAT-APP-0301",
+      "title": "Exact loan amortization schedules",
+      "subsystem": "applied",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-APP-0101"
+      ],
+      "research_ids": [
+        "ALG-035",
+        "ALG-076"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/applied/MAT-APP-0301.md",
+      "owns": [
+        "crates/kernel/src/loan_schedule.rs",
+        "crates/kernel/tests/loan_schedule_mat_app_0301.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical review, exact source reconciliation and verified prerequisite integration."
+      ]
+    },
+    {
+      "id": "MAT-APP-0302",
+      "title": "Discrete life-table survival and contingency values",
+      "subsystem": "applied",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-APP-0101",
+        "MAT-STA-0301"
+      ],
+      "research_ids": [
+        "ALG-035",
+        "ALG-076",
+        "ALG-074"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/applied/MAT-APP-0302.md",
+      "owns": [
+        "crates/kernel/src/actuarial.rs",
+        "crates/kernel/tests/actuarial_mat_app_0302.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical review, exact source reconciliation and verified prerequisite integration."
+      ]
+    },
+    {
+      "id": "MAT-APP-0303",
+      "title": "Unit-aware Newtonian force, work and energy",
+      "subsystem": "applied",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-APP-0102",
+        "MAT-APP-0103"
+      ],
+      "research_ids": [
+        "ALG-035",
+        "ALG-076"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/applied/MAT-APP-0303.md",
+      "owns": [
+        "crates/kernel/src/mechanics.rs",
+        "crates/kernel/tests/mechanics_mat_app_0303.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical review, exact source reconciliation and verified prerequisite integration."
+      ]
+    },
+    {
+      "id": "MAT-APP-0304",
+      "title": "Structured mathematical word-problem models",
+      "subsystem": "applied",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-APP-0102"
+      ],
+      "research_ids": [
+        "ALG-035",
+        "ALG-076",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/applied/MAT-APP-0304.md",
+      "owns": [
+        "crates/kernel/src/word_problem.rs",
+        "crates/kernel/tests/word_problem_mat_app_0304.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical review, exact source reconciliation and verified prerequisite integration."
+      ]
+    }
+  ]
+}

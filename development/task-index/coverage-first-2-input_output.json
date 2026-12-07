@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "baseline": "35a70963130ca49beca2fb3de0117ff974a65898",
+  "tasks": [
+    {
+      "id": "MAT-IO-0301",
+      "title": "Opt-in notation parser for systems, matrices and sets",
+      "subsystem": "input_output",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-SEM-0201"
+      ],
+      "research_ids": [
+        "ALG-040",
+        "ALG-041",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/input_output/MAT-IO-0301.md",
+      "owns": [
+        "crates/frontend/src/structured_notation.rs",
+        "crates/frontend/src/lib.rs",
+        "crates/frontend/tests/structured_notation.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical review, exact source reconciliation and verified prerequisite integration."
+      ]
+    },
+    {
+      "id": "MAT-IO-0302",
+      "title": "Safe bounded LaTeX input subset",
+      "subsystem": "input_output",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-IO-0301"
+      ],
+      "research_ids": [
+        "ALG-040",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/input_output/MAT-IO-0302.md",
+      "owns": [
+        "crates/frontend/src/latex.rs",
+        "crates/frontend/src/lib.rs",
+        "crates/frontend/tests/latex_input.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical review, exact source reconciliation and verified prerequisite integration."
+      ]
+    },
+    {
+      "id": "MAT-IO-0303",
+      "title": "Canonical structured output, LaTeX and MathML",
+      "subsystem": "input_output",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-SEM-0201"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078",
+        "ALG-080"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/input_output/MAT-IO-0303.md",
+      "owns": [
+        "crates/kernel/src/problem_result/wire/rendering.rs",
+        "crates/kernel/src/problem_result/wire.rs",
+        "crates/kernel/tests/structured_rendering.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical review, exact source reconciliation and verified prerequisite integration."
+      ]
+    },
+    {
+      "id": "MAT-IO-0304",
+      "title": "Constrained prose and mathematical image adapter design",
+      "subsystem": "input_output",
+      "type": "research",
+      "priority": 74,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read"
+      ],
+      "status": "research_required",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-APP-0304",
+        "MAT-IO-0301"
+      ],
+      "research_ids": [
+        "ALG-040",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/input_output/MAT-IO-0304.md",
+      "owns": [
+        "development/architecture/MAT-IO-0304.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Resolve stated mathematical design and obtain independent review before implementation decomposition."
+      ]
+    }
+  ]
+}

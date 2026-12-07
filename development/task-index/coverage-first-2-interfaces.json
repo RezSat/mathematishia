@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "baseline": "35a70963130ca49beca2fb3de0117ff974a65898",
+  "tasks": [
+    {
+      "id": "MAT-API-0301",
+      "title": "Shared native operation registry and versioned transport",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-SEM-0201",
+        "MAT-IO-0303"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-0301.md",
+      "owns": [
+        "crates/kernel/src/problem_result/operation_registry.rs",
+        "crates/kernel/src/problem_result.rs",
+        "crates/frontend/src/problem.rs",
+        "crates/cli/src/lib.rs",
+        "crates/python/src/lib.rs",
+        "crates/kernel/tests/operation_registry.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical review, exact source reconciliation and verified prerequisite integration."
+      ]
+    },
+    {
+      "id": "MAT-API-0302",
+      "title": "Exact scalar, algebra and elementary parity",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-API-0301",
+        "MAT-ARI-0301",
+        "MAT-ARI-0201",
+        "MAT-ARI-0202",
+        "MAT-ALG-0301",
+        "MAT-SEM-0302"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078",
+        "ALG-080"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-0302.md",
+      "owns": [
+        "crates/frontend/src/problem.rs",
+        "crates/kernel/src/problem_result/wire.rs",
+        "crates/cli/src/lib.rs",
+        "crates/python/src/lib.rs",
+        "crates/cli/PARITY.md",
+        "crates/python/README.md",
+        "crates/cli/tests/mat_api_0302.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical review, exact source reconciliation and verified prerequisite integration."
+      ]
+    },
+    {
+      "id": "MAT-API-0303",
+      "title": "Solving, trigonometry and calculus parity",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-API-0301",
+        "MAT-SOL-0301",
+        "MAT-SOL-0302",
+        "MAT-TRI-0302",
+        "MAT-CAL-0305",
+        "MAT-CAL-0311"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078",
+        "ALG-080"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-0303.md",
+      "owns": [
+        "crates/frontend/src/problem.rs",
+        "crates/kernel/src/problem_result/wire.rs",
+        "crates/cli/src/lib.rs",
+        "crates/python/src/lib.rs",
+        "crates/cli/PARITY.md",
+        "crates/python/README.md",
+        "crates/cli/tests/mat_api_0303.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical review, exact source reconciliation and verified prerequisite integration."
+      ]
+    },
+    {
+      "id": "MAT-API-0304",
+      "title": "Multivariate, series, transforms and ODE parity",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-API-0301",
+        "MAT-MVC-0301",
+        "MAT-MVC-0305",
+        "MAT-SER-0302",
+        "MAT-TRN-0302",
+        "MAT-ODE-0301",
+        "MAT-ODE-0308"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078",
+        "ALG-080"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-0304.md",
+      "owns": [
+        "crates/frontend/src/problem.rs",
+        "crates/kernel/src/problem_result/wire.rs",
+        "crates/cli/src/lib.rs",
+        "crates/python/src/lib.rs",
+        "crates/cli/PARITY.md",
+        "crates/python/README.md",
+        "crates/cli/tests/mat_api_0304.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical review, exact source reconciliation and verified prerequisite integration."
+      ]
+    },
+    {
+      "id": "MAT-API-0305",
+      "title": "Linear algebra, geometry and statistics parity",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-API-0301",
+        "MAT-LIN-0301",
+        "MAT-LIN-0302",
+        "MAT-GEO-0302",
+        "MAT-STA-0301",
+        "MAT-STA-0305"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078",
+        "ALG-080"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-0305.md",
+      "owns": [
+        "crates/frontend/src/problem.rs",
+        "crates/kernel/src/problem_result/wire.rs",
+        "crates/cli/src/lib.rs",
+        "crates/python/src/lib.rs",
+        "crates/cli/PARITY.md",
+        "crates/python/README.md",
+        "crates/cli/tests/mat_api_0305.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical review, exact source reconciliation and verified prerequisite integration."
+      ]
+    },
+    {
+      "id": "MAT-API-0306",
+      "title": "Advanced, applied, numerical, teaching and plot parity",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-API-0301",
+        "MAT-ADV-0301",
+        "MAT-ADV-0302",
+        "MAT-APP-0301",
+        "MAT-NUM-0302",
+        "MAT-EDU-0301",
+        "MAT-VIS-0302"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078",
+        "ALG-080"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-0306.md",
+      "owns": [
+        "crates/frontend/src/problem.rs",
+        "crates/kernel/src/problem_result/wire.rs",
+        "crates/cli/src/lib.rs",
+        "crates/python/src/lib.rs",
+        "crates/cli/PARITY.md",
+        "crates/python/README.md",
+        "crates/cli/tests/mat_api_0306.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical review, exact source reconciliation and verified prerequisite integration."
+      ]
+    },
+    {
+      "id": "MAT-API-0307",
+      "title": "WASM and service boundary feasibility",
+      "subsystem": "interfaces",
+      "type": "research",
+      "priority": 74,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read"
+      ],
+      "status": "research_required",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-API-0301"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078",
+        "ALG-059"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-0307.md",
+      "owns": [
+        "development/architecture/MAT-API-0307.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Resolve stated mathematical design and obtain independent review before implementation decomposition."
+      ]
+    },
+    {
+      "id": "MAT-API-0308",
+      "title": "Checked mathematical examples and accessible diagnostics",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-API-0301"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078",
+        "ALG-080"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-0308.md",
+      "owns": [
+        "docs/design/operation-examples.md",
+        "crates/cli/PARITY.md",
+        "crates/python/README.md",
+        "crates/kernel/tests/documented_examples.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical review, exact source reconciliation and verified prerequisite integration."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3369 @@
+{
+  "schema_version": 1,
+  "baseline": "35a70963130ca49beca2fb3de0117ff974a65898",
+  "items": [
+    {
+      "requirement_index": 1,
+      "category": "A",
+      "capability": "Arbitrary-precision integers",
+      "task_ids": [
+        "MAT-ARI-0301",
+        "MAT-API-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 2,
+      "category": "A",
+      "capability": "Rational arithmetic",
+      "task_ids": [
+        "MAT-ARI-0301",
+        "MAT-API-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 3,
+      "category": "A",
+      "capability": "Real and complex numbers",
+      "task_ids": [
+        "MAT-ADV-0301"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 5,
+      "category": "A",
+      "capability": "Transcendental constants",
+      "task_ids": [
+        "MAT-NUM-0301"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 6,
+      "category": "A",
+      "capability": "Exact and approximate arithmetic",
+      "task_ids": [
+        "MAT-NUM-0301",
+        "MAT-NUM-0302",
+        "MAT-ADV-0301"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 7,
+      "category": "A",
+      "capability": "Interval arithmetic",
+      "task_ids": [
+        "MAT-NUM-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 8,
+      "category": "A",
+      "capability": "Arbitrary-precision numerical computation",
+      "task_ids": [
+        "MAT-NUM-0301",
+        "MAT-NUM-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 17,
+      "category": "A",
+      "capability": "Canonicalization",
+      "task_ids": [
+        "MAT-SEM-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 19,
+      "category": "A",
+      "capability": "Equivalence",
+      "task_ids": [
+        "MAT-SEM-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 20,
+      "category": "A",
+      "capability": "Mathematical verification",
+      "task_ids": [
+        "MAT-VER-0301"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 21,
+      "category": "A",
+      "capability": "Resource-bounded computation",
+      "task_ids": [
+        "MAT-NUM-0302",
+        "MAT-VER-0301",
+        "MAT-VER-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 22,
+      "category": "B",
+      "capability": "Fractions",
+      "task_ids": [
+        "MAT-ARI-0301",
+        "MAT-API-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 23,
+      "category": "B",
+      "capability": "Decimals",
+      "task_ids": [
+        "MAT-API-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 24,
+      "category": "B",
+      "capability": "Percentages",
+      "task_ids": [
+        "MAT-API-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 25,
+      "category": "B",
+      "capability": "Ratios and proportions",
+      "task_ids": [
+        "MAT-APP-0304",
+        "MAT-API-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 26,
+      "category": "B",
+      "capability": "Order of operations",
+      "task_ids": [
+        "MAT-IO-0301"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 27,
+      "category": "B",
+      "capability": "Scientific notation",
+      "task_ids": [
+        "MAT-API-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 28,
+      "category": "B",
+      "capability": "Roots and radicals",
+      "task_ids": [
+        "MAT-ARI-0301",
+        "MAT-API-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 29,
+      "category": "B",
+      "capability": "Exponents",
+      "task_ids": [
+        "MAT-ARI-0301",
+        "MAT-SEM-0303",
+        "MAT-NUM-0301"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 30,
+      "category": "B",
+      "capability": "Logarithms",
+      "task_ids": [
+        "MAT-SEM-0303",
+        "MAT-NUM-0301"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 32,
+      "category": "B",
+      "capability": "Number conversions",
+      "task_ids": [
+        "MAT-API-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 33,
+      "category": "B",
+      "capability": "Units",
+      "task_ids": [
+        "MAT-API-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 34,
+      "category": "B",
+      "capability": "Divisibility",
+      "task_ids": [
+        "MAT-ARI-0301",
+        "MAT-API-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 35,
+      "category": "B",
+      "capability": "Prime factorization",
+      "task_ids": [
+        "MAT-NTH-0301",
+        "MAT-API-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 36,
+      "category": "B",
+      "capability": "Greatest common divisors",
+      "task_ids": [
+        "MAT-ARI-0301",
+        "MAT-API-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 37,
+      "category": "B",
+      "capability": "Least common multiples",
+      "task_ids": [
+        "MAT-ARI-0301",
+        "MAT-API-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 38,
+      "category": "B",
+      "capability": "Modular arithmetic",
+      "task_ids": [
+        "MAT-API-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 39,
+      "category": "C",
+      "capability": "Expression simplification",
+      "task_ids": [
+        "MAT-SEM-0302",
+        "MAT-API-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 40,
+      "category": "C",
+      "capability": "Expansion",
+      "task_ids": [
+        "MAT-SEM-0302",
+        "MAT-API-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 41,
+      "category": "C",
+      "capability": "Factoring",
+      "task_ids": [
+        "MAT-API-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 42,
+      "category": "C",
+      "capability": "Rational expressions",
+      "task_ids": [
+        "MAT-SEM-0302",
+        "MAT-API-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 43,
+      "category": "C",
+      "capability": "Polynomial arithmetic",
+      "task_ids": [
+        "MAT-SEM-0302",
+        "MAT-API-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 44,
+      "category": "C",
+      "capability": "Multivariate polynomials",
+      "task_ids": [
+        "MAT-API-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 45,
+      "category": "C",
+      "capability": "Polynomial factorization",
+      "task_ids": [
+        "MAT-API-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 46,
+      "category": "C",
+      "capability": "Polynomial division",
+      "task_ids": [
+        "MAT-SEM-0302",
+        "MAT-API-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 47,
+      "category": "C",
+      "capability": "Partial fractions",
+      "task_ids": [
+        "MAT-API-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 48,
+      "category": "C",
+      "capability": "Algebraic extensions",
+      "task_ids": [
+        "MAT-API-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 49,
+      "category": "C",
+      "capability": "Algebraic identities",
+      "task_ids": [
+        "MAT-SEM-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 51,
+      "category": "C",
+      "capability": "Exponential and logarithmic simplification",
+      "task_ids": [
+        "MAT-SEM-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 52,
+      "category": "C",
+      "capability": "Conditional rewriting",
+      "task_ids": [
+        "MAT-SEM-0302",
+        "MAT-SEM-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 53,
+      "category": "C",
+      "capability": "Gröbner bases",
+      "task_ids": [
+        "MAT-API-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 54,
+      "category": "C",
+      "capability": "Resultants",
+      "task_ids": [
+        "MAT-API-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 55,
+      "category": "C",
+      "capability": "Elimination",
+      "task_ids": [
+        "MAT-API-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 56,
+      "category": "C",
+      "capability": "Symbolic equation transformations",
+      "task_ids": [
+        "MAT-SEM-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 58,
+      "category": "D",
+      "capability": "Linear equations",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 59,
+      "category": "D",
+      "capability": "Quadratic equations",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 60,
+      "category": "D",
+      "capability": "Higher-degree polynomial equations",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 61,
+      "category": "D",
+      "capability": "Rational equations",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 62,
+      "category": "D",
+      "capability": "Radical equations",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 63,
+      "category": "D",
+      "capability": "Absolute-value equations",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 64,
+      "category": "D",
+      "capability": "Exponential equations",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 65,
+      "category": "D",
+      "capability": "Logarithmic equations",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 66,
+      "category": "D",
+      "capability": "Trigonometric equations",
+      "task_ids": [
+        "MAT-API-0303",
+        "MAT-TRI-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 67,
+      "category": "D",
+      "capability": "Transcendental equations",
+      "task_ids": [
+        "MAT-API-0303",
+        "MAT-TRI-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 68,
+      "category": "D",
+      "capability": "Systems of equations",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 69,
+      "category": "D",
+      "capability": "Nonlinear systems",
+      "task_ids": [
+        "MAT-API-0303",
+        "MAT-SOL-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 70,
+      "category": "D",
+      "capability": "Parametric equations",
+      "task_ids": [
+        "MAT-API-0303",
+        "MAT-SOL-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 71,
+      "category": "D",
+      "capability": "Diophantine equations",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 72,
+      "category": "D",
+      "capability": "Complex-domain equations",
+      "task_ids": [
+        "MAT-ADV-0301",
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 73,
+      "category": "D",
+      "capability": "Linear and nonlinear inequalities",
+      "task_ids": [
+        "MAT-API-0303",
+        "MAT-SOL-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 74,
+      "category": "D",
+      "capability": "Polynomial and rational inequalities",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 75,
+      "category": "D",
+      "capability": "Compound inequalities",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 76,
+      "category": "D",
+      "capability": "Systems of inequalities",
+      "task_ids": [
+        "MAT-API-0303",
+        "MAT-SOL-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 77,
+      "category": "D",
+      "capability": "Interval and set solutions",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 78,
+      "category": "D",
+      "capability": "Complete and partial solution sets",
+      "task_ids": [
+        "MAT-SEM-0302",
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 79,
+      "category": "D",
+      "capability": "Extraneous root detection",
+      "task_ids": [
+        "MAT-SEM-0302",
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 80,
+      "category": "D",
+      "capability": "Certified root isolation",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 81,
+      "category": "E",
+      "capability": "Exact angles",
+      "task_ids": [
+        "MAT-NUM-0303",
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 82,
+      "category": "E",
+      "capability": "Trigonometric identities",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 83,
+      "category": "E",
+      "capability": "Trigonometric simplification",
+      "task_ids": [
+        "MAT-NUM-0303",
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 84,
+      "category": "E",
+      "capability": "Inverse trigonometric functions",
+      "task_ids": [
+        "MAT-NUM-0303",
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 85,
+      "category": "E",
+      "capability": "Hyperbolic functions",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 86,
+      "category": "E",
+      "capability": "Inverse hyperbolic functions",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 87,
+      "category": "E",
+      "capability": "Periodic solution families",
+      "task_ids": [
+        "MAT-API-0303",
+        "MAT-TRI-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 88,
+      "category": "E",
+      "capability": "Restricted-interval solutions",
+      "task_ids": [
+        "MAT-API-0303",
+        "MAT-TRI-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 89,
+      "category": "E",
+      "capability": "Triangle solving",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 90,
+      "category": "E",
+      "capability": "Degree and radian conversions",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 91,
+      "category": "E",
+      "capability": "Trigonometric proofs",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 92,
+      "category": "F",
+      "capability": "Limits",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 93,
+      "category": "F",
+      "capability": "One-sided limits",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 94,
+      "category": "F",
+      "capability": "Infinite limits",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 95,
+      "category": "F",
+      "capability": "Indeterminate forms",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 96,
+      "category": "F",
+      "capability": "Continuity",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 97,
+      "category": "F",
+      "capability": "Differentiation",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 98,
+      "category": "F",
+      "capability": "Higher derivatives",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 99,
+      "category": "F",
+      "capability": "Implicit differentiation",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 100,
+      "category": "F",
+      "capability": "Logarithmic differentiation",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 101,
+      "category": "F",
+      "capability": "Parametric differentiation",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 102,
+      "category": "F",
+      "capability": "Piecewise differentiation",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 103,
+      "category": "F",
+      "capability": "Derivative applications",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 104,
+      "category": "F",
+      "capability": "Optimization",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 105,
+      "category": "F",
+      "capability": "Curve analysis",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 106,
+      "category": "F",
+      "capability": "Indefinite integration",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 107,
+      "category": "F",
+      "capability": "Definite integration",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 108,
+      "category": "F",
+      "capability": "Substitution",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 109,
+      "category": "F",
+      "capability": "Integration by parts",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 110,
+      "category": "F",
+      "capability": "Partial fraction integration",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 111,
+      "category": "F",
+      "capability": "Trigonometric integration",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 112,
+      "category": "F",
+      "capability": "Trigonometric substitutions",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 113,
+      "category": "F",
+      "capability": "Reduction formulas",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 114,
+      "category": "F",
+      "capability": "Rational integration algorithms",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 115,
+      "category": "F",
+      "capability": "Hermite reduction",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 116,
+      "category": "F",
+      "capability": "Risch-style integration where mathematically and architecturally appropriate",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 117,
+      "category": "F",
+      "capability": "Improper integrals",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 118,
+      "category": "F",
+      "capability": "Numerical integration",
+      "task_ids": [
+        "MAT-NUM-0306",
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 119,
+      "category": "F",
+      "capability": "Integral applications",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 120,
+      "category": "F",
+      "capability": "Arc length",
+      "task_ids": [
+        "MAT-NUM-0306",
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 121,
+      "category": "F",
+      "capability": "Areas",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 122,
+      "category": "F",
+      "capability": "Volumes",
+      "task_ids": [
+        "MAT-API-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 123,
+      "category": "G",
+      "capability": "Partial derivatives",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 124,
+      "category": "G",
+      "capability": "Total differentials",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 125,
+      "category": "G",
+      "capability": "Multivariate chain rules",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 126,
+      "category": "G",
+      "capability": "Gradients",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 127,
+      "category": "G",
+      "capability": "Jacobians",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 128,
+      "category": "G",
+      "capability": "Hessians",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 129,
+      "category": "G",
+      "capability": "Directional derivatives",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 130,
+      "category": "G",
+      "capability": "Multivariate limits",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 131,
+      "category": "G",
+      "capability": "Critical points",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 132,
+      "category": "G",
+      "capability": "Constrained optimization",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 133,
+      "category": "G",
+      "capability": "Lagrange multipliers",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 134,
+      "category": "G",
+      "capability": "Double and triple integrals",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 135,
+      "category": "G",
+      "capability": "Coordinate transformations",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 136,
+      "category": "G",
+      "capability": "Polar, cylindrical and spherical coordinates",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 137,
+      "category": "G",
+      "capability": "Line integrals",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 138,
+      "category": "G",
+      "capability": "Surface integrals",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 139,
+      "category": "G",
+      "capability": "Divergence",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 140,
+      "category": "G",
+      "capability": "Curl",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 141,
+      "category": "G",
+      "capability": "Green's theorem",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 142,
+      "category": "G",
+      "capability": "Stokes' theorem",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 143,
+      "category": "G",
+      "capability": "Divergence theorem",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 144,
+      "category": "H",
+      "capability": "Arithmetic sequences",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 145,
+      "category": "H",
+      "capability": "Geometric sequences",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 146,
+      "category": "H",
+      "capability": "Recurrence relations",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 147,
+      "category": "H",
+      "capability": "Finite summations",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 148,
+      "category": "H",
+      "capability": "Infinite series",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 149,
+      "category": "H",
+      "capability": "Convergence tests",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 150,
+      "category": "H",
+      "capability": "Power series",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 151,
+      "category": "H",
+      "capability": "Taylor series",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 152,
+      "category": "H",
+      "capability": "Maclaurin series",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 153,
+      "category": "H",
+      "capability": "Fourier series",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 154,
+      "category": "H",
+      "capability": "Fourier transforms",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 155,
+      "category": "H",
+      "capability": "Laplace transforms",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 156,
+      "category": "H",
+      "capability": "Inverse transforms",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 157,
+      "category": "H",
+      "capability": "Z-transforms",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 158,
+      "category": "H",
+      "capability": "Generating functions",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 159,
+      "category": "H",
+      "capability": "Asymptotic expansions",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 160,
+      "category": "H",
+      "capability": "Special functions",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 161,
+      "category": "H",
+      "capability": "Gamma functions",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 162,
+      "category": "H",
+      "capability": "Beta functions",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 163,
+      "category": "H",
+      "capability": "Other mathematically justified special-function capabilities",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 164,
+      "category": "I",
+      "capability": "Separable differential equations",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 165,
+      "category": "I",
+      "capability": "First-order linear equations",
+      "task_ids": [
+        "MAT-API-0304",
+        "MAT-ODE-0310"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 166,
+      "category": "I",
+      "capability": "Exact differential equations",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 167,
+      "category": "I",
+      "capability": "Bernoulli equations",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 168,
+      "category": "I",
+      "capability": "Homogeneous equations",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 169,
+      "category": "I",
+      "capability": "Higher-order linear ODEs",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 170,
+      "category": "I",
+      "capability": "Constant-coefficient methods",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 171,
+      "category": "I",
+      "capability": "Variation of parameters",
+      "task_ids": [
+        "MAT-API-0304",
+        "MAT-ODE-0310"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 172,
+      "category": "I",
+      "capability": "Undetermined coefficients",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 173,
+      "category": "I",
+      "capability": "Initial-value problems",
+      "task_ids": [
+        "MAT-API-0304",
+        "MAT-ODE-0310"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 174,
+      "category": "I",
+      "capability": "Boundary-value problems",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 175,
+      "category": "I",
+      "capability": "Systems of differential equations",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 176,
+      "category": "I",
+      "capability": "Series solutions",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 177,
+      "category": "I",
+      "capability": "Numerical ODE methods",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 178,
+      "category": "I",
+      "capability": "Appropriate PDE methods and explicitly bounded future extensions",
+      "task_ids": [
+        "MAT-API-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 179,
+      "category": "J",
+      "capability": "Matrices",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 180,
+      "category": "J",
+      "capability": "Vectors",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 181,
+      "category": "J",
+      "capability": "Matrix arithmetic",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 182,
+      "category": "J",
+      "capability": "Determinants",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 183,
+      "category": "J",
+      "capability": "Inverses",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 184,
+      "category": "J",
+      "capability": "Rank",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 185,
+      "category": "J",
+      "capability": "Row reduction",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 186,
+      "category": "J",
+      "capability": "Linear systems",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 187,
+      "category": "J",
+      "capability": "Vector spaces",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 188,
+      "category": "J",
+      "capability": "Linear transformations",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 189,
+      "category": "J",
+      "capability": "Eigenvalues",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 190,
+      "category": "J",
+      "capability": "Eigenvectors",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 191,
+      "category": "J",
+      "capability": "Characteristic polynomials",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 192,
+      "category": "J",
+      "capability": "Diagonalization",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 193,
+      "category": "J",
+      "capability": "Matrix decompositions",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 194,
+      "category": "J",
+      "capability": "Orthogonality",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 195,
+      "category": "J",
+      "capability": "Projections",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 196,
+      "category": "J",
+      "capability": "Exact and numerical linear algebra",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 197,
+      "category": "J",
+      "capability": "Symbolic matrices",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 198,
+      "category": "J",
+      "capability": "Tensor operations",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 199,
+      "category": "K",
+      "capability": "Coordinate geometry",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 200,
+      "category": "K",
+      "capability": "Euclidean geometry",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 201,
+      "category": "K",
+      "capability": "Analytic geometry",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 202,
+      "category": "K",
+      "capability": "Lines and planes",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 203,
+      "category": "K",
+      "capability": "Circles",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 204,
+      "category": "K",
+      "capability": "Conic sections",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 205,
+      "category": "K",
+      "capability": "Distances",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 206,
+      "category": "K",
+      "capability": "Intersections",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 207,
+      "category": "K",
+      "capability": "Angles",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 208,
+      "category": "K",
+      "capability": "Areas",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 209,
+      "category": "K",
+      "capability": "Volumes",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 210,
+      "category": "K",
+      "capability": "Transformations",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 211,
+      "category": "K",
+      "capability": "Geometric construction",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 212,
+      "category": "K",
+      "capability": "Geometry proofs",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 213,
+      "category": "K",
+      "capability": "Interactive geometry representations",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 214,
+      "category": "L",
+      "capability": "Combinatorics",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 215,
+      "category": "L",
+      "capability": "Permutations and combinations",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 216,
+      "category": "L",
+      "capability": "Conditional probability",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 217,
+      "category": "L",
+      "capability": "Bayes' theorem",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 218,
+      "category": "L",
+      "capability": "Discrete distributions",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 219,
+      "category": "L",
+      "capability": "Continuous distributions",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 220,
+      "category": "L",
+      "capability": "Expectation",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 221,
+      "category": "L",
+      "capability": "Variance",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 222,
+      "category": "L",
+      "capability": "Moments",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 223,
+      "category": "L",
+      "capability": "Descriptive statistics",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 224,
+      "category": "L",
+      "capability": "Sampling distributions",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 225,
+      "category": "L",
+      "capability": "Confidence intervals",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 226,
+      "category": "L",
+      "capability": "Hypothesis testing",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 227,
+      "category": "L",
+      "capability": "Correlation",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 228,
+      "category": "L",
+      "capability": "Regression",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 229,
+      "category": "L",
+      "capability": "ANOVA",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 230,
+      "category": "L",
+      "capability": "Numerical statistical methods",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 231,
+      "category": "L",
+      "capability": "Distribution functions and quantiles",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 232,
+      "category": "L",
+      "capability": "Statistical interpretation",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 233,
+      "category": "L",
+      "capability": "Statistical visualization",
+      "task_ids": [
+        "MAT-API-0305"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 234,
+      "category": "M",
+      "capability": "Number theory",
+      "task_ids": [
+        "MAT-NTH-0301",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 235,
+      "category": "M",
+      "capability": "Abstract algebra",
+      "task_ids": [
+        "MAT-ADV-0302",
+        "MAT-ADV-0303",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 236,
+      "category": "M",
+      "capability": "Groups",
+      "task_ids": [
+        "MAT-ADV-0303",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 237,
+      "category": "M",
+      "capability": "Rings",
+      "task_ids": [
+        "MAT-ADV-0302",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 238,
+      "category": "M",
+      "capability": "Fields",
+      "task_ids": [
+        "MAT-ADV-0302",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 239,
+      "category": "M",
+      "capability": "Finite fields",
+      "task_ids": [
+        "MAT-ADV-0302",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 240,
+      "category": "M",
+      "capability": "Algebraic structures",
+      "task_ids": [
+        "MAT-ADV-0302",
+        "MAT-ADV-0303",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 241,
+      "category": "M",
+      "capability": "Discrete mathematics",
+      "task_ids": [
+        "MAT-ADV-0303",
+        "MAT-DIS-0301",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 242,
+      "category": "M",
+      "capability": "Graph theory",
+      "task_ids": [
+        "MAT-DIS-0301",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 243,
+      "category": "M",
+      "capability": "Mathematical logic",
+      "task_ids": [
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 244,
+      "category": "M",
+      "capability": "Complex analysis",
+      "task_ids": [
+        "MAT-ADV-0301",
+        "MAT-ADV-0304",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 245,
+      "category": "M",
+      "capability": "Residues",
+      "task_ids": [
+        "MAT-ADV-0304",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 246,
+      "category": "M",
+      "capability": "Contour integration",
+      "task_ids": [
+        "MAT-ADV-0304",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 247,
+      "category": "M",
+      "capability": "Selected advanced mathematical algorithms justified by research",
+      "task_ids": [
+        "MAT-NTH-0301",
+        "MAT-API-0306",
+        "MAT-SOL-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 248,
+      "category": "N",
+      "capability": "Financial mathematics",
+      "task_ids": [
+        "MAT-APP-0301",
+        "MAT-APP-0302",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 249,
+      "category": "N",
+      "capability": "Compound interest",
+      "task_ids": [
+        "MAT-APP-0301",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 250,
+      "category": "N",
+      "capability": "Annuities",
+      "task_ids": [
+        "MAT-APP-0301",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 251,
+      "category": "N",
+      "capability": "Loan calculations",
+      "task_ids": [
+        "MAT-APP-0301",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 252,
+      "category": "N",
+      "capability": "Actuarial mathematics",
+      "task_ids": [
+        "MAT-APP-0302",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 253,
+      "category": "N",
+      "capability": "Mechanics",
+      "task_ids": [
+        "MAT-APP-0303",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 254,
+      "category": "N",
+      "capability": "Kinematics",
+      "task_ids": [
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 255,
+      "category": "N",
+      "capability": "Forces",
+      "task_ids": [
+        "MAT-APP-0303",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 256,
+      "category": "N",
+      "capability": "Energy",
+      "task_ids": [
+        "MAT-APP-0303",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 257,
+      "category": "N",
+      "capability": "Dimensional analysis",
+      "task_ids": [
+        "MAT-APP-0303",
+        "MAT-APP-0304",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 258,
+      "category": "N",
+      "capability": "Optimization",
+      "task_ids": [
+        "MAT-OPT-0301",
+        "MAT-NUM-0307",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 259,
+      "category": "N",
+      "capability": "Operations research",
+      "task_ids": [
+        "MAT-DIS-0301",
+        "MAT-OPT-0301",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 260,
+      "category": "N",
+      "capability": "Structured mathematical word problems",
+      "task_ids": [
+        "MAT-APP-0304",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 261,
+      "category": "N",
+      "capability": "Unit-aware computation",
+      "task_ids": [
+        "MAT-APP-0303",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 262,
+      "category": "O",
+      "capability": "Root-finding",
+      "task_ids": [
+        "MAT-NUM-0305",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 263,
+      "category": "O",
+      "capability": "Certified numerical approximations",
+      "task_ids": [
+        "MAT-NUM-0301",
+        "MAT-NUM-0302",
+        "MAT-NUM-0303",
+        "MAT-NUM-0305",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 264,
+      "category": "O",
+      "capability": "Interpolation",
+      "task_ids": [
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 265,
+      "category": "O",
+      "capability": "Numerical differentiation",
+      "task_ids": [
+        "MAT-NUM-0304",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 266,
+      "category": "O",
+      "capability": "Numerical integration",
+      "task_ids": [
+        "MAT-NUM-0306",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 267,
+      "category": "O",
+      "capability": "Numerical linear algebra",
+      "task_ids": [
+        "MAT-NUM-0308",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 268,
+      "category": "O",
+      "capability": "Numerical optimization",
+      "task_ids": [
+        "MAT-OPT-0301",
+        "MAT-NUM-0307",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 269,
+      "category": "O",
+      "capability": "Error estimation",
+      "task_ids": [
+        "MAT-NUM-0304",
+        "MAT-NUM-0306",
+        "MAT-NUM-0308",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 270,
+      "category": "O",
+      "capability": "Convergence criteria",
+      "task_ids": [
+        "MAT-NUM-0305",
+        "MAT-NUM-0306",
+        "MAT-NUM-0307",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 271,
+      "category": "O",
+      "capability": "Stability analysis",
+      "task_ids": [
+        "MAT-NUM-0304",
+        "MAT-NUM-0308",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 272,
+      "category": "O",
+      "capability": "Precision control",
+      "task_ids": [
+        "MAT-NUM-0301",
+        "MAT-NUM-0302",
+        "MAT-NUM-0303",
+        "MAT-NUM-0308",
+        "MAT-API-0306",
+        "MAT-VER-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 273,
+      "category": "O",
+      "capability": "Exact-to-numerical interoperability",
+      "task_ids": [
+        "MAT-NUM-0301",
+        "MAT-NUM-0302",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 274,
+      "category": "P",
+      "capability": "Verified step-by-step solutions",
+      "task_ids": [
+        "MAT-EDU-0301",
+        "MAT-EDU-0302",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 275,
+      "category": "P",
+      "capability": "Rule explanations",
+      "task_ids": [
+        "MAT-EDU-0301",
+        "MAT-EDU-0302",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 276,
+      "category": "P",
+      "capability": "Multiple genuine solution methods",
+      "task_ids": [
+        "MAT-EDU-0302",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 277,
+      "category": "P",
+      "capability": "Method selection",
+      "task_ids": [
+        "MAT-EDU-0302",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 278,
+      "category": "P",
+      "capability": "Intermediate calculations",
+      "task_ids": [
+        "MAT-EDU-0301",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 279,
+      "category": "P",
+      "capability": "Mathematical justifications",
+      "task_ids": [
+        "MAT-EDU-0301",
+        "MAT-EDU-0302",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 280,
+      "category": "P",
+      "capability": "Conditional steps",
+      "task_ids": [
+        "MAT-EDU-0301",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 281,
+      "category": "P",
+      "capability": "Domain restrictions",
+      "task_ids": [
+        "MAT-EDU-0301",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 282,
+      "category": "P",
+      "capability": "Common student mistakes",
+      "task_ids": [
+        "MAT-EDU-0301",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 283,
+      "category": "P",
+      "capability": "Error detection",
+      "task_ids": [
+        "MAT-EDU-0301",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 284,
+      "category": "P",
+      "capability": "Hints",
+      "task_ids": [
+        "MAT-EDU-0301",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 285,
+      "category": "P",
+      "capability": "Answer checking",
+      "task_ids": [
+        "MAT-EDU-0301",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 286,
+      "category": "P",
+      "capability": "Equivalent answer recognition",
+      "task_ids": [
+        "MAT-EDU-0301",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 287,
+      "category": "P",
+      "capability": "Practice questions",
+      "task_ids": [
+        "MAT-EDU-0303",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 288,
+      "category": "P",
+      "capability": "Difficulty classification",
+      "task_ids": [
+        "MAT-EDU-0303",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 289,
+      "category": "P",
+      "capability": "Worksheet generation",
+      "task_ids": [
+        "MAT-EDU-0303",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 290,
+      "category": "P",
+      "capability": "Reproducible problem generation",
+      "task_ids": [
+        "MAT-EDU-0303",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 291,
+      "category": "Q",
+      "capability": "Mathematical expression parsing",
+      "task_ids": [
+        "MAT-IO-0301",
+        "MAT-IO-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 292,
+      "category": "Q",
+      "capability": "Natural mathematical notation",
+      "task_ids": [
+        "MAT-IO-0301"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 293,
+      "category": "Q",
+      "capability": "Implicit multiplication",
+      "task_ids": [
+        "MAT-IO-0301"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 294,
+      "category": "Q",
+      "capability": "LaTeX parsing",
+      "task_ids": [
+        "MAT-IO-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 295,
+      "category": "Q",
+      "capability": "Unicode mathematical notation",
+      "task_ids": [
+        "MAT-IO-0301"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 296,
+      "category": "Q",
+      "capability": "Structured requests",
+      "task_ids": [
+        "MAT-IO-0301",
+        "MAT-API-0301"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 297,
+      "category": "Q",
+      "capability": "Equation systems",
+      "task_ids": [
+        "MAT-IO-0301"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 298,
+      "category": "Q",
+      "capability": "Matrix notation",
+      "task_ids": [
+        "MAT-IO-0301"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 299,
+      "category": "Q",
+      "capability": "Set notation",
+      "task_ids": [
+        "MAT-IO-0301"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 300,
+      "category": "Q",
+      "capability": "Ambiguity detection",
+      "task_ids": [
+        "MAT-IO-0301",
+        "MAT-IO-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 301,
+      "category": "Q",
+      "capability": "Mathematical formatting",
+      "task_ids": [
+        "MAT-IO-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 302,
+      "category": "Q",
+      "capability": "LaTeX rendering",
+      "task_ids": [
+        "MAT-IO-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 303,
+      "category": "Q",
+      "capability": "MathML",
+      "task_ids": [
+        "MAT-IO-0303"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 304,
+      "category": "Q",
+      "capability": "Structured machine-readable results",
+      "task_ids": [
+        "MAT-IO-0303",
+        "MAT-API-0301"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 305,
+      "category": "Q",
+      "capability": "Natural-language mathematical problem interpretation",
+      "task_ids": [
+        "MAT-IO-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 306,
+      "category": "Q",
+      "capability": "Mathematical image input as a separately validated adapter where appropriate",
+      "task_ids": [
+        "MAT-IO-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 307,
+      "category": "R",
+      "capability": "Function plotting",
+      "task_ids": [
+        "MAT-VIS-0304",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 308,
+      "category": "R",
+      "capability": "Parametric plots",
+      "task_ids": [
+        "MAT-VIS-0301",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 309,
+      "category": "R",
+      "capability": "Polar plots",
+      "task_ids": [
+        "MAT-VIS-0301",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 310,
+      "category": "R",
+      "capability": "Implicit plots",
+      "task_ids": [
+        "MAT-VIS-0302",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 311,
+      "category": "R",
+      "capability": "Inequality regions",
+      "task_ids": [
+        "MAT-VIS-0302",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 312,
+      "category": "R",
+      "capability": "Discontinuity detection",
+      "task_ids": [
+        "MAT-VIS-0301",
+        "MAT-VIS-0304",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 313,
+      "category": "R",
+      "capability": "Asymptotes",
+      "task_ids": [
+        "MAT-VIS-0304",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 314,
+      "category": "R",
+      "capability": "Intersections",
+      "task_ids": [
+        "MAT-VIS-0302",
+        "MAT-VIS-0304",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 315,
+      "category": "R",
+      "capability": "Extrema",
+      "task_ids": [
+        "MAT-VIS-0304",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 316,
+      "category": "R",
+      "capability": "Three-dimensional surfaces",
+      "task_ids": [
+        "MAT-VIS-0303",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 317,
+      "category": "R",
+      "capability": "Vector fields",
+      "task_ids": [
+        "MAT-VIS-0303",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 318,
+      "category": "R",
+      "capability": "Statistical plots",
+      "task_ids": [
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 319,
+      "category": "R",
+      "capability": "Interactive exploration",
+      "task_ids": [
+        "MAT-VIS-0303",
+        "MAT-VIS-0304",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 320,
+      "category": "R",
+      "capability": "Accurate numerical sampling",
+      "task_ids": [
+        "MAT-VIS-0301",
+        "MAT-VIS-0302",
+        "MAT-VIS-0303",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 321,
+      "category": "R",
+      "capability": "Explicit visualization uncertainty",
+      "task_ids": [
+        "MAT-VIS-0301",
+        "MAT-VIS-0302",
+        "MAT-VIS-0303",
+        "MAT-API-0306"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 322,
+      "category": "S",
+      "capability": "Rust library",
+      "task_ids": [
+        "MAT-API-0301"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 323,
+      "category": "S",
+      "capability": "CLI",
+      "task_ids": [
+        "MAT-API-0301"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 324,
+      "category": "S",
+      "capability": "Python bindings",
+      "task_ids": [
+        "MAT-API-0301"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 325,
+      "category": "S",
+      "capability": "Stable public APIs",
+      "task_ids": [
+        "MAT-API-0301",
+        "MAT-API-0308"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 326,
+      "category": "S",
+      "capability": "WebAssembly feasibility",
+      "task_ids": [
+        "MAT-API-0307"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 327,
+      "category": "S",
+      "capability": "Web service interfaces",
+      "task_ids": [
+        "MAT-API-0307"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 329,
+      "category": "S",
+      "capability": "Interactive mathematical input",
+      "task_ids": [
+        "MAT-IO-0301",
+        "MAT-IO-0304"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 330,
+      "category": "S",
+      "capability": "Documentation",
+      "task_ids": [
+        "MAT-API-0308"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 331,
+      "category": "S",
+      "capability": "Examples",
+      "task_ids": [
+        "MAT-API-0308"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 334,
+      "category": "S",
+      "capability": "Security",
+      "task_ids": [
+        "MAT-API-0307",
+        "MAT-VER-0301",
+        "MAT-VER-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 335,
+      "category": "S",
+      "capability": "Performance",
+      "task_ids": [
+        "MAT-VER-0301",
+        "MAT-VER-0302"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 336,
+      "category": "S",
+      "capability": "Accessibility",
+      "task_ids": [
+        "MAT-IO-0303",
+        "MAT-API-0308"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    },
+    {
+      "requirement_index": 337,
+      "category": "S",
+      "capability": "Release engineering",
+      "task_ids": [
+        "MAT-VER-0301"
+      ],
+      "coverage": "bounded_slice_or_research_or_parity_only",
+      "implementation_status": "unverified"
+    }
+  ]
+}

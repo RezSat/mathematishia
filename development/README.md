@@ -16,3 +16,6 @@ Concurrent release addition preserved: [release shard](task-index/releases.json)
 
 ## Current planning priority (owner direction)
 [Coverage-first completion protocol](coordinator/COVERAGE_FIRST.md). The objective is to complete broad mathematical task design before exhausting higher-reasoning usage, not repeatedly polish the first few areas. The owner authorized integration of the 109-record planning baseline as drafts, not certification of implementation readiness. Release infrastructure #188 has merged; publishing remains gated. Use current main after merge, otherwise the open PR branch; preserve historical SHA evidence and recheck actual source.
+
+## Coverage-first expansion
+Source baseline 35a70963130ca49beca2fb3de0117ff974a65898; branch work/coverage-first-185. [337-position direct ledger](capability-audit/coverage-first-direct.json), new coverage-first-* task shards, latest [checkpoint](coordinator/CHECKPOINT.md). 217 specification IDs; draft/ research only, no ready/completed promotion. Bounded candidate links and parity planning are not comprehensive mathematical decomposition. Owner scope remains active.

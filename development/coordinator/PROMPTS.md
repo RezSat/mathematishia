@@ -4,3 +4,6 @@ Act as Mathematishia master engineering coordinator for RezSat/mathematishia. Th
 ## Master coordinator resume
 Resume RezSat/mathematishia using development/coordinator/CHECKPOINT.md, its linked PR if unmerged, the full directive and library. Verify live baseline, recover existing work, continue the first outstanding gate, update checkpoint and submit focused PR work. Do not recreate completed tasks or research; do not fabricate evidence or imply background execution.
 Third and only worker prompt: ../workers/UNIVERSAL.md.
+
+## Current resume emphasis
+Follow [coverage-first completion](COVERAGE_FIRST.md) under the owner's latest instructions: maximize durable substantive mathematical task design across the entire engine in each reasoning session, not exhaustive serial certification of early subsystems; leave explicit review/research gates for later. No worker infrastructure, no arbitrary stopping count, no fake coverage. Start from current main or the actual active planning PR, not stale checkpoint SHAs. Batch useful specifications and commit coherent increments; do not end merely because one subsystem is finished.

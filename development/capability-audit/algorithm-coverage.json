@@ -52,7 +52,8 @@
       "task_ids": [
         "MAT-COV-0003",
         "MAT-ALG-0201",
-        "MAT-ALG-0204"
+        "MAT-ALG-0204",
+        "MAT-ALG-0211"
       ],
       "status": "review_required"
     },
@@ -62,7 +63,11 @@
       "document": "05_SYMBOLIC_ALGEBRA.md",
       "task_ids": [
         "MAT-ALG-0101",
-        "MAT-COV-0003"
+        "MAT-COV-0003",
+        "MAT-ALG-0208",
+        "MAT-ALG-0209",
+        "MAT-ALG-0210",
+        "MAT-ALG-0211"
       ],
       "status": "review_required"
     },
@@ -87,7 +92,8 @@
       "task_ids": [
         "MAT-COV-0003",
         "MAT-COV-0013",
-        "MAT-ALG-0207"
+        "MAT-ALG-0207",
+        "MAT-ALG-0213"
       ],
       "status": "review_required"
     },
@@ -550,7 +556,8 @@
         "MAT-ALG-0201",
         "MAT-ALG-0202",
         "MAT-ALG-0203",
-        "MAT-ALG-0206"
+        "MAT-ALG-0206",
+        "MAT-ALG-0212"
       ],
       "status": "review_required"
     },
@@ -564,7 +571,8 @@
         "MAT-COV-0013",
         "MAT-ALG-0204",
         "MAT-ALG-0205",
-        "MAT-ALG-0206"
+        "MAT-ALG-0206",
+        "MAT-ALG-0212"
       ],
       "status": "review_required"
     },
@@ -587,7 +595,8 @@
         "MAT-ALG-0101",
         "MAT-ALG-0102",
         "MAT-COV-0003",
-        "MAT-COV-0013"
+        "MAT-COV-0013",
+        "MAT-ALG-0209"
       ],
       "status": "review_required"
     },
@@ -598,7 +607,11 @@
       "task_ids": [
         "MAT-ALG-0102",
         "MAT-COV-0003",
-        "MAT-COV-0013"
+        "MAT-COV-0013",
+        "MAT-ALG-0208",
+        "MAT-ALG-0209",
+        "MAT-ALG-0210",
+        "MAT-ALG-0211"
       ],
       "status": "review_required"
     },
@@ -626,7 +639,8 @@
         "MAT-COV-0013",
         "MAT-ALG-0204",
         "MAT-ALG-0205",
-        "MAT-ALG-0207"
+        "MAT-ALG-0207",
+        "MAT-ALG-0213"
       ],
       "status": "review_required"
     },
@@ -783,7 +797,8 @@
       "title": "fraction-free elimination, exact rank and linear-system certificates",
       "document": "37_LINEAR_ALGEBRA_GEOMETRY_AND_OPTIMIZATION.md",
       "task_ids": [
-        "MAT-COV-0010"
+        "MAT-COV-0010",
+        "MAT-ALG-0213"
       ],
       "status": "review_required"
     },

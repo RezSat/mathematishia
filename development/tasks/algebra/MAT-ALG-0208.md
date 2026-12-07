@@ -1,0 +1,21 @@
+# MAT-ALG-0208 — Certified monic integral divisor coefficient bound
+
+Specification v1, review-gated draft. Baseline 3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50; priority 86; medium; high risk; Rust and local-shell; issue #185. Prerequisites: MAT-AUD-0001, MAT-SEM-0001, MAT-ALG-0001, MAT-VER-0001, MAT-ALG-0002. Reverse edges derived from registry. Owner assigns execution; no dispatcher gate.
+
+## Mathematical specification and implementation
+Existing modular_reconstruction.rs integral_monic requires degree2..8 and coefficients within10000; bounded centered candidates and MAX_LIFTS=8, explicitly no completeness inference. This task introduces a checked exact bound and target modulus, no lifting/search. Input nonconstant monic integer polynomial F, degree n<=8 and existing coefficient cap. Return B=2^n sum_i |F_i| and minimal k>=1 with p^k>2B for admitted prime p. No f64 logarithm. Proof: any monic integer divisor G degree d has roots a submultiset of F roots. Mahler measure M(G)=product max(1,|alpha|)<=M(F); coefficient magnitude of G at degree i <=binom(d,i)M(G)<=2^n M(F). Jensen identity log M(F)=mean log|F(e^it)|, with zeros on circle handled by limiting/log-integrable singularities; |F(e^it)|<=sum |F_i|, giving M(F)<=sum |F_i|. Thus bound holds for every divisor, including coefficients with cancellation. Need primary theorem review of Jensen/Mahler before admission; imported ALG-052 supplies derivation. Alternative elementary looser bound via Cauchy root bound R=1+max |F_i| and |G_i|<=2^n R^n; can independently prove via geometric series and symmetric coefficients. Use this alternative only if explicitly approved and recorded, not silently change expected B. Implementation: checked exact abs sum, checked powers via repeated doubling; loop modulus=p, k=1; while modulus<=2B multiply p with checked budget, increment k; if k>8 (existing lift precision bound pending source reconciliation) return ResourceRefusal. Separate bound calculation from precision refusal. Verify monicity/integrality and admitted prime, recompute bound and inequality p^(k−1)<=2B<p^k (k=1 lower trivially). Inputs with rational coeff, zero, composite modulus invalid. No claimed universal factorization.
+
+Keys: F=x²+3x+2 sum=6, B=24; p=3 -> 3^4=81>48, k=4. F=x⁴+1 sum=2 B=32; p=3 -> k=4,81>64. F=x⁴+3x²+2 sum=6 B=96; p=5 -> k=4,625>192. Centering unique when M>2B, for coefficient ±B; equality M=2B ambiguous (e.g. ±24 both same residue mod48) reject. Nonmonic 2x+1 reject. Overflow, malicious reduced bound, composite p, modulus wrong power, insufficient precision, hard cap refusal. Use Integer checked arithmetic with existing scalar and work budget; cap n8, k8, no machine narrowing.
+
+## Proposed exclusive paths
+- crates/kernel/src/modular_reconstruction.rs
+- crates/kernel/tests/monic_factor_bound.rs
+Paths absent at baseline are planned. Do not alter public contracts without reviewed migration. Reuse checked exact types and existing kernel operations; no external CAS, no new dependencies. Check bit/work/degree/term caps before allocation, cumulative budgets across all child calls and verification; stricter existing caps win. Refusal is not proof of nonexistence. No approximate equality or unverified proof promotion.
+
+## Acceptance
+Public keys above are coordinator-derived, not an executed Mathematishia test suite or independent review. Independent reviewer adds unseen fixtures and invalid witness mutations, validates mathematical proof and source binding; test limit at boundary and one below, determinism, legacy regressions and malformed data. Require actual cargo fmt --all -- --check, cargo check --workspace --all-targets --all-features --locked, cargo clippy --workspace --all-targets --all-features --locked -- -D warnings, cargo test --workspace --all-features --locked, seven exact-head CI jobs, independent review and post-merge evidence. Report unrun checks; no task completed on specification alone.
+
+## Research references
+- ALG-006: [square-free and modular factorization](../../research/05_SYMBOLIC_ALGEBRA.md)
+- ALG-052: [complete modular rational factoring (Zassenhaus-style) and lattice alternative](../../research/31_FACTORING_GROEBNER_AND_ELIMINATION.md)
+- [Owner scope](../../contracts/task-library-owner-scope.md)

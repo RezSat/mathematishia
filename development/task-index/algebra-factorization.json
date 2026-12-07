@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "baseline": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+  "tasks": [
+    {
+      "id": "MAT-ALG-0208",
+      "title": "Certified monic integral divisor coefficient bound",
+      "subsystem": "algebra",
+      "type": "implementation",
+      "priority": 86,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0002"
+      ],
+      "research_ids": [
+        "ALG-006",
+        "ALG-052"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/algebra/MAT-ALG-0208.md",
+      "owns": [
+        "crates/kernel/src/modular_reconstruction.rs",
+        "crates/kernel/tests/monic_factor_bound.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Review mathematical theorem and certificate; verify source signatures, budgets and prerequisite integration. Owner-managed execution."
+      ]
+    },
+    {
+      "id": "MAT-ALG-0209",
+      "title": "Exhaustive bipartition reconstruction with certified irreducibility",
+      "subsystem": "algebra",
+      "type": "implementation",
+      "priority": 85,
+      "complexity": "expert",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0208",
+        "MAT-ALG-0102"
+      ],
+      "research_ids": [
+        "ALG-006",
+        "ALG-051",
+        "ALG-052"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/algebra/MAT-ALG-0209.md",
+      "owns": [
+        "crates/kernel/src/modular_reconstruction.rs",
+        "crates/kernel/src/hensel_lift.rs",
+        "crates/kernel/tests/exhaustive_modular_reconstruction.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Review mathematical theorem and certificate; verify source signatures, budgets and prerequisite integration. Owner-managed execution."
+      ]
+    },
+    {
+      "id": "MAT-ALG-0210",
+      "title": "Recombine complete certified factors of monic integral square-free polynomials",
+      "subsystem": "algebra",
+      "type": "implementation",
+      "priority": 82,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0209"
+      ],
+      "research_ids": [
+        "ALG-006",
+        "ALG-052"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/algebra/MAT-ALG-0210.md",
+      "owns": [
+        "crates/kernel/src/rational_factorization.rs",
+        "crates/kernel/tests/complete_monic_factorization.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Review mathematical theorem and certificate; verify source signatures, budgets and prerequisite integration. Owner-managed execution."
+      ]
+    },
+    {
+      "id": "MAT-ALG-0211",
+      "title": "Exact nonmonic rational factorization via bounded monic integral transformation",
+      "subsystem": "algebra",
+      "type": "implementation",
+      "priority": 80,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0210"
+      ],
+      "research_ids": [
+        "ALG-005",
+        "ALG-006",
+        "ALG-052"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/algebra/MAT-ALG-0211.md",
+      "owns": [
+        "crates/kernel/src/rational_factorization.rs",
+        "crates/kernel/tests/nonmonic_transform_factorization.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Review mathematical theorem and certificate; verify source signatures, budgets and prerequisite integration. Owner-managed execution."
+      ]
+    },
+    {
+      "id": "MAT-ALG-0212",
+      "title": "Selected-root real algebraic multiplication and reciprocal",
+      "subsystem": "algebra",
+      "type": "implementation",
+      "priority": 80,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0206",
+        "MAT-ALG-0203"
+      ],
+      "research_ids": [
+        "ALG-048",
+        "ALG-049"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/algebra/MAT-ALG-0212.md",
+      "owns": [
+        "crates/kernel/src/real_algebraic.rs",
+        "crates/kernel/tests/real_algebraic_product.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Review mathematical theorem and certificate; verify source signatures, budgets and prerequisite integration. Owner-managed execution."
+      ]
+    },
+    {
+      "id": "MAT-ALG-0213",
+      "title": "Zero-dimensional quotient basis and certified multiplication matrices",
+      "subsystem": "algebra",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0207"
+      ],
+      "research_ids": [
+        "ALG-008",
+        "ALG-054",
+        "ALG-067"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/algebra/MAT-ALG-0213.md",
+      "owns": [
+        "crates/kernel/src/groebner_quotient.rs",
+        "crates/kernel/tests/groebner_quotient.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Review mathematical theorem and certificate; verify source signatures, budgets and prerequisite integration. Owner-managed execution."
+      ]
+    }
+  ]
+}

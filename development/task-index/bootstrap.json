@@ -22,7 +22,8 @@
       ],
       "contracts": [
         "development/standards/ENGINEERING.md",
-        "development/architecture/FOUNDATIONS.md"
+        "development/architecture/FOUNDATIONS.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-RES-0001.md",
       "owns": [
@@ -59,7 +60,8 @@
       ],
       "contracts": [
         "development/standards/ENGINEERING.md",
-        "development/architecture/FOUNDATIONS.md"
+        "development/architecture/FOUNDATIONS.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-AUD-0001.md",
       "owns": [
@@ -96,7 +98,8 @@
       ],
       "contracts": [
         "development/standards/ENGINEERING.md",
-        "development/architecture/FOUNDATIONS.md"
+        "development/architecture/FOUNDATIONS.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-SEM-0001.md",
       "owns": [
@@ -130,7 +133,8 @@
       ],
       "contracts": [
         "development/standards/ENGINEERING.md",
-        "development/architecture/FOUNDATIONS.md"
+        "development/architecture/FOUNDATIONS.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-ALG-0001.md",
       "owns": [
@@ -165,7 +169,8 @@
       ],
       "contracts": [
         "development/standards/ENGINEERING.md",
-        "development/architecture/FOUNDATIONS.md"
+        "development/architecture/FOUNDATIONS.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-NUM-0001.md",
       "owns": [
@@ -187,7 +192,7 @@
         "coordinator",
         "github-read"
       ],
-      "status": "specification_drafted",
+      "status": "superseded",
       "spec_version": 1,
       "issue": 185,
       "depends_on": [
@@ -200,7 +205,8 @@
       ],
       "contracts": [
         "development/standards/ENGINEERING.md",
-        "development/architecture/FOUNDATIONS.md"
+        "development/architecture/FOUNDATIONS.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-OPS-0001.md",
       "owns": [
@@ -208,7 +214,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Authorized host and independent security/concurrency review required"
+        "Owner override 2026-12-07: orchestration outside task-library mission. Historical evidence preserved; not completed."
       ]
     },
     {
@@ -223,10 +229,9 @@
         "github-read"
       ],
       "status": "blocked",
-      "spec_version": 1,
+      "spec_version": 2,
       "issue": 185,
       "depends_on": [
-        "MAT-OPS-0001",
         "MAT-AUD-0001"
       ],
       "research_ids": [
@@ -235,7 +240,8 @@
       ],
       "contracts": [
         "development/standards/ENGINEERING.md",
-        "development/architecture/FOUNDATIONS.md"
+        "development/architecture/FOUNDATIONS.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-VER-0001.md",
       "owns": [
@@ -243,7 +249,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Independent fixture custody, protection and controller review required"
+        "Independent mathematical reviewer, protected fixture custody, and exact-head acceptance evidence still required; owner controls execution and integration."
       ]
     },
     {
@@ -257,7 +263,7 @@
         "coordinator",
         "github-read"
       ],
-      "status": "verification_pending",
+      "status": "superseded",
       "spec_version": 1,
       "issue": 185,
       "depends_on": [
@@ -271,7 +277,8 @@
       ],
       "contracts": [
         "development/standards/ENGINEERING.md",
-        "development/architecture/FOUNDATIONS.md"
+        "development/architecture/FOUNDATIONS.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-OPS-0002.md",
       "owns": [
@@ -279,7 +286,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Prototype and 18 local tests committed; design, security, external host, independent review, real CI and integration qualification pending"
+        "Owner override 2026-12-07: orchestration outside task-library mission. Historical evidence preserved; not completed."
       ]
     },
     {
@@ -294,7 +301,7 @@
         "github-read",
         "trusted-test-host"
       ],
-      "status": "blocked",
+      "status": "superseded",
       "spec_version": 1,
       "issue": 185,
       "depends_on": [
@@ -306,7 +313,8 @@
       ],
       "contracts": [
         "development/standards/ENGINEERING.md",
-        "development/architecture/FOUNDATIONS.md"
+        "development/architecture/FOUNDATIONS.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-OPS-0003.md",
       "owns": [
@@ -314,7 +322,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Synthetic local claims/recovery tests passed; no qualified real worker host, provider or independent integration trial"
+        "Owner override 2026-12-07: orchestration outside task-library mission. Historical evidence preserved; not completed."
       ]
     },
     {
@@ -342,7 +350,8 @@
       ],
       "contracts": [
         "development/standards/ENGINEERING.md",
-        "development/architecture/FOUNDATIONS.md"
+        "development/architecture/FOUNDATIONS.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-REL-0001.md",
       "owns": [
@@ -378,7 +387,8 @@
       ],
       "contracts": [
         "development/standards/ENGINEERING.md",
-        "development/architecture/FOUNDATIONS.md"
+        "development/architecture/FOUNDATIONS.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-ALG-0002.md",
       "owns": [
@@ -414,7 +424,8 @@
       ],
       "contracts": [
         "development/standards/ENGINEERING.md",
-        "development/architecture/FOUNDATIONS.md"
+        "development/architecture/FOUNDATIONS.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-CAL-0001.md",
       "owns": [

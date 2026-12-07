@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "baseline": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+  "source": "development/capability-audit/target-coverage.json",
+  "index_semantics": "1-based original requirement position; direct bounded slice mapping, not complete requirement coverage",
+  "items": [
+    {
+      "requirement_index": 4,
+      "category": "A",
+      "capability": "Algebraic numbers",
+      "task_ids": [
+        "MAT-ALG-0201",
+        "MAT-ALG-0202",
+        "MAT-ALG-0203",
+        "MAT-ALG-0206"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 6,
+      "category": "A",
+      "capability": "Exact and approximate arithmetic",
+      "task_ids": [
+        "MAT-ALG-0206"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 16,
+      "category": "A",
+      "capability": "Mathematical logic",
+      "task_ids": [
+        "MAT-SOL-0201"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 19,
+      "category": "A",
+      "capability": "Equivalence",
+      "task_ids": [
+        "MAT-ALG-0202"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 20,
+      "category": "A",
+      "capability": "Mathematical verification",
+      "task_ids": [
+        "MAT-ALG-0203"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 48,
+      "category": "C",
+      "capability": "Algebraic extensions",
+      "task_ids": [
+        "MAT-ALG-0205",
+        "MAT-ALG-0206"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 53,
+      "category": "C",
+      "capability": "Gröbner bases",
+      "task_ids": [
+        "MAT-ALG-0207"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 54,
+      "category": "C",
+      "capability": "Resultants",
+      "task_ids": [
+        "MAT-ALG-0204",
+        "MAT-ALG-0205"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 55,
+      "category": "C",
+      "capability": "Elimination",
+      "task_ids": [
+        "MAT-ALG-0204",
+        "MAT-ALG-0205",
+        "MAT-ALG-0207"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 60,
+      "category": "D",
+      "capability": "Higher-degree polynomial equations",
+      "task_ids": [
+        "MAT-ALG-0201"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 74,
+      "category": "D",
+      "capability": "Polynomial and rational inequalities",
+      "task_ids": [
+        "MAT-ALG-0203"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 75,
+      "category": "D",
+      "capability": "Compound inequalities",
+      "task_ids": [
+        "MAT-SOL-0201"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 76,
+      "category": "D",
+      "capability": "Systems of inequalities",
+      "task_ids": [
+        "MAT-SOL-0201"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 77,
+      "category": "D",
+      "capability": "Interval and set solutions",
+      "task_ids": [
+        "MAT-ALG-0202",
+        "MAT-SOL-0201"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 80,
+      "category": "D",
+      "capability": "Certified root isolation",
+      "task_ids": [
+        "MAT-ALG-0201"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    }
+  ]
+}

@@ -33,7 +33,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-SEM-0101.md",
       "owns": [
@@ -45,7 +46,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -77,7 +78,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-GEO-0101.md",
       "owns": [
@@ -88,7 +90,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -120,7 +122,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-CAL-0101.md",
       "owns": [
@@ -129,7 +132,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -162,7 +165,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-CAL-0102.md",
       "owns": [
@@ -171,7 +175,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -204,7 +208,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-CAL-0103.md",
       "owns": [
@@ -213,7 +218,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -245,7 +250,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-ALG-0101.md",
       "owns": [
@@ -254,7 +260,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -286,7 +292,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-ALG-0102.md",
       "owns": [
@@ -295,7 +302,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -326,7 +333,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-NTH-0101.md",
       "owns": [
@@ -336,7 +344,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -368,7 +376,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-NTH-0102.md",
       "owns": [
@@ -377,7 +386,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -410,7 +419,8 @@
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
         "development/contracts/acceptance.md",
-        "development/contracts/numerical.md"
+        "development/contracts/numerical.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-NUM-0101.md",
       "owns": [
@@ -420,7 +430,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -453,7 +463,8 @@
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
         "development/contracts/acceptance.md",
-        "development/contracts/numerical.md"
+        "development/contracts/numerical.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-NUM-0102.md",
       "owns": [
@@ -462,7 +473,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -494,7 +505,8 @@
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
         "development/contracts/acceptance.md",
-        "development/contracts/numerical.md"
+        "development/contracts/numerical.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-NUM-0103.md",
       "owns": [
@@ -503,7 +515,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -537,7 +549,8 @@
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
         "development/contracts/acceptance.md",
-        "development/contracts/numerical.md"
+        "development/contracts/numerical.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-NUM-0104.md",
       "owns": [
@@ -546,7 +559,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -579,7 +592,8 @@
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
         "development/contracts/acceptance.md",
-        "development/contracts/numerical.md"
+        "development/contracts/numerical.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-NUM-0105.md",
       "owns": [
@@ -588,7 +602,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -619,7 +633,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-SER-0101.md",
       "owns": [
@@ -629,7 +644,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -660,7 +675,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-SER-0102.md",
       "owns": [
@@ -669,7 +685,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -701,7 +717,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-SER-0103.md",
       "owns": [
@@ -710,7 +727,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -741,7 +758,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-SER-0104.md",
       "owns": [
@@ -751,7 +769,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -783,7 +801,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-TRN-0101.md",
       "owns": [
@@ -793,7 +812,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -825,7 +844,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-ODE-0101.md",
       "owns": [
@@ -835,7 +855,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -866,7 +886,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-MVC-0101.md",
       "owns": [
@@ -876,7 +897,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -909,7 +930,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-MVC-0102.md",
       "owns": [
@@ -918,7 +940,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -950,7 +972,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-MVC-0103.md",
       "owns": [
@@ -959,7 +982,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -991,7 +1014,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-LIN-0101.md",
       "owns": [
@@ -1000,7 +1024,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -1032,7 +1056,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-GEO-0102.md",
       "owns": [
@@ -1042,7 +1067,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -1074,7 +1099,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-GEO-0103.md",
       "owns": [
@@ -1083,7 +1109,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -1114,7 +1140,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-STA-0101.md",
       "owns": [
@@ -1124,7 +1151,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -1156,7 +1183,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-STA-0102.md",
       "owns": [
@@ -1165,7 +1193,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -1196,7 +1224,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-STA-0103.md",
       "owns": [
@@ -1206,7 +1235,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -1239,7 +1268,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-STA-0104.md",
       "owns": [
@@ -1248,7 +1278,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -1279,7 +1309,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-DIS-0101.md",
       "owns": [
@@ -1289,7 +1320,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -1321,7 +1352,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-DIS-0102.md",
       "owns": [
@@ -1330,7 +1362,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -1360,7 +1392,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-DIS-0103.md",
       "owns": [
@@ -1370,7 +1403,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -1402,7 +1435,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-APP-0101.md",
       "owns": [
@@ -1412,7 +1446,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -1443,7 +1477,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-APP-0102.md",
       "owns": [
@@ -1453,7 +1488,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -1485,7 +1520,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-APP-0103.md",
       "owns": [
@@ -1495,7 +1531,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -1526,7 +1562,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-OPT-0101.md",
       "owns": [
@@ -1536,7 +1573,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -1568,7 +1605,8 @@
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
         "development/contracts/acceptance.md",
-        "development/contracts/numerical.md"
+        "development/contracts/numerical.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-NUM-0106.md",
       "owns": [
@@ -1578,7 +1616,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -1610,7 +1648,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-IO-0101.md",
       "owns": [
@@ -1619,7 +1658,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -1652,7 +1691,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-EDU-0101.md",
       "owns": [
@@ -1662,7 +1702,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -1694,7 +1734,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-EDU-0102.md",
       "owns": [
@@ -1704,7 +1745,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -1740,7 +1781,8 @@
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
         "development/contracts/acceptance.md",
-        "development/contracts/numerical.md"
+        "development/contracts/numerical.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-VIS-0101.md",
       "owns": [
@@ -1750,7 +1792,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -1765,13 +1807,16 @@
         "local-shell"
       ],
       "status": "specification_drafted",
-      "spec_version": 1,
+      "spec_version": 2,
       "issue": null,
       "depends_on": [
         "MAT-AUD-0001",
         "MAT-SEM-0001",
         "MAT-VER-0001",
-        "MAT-ALG-0001"
+        "MAT-ALG-0001",
+        "MAT-ALG-0201",
+        "MAT-ALG-0202",
+        "MAT-ALG-0203"
       ],
       "research_ids": [
         "ALG-007",
@@ -1783,7 +1828,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-SOL-0101.md",
       "owns": [
@@ -1792,7 +1838,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -1826,7 +1872,8 @@
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
         "development/contracts/acceptance.md",
-        "development/contracts/numerical.md"
+        "development/contracts/numerical.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-TRI-0101.md",
       "owns": [
@@ -1835,7 +1882,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     },
     {
@@ -1867,7 +1914,8 @@
         "development/standards/ENGINEERING.md",
         "development/contracts/domain-result.md",
         "development/contracts/representations.md",
-        "development/contracts/acceptance.md"
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
       ],
       "spec": "development/tasks/pending/MAT-ADV-0101.md",
       "owns": [
@@ -1877,7 +1925,7 @@
       ],
       "risk": "high",
       "blockers": [
-        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review, qualified controller; proposed signatures and limits require audit"
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
       ]
     }
   ]

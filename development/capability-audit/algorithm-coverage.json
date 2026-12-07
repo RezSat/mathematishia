@@ -40,7 +40,8 @@
       "document": "04_MATHEMATICAL_FOUNDATIONS.md",
       "task_ids": [
         "MAT-COV-0001",
-        "MAT-COV-0004"
+        "MAT-COV-0004",
+        "MAT-ALG-0202"
       ],
       "status": "review_required"
     },
@@ -49,7 +50,9 @@
       "title": "polynomial Euclidean algorithm and rational functions",
       "document": "05_SYMBOLIC_ALGEBRA.md",
       "task_ids": [
-        "MAT-COV-0003"
+        "MAT-COV-0003",
+        "MAT-ALG-0201",
+        "MAT-ALG-0204"
       ],
       "status": "review_required"
     },
@@ -70,7 +73,10 @@
       "task_ids": [
         "MAT-COV-0004",
         "MAT-NUM-0104",
-        "MAT-SOL-0101"
+        "MAT-SOL-0101",
+        "MAT-ALG-0201",
+        "MAT-ALG-0202",
+        "MAT-ALG-0203"
       ],
       "status": "review_required"
     },
@@ -80,7 +86,8 @@
       "document": "05_SYMBOLIC_ALGEBRA.md",
       "task_ids": [
         "MAT-COV-0003",
-        "MAT-COV-0013"
+        "MAT-COV-0013",
+        "MAT-ALG-0207"
       ],
       "status": "review_required"
     },
@@ -92,7 +99,8 @@
         "MAT-COV-0001",
         "MAT-COV-0004",
         "MAT-COV-0016",
-        "MAT-EDU-0102"
+        "MAT-EDU-0102",
+        "MAT-SOL-0201"
       ],
       "status": "review_required"
     },
@@ -103,7 +111,8 @@
       "task_ids": [
         "MAT-COV-0004",
         "MAT-SOL-0101",
-        "MAT-VIS-0101"
+        "MAT-VIS-0101",
+        "MAT-SOL-0201"
       ],
       "status": "review_required"
     },
@@ -537,7 +546,11 @@
         "MAT-COV-0001",
         "MAT-COV-0003",
         "MAT-COV-0004",
-        "MAT-SOL-0101"
+        "MAT-SOL-0101",
+        "MAT-ALG-0201",
+        "MAT-ALG-0202",
+        "MAT-ALG-0203",
+        "MAT-ALG-0206"
       ],
       "status": "review_required"
     },
@@ -548,7 +561,10 @@
       "task_ids": [
         "MAT-COV-0001",
         "MAT-COV-0003",
-        "MAT-COV-0013"
+        "MAT-COV-0013",
+        "MAT-ALG-0204",
+        "MAT-ALG-0205",
+        "MAT-ALG-0206"
       ],
       "status": "review_required"
     },
@@ -594,7 +610,9 @@
         "MAT-COV-0003",
         "MAT-COV-0004",
         "MAT-COV-0013",
-        "MAT-SOL-0101"
+        "MAT-SOL-0101",
+        "MAT-ALG-0203",
+        "MAT-SOL-0201"
       ],
       "status": "review_required"
     },
@@ -605,7 +623,10 @@
       "task_ids": [
         "MAT-COV-0003",
         "MAT-COV-0004",
-        "MAT-COV-0013"
+        "MAT-COV-0013",
+        "MAT-ALG-0204",
+        "MAT-ALG-0205",
+        "MAT-ALG-0207"
       ],
       "status": "review_required"
     },

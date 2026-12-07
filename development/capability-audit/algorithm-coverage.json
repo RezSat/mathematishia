@@ -13,7 +13,8 @@
         "MAT-ARI-0201",
         "MAT-ARI-0202",
         "MAT-ARI-0301",
-        "MAT-ADV-0301"
+        "MAT-ADV-0301",
+        "MAT-API-0501"
       ],
       "status": "review_required"
     },
@@ -40,7 +41,8 @@
         "MAT-COV-0002",
         "MAT-SEM-0101",
         "MAT-CAL-0308",
-        "MAT-SOL-0302"
+        "MAT-SOL-0302",
+        "MAT-SOL-0502"
       ],
       "status": "review_required"
     },
@@ -65,7 +67,8 @@
         "MAT-ALG-0204",
         "MAT-ALG-0211",
         "MAT-SEM-0302",
-        "MAT-CAL-0301"
+        "MAT-CAL-0301",
+        "MAT-ALG-0501"
       ],
       "status": "review_required"
     },
@@ -80,7 +83,8 @@
         "MAT-ALG-0209",
         "MAT-ALG-0210",
         "MAT-ALG-0211",
-        "MAT-ALG-0403"
+        "MAT-ALG-0403",
+        "MAT-ALG-0503"
       ],
       "status": "review_required"
     },
@@ -101,7 +105,8 @@
         "MAT-CAL-0305",
         "MAT-SOL-0301",
         "MAT-ALG-0401",
-        "MAT-APP-0401"
+        "MAT-APP-0401",
+        "MAT-API-0502"
       ],
       "status": "review_required"
     },
@@ -116,7 +121,8 @@
         "MAT-ALG-0213",
         "MAT-ALG-0303",
         "MAT-SOL-0305",
-        "MAT-ALG-0404"
+        "MAT-ALG-0404",
+        "MAT-ALG-0502"
       ],
       "status": "review_required"
     },
@@ -138,7 +144,10 @@
         "MAT-SOL-0303",
         "MAT-SOL-0304",
         "MAT-SOL-0401",
-        "MAT-SOL-0402"
+        "MAT-SOL-0402",
+        "MAT-SOL-0501",
+        "MAT-SOL-0502",
+        "MAT-API-0502"
       ],
       "status": "review_required"
     },
@@ -153,7 +162,8 @@
         "MAT-SOL-0201",
         "MAT-SEM-0202",
         "MAT-SOL-0301",
-        "MAT-SOL-0401"
+        "MAT-SOL-0401",
+        "MAT-VIS-0501"
       ],
       "status": "review_required"
     },
@@ -199,7 +209,9 @@
         "MAT-CAL-0304",
         "MAT-CAL-0305",
         "MAT-CAL-0306",
-        "MAT-CAL-0312"
+        "MAT-CAL-0312",
+        "MAT-CAL-0502",
+        "MAT-EDU-0502"
       ],
       "status": "review_required"
     },
@@ -216,7 +228,9 @@
         "MAT-CAL-0311",
         "MAT-SOL-0304",
         "MAT-MVC-0302",
-        "MAT-SER-0403"
+        "MAT-SER-0403",
+        "MAT-CAL-0502",
+        "MAT-CAL-0503"
       ],
       "status": "review_required"
     },
@@ -230,7 +244,10 @@
         "MAT-CAL-0306",
         "MAT-CAL-0307",
         "MAT-CAL-0308",
-        "MAT-CAL-0403"
+        "MAT-CAL-0403",
+        "MAT-CAL-0503",
+        "MAT-TRN-0501",
+        "MAT-EDU-0502"
       ],
       "status": "review_required"
     },
@@ -263,7 +280,9 @@
         "MAT-EDU-0303",
         "MAT-VER-0301",
         "MAT-CAL-0306",
-        "MAT-CAL-0307"
+        "MAT-CAL-0307",
+        "MAT-EDU-0501",
+        "MAT-EDU-0502"
       ],
       "status": "review_required"
     },
@@ -277,7 +296,8 @@
         "MAT-MVC-0102",
         "MAT-CAL-0303",
         "MAT-MVC-0301",
-        "MAT-MVC-0305"
+        "MAT-MVC-0305",
+        "MAT-MVC-0501"
       ],
       "status": "review_required"
     },
@@ -293,7 +313,8 @@
         "MAT-CAL-0312",
         "MAT-MVC-0303",
         "MAT-MVC-0304",
-        "MAT-MVC-0305"
+        "MAT-MVC-0305",
+        "MAT-MVC-0502"
       ],
       "status": "review_required"
     },
@@ -306,7 +327,8 @@
         "MAT-SER-0102",
         "MAT-SER-0103",
         "MAT-SER-0301",
-        "MAT-SER-0304"
+        "MAT-SER-0304",
+        "MAT-SER-0501"
       ],
       "status": "review_required"
     },
@@ -332,7 +354,9 @@
         "MAT-TRN-0101",
         "MAT-TRN-0301",
         "MAT-TRN-0302",
-        "MAT-TRN-0401"
+        "MAT-TRN-0401",
+        "MAT-TRN-0501",
+        "MAT-TRN-0502"
       ],
       "status": "review_required"
     },
@@ -344,7 +368,8 @@
         "MAT-COV-0008",
         "MAT-SER-0104",
         "MAT-TRN-0303",
-        "MAT-TRN-0402"
+        "MAT-TRN-0402",
+        "MAT-CAL-0503"
       ],
       "status": "review_required"
     },
@@ -377,7 +402,9 @@
         "MAT-ODE-0308",
         "MAT-ODE-0309",
         "MAT-ODE-0401",
-        "MAT-ODE-0402"
+        "MAT-ODE-0402",
+        "MAT-ODE-0501",
+        "MAT-ODE-0502"
       ],
       "status": "review_required"
     },
@@ -392,7 +419,9 @@
         "MAT-LIN-0303",
         "MAT-LIN-0305",
         "MAT-LIN-0401",
-        "MAT-LIN-0403"
+        "MAT-LIN-0403",
+        "MAT-LIN-0501",
+        "MAT-LIN-0502"
       ],
       "status": "review_required"
     },
@@ -437,7 +466,10 @@
         "MAT-GEO-0302",
         "MAT-GEO-0304",
         "MAT-LIN-0303",
-        "MAT-GEO-0401"
+        "MAT-GEO-0401",
+        "MAT-MVC-0501",
+        "MAT-LIN-0501",
+        "MAT-GEO-0501"
       ],
       "status": "review_required"
     },
@@ -454,7 +486,8 @@
         "MAT-GEO-0303",
         "MAT-GEO-0304",
         "MAT-GEO-0305",
-        "MAT-GEO-0401"
+        "MAT-GEO-0401",
+        "MAT-GEO-0501"
       ],
       "status": "review_required"
     },
@@ -469,7 +502,9 @@
         "MAT-STA-0301",
         "MAT-STA-0302",
         "MAT-STA-0401",
-        "MAT-STA-0403"
+        "MAT-STA-0403",
+        "MAT-STA-0502",
+        "MAT-STA-0503"
       ],
       "status": "review_required"
     },
@@ -483,7 +518,8 @@
         "MAT-STA-0104",
         "MAT-STA-0305",
         "MAT-STA-0307",
-        "MAT-STA-0402"
+        "MAT-STA-0402",
+        "MAT-STA-0504"
       ],
       "status": "review_required"
     },
@@ -501,7 +537,9 @@
         "MAT-NTH-0202",
         "MAT-NTH-0203",
         "MAT-NTH-0301",
-        "MAT-LIN-0401"
+        "MAT-LIN-0401",
+        "MAT-NTH-0501",
+        "MAT-API-0501"
       ],
       "status": "review_required"
     },
@@ -534,7 +572,8 @@
         "MAT-APP-0303",
         "MAT-APP-0304",
         "MAT-APP-0401",
-        "MAT-APP-0402"
+        "MAT-APP-0402",
+        "MAT-APP-0501"
       ],
       "status": "review_required"
     },
@@ -547,7 +586,8 @@
         "MAT-COV-0014",
         "MAT-OPT-0101",
         "MAT-OPT-0301",
-        "MAT-OPT-0401"
+        "MAT-OPT-0401",
+        "MAT-OPT-0501"
       ],
       "status": "review_required"
     },
@@ -569,7 +609,8 @@
         "MAT-NUM-0306",
         "MAT-VER-0302",
         "MAT-MVC-0302",
-        "MAT-ODE-0308"
+        "MAT-ODE-0308",
+        "MAT-NUM-0501"
       ],
       "status": "review_required"
     },
@@ -582,7 +623,8 @@
         "MAT-COV-0018",
         "MAT-NUM-0104",
         "MAT-NUM-0305",
-        "MAT-SOL-0402"
+        "MAT-SOL-0402",
+        "MAT-NUM-0502"
       ],
       "status": "review_required"
     },
@@ -641,7 +683,9 @@
         "MAT-API-0306",
         "MAT-API-0307",
         "MAT-API-0308",
-        "MAT-VER-0301"
+        "MAT-VER-0301",
+        "MAT-API-0501",
+        "MAT-API-0502"
       ],
       "status": "review_required"
     },
@@ -668,7 +712,8 @@
         "MAT-COV-0018",
         "MAT-VIS-0302",
         "MAT-VIS-0303",
-        "MAT-VIS-0401"
+        "MAT-VIS-0401",
+        "MAT-VIS-0501"
       ],
       "status": "review_required"
     },
@@ -698,7 +743,10 @@
         "MAT-SEM-0301",
         "MAT-TRI-0301",
         "MAT-TRI-0303",
-        "MAT-LIN-0403"
+        "MAT-LIN-0403",
+        "MAT-SEM-0501",
+        "MAT-CAL-0502",
+        "MAT-NUM-0501"
       ],
       "status": "review_required"
     },
@@ -710,7 +758,9 @@
         "MAT-COV-0001",
         "MAT-COV-0017",
         "MAT-SEM-0201",
-        "MAT-SEM-0301"
+        "MAT-SEM-0301",
+        "MAT-SEM-0501",
+        "MAT-SEM-0502"
       ],
       "status": "review_required"
     },
@@ -741,7 +791,9 @@
         "MAT-NTH-0203",
         "MAT-ARI-0201",
         "MAT-ARI-0301",
-        "MAT-NTH-0301"
+        "MAT-NTH-0301",
+        "MAT-NTH-0501",
+        "MAT-SOL-0502"
       ],
       "status": "review_required"
     },
@@ -764,7 +816,8 @@
         "MAT-ALG-0302",
         "MAT-SOL-0301",
         "MAT-ALG-0401",
-        "MAT-ALG-0402"
+        "MAT-ALG-0402",
+        "MAT-API-0502"
       ],
       "status": "review_required"
     },
@@ -782,7 +835,8 @@
         "MAT-ALG-0212",
         "MAT-ADV-0301",
         "MAT-ALG-0301",
-        "MAT-ALG-0402"
+        "MAT-ALG-0402",
+        "MAT-ALG-0501"
       ],
       "status": "review_required"
     },
@@ -811,7 +865,9 @@
         "MAT-COV-0003",
         "MAT-COV-0013",
         "MAT-ALG-0209",
-        "MAT-ADV-0302"
+        "MAT-ADV-0302",
+        "MAT-ALG-0501",
+        "MAT-ALG-0503"
       ],
       "status": "review_required"
     },
@@ -828,7 +884,8 @@
         "MAT-ALG-0210",
         "MAT-ALG-0211",
         "MAT-ALG-0301",
-        "MAT-ALG-0403"
+        "MAT-ALG-0403",
+        "MAT-ALG-0503"
       ],
       "status": "review_required"
     },
@@ -851,7 +908,10 @@
         "MAT-SOL-0303",
         "MAT-SOL-0305",
         "MAT-SOL-0401",
-        "MAT-VIS-0401"
+        "MAT-VIS-0401",
+        "MAT-SOL-0501",
+        "MAT-SOL-0502",
+        "MAT-MVC-0502"
       ],
       "status": "review_required"
     },
@@ -871,7 +931,8 @@
         "MAT-ALG-0303",
         "MAT-SOL-0305",
         "MAT-ALG-0403",
-        "MAT-ALG-0404"
+        "MAT-ALG-0404",
+        "MAT-ALG-0502"
       ],
       "status": "review_required"
     },
@@ -893,7 +954,8 @@
         "MAT-CAL-0311",
         "MAT-TRN-0302",
         "MAT-CAL-0401",
-        "MAT-CAL-0402"
+        "MAT-CAL-0402",
+        "MAT-CAL-0501"
       ],
       "status": "review_required"
     },
@@ -909,7 +971,8 @@
         "MAT-ADV-0304",
         "MAT-CAL-0309",
         "MAT-CAL-0401",
-        "MAT-CAL-0402"
+        "MAT-CAL-0402",
+        "MAT-CAL-0501"
       ],
       "status": "review_required"
     },
@@ -922,7 +985,8 @@
         "MAT-COV-0006",
         "MAT-CAL-0310",
         "MAT-CAL-0402",
-        "MAT-CAL-0403"
+        "MAT-CAL-0403",
+        "MAT-CAL-0501"
       ],
       "status": "review_required"
     },
@@ -953,7 +1017,8 @@
         "MAT-NUM-0308",
         "MAT-API-0307",
         "MAT-VER-0301",
-        "MAT-VER-0302"
+        "MAT-VER-0302",
+        "MAT-NUM-0501"
       ],
       "status": "review_required"
     },
@@ -982,7 +1047,10 @@
         "MAT-SOL-0402",
         "MAT-TRI-0401",
         "MAT-TRN-0401",
-        "MAT-STA-0401"
+        "MAT-STA-0401",
+        "MAT-STA-0501",
+        "MAT-NUM-0501",
+        "MAT-NUM-0502"
       ],
       "status": "review_required"
     },
@@ -997,7 +1065,8 @@
         "MAT-NUM-0104",
         "MAT-NUM-0305",
         "MAT-NUM-0307",
-        "MAT-SOL-0402"
+        "MAT-SOL-0402",
+        "MAT-NUM-0502"
       ],
       "status": "review_required"
     },
@@ -1017,7 +1086,10 @@
         "MAT-CAL-0311",
         "MAT-ODE-0308",
         "MAT-STA-0304",
-        "MAT-ODE-0402"
+        "MAT-ODE-0402",
+        "MAT-CAL-0503",
+        "MAT-ODE-0502",
+        "MAT-STA-0501"
       ],
       "status": "review_required"
     },
@@ -1032,7 +1104,9 @@
         "MAT-SER-0301",
         "MAT-SER-0304",
         "MAT-SER-0401",
-        "MAT-SER-0402"
+        "MAT-SER-0402",
+        "MAT-SEM-0502",
+        "MAT-SER-0501"
       ],
       "status": "review_required"
     },
@@ -1074,7 +1148,10 @@
         "MAT-TRN-0303",
         "MAT-SER-0403",
         "MAT-TRN-0401",
-        "MAT-TRN-0402"
+        "MAT-TRN-0402",
+        "MAT-TRN-0501",
+        "MAT-TRN-0502",
+        "MAT-ODE-0501"
       ],
       "status": "review_required"
     },
@@ -1093,7 +1170,9 @@
         "MAT-MVC-0303",
         "MAT-MVC-0304",
         "MAT-MVC-0305",
-        "MAT-ODE-0302"
+        "MAT-ODE-0302",
+        "MAT-MVC-0501",
+        "MAT-MVC-0502"
       ],
       "status": "review_required"
     },
@@ -1113,7 +1192,13 @@
         "MAT-ALG-0404",
         "MAT-LIN-0401",
         "MAT-LIN-0403",
-        "MAT-OPT-0401"
+        "MAT-OPT-0401",
+        "MAT-ALG-0502",
+        "MAT-SOL-0501",
+        "MAT-SER-0501",
+        "MAT-LIN-0501",
+        "MAT-LIN-0502",
+        "MAT-EDU-0501"
       ],
       "status": "review_required"
     },
@@ -1143,7 +1228,10 @@
         "MAT-COV-0015",
         "MAT-NUM-0308",
         "MAT-LIN-0304",
-        "MAT-LIN-0402"
+        "MAT-LIN-0402",
+        "MAT-ODE-0502",
+        "MAT-LIN-0501",
+        "MAT-LIN-0502"
       ],
       "status": "review_required"
     },
@@ -1164,7 +1252,8 @@
         "MAT-GEO-0304",
         "MAT-GEO-0305",
         "MAT-TRI-0401",
-        "MAT-GEO-0401"
+        "MAT-GEO-0401",
+        "MAT-GEO-0501"
       ],
       "status": "review_required"
     },
@@ -1179,7 +1268,8 @@
         "MAT-OPT-0101",
         "MAT-OPT-0301",
         "MAT-NUM-0307",
-        "MAT-OPT-0401"
+        "MAT-OPT-0401",
+        "MAT-OPT-0501"
       ],
       "status": "review_required"
     },
@@ -1218,7 +1308,8 @@
         "MAT-ODE-0306",
         "MAT-ODE-0307",
         "MAT-ODE-0309",
-        "MAT-ODE-0401"
+        "MAT-ODE-0401",
+        "MAT-ODE-0501"
       ],
       "status": "review_required"
     },
@@ -1236,7 +1327,12 @@
         "MAT-STA-0304",
         "MAT-STA-0306",
         "MAT-STA-0401",
-        "MAT-STA-0403"
+        "MAT-STA-0403",
+        "MAT-STA-0501",
+        "MAT-STA-0502",
+        "MAT-STA-0503",
+        "MAT-APP-0501",
+        "MAT-NUM-0502"
       ],
       "status": "review_required"
     },
@@ -1254,7 +1350,10 @@
         "MAT-STA-0306",
         "MAT-STA-0307",
         "MAT-STA-0402",
-        "MAT-STA-0403"
+        "MAT-STA-0403",
+        "MAT-STA-0501",
+        "MAT-STA-0503",
+        "MAT-STA-0504"
       ],
       "status": "review_required"
     },
@@ -1274,7 +1373,8 @@
         "MAT-APP-0303",
         "MAT-APP-0304",
         "MAT-APP-0401",
-        "MAT-APP-0402"
+        "MAT-APP-0402",
+        "MAT-APP-0501"
       ],
       "status": "review_required"
     },
@@ -1299,7 +1399,9 @@
         "MAT-ADV-0303",
         "MAT-DIS-0301",
         "MAT-NTH-0301",
-        "MAT-ADV-0401"
+        "MAT-ADV-0401",
+        "MAT-NTH-0501",
+        "MAT-OPT-0501"
       ],
       "status": "review_required"
     },
@@ -1333,7 +1435,11 @@
         "MAT-API-0308",
         "MAT-VER-0302",
         "MAT-SEM-0301",
-        "MAT-IO-0401"
+        "MAT-IO-0401",
+        "MAT-SEM-0501",
+        "MAT-SEM-0502",
+        "MAT-API-0501",
+        "MAT-API-0502"
       ],
       "status": "review_required"
     },
@@ -1352,7 +1458,8 @@
         "MAT-VIS-0304",
         "MAT-GEO-0305",
         "MAT-STA-0307",
-        "MAT-VIS-0401"
+        "MAT-VIS-0401",
+        "MAT-VIS-0501"
       ],
       "status": "review_required"
     },
@@ -1375,7 +1482,9 @@
         "MAT-API-0305",
         "MAT-API-0306",
         "MAT-API-0308",
-        "MAT-VER-0301"
+        "MAT-VER-0301",
+        "MAT-EDU-0501",
+        "MAT-EDU-0502"
       ],
       "status": "review_required"
     }

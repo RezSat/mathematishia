@@ -14,7 +14,8 @@
         "MAT-NTH-0201"
       ],
       "public_parity_task_ids": [
-        "MAT-API-0302"
+        "MAT-API-0302",
+        "MAT-API-0501"
       ],
       "source_evidence": "See A.json/B.json partial source classification; not independent execution.",
       "planning_status": "partial_scope_only",
@@ -29,7 +30,8 @@
         "MAT-ARI-0301"
       ],
       "public_parity_task_ids": [
-        "MAT-API-0302"
+        "MAT-API-0302",
+        "MAT-API-0501"
       ],
       "source_evidence": "See A.json/B.json partial source classification; not independent execution.",
       "planning_status": "partial_scope_only",
@@ -95,7 +97,8 @@
         "MAT-NUM-0301",
         "MAT-NUM-0302",
         "MAT-ADV-0301",
-        "MAT-NUM-0101"
+        "MAT-NUM-0101",
+        "MAT-NUM-0501"
       ],
       "public_parity_task_ids": [],
       "source_evidence": "See A.json/B.json partial source classification; not independent execution.",
@@ -109,7 +112,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-NUM-0302",
-        "MAT-NUM-0101"
+        "MAT-NUM-0101",
+        "MAT-NUM-0501"
       ],
       "public_parity_task_ids": [],
       "source_evidence": "See A.json/B.json partial source classification; not independent execution.",
@@ -138,7 +142,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-SEM-0301",
-        "MAT-SEM-0201"
+        "MAT-SEM-0201",
+        "MAT-SEM-0501"
       ],
       "public_parity_task_ids": [],
       "source_evidence": "See A.json/B.json partial source classification; not independent execution.",
@@ -179,7 +184,9 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-SEM-0301",
-        "MAT-SEM-0201"
+        "MAT-SEM-0201",
+        "MAT-SEM-0501",
+        "MAT-SEM-0502"
       ],
       "public_parity_task_ids": [],
       "source_evidence": "See A.json/B.json partial source classification; not independent execution.",
@@ -220,7 +227,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-SEM-0301",
-        "MAT-SEM-0201"
+        "MAT-SEM-0201",
+        "MAT-SEM-0501"
       ],
       "public_parity_task_ids": [],
       "source_evidence": "See A.json/B.json partial source classification; not independent execution.",
@@ -264,7 +272,9 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-SEM-0301",
-        "MAT-SEM-0201"
+        "MAT-SEM-0201",
+        "MAT-SEM-0501",
+        "MAT-SEM-0502"
       ],
       "public_parity_task_ids": [],
       "source_evidence": "See A.json/B.json partial source classification; not independent execution.",
@@ -281,7 +291,8 @@
         "MAT-SEM-0302",
         "MAT-ALG-0202",
         "MAT-SEM-0203",
-        "MAT-ALG-0402"
+        "MAT-ALG-0402",
+        "MAT-SEM-0501"
       ],
       "public_parity_task_ids": [],
       "source_evidence": "See A.json/B.json partial source classification; not independent execution.",
@@ -328,7 +339,8 @@
         "MAT-ARI-0201"
       ],
       "public_parity_task_ids": [
-        "MAT-API-0302"
+        "MAT-API-0302",
+        "MAT-API-0501"
       ],
       "source_evidence": "See A.json/B.json partial source classification; not independent execution.",
       "planning_status": "partial_scope_only",
@@ -343,7 +355,8 @@
         "MAT-ARI-0201"
       ],
       "public_parity_task_ids": [
-        "MAT-API-0302"
+        "MAT-API-0302",
+        "MAT-API-0501"
       ],
       "source_evidence": "See A.json/B.json partial source classification; not independent execution.",
       "planning_status": "partial_scope_only",
@@ -358,7 +371,8 @@
         "MAT-ARI-0202"
       ],
       "public_parity_task_ids": [
-        "MAT-API-0302"
+        "MAT-API-0302",
+        "MAT-API-0501"
       ],
       "source_evidence": "See A.json/B.json partial source classification; not independent execution.",
       "planning_status": "partial_scope_only",
@@ -374,7 +388,8 @@
         "MAT-ARI-0202"
       ],
       "public_parity_task_ids": [
-        "MAT-API-0302"
+        "MAT-API-0302",
+        "MAT-API-0501"
       ],
       "source_evidence": "See A.json/B.json partial source classification; not independent execution.",
       "planning_status": "partial_scope_only",
@@ -416,7 +431,8 @@
       "core_task_ids": [
         "MAT-ARI-0301",
         "MAT-SEM-0101",
-        "MAT-NUM-0102"
+        "MAT-NUM-0102",
+        "MAT-SOL-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0302"
@@ -435,7 +451,8 @@
         "MAT-SEM-0303",
         "MAT-NUM-0301",
         "MAT-NTH-0202",
-        "MAT-NUM-0103"
+        "MAT-NUM-0103",
+        "MAT-SOL-0502"
       ],
       "public_parity_task_ids": [],
       "source_evidence": "See A.json/B.json partial source classification; not independent execution.",
@@ -481,7 +498,8 @@
         "MAT-ARI-0201"
       ],
       "public_parity_task_ids": [
-        "MAT-API-0302"
+        "MAT-API-0302",
+        "MAT-API-0501"
       ],
       "source_evidence": "See A.json/B.json partial source classification; not independent execution.",
       "planning_status": "partial_scope_only",
@@ -513,7 +531,8 @@
         "MAT-NTH-0201"
       ],
       "public_parity_task_ids": [
-        "MAT-API-0302"
+        "MAT-API-0302",
+        "MAT-API-0501"
       ],
       "source_evidence": "See A.json/B.json partial source classification; not independent execution.",
       "planning_status": "partial_scope_only",
@@ -526,7 +545,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-NTH-0301",
-        "MAT-NTH-0203"
+        "MAT-NTH-0203",
+        "MAT-NTH-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0302"
@@ -545,7 +565,8 @@
         "MAT-NTH-0201"
       ],
       "public_parity_task_ids": [
-        "MAT-API-0302"
+        "MAT-API-0302",
+        "MAT-API-0501"
       ],
       "source_evidence": "See A.json/B.json partial source classification; not independent execution.",
       "planning_status": "partial_scope_only",
@@ -561,7 +582,8 @@
         "MAT-NTH-0101"
       ],
       "public_parity_task_ids": [
-        "MAT-API-0302"
+        "MAT-API-0302",
+        "MAT-API-0501"
       ],
       "source_evidence": "See A.json/B.json partial source classification; not independent execution.",
       "planning_status": "partial_scope_only",
@@ -577,7 +599,8 @@
         "MAT-NTH-0202"
       ],
       "public_parity_task_ids": [
-        "MAT-API-0302"
+        "MAT-API-0302",
+        "MAT-API-0501"
       ],
       "source_evidence": "See A.json/B.json partial source classification; not independent execution.",
       "planning_status": "partial_scope_only",
@@ -621,7 +644,8 @@
       "core_task_ids": [
         "MAT-ALG-0209",
         "MAT-ALG-0211",
-        "MAT-ALG-0403"
+        "MAT-ALG-0403",
+        "MAT-ALG-0503"
       ],
       "public_parity_task_ids": [
         "MAT-API-0302"
@@ -667,7 +691,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-ALG-0303",
-        "MAT-ALG-0403"
+        "MAT-ALG-0403",
+        "MAT-ALG-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0302"
@@ -688,7 +713,8 @@
         "MAT-ALG-0209",
         "MAT-ALG-0210",
         "MAT-ALG-0211",
-        "MAT-ALG-0403"
+        "MAT-ALG-0403",
+        "MAT-ALG-0503"
       ],
       "public_parity_task_ids": [
         "MAT-API-0302"
@@ -742,7 +768,8 @@
         "MAT-ALG-0212",
         "MAT-ALG-0213",
         "MAT-ALG-0402",
-        "MAT-LIN-0403"
+        "MAT-LIN-0403",
+        "MAT-ALG-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0302"
@@ -815,7 +842,8 @@
         "MAT-ALG-0303",
         "MAT-ALG-0207",
         "MAT-ALG-0213",
-        "MAT-ALG-0404"
+        "MAT-ALG-0404",
+        "MAT-ALG-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0302"
@@ -849,7 +877,8 @@
         "MAT-ALG-0303",
         "MAT-SOL-0305",
         "MAT-ALG-0213",
-        "MAT-ALG-0404"
+        "MAT-ALG-0404",
+        "MAT-ALG-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0302"
@@ -881,7 +910,8 @@
       "core_task_ids": [
         "MAT-SEM-0301",
         "MAT-CAL-0304",
-        "MAT-SOL-0401"
+        "MAT-SOL-0401",
+        "MAT-SEM-0501"
       ],
       "public_parity_task_ids": [],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
@@ -895,7 +925,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-SOL-0303",
-        "MAT-EDU-0102"
+        "MAT-EDU-0102",
+        "MAT-SOL-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303"
@@ -931,7 +962,8 @@
         "MAT-ALG-0401"
       ],
       "public_parity_task_ids": [
-        "MAT-API-0303"
+        "MAT-API-0303",
+        "MAT-API-0502"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -946,7 +978,8 @@
         "MAT-SOL-0301"
       ],
       "public_parity_task_ids": [
-        "MAT-API-0303"
+        "MAT-API-0303",
+        "MAT-API-0502"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -959,10 +992,12 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-SOL-0302",
-        "MAT-SEM-0101"
+        "MAT-SEM-0101",
+        "MAT-SOL-0502"
       ],
       "public_parity_task_ids": [
-        "MAT-API-0303"
+        "MAT-API-0303",
+        "MAT-API-0502"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -978,7 +1013,8 @@
         "MAT-SOL-0401"
       ],
       "public_parity_task_ids": [
-        "MAT-API-0303"
+        "MAT-API-0303",
+        "MAT-API-0502"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -1055,7 +1091,8 @@
       "capability": "Systems of equations",
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
-        "MAT-SOL-0305"
+        "MAT-SOL-0305",
+        "MAT-SOL-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303"
@@ -1087,7 +1124,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-SOL-0303",
-        "MAT-SOL-0306"
+        "MAT-SOL-0306",
+        "MAT-SOL-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303"
@@ -1155,7 +1193,8 @@
         "MAT-SOL-0101"
       ],
       "public_parity_task_ids": [
-        "MAT-API-0303"
+        "MAT-API-0303",
+        "MAT-API-0502"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -1170,7 +1209,8 @@
         "MAT-SOL-0201"
       ],
       "public_parity_task_ids": [
-        "MAT-API-0303"
+        "MAT-API-0303",
+        "MAT-API-0502"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -1186,7 +1226,8 @@
         "MAT-SOL-0201"
       ],
       "public_parity_task_ids": [
-        "MAT-API-0303"
+        "MAT-API-0303",
+        "MAT-API-0502"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -1198,10 +1239,12 @@
       "capability": "Interval and set solutions",
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
-        "MAT-SEM-0202"
+        "MAT-SEM-0202",
+        "MAT-VIS-0501"
       ],
       "public_parity_task_ids": [
-        "MAT-API-0303"
+        "MAT-API-0303",
+        "MAT-API-0502"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -1217,10 +1260,12 @@
         "MAT-SOL-0303",
         "MAT-SEM-0302",
         "MAT-SOL-0201",
-        "MAT-SOL-0402"
+        "MAT-SOL-0402",
+        "MAT-SOL-0501"
       ],
       "public_parity_task_ids": [
-        "MAT-API-0303"
+        "MAT-API-0303",
+        "MAT-API-0502"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -1237,7 +1282,8 @@
         "MAT-SOL-0304",
         "MAT-SEM-0302",
         "MAT-SOL-0401",
-        "MAT-SOL-0402"
+        "MAT-SOL-0402",
+        "MAT-SOL-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303"
@@ -1259,7 +1305,8 @@
         "MAT-SOL-0402"
       ],
       "public_parity_task_ids": [
-        "MAT-API-0303"
+        "MAT-API-0303",
+        "MAT-API-0502"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -1322,7 +1369,8 @@
         "MAT-TRI-0303",
         "MAT-NUM-0303",
         "MAT-TRI-0101",
-        "MAT-TRI-0401"
+        "MAT-TRI-0401",
+        "MAT-NUM-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303"
@@ -1449,7 +1497,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-CAL-0301",
-        "MAT-CAL-0302"
+        "MAT-CAL-0302",
+        "MAT-CAL-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303"
@@ -1465,7 +1514,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-CAL-0301",
-        "MAT-CAL-0302"
+        "MAT-CAL-0302",
+        "MAT-CAL-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303"
@@ -1481,7 +1531,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-CAL-0301",
-        "MAT-SER-0403"
+        "MAT-SER-0403",
+        "MAT-CAL-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303"
@@ -1498,7 +1549,8 @@
       "core_task_ids": [
         "MAT-CAL-0301",
         "MAT-CAL-0302",
-        "MAT-SER-0403"
+        "MAT-SER-0403",
+        "MAT-CAL-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303"
@@ -1621,7 +1673,8 @@
       "capability": "Derivative applications",
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
-        "MAT-CAL-0305"
+        "MAT-CAL-0305",
+        "MAT-MVC-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303"
@@ -1690,7 +1743,8 @@
       "capability": "Definite integration",
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
-        "MAT-CAL-0311"
+        "MAT-CAL-0311",
+        "MAT-CAL-0503"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303"
@@ -1740,7 +1794,8 @@
         "MAT-CAL-0102",
         "MAT-CAL-0103",
         "MAT-CAL-0401",
-        "MAT-CAL-0402"
+        "MAT-CAL-0402",
+        "MAT-CAL-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303"
@@ -1805,7 +1860,8 @@
         "MAT-CAL-0310",
         "MAT-CAL-0001",
         "MAT-CAL-0401",
-        "MAT-CAL-0402"
+        "MAT-CAL-0402",
+        "MAT-CAL-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303"
@@ -1836,7 +1892,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-CAL-0310",
-        "MAT-CAL-0403"
+        "MAT-CAL-0403",
+        "MAT-CAL-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303"
@@ -1851,7 +1908,8 @@
       "capability": "Improper integrals",
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
-        "MAT-CAL-0311"
+        "MAT-CAL-0311",
+        "MAT-CAL-0503"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303"
@@ -1883,7 +1941,8 @@
       "capability": "Integral applications",
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
-        "MAT-CAL-0312"
+        "MAT-CAL-0312",
+        "MAT-CAL-0503"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303"
@@ -1961,7 +2020,8 @@
       "capability": "Total differentials",
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
-        "MAT-MVC-0301"
+        "MAT-MVC-0301",
+        "MAT-MVC-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0304"
@@ -2038,7 +2098,8 @@
       "capability": "Directional derivatives",
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
-        "MAT-MVC-0301"
+        "MAT-MVC-0301",
+        "MAT-MVC-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0304"
@@ -2069,7 +2130,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-MVC-0303",
-        "MAT-MVC-0102"
+        "MAT-MVC-0102",
+        "MAT-MVC-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0304"
@@ -2084,7 +2146,8 @@
       "capability": "Constrained optimization",
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
-        "MAT-MVC-0303"
+        "MAT-MVC-0303",
+        "MAT-MVC-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0304"
@@ -2099,7 +2162,8 @@
       "capability": "Lagrange multipliers",
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
-        "MAT-MVC-0303"
+        "MAT-MVC-0303",
+        "MAT-MVC-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0304"
@@ -2265,7 +2329,8 @@
       "capability": "Arithmetic sequences",
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
-        "MAT-SER-0301"
+        "MAT-SER-0301",
+        "MAT-SER-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0304"
@@ -2281,7 +2346,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-SER-0301",
-        "MAT-SER-0103"
+        "MAT-SER-0103",
+        "MAT-SER-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0304"
@@ -2298,7 +2364,8 @@
       "core_task_ids": [
         "MAT-SER-0304",
         "MAT-SER-0102",
-        "MAT-SER-0402"
+        "MAT-SER-0402",
+        "MAT-SER-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0304"
@@ -2316,7 +2383,9 @@
         "MAT-SEM-0301",
         "MAT-SER-0301",
         "MAT-SER-0401",
-        "MAT-SER-0402"
+        "MAT-SER-0402",
+        "MAT-SEM-0502",
+        "MAT-SER-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0304"
@@ -2415,7 +2484,8 @@
       "capability": "Fourier series",
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
-        "MAT-TRN-0301"
+        "MAT-TRN-0301",
+        "MAT-TRN-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0304"
@@ -2448,7 +2518,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-TRN-0302",
-        "MAT-TRN-0101"
+        "MAT-TRN-0101",
+        "MAT-TRN-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0304"
@@ -2464,7 +2535,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-TRN-0302",
-        "MAT-TRN-0401"
+        "MAT-TRN-0401",
+        "MAT-TRN-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0304"
@@ -2514,7 +2586,8 @@
       "core_task_ids": [
         "MAT-SER-0303",
         "MAT-TRN-0303",
-        "MAT-SER-0403"
+        "MAT-SER-0403",
+        "MAT-TRN-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0304"
@@ -2531,7 +2604,8 @@
       "core_task_ids": [
         "MAT-TRN-0301",
         "MAT-TRN-0303",
-        "MAT-TRN-0402"
+        "MAT-TRN-0402",
+        "MAT-TRN-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0304"
@@ -2676,7 +2750,8 @@
       "core_task_ids": [
         "MAT-ODE-0304",
         "MAT-ODE-0305",
-        "MAT-ODE-0401"
+        "MAT-ODE-0401",
+        "MAT-ODE-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0304"
@@ -2759,7 +2834,8 @@
       "capability": "Boundary-value problems",
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
-        "MAT-ODE-0306"
+        "MAT-ODE-0306",
+        "MAT-ODE-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0304"
@@ -2776,7 +2852,8 @@
       "core_task_ids": [
         "MAT-ODE-0304",
         "MAT-ODE-0401",
-        "MAT-ODE-0402"
+        "MAT-ODE-0402",
+        "MAT-ODE-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0304"
@@ -2807,7 +2884,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-ODE-0308",
-        "MAT-ODE-0402"
+        "MAT-ODE-0402",
+        "MAT-ODE-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0304"
@@ -2822,7 +2900,9 @@
       "capability": "Appropriate PDE methods and explicitly bounded future extensions",
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
-        "MAT-ODE-0309"
+        "MAT-ODE-0309",
+        "MAT-ODE-0501",
+        "MAT-ODE-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0304"
@@ -2931,7 +3011,8 @@
       "capability": "Row reduction",
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
-        "MAT-LIN-0301"
+        "MAT-LIN-0301",
+        "MAT-EDU-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -2946,7 +3027,8 @@
       "capability": "Linear systems",
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
-        "MAT-LIN-0301"
+        "MAT-LIN-0301",
+        "MAT-EDU-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -2961,7 +3043,8 @@
       "capability": "Vector spaces",
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
-        "MAT-LIN-0301"
+        "MAT-LIN-0301",
+        "MAT-LIN-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -2977,7 +3060,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-LIN-0301",
-        "MAT-LIN-0302"
+        "MAT-LIN-0302",
+        "MAT-LIN-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3058,7 +3142,9 @@
         "MAT-LIN-0303",
         "MAT-LIN-0304",
         "MAT-LIN-0401",
-        "MAT-LIN-0402"
+        "MAT-LIN-0402",
+        "MAT-LIN-0501",
+        "MAT-LIN-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3074,7 +3160,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-LIN-0303",
-        "MAT-GEO-0101"
+        "MAT-GEO-0101",
+        "MAT-LIN-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3090,7 +3177,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-LIN-0303",
-        "MAT-GEO-0101"
+        "MAT-GEO-0101",
+        "MAT-LIN-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3108,7 +3196,9 @@
         "MAT-LIN-0301",
         "MAT-LIN-0304",
         "MAT-LIN-0401",
-        "MAT-LIN-0402"
+        "MAT-LIN-0402",
+        "MAT-LIN-0501",
+        "MAT-LIN-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3170,7 +3260,8 @@
       "capability": "Euclidean geometry",
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
-        "MAT-GEO-0301"
+        "MAT-GEO-0301",
+        "MAT-GEO-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3202,7 +3293,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-GEO-0302",
-        "MAT-GEO-0102"
+        "MAT-GEO-0102",
+        "MAT-MVC-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3284,7 +3376,9 @@
       "core_task_ids": [
         "MAT-GEO-0301",
         "MAT-TRI-0401",
-        "MAT-GEO-0401"
+        "MAT-GEO-0401",
+        "MAT-MVC-0501",
+        "MAT-GEO-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3331,7 +3425,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-GEO-0303",
-        "MAT-GEO-0304"
+        "MAT-GEO-0304",
+        "MAT-GEO-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3347,7 +3442,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-GEO-0305",
-        "MAT-GEO-0401"
+        "MAT-GEO-0401",
+        "MAT-GEO-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3364,7 +3460,8 @@
       "core_task_ids": [
         "MAT-GEO-0304",
         "MAT-GEO-0305",
-        "MAT-GEO-0103"
+        "MAT-GEO-0103",
+        "MAT-GEO-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3458,7 +3555,8 @@
       "core_task_ids": [
         "MAT-STA-0302",
         "MAT-STA-0102",
-        "MAT-STA-0401"
+        "MAT-STA-0401",
+        "MAT-STA-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3474,7 +3572,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-STA-0303",
-        "MAT-STA-0304"
+        "MAT-STA-0304",
+        "MAT-STA-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3492,7 +3591,8 @@
         "MAT-STA-0301",
         "MAT-STA-0302",
         "MAT-STA-0103",
-        "MAT-STA-0401"
+        "MAT-STA-0401",
+        "MAT-STA-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3510,7 +3610,8 @@
         "MAT-STA-0301",
         "MAT-STA-0302",
         "MAT-STA-0103",
-        "MAT-STA-0401"
+        "MAT-STA-0401",
+        "MAT-STA-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3525,7 +3626,8 @@
       "capability": "Moments",
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
-        "MAT-STA-0301"
+        "MAT-STA-0301",
+        "MAT-STA-0504"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3541,7 +3643,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-STA-0307",
-        "MAT-STA-0103"
+        "MAT-STA-0103",
+        "MAT-STA-0504"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3558,7 +3661,8 @@
       "core_task_ids": [
         "MAT-STA-0303",
         "MAT-STA-0304",
-        "MAT-STA-0306"
+        "MAT-STA-0306",
+        "MAT-STA-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3575,7 +3679,8 @@
       "core_task_ids": [
         "MAT-STA-0304",
         "MAT-STA-0306",
-        "MAT-STA-0403"
+        "MAT-STA-0403",
+        "MAT-STA-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3592,7 +3697,9 @@
       "core_task_ids": [
         "MAT-STA-0304",
         "MAT-STA-0306",
-        "MAT-STA-0403"
+        "MAT-STA-0403",
+        "MAT-STA-0501",
+        "MAT-STA-0503"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3641,7 +3748,8 @@
       "capability": "ANOVA",
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
-        "MAT-STA-0305"
+        "MAT-STA-0305",
+        "MAT-STA-0503"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3658,7 +3766,9 @@
       "core_task_ids": [
         "MAT-STA-0303",
         "MAT-STA-0304",
-        "MAT-STA-0402"
+        "MAT-STA-0402",
+        "MAT-STA-0501",
+        "MAT-STA-0504"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3677,7 +3787,10 @@
         "MAT-STA-0303",
         "MAT-STA-0304",
         "MAT-STA-0102",
-        "MAT-STA-0401"
+        "MAT-STA-0401",
+        "MAT-STA-0501",
+        "MAT-STA-0502",
+        "MAT-NUM-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3695,7 +3808,9 @@
         "MAT-STA-0305",
         "MAT-STA-0306",
         "MAT-STA-0402",
-        "MAT-STA-0403"
+        "MAT-STA-0403",
+        "MAT-STA-0503",
+        "MAT-STA-0504"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3710,7 +3825,8 @@
       "capability": "Statistical visualization",
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
-        "MAT-STA-0307"
+        "MAT-STA-0307",
+        "MAT-STA-0504"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3728,7 +3844,8 @@
         "MAT-NTH-0301",
         "MAT-NTH-0101",
         "MAT-NTH-0102",
-        "MAT-NTH-0203"
+        "MAT-NTH-0203",
+        "MAT-NTH-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -3776,7 +3893,8 @@
       "capability": "Rings",
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
-        "MAT-ADV-0302"
+        "MAT-ADV-0302",
+        "MAT-ALG-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -3791,7 +3909,8 @@
       "capability": "Fields",
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
-        "MAT-ADV-0302"
+        "MAT-ADV-0302",
+        "MAT-ALG-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -3808,7 +3927,8 @@
       "core_task_ids": [
         "MAT-ADV-0302",
         "MAT-ALG-0101",
-        "MAT-ALG-0102"
+        "MAT-ALG-0102",
+        "MAT-ALG-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -3824,7 +3944,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-ADV-0302",
-        "MAT-ADV-0303"
+        "MAT-ADV-0303",
+        "MAT-ALG-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -3909,7 +4030,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-ADV-0304",
-        "MAT-ADV-0101"
+        "MAT-ADV-0101",
+        "MAT-CAL-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -3944,7 +4066,11 @@
         "MAT-SOL-0306",
         "MAT-ALG-0403",
         "MAT-ALG-0404",
-        "MAT-SER-0402"
+        "MAT-SER-0402",
+        "MAT-ALG-0502",
+        "MAT-ALG-0503",
+        "MAT-NTH-0501",
+        "MAT-OPT-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -3962,7 +4088,8 @@
         "MAT-APP-0301",
         "MAT-APP-0302",
         "MAT-APP-0101",
-        "MAT-APP-0401"
+        "MAT-APP-0401",
+        "MAT-APP-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -3995,7 +4122,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-APP-0301",
-        "MAT-APP-0101"
+        "MAT-APP-0101",
+        "MAT-APP-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -4026,7 +4154,8 @@
       "capability": "Actuarial mathematics",
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
-        "MAT-APP-0302"
+        "MAT-APP-0302",
+        "MAT-APP-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -4125,7 +4254,9 @@
         "MAT-NUM-0307",
         "MAT-OPT-0101",
         "MAT-APP-0401",
-        "MAT-OPT-0401"
+        "MAT-OPT-0401",
+        "MAT-MVC-0502",
+        "MAT-OPT-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -4144,7 +4275,8 @@
         "MAT-OPT-0301",
         "MAT-DIS-0102",
         "MAT-OPT-0101",
-        "MAT-OPT-0401"
+        "MAT-OPT-0401",
+        "MAT-OPT-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -4193,7 +4325,8 @@
       "core_task_ids": [
         "MAT-NUM-0305",
         "MAT-NUM-0104",
-        "MAT-SOL-0402"
+        "MAT-SOL-0402",
+        "MAT-NUM-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -4213,7 +4346,9 @@
         "MAT-NUM-0303",
         "MAT-NUM-0305",
         "MAT-NUM-0102",
-        "MAT-NUM-0103"
+        "MAT-NUM-0103",
+        "MAT-NUM-0501",
+        "MAT-NUM-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -4243,7 +4378,8 @@
       "capability": "Numerical differentiation",
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
-        "MAT-NUM-0304"
+        "MAT-NUM-0304",
+        "MAT-NUM-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -4259,7 +4395,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-NUM-0306",
-        "MAT-NUM-0105"
+        "MAT-NUM-0105",
+        "MAT-NUM-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -4276,7 +4413,8 @@
       "core_task_ids": [
         "MAT-LIN-0304",
         "MAT-NUM-0308",
-        "MAT-LIN-0402"
+        "MAT-LIN-0402",
+        "MAT-LIN-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -4293,7 +4431,8 @@
       "core_task_ids": [
         "MAT-OPT-0301",
         "MAT-NUM-0307",
-        "MAT-OPT-0401"
+        "MAT-OPT-0401",
+        "MAT-OPT-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -4336,7 +4475,8 @@
         "MAT-NUM-0306",
         "MAT-NUM-0307",
         "MAT-NUM-0104",
-        "MAT-ODE-0402"
+        "MAT-ODE-0402",
+        "MAT-NUM-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -4392,7 +4532,8 @@
       "core_task_ids": [
         "MAT-NUM-0301",
         "MAT-NUM-0302",
-        "MAT-NUM-0101"
+        "MAT-NUM-0101",
+        "MAT-NUM-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -4409,7 +4550,9 @@
       "core_task_ids": [
         "MAT-EDU-0301",
         "MAT-EDU-0302",
-        "MAT-EDU-0101"
+        "MAT-EDU-0101",
+        "MAT-EDU-0501",
+        "MAT-EDU-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -4426,7 +4569,9 @@
       "core_task_ids": [
         "MAT-EDU-0301",
         "MAT-EDU-0302",
-        "MAT-EDU-0101"
+        "MAT-EDU-0101",
+        "MAT-EDU-0501",
+        "MAT-EDU-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -4441,7 +4586,8 @@
       "capability": "Multiple genuine solution methods",
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
-        "MAT-EDU-0302"
+        "MAT-EDU-0302",
+        "MAT-EDU-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -4472,7 +4618,9 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-EDU-0301",
-        "MAT-EDU-0101"
+        "MAT-EDU-0101",
+        "MAT-EDU-0501",
+        "MAT-EDU-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -4489,7 +4637,9 @@
       "core_task_ids": [
         "MAT-EDU-0301",
         "MAT-EDU-0302",
-        "MAT-EDU-0101"
+        "MAT-EDU-0101",
+        "MAT-EDU-0501",
+        "MAT-EDU-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -4505,7 +4655,9 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-EDU-0301",
-        "MAT-EDU-0101"
+        "MAT-EDU-0101",
+        "MAT-EDU-0501",
+        "MAT-EDU-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -4521,7 +4673,9 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-EDU-0301",
-        "MAT-EDU-0101"
+        "MAT-EDU-0101",
+        "MAT-EDU-0501",
+        "MAT-EDU-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -4551,7 +4705,8 @@
       "capability": "Error detection",
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
-        "MAT-EDU-0301"
+        "MAT-EDU-0301",
+        "MAT-EDU-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -4566,7 +4721,8 @@
       "capability": "Hints",
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
-        "MAT-EDU-0301"
+        "MAT-EDU-0301",
+        "MAT-EDU-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -4581,7 +4737,9 @@
       "capability": "Answer checking",
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
-        "MAT-EDU-0301"
+        "MAT-EDU-0301",
+        "MAT-EDU-0501",
+        "MAT-EDU-0502"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -4747,7 +4905,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-IO-0301",
-        "MAT-API-0301"
+        "MAT-API-0301",
+        "MAT-SEM-0502"
       ],
       "public_parity_task_ids": [],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
@@ -4856,7 +5015,9 @@
         "MAT-IO-0303",
         "MAT-API-0301"
       ],
-      "public_parity_task_ids": [],
+      "public_parity_task_ids": [
+        "MAT-API-0502"
+      ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
       "remaining_scope": "Bounded candidate links do not exhaust capability; verify direct relevance, source and theorem and decompose residual domains."
@@ -4956,7 +5117,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-VIS-0302",
-        "MAT-VIS-0401"
+        "MAT-VIS-0401",
+        "MAT-VIS-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -5084,7 +5246,8 @@
       "core_task_ids": [
         "MAT-GEO-0305",
         "MAT-VIS-0303",
-        "MAT-VIS-0304"
+        "MAT-VIS-0304",
+        "MAT-VIS-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -5103,7 +5266,8 @@
         "MAT-VIS-0302",
         "MAT-VIS-0303",
         "MAT-VIS-0101",
-        "MAT-VIS-0401"
+        "MAT-VIS-0401",
+        "MAT-NUM-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -5122,7 +5286,8 @@
         "MAT-VIS-0302",
         "MAT-VIS-0303",
         "MAT-VIS-0101",
-        "MAT-VIS-0401"
+        "MAT-VIS-0401",
+        "MAT-VIS-0501"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -5140,7 +5305,10 @@
         "MAT-API-0301",
         "MAT-REL-0001"
       ],
-      "public_parity_task_ids": [],
+      "public_parity_task_ids": [
+        "MAT-API-0501",
+        "MAT-API-0502"
+      ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
       "remaining_scope": "Bounded candidate links do not exhaust capability; verify direct relevance, source and theorem and decompose residual domains."
@@ -5155,7 +5323,10 @@
         "MAT-REL-0002",
         "MAT-REL-0005"
       ],
-      "public_parity_task_ids": [],
+      "public_parity_task_ids": [
+        "MAT-API-0501",
+        "MAT-API-0502"
+      ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
       "remaining_scope": "Bounded candidate links do not exhaust capability; verify direct relevance, source and theorem and decompose residual domains."
@@ -5170,7 +5341,10 @@
         "MAT-REL-0002",
         "MAT-REL-0006"
       ],
-      "public_parity_task_ids": [],
+      "public_parity_task_ids": [
+        "MAT-API-0501",
+        "MAT-API-0502"
+      ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
       "remaining_scope": "Bounded candidate links do not exhaust capability; verify direct relevance, source and theorem and decompose residual domains."

@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "baseline": "35a70963130ca49beca2fb3de0117ff974a65898",
+  "tasks": [
+    {
+      "id": "MAT-API-0501",
+      "title": "Operation-specific exact scalar public route acceptance",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 77,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-API-0301",
+        "MAT-ARI-0301",
+        "MAT-ARI-0201",
+        "MAT-ARI-0202",
+        "MAT-NTH-0202"
+      ],
+      "research_ids": [
+        "ALG-001",
+        "ALG-033",
+        "ALG-041",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-0501.md",
+      "owns": [
+        "crates/frontend/src/problem.rs",
+        "crates/kernel/src/problem_result/wire.rs",
+        "crates/cli/src/lib.rs",
+        "crates/python/src/lib.rs",
+        "crates/cli/tests/exact_scalar_routes.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical specification review, source/API and resource audit, verified prerequisite integration."
+      ]
+    },
+    {
+      "id": "MAT-API-0502",
+      "title": "Operation-specific real root and set result parity",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 77,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-API-0301",
+        "MAT-SOL-0301",
+        "MAT-SOL-0302",
+        "MAT-SOL-0401",
+        "MAT-SEM-0202"
+      ],
+      "research_ids": [
+        "ALG-007",
+        "ALG-009",
+        "ALG-041",
+        "ALG-048",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-0502.md",
+      "owns": [
+        "crates/kernel/src/problem_result/wire.rs",
+        "crates/frontend/src/problem.rs",
+        "crates/cli/src/lib.rs",
+        "crates/python/src/lib.rs",
+        "crates/cli/tests/real_set_routes.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical specification review, source/API and resource audit, verified prerequisite integration."
+      ]
+    }
+  ]
+}

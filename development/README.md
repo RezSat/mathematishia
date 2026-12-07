@@ -21,3 +21,5 @@ Concurrent release addition preserved: [release shard](task-index/releases.json)
 Source baseline 35a70963130ca49beca2fb3de0117ff974a65898; branch work/coverage-first-185. [337-position direct ledger](capability-audit/coverage-first-direct.json), new coverage-first-* task shards, latest [checkpoint](coordinator/CHECKPOINT.md). 217 specification IDs; draft/ research only, no ready/completed promotion. Bounded candidate links and parity planning are not comprehensive mathematical decomposition. Owner scope remains active.
 
 Breadth batch 3 adds advanced bounded slices and targeted research; 247 spec IDs, 80/80 algorithm traceability. See [coverage ledger](capability-audit/coverage-first-direct.json) and latest checkpoint. No readiness promotion or verified full scope.
+
+Breadth batch 4: 281 specification IDs, 80/80 algorithm links retained; further exact mathematical slices and concrete parity tasks. Draft [PR #189](https://github.com/RezSat/mathematishia/pull/189). Checkpoint and direct coverage ledger remain authoritative; no complete scope or readiness assertion.

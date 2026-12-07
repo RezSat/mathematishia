@@ -1,0 +1,23 @@
+# MAT-ALG-0205 — Polynomial resultant with exact interpolation over Q[z]
+
+Specification v1; drafted, not yet independently reviewed or implementation-ready. Baseline 3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50. Priority 85; large; high correctness risk. Rust native kernel only, no external CAS, no dependency additions. Coordination issue #185; owner assigns execution. Dependencies: MAT-AUD-0001, MAT-SEM-0001, MAT-ALG-0001, MAT-VER-0001, MAT-ALG-0204, MAT-NUM-0106. Reverse edges derived from registry. All proposed signatures below are internal until reviewed; preserve legacy routes.
+
+## Scope and mathematical contract
+Scope f(t,z),g(t,z) represented as lists of RationalPolynomial in z, fixed t-degrees m,n (nonzero leading coefficient polynomials), m+n<=12, z coefficient degrees<=8, D=n*maxdeg_z f+m*maxdeg_z g <=32 and existing degree limits. Return polynomial det Sylvester over Q[z]. Coefficient bound D follows from determinant product using n f rows and m g rows. No general multivariate resultant, no elimination completeness claim at degree drops.
+
+Algorithm: choose D+1 distinct integer z values from 0,1,−1,2,−2,... skipping zeros of both leading t coefficients; at most D+1+deg(lc f)+deg(lc g) candidates by finite root bound. Evaluate coefficients exactly; use MAT-ALG-0204 resultants preserving m,n. Interpolate degree<=D using MAT-NUM-0106; use exact Newton divided differences or verified existing interpolation. Certificate includes fixed input degrees and D, chosen nodes with nonzero leading coefficients, determinant certificates and interpolated polynomial. Verifier recomputes D, verifies D+1 distinct nodes, original evaluations, scalar certificates, degree<=D and candidate evaluation equals determinants at every node. Since difference has degree<=D and D+1 roots, identity exact. Do not use extra sample as sole proof. At excluded nodes interpolation recovers fixed-size determinant even when actual specialized degree drops; these are not scalar-resultant equivalence statements. Both constants in t => determinant 1; one constant handled by power. No identically zero input in t,z. Limit <=33 determinants, <=49 candidate nodes, <=12x12, cap coefficient bits/work cumulatively; return resource refusal, not zero polynomial on exhaustion.
+
+Keys: f=t²−2, g=(z−t)²−3 ⇒ z⁴−10z²+1, via (z²−5)²−24. f=t−z, g=t−1 ⇒ z−1. f=zt+1,g=t+1 ⇒ z−1? determinant [[z,1],[1,1]]=z−1, at z=0 fixed result −1 (specialized actual f=1 scalar resultant is 1); this is intentional. f=t−z,g=2t−2z ⇒ zero polynomial. f=t²−z,g=t ⇒ −z; verify sign via product of roots. Adversarial skipped nodes, duplicate nodes, too-low degree bound, specialized degree drop at 0, incorrect all-zero claim, forged scalar certificates; reject.
+
+## Ownership and integration
+- crates/kernel/src/resultant.rs
+- crates/kernel/tests/parametric_resultant.rs
+Paths not present at baseline are planned. Any change to shared exports must be explicitly within ownership. Use existing exact types, checked operations and a single shared cumulative work budget for nested calls; do not restart allowances per subproblem. Respect stricter existing limits. Check allocations/bit growth before expensive arithmetic; fail closed on exhausted verification or unresolved evidence. No approximate equality, implicit coercion or silently widened guard. Deterministic ordering and serialization where exposed. No public interface changes in this slice unless explicitly stated.
+
+## Acceptance and independent review
+The fixtures above are coordinator-derived public keys, not executed engine tests or independent review. Add separately controlled unseen test families, mutations of every certificate field, exact input binding, hard cap tests (including one unit below successful work), unchanged legacy tests and deterministic repeated calls. Verify mathematical certificate, not merely solver equality. Run cargo fmt --all -- --check; cargo check --workspace --all-targets --all-features --locked; cargo clippy --workspace --all-targets --all-features --locked -- -D warnings; cargo test --workspace --all-features --locked; exact-head existing seven CI jobs; document actual command results, source paths, scope, limitations, independent reviewer evidence and post-merge SHA. Owner controls assignment and integration. Do not mark complete from CI alone.
+
+## Research references
+- ALG-049: [arithmetic across algebraic fields with selected embeddings](../../research/30_ALGEBRAIC_NUMBERS_AND_CERTIFIED_ROOTS.md)
+- ALG-054: [scalable Gröbner bases, F4/F5/FGLM and ideal certificates](../../research/31_FACTORING_GROEBNER_AND_ELIMINATION.md)
+- [Owner scope and common evidence rules](../../contracts/task-library-owner-scope.md)

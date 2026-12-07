@@ -1,0 +1,14 @@
+# Release gates (review draft)
+
+No numerical target is a measured current result. Each release reports exact base and merge SHAs, supported operation/domain/representation, independent test corpus version/hash, numerator and denominator by status, runtime/precision limits, dependency/license/SBOM and installed artifact checks. Unsupported-by-design is not success on a claimed capability. Do not announce competitive parity based on a feature list or implementation count.
+
+| Milestone | Required evidence before release |
+|---|---|
+| Engineering baseline | All five crates build; four local commands and seven exact-head GitHub jobs pass; clean checkout, independent reviewer and post-merge CI. Capture inventory, classify existing capabilities and publish limitations. |
+| Exact core and school | Every admitted arithmetic/algebra/equation/inequality family has independently keyed positive, boundary, malformed, refusal and forged-proof cases; exact recomposition and completeness when claimed; preserved source conditions; CLI/Python route parity for advertised operations. |
+| Checked teaching | Each advertised rule trace checks source, guards and successor; separately score step correctness and solution completeness; independent unseen cases and invalid proof rejection; no unverified prose marked proof. |
+| Undergraduate expansion | Each calculus, linear algebra, geometry, series, ODE, probability/statistical slice integrated with proof/precision and domain evidence; incomplete and unsupported classifications preserved; exact independent values and numerical enclosure tests. |
+| Certified advanced computation | Reviewed algorithms, coefficient/field domains, termination or bounds, root/factor completeness and interval precision; independent adversarial families, resource and stability measurements, no approximate result represented as exact. |
+| Public platform | Versioned structured APIs, installed Rust/CLI/Python parity, reproducible distribution, compatibility tests, resource isolation, secure adapter boundaries, documentation/accessibility; optional web/WASM/UI only after separately reviewed feasibility and trust contract. |
+
+The coverage ledger tracks all original Section 5 requirements. Each milestone defines its selected supported subset before independent testing; record missing features rather than silently removing failed cases. Require zero wrong or falsely complete results within the claimed independent release suite, all mandatory negative and resource tests pass, and no unresolved high-risk correctness/security defect. Zero observed errors is not a general proof. Report actual counts by outcome and test seed/time/hardware; compare competitor systems only with identical input, version, domain and scoring protocol. Keep old artifacts and evidence immutable; no worker controls release keys or pushes to main.

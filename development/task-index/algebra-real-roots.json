@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "baseline": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+  "tasks": [
+    {
+      "id": "MAT-ALG-0201",
+      "title": "Multiplicity-aware complete real root sets over Q",
+      "subsystem": "algebra",
+      "type": "implementation",
+      "priority": 92,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001"
+      ],
+      "research_ids": [
+        "ALG-005",
+        "ALG-007",
+        "ALG-048"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/algebra/MAT-ALG-0201.md",
+      "owns": [
+        "crates/kernel/src/real_root_isolation.rs",
+        "crates/kernel/tests/real_root_multiplicity.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical/specification review; prerequisite integrated evidence; confirm exact API and shared budget against pinned source. Owner-managed execution; no dispatcher gate."
+      ]
+    },
+    {
+      "id": "MAT-ALG-0202",
+      "title": "Certified noncanonical real algebraic root identity and ordering",
+      "subsystem": "algebra",
+      "type": "implementation",
+      "priority": 90,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0201"
+      ],
+      "research_ids": [
+        "ALG-004",
+        "ALG-007",
+        "ALG-048"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/algebra/MAT-ALG-0202.md",
+      "owns": [
+        "crates/kernel/src/real_algebraic.rs",
+        "crates/kernel/tests/real_algebraic_order.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical/specification review; prerequisite integrated evidence; confirm exact API and shared budget against pinned source. Owner-managed execution; no dispatcher gate."
+      ]
+    },
+    {
+      "id": "MAT-ALG-0203",
+      "title": "Exact sign of a rational polynomial at a selected real algebraic root",
+      "subsystem": "algebra",
+      "type": "implementation",
+      "priority": 89,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0202"
+      ],
+      "research_ids": [
+        "ALG-007",
+        "ALG-048",
+        "ALG-053"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/algebra/MAT-ALG-0203.md",
+      "owns": [
+        "crates/kernel/src/real_algebraic.rs",
+        "crates/kernel/tests/real_algebraic_sign.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical/specification review; prerequisite integrated evidence; confirm exact API and shared budget against pinned source. Owner-managed execution; no dispatcher gate."
+      ]
+    },
+    {
+      "id": "MAT-ALG-0204",
+      "title": "Exact scalar univariate resultant via Sylvester determinant",
+      "subsystem": "algebra",
+      "type": "implementation",
+      "priority": 87,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001"
+      ],
+      "research_ids": [
+        "ALG-005",
+        "ALG-049",
+        "ALG-054"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/algebra/MAT-ALG-0204.md",
+      "owns": [
+        "crates/kernel/src/resultant.rs",
+        "crates/kernel/tests/rational_resultant.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical/specification review; prerequisite integrated evidence; confirm exact API and shared budget against pinned source. Owner-managed execution; no dispatcher gate."
+      ]
+    },
+    {
+      "id": "MAT-ALG-0205",
+      "title": "Polynomial resultant with exact interpolation over Q[z]",
+      "subsystem": "algebra",
+      "type": "implementation",
+      "priority": 85,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0204",
+        "MAT-NUM-0106"
+      ],
+      "research_ids": [
+        "ALG-049",
+        "ALG-054"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/algebra/MAT-ALG-0205.md",
+      "owns": [
+        "crates/kernel/src/resultant.rs",
+        "crates/kernel/tests/parametric_resultant.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical/specification review; prerequisite integrated evidence; confirm exact API and shared budget against pinned source. Owner-managed execution; no dispatcher gate."
+      ]
+    },
+    {
+      "id": "MAT-ALG-0206",
+      "title": "Selected-root exact real algebraic addition and negation",
+      "subsystem": "algebra",
+      "type": "implementation",
+      "priority": 82,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0202",
+        "MAT-ALG-0205",
+        "MAT-NUM-0101"
+      ],
+      "research_ids": [
+        "ALG-048",
+        "ALG-049"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/algebra/MAT-ALG-0206.md",
+      "owns": [
+        "crates/kernel/src/real_algebraic.rs",
+        "crates/kernel/tests/real_algebraic_add.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical/specification review; prerequisite integrated evidence; confirm exact API and shared budget against pinned source. Owner-managed execution; no dispatcher gate."
+      ]
+    },
+    {
+      "id": "MAT-ALG-0207",
+      "title": "Canonical reduced lexicographic Groebner basis from an existing certified basis",
+      "subsystem": "algebra",
+      "type": "implementation",
+      "priority": 83,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001"
+      ],
+      "research_ids": [
+        "ALG-008",
+        "ALG-054"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/algebra/MAT-ALG-0207.md",
+      "owns": [
+        "crates/kernel/src/groebner.rs",
+        "crates/kernel/tests/reduced_groebner.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical/specification review; prerequisite integrated evidence; confirm exact API and shared budget against pinned source. Owner-managed execution; no dispatcher gate."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2177 @@
+{
+  "baseline": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+  "tree_sha": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+  "truncated": false,
+  "entries": [
+    {
+      "path": ".github",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "03fae3ecc30fe12ddd539e5d65a6c06d1286f70f"
+    },
+    {
+      "path": ".github/workflows",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "1351d391bb3a7d13b6289b4e974602fed872832b"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "82c9918b984e6761e2936921fc76f815c69c49d6",
+      "size": 2784
+    },
+    {
+      "path": ".gitignore",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b83d22266ac8aa2f8df2edef68082c789727841d",
+      "size": 9
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f6146ff1093720380593c560e45d216b9c475df4",
+      "size": 1681
+    },
+    {
+      "path": "CAPABILITIES.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0ee8e397d26518d8d457433fa2abb99e70347d16",
+      "size": 26817
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b4c966e84413be360daa010d9ec84d6daa7dd2c7",
+      "size": 1475
+    },
+    {
+      "path": "Cargo.lock",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7d7f78472400039b2e868b88144ff4e2af747537",
+      "size": 8672
+    },
+    {
+      "path": "Cargo.toml",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "82bd2206d64903fb2c7c72b96b3290f9b741e4ea",
+      "size": 239
+    },
+    {
+      "path": "LICENSE",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "size": 11357
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "47020e539910c5ffd6b35b25e0622a6e29935e24",
+      "size": 8843
+    },
+    {
+      "path": "ROADMAP.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0d803b3ce75e348f749cf2ca658daf237114519f",
+      "size": 9570
+    },
+    {
+      "path": "crates",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "9b6878fd35c924c3cda1132365fb09ab1c712d0e"
+    },
+    {
+      "path": "crates/cli",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "b23b378b92f63e8edb88bf1a3e0c92393e54d1aa"
+    },
+    {
+      "path": "crates/cli/Cargo.toml",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "07a825302f5c0e42ccc22f06062e5e051b48a179",
+      "size": 393
+    },
+    {
+      "path": "crates/cli/PARITY.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5887b02a2cf4e9f1f63b01c604dec8f44048dc56",
+      "size": 11337
+    },
+    {
+      "path": "crates/cli/USER_GUIDE.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "717cc89a90dee427ef14dc7ba9a4d22ae80ed6dc",
+      "size": 16502
+    },
+    {
+      "path": "crates/cli/src",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "619bb3a5f96eb713084d1243098184f19b240b66"
+    },
+    {
+      "path": "crates/cli/src/advanced_operations.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4f175c60e9e0a805fc010a5a1fa17f53d3a19121",
+      "size": 6074
+    },
+    {
+      "path": "crates/cli/src/checked_results.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9c61c9f54f7f89e3f2681e8a95e862ec21b3faf1",
+      "size": 4104
+    },
+    {
+      "path": "crates/cli/src/legacy_operations.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "dfde2e038970644ef743379e31c53522f821f4cb",
+      "size": 10773
+    },
+    {
+      "path": "crates/cli/src/lib.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4dc195fea31f70d770576d0928f77f9f1876ef32",
+      "size": 56563
+    },
+    {
+      "path": "crates/cli/src/main.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f8caf55b1592cedd9f06e9f3b068e9a71ecd74e4",
+      "size": 412
+    },
+    {
+      "path": "crates/cli/src/real_analysis.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9b54361edeaf67fc85ee62a1f60a4ba693a61340",
+      "size": 13975
+    },
+    {
+      "path": "crates/cli/src/user_solve.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a7fbfaac62907e8751061c13cf4dd15c44457b6a",
+      "size": 20000
+    },
+    {
+      "path": "crates/cli/tests",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "2322364800ac1dc4c8aa3fb96794b068504e7c05"
+    },
+    {
+      "path": "crates/cli/tests/advanced_commands.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ee8c7b8063dbe07517c99faa66d79ec2d5b2d185",
+      "size": 2910
+    },
+    {
+      "path": "crates/cli/tests/analytic_derivative_commands.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "79cf30714183e1f51cd1f5fb877b3e150a89799e",
+      "size": 712
+    },
+    {
+      "path": "crates/cli/tests/binary.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c7885833208e9403a7bb2270fcb23b9a3396e63a",
+      "size": 4811
+    },
+    {
+      "path": "crates/cli/tests/checked_results.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c3a4c6f95dbbd28fbdeba59ad44c13a5226c28a2",
+      "size": 3514
+    },
+    {
+      "path": "crates/cli/tests/commands.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a010f9339ac699e7afacceac7ac20b1ca86673e7",
+      "size": 9728
+    },
+    {
+      "path": "crates/cli/tests/domain_commands.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4a2fea07b7356b38714da91dfb0218154f43f843",
+      "size": 1517
+    },
+    {
+      "path": "crates/cli/tests/domain_equations.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4d77f06a7effcfcf690c81536b592b6acaf165c1",
+      "size": 737
+    },
+    {
+      "path": "crates/cli/tests/exact_matrix_commands.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "877851d231921a9a9bc047ad179d3fc4be45df11",
+      "size": 1078
+    },
+    {
+      "path": "crates/cli/tests/expansion_integration_commands.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "cdd213d8da2e27b6169177692f6ad8912cb77d05",
+      "size": 7388
+    },
+    {
+      "path": "crates/cli/tests/extended_gcd_commands.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "966aa182b65d766b341f4fdb8f4c3c262cc9d6dc",
+      "size": 796
+    },
+    {
+      "path": "crates/cli/tests/factor_and_extension_commands.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "1fc731410f5c5b1e0b0d142cf775b6e967a92951",
+      "size": 1282
+    },
+    {
+      "path": "crates/cli/tests/legacy_operation_commands.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c22c47134df22a74ca5b67f102e79442dbf08094",
+      "size": 6726
+    },
+    {
+      "path": "crates/cli/tests/modular_polynomial_commands.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "08a5de06e6b9a2544f543a9e5843098f6bbf821b",
+      "size": 872
+    },
+    {
+      "path": "crates/cli/tests/partial_fraction_solution.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ea4fa50cf0d05a89310a081696e9c2e40a722596",
+      "size": 1808
+    },
+    {
+      "path": "crates/cli/tests/quadratic_field_commands.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "091acbfde056b10461a5b44ca7d1e9f97210903e",
+      "size": 1172
+    },
+    {
+      "path": "crates/cli/tests/rational_expression_commands.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "727975920eef08eed5e95d228b58f83d0d0acc2c",
+      "size": 1685
+    },
+    {
+      "path": "crates/cli/tests/real_analysis_commands.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "008d197cca3dabf287591d7dc33a2bab4f6fd5ca",
+      "size": 2386
+    },
+    {
+      "path": "crates/cli/tests/real_world_corpus.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e735c46bece5dcaaceea5795a26f98a4142d1384",
+      "size": 10954
+    },
+    {
+      "path": "crates/cli/tests/school_routed.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d223f973b0fd8dd2c6f2b3bb2734189295a2691a",
+      "size": 27163
+    },
+    {
+      "path": "crates/cli/tests/school_strategies.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a8f45724622085fc0417363e5218618ec1057911",
+      "size": 3070
+    },
+    {
+      "path": "crates/cli/tests/sequence_commands.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4351adfa52f1e4a1055a55a471b6f13190d35420",
+      "size": 1551
+    },
+    {
+      "path": "crates/cli/tests/sturm_commands.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "03a4495d35a55569123e4c89a5d39692215a2a7f",
+      "size": 3221
+    },
+    {
+      "path": "crates/cli/tests/twelfth_tangent_solution.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b317407e95e14bf1352ae51d15ed12b95df8a0ad",
+      "size": 803
+    },
+    {
+      "path": "crates/cli/tests/user_solve_commands.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "de5bf31314f251654d4ff0ceba3e8ebc37155afd",
+      "size": 8206
+    },
+    {
+      "path": "crates/cli/tests/wave2_independent_cli.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a52d554000f856ca1e0b5c800aa06b704fec87d5",
+      "size": 4065
+    },
+    {
+      "path": "crates/cli/tests/wave3_w19_school.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a47eb23624fb90bb866f30b20541541647873e10",
+      "size": 4965
+    },
+    {
+      "path": "crates/frontend",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "01608a9b8f57c036b8165ea76bb2fb930a03ec4e"
+    },
+    {
+      "path": "crates/frontend/Cargo.toml",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "146b77b78df72ff81992e1a9aa6624eb6a234f16",
+      "size": 304
+    },
+    {
+      "path": "crates/frontend/src",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "a70f50a1fc68c04ff9eee9a52c464e78884bfe8d"
+    },
+    {
+      "path": "crates/frontend/src/advanced.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "53b66ecfb345b47ea71d031844de0a7ea02d2e3a",
+      "size": 21977
+    },
+    {
+      "path": "crates/frontend/src/lib.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "199b3ed96a8eb698e38c576efc96d41290f86549",
+      "size": 34255
+    },
+    {
+      "path": "crates/frontend/src/natural.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "3a1054ff28f542584bab00f41ee4c5014dd6eced",
+      "size": 56132
+    },
+    {
+      "path": "crates/frontend/src/problem.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "bb880009b0e3df097df28e46aba06b5ed5d18681",
+      "size": 17323
+    },
+    {
+      "path": "crates/frontend/src/school.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "666704492e0eeb92e1e5e5882a0b872c4fd8f70e",
+      "size": 22257
+    },
+    {
+      "path": "crates/frontend/src/sequence.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "50c1414ebd37b2b5058623f66289f8bda4cb89a4",
+      "size": 4053
+    },
+    {
+      "path": "crates/frontend/tests",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "63b90522ec7e3d3474bfa171809a6b938f5c9bf4"
+    },
+    {
+      "path": "crates/frontend/tests/continuous_calculus_notation.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0b7cfa0d1fb1d73ff883f299db2fc18fa6ad146d",
+      "size": 3006
+    },
+    {
+      "path": "crates/frontend/tests/continuous_student_input.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9422747dc579c90c10b9dc75dae2547cc2e4694c",
+      "size": 3059
+    },
+    {
+      "path": "crates/frontend/tests/definedness.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f030acd6f57ac236de59907650bc8957aa91f235",
+      "size": 3278
+    },
+    {
+      "path": "crates/frontend/tests/natural_input.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9e068177a09544beaa35627265505e825f20d1ad",
+      "size": 8156
+    },
+    {
+      "path": "crates/frontend/tests/parser.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "39eccf58e9d309d7ca1f7c6b79aa9afcff0d3187",
+      "size": 5344
+    },
+    {
+      "path": "crates/frontend/tests/real_comparisons.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7e4691011f1641fd492468b766e15683cbf5a00d",
+      "size": 1297
+    },
+    {
+      "path": "crates/kernel",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "1940b835681acafe24c7b12c9d82448e14edffd0"
+    },
+    {
+      "path": "crates/kernel/Cargo.toml",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4cf78a25575c6281ba71d4c61c6cfc81bf8d85bf",
+      "size": 260
+    },
+    {
+      "path": "crates/kernel/src",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "5b6de6b358d801dce9cc51c40b6fece78d1043d2"
+    },
+    {
+      "path": "crates/kernel/src/absolute_equations.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f1fdacc1bb030ce324b96e1e9191038c1c99142c",
+      "size": 50595
+    },
+    {
+      "path": "crates/kernel/src/algebraic.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "3e3bf1b809132912a33d91c46558013b531ce084",
+      "size": 15144
+    },
+    {
+      "path": "crates/kernel/src/algebraic_extension.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "78b152d59c46b9412b2065d48668df4c37bc7efa",
+      "size": 7250
+    },
+    {
+      "path": "crates/kernel/src/analytic_constants.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4b43b1ead2f83001b771f37e381707108803cb13",
+      "size": 18762
+    },
+    {
+      "path": "crates/kernel/src/analytic_semantics.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "70a3cb5365f5b0df61c756552afce09323fb1374",
+      "size": 58791
+    },
+    {
+      "path": "crates/kernel/src/assumptions.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8ed9f9b44b83ce99b4d5b19a110088407c142eaa",
+      "size": 6738
+    },
+    {
+      "path": "crates/kernel/src/budget.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "87ac8c48c39efd48192b36c1aeb568d2c0186f27",
+      "size": 28068
+    },
+    {
+      "path": "crates/kernel/src/calculus_rule_checks.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8ced9d6a86932f2153bb97d9b44e7c19f62c24e4",
+      "size": 33075
+    },
+    {
+      "path": "crates/kernel/src/conditional_rewrite.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "17090de9e839ac727968b336f9237ba2d78a59bf",
+      "size": 9232
+    },
+    {
+      "path": "crates/kernel/src/context.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "6dda324caf1496169e2b6be532cf1777a4aedcdf",
+      "size": 31429
+    },
+    {
+      "path": "crates/kernel/src/derivation_render.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "741a37a34aae7b41c5686fc8e6a6b99a1b316d2b",
+      "size": 20148
+    },
+    {
+      "path": "crates/kernel/src/differentiate_expr.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b9150c3544655d4fdef17d45e5bc0e75cf8e673d",
+      "size": 29700
+    },
+    {
+      "path": "crates/kernel/src/differentiate_expr",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "b28fc9d6c3c5691dcd71b002fb0546cadad14a61"
+    },
+    {
+      "path": "crates/kernel/src/differentiate_expr/real_power.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f07117cdfa9a858186c0035ede7b2ff5443b0b8d",
+      "size": 27893
+    },
+    {
+      "path": "crates/kernel/src/domain_operations.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d55d120c4a1b9c0b44d54f904d2c50c46af4cd0f",
+      "size": 6422
+    },
+    {
+      "path": "crates/kernel/src/elementary_integration.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "fab04e0968170a2c0a99f2537b8c8aa513e3ce5e",
+      "size": 60752
+    },
+    {
+      "path": "crates/kernel/src/elementary_integration",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "ac02e0fbbe7dbb6f15ca773cde79a8452f2289b6"
+    },
+    {
+      "path": "crates/kernel/src/elementary_integration/partial_fractions.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "de06f03b2ba045ee3d5e3c67b1161c2c111e038e",
+      "size": 24510
+    },
+    {
+      "path": "crates/kernel/src/elementary_integration/polynomial_analytic.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "6c375f00d2e39880f1bd505d24825f48a323855c",
+      "size": 24102
+    },
+    {
+      "path": "crates/kernel/src/exact_matrix.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "991dfafb907535a032831b8c1c7c650a5511142c",
+      "size": 24767
+    },
+    {
+      "path": "crates/kernel/src/expand_polynomial.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b634b02339e8a07314d94a21651e9f89ead5ccbd",
+      "size": 7900
+    },
+    {
+      "path": "crates/kernel/src/extended_gcd.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8496e0efb89f3d40462f61bdcdf18b3cac586f51",
+      "size": 9302
+    },
+    {
+      "path": "crates/kernel/src/extension_minimal.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0a6e9b22c82f4464889c975e0fac646c78ed7cbd",
+      "size": 5288
+    },
+    {
+      "path": "crates/kernel/src/finite_field.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "512903d66db222523263aadfc142a5614fde4f81",
+      "size": 11937
+    },
+    {
+      "path": "crates/kernel/src/finite_field_factorization.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ba1318fdb017ea212e9046fdb9915a3a891f5fae",
+      "size": 8644
+    },
+    {
+      "path": "crates/kernel/src/groebner.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "23e457fac5c08f75b998573a98082b504de95625",
+      "size": 25198
+    },
+    {
+      "path": "crates/kernel/src/guarded_rewrite.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ecd5796b287eebb48464d69970a15a528ba0a0fc",
+      "size": 7850
+    },
+    {
+      "path": "crates/kernel/src/hensel_lift.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7805019c8130bc3bd948b996f9e3159201b9d66b",
+      "size": 13826
+    },
+    {
+      "path": "crates/kernel/src/inequalities.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "92cbb386a4c78fc7d8155972467548ab4b147f2f",
+      "size": 39876
+    },
+    {
+      "path": "crates/kernel/src/integration.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5400055427d7fc82dd352ac8007f3235a6b3967e",
+      "size": 12293
+    },
+    {
+      "path": "crates/kernel/src/integration_dispatch.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "cd2c6dfb9378653c34d43d0a6835f4cab9b0c519",
+      "size": 21539
+    },
+    {
+      "path": "crates/kernel/src/lib.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "79703ee5282d5c8727a40acbbaaace90e1c976f1",
+      "size": 21787
+    },
+    {
+      "path": "crates/kernel/src/limits.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e046acbfa676abb520ffc1514764c17ee2b70ab8",
+      "size": 50394
+    },
+    {
+      "path": "crates/kernel/src/linear_system_expr.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "780f70fbd02e2092e964366adb841240b3972404",
+      "size": 15718
+    },
+    {
+      "path": "crates/kernel/src/modular_irreducibility.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2f36b83040a17619bb5ca8434bc63c8d40c34286",
+      "size": 4345
+    },
+    {
+      "path": "crates/kernel/src/modular_reconstruction.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "dc4f546e6f07dc6dc7ca20fdd15d5000ebde819b",
+      "size": 6863
+    },
+    {
+      "path": "crates/kernel/src/multivariate_derivation.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c3c2bf0843bd963d9e6e30771d4dd3893964abef",
+      "size": 13266
+    },
+    {
+      "path": "crates/kernel/src/multivariate_division.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "093a0c4d8d3a11dd68ef1001d0060cd7dc631ff9",
+      "size": 10665
+    },
+    {
+      "path": "crates/kernel/src/multivariate_expr.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "dbefee0620d5590cb93b7b46fbb3cef5482ded6b",
+      "size": 15805
+    },
+    {
+      "path": "crates/kernel/src/multivariate_polynomial.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "61e12ec7f74e03341036ccafc48ade88208cfa7c",
+      "size": 20770
+    },
+    {
+      "path": "crates/kernel/src/poly_convert.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "263c19c4e3895b9b65c8914ad5fbf7a37528bec0",
+      "size": 6509
+    },
+    {
+      "path": "crates/kernel/src/poly_division.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a3ed5a243f9ba213a625901f0c543d13fc683da2",
+      "size": 3504
+    },
+    {
+      "path": "crates/kernel/src/polynomial.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "235e350c2cf82b1caa5fa82f1eee385caffa54fa",
+      "size": 13179
+    },
+    {
+      "path": "crates/kernel/src/polynomial_equation_dispatch.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "3d637ecbac9cbbac043652385eca2323a29bde7e",
+      "size": 46614
+    },
+    {
+      "path": "crates/kernel/src/polynomial_residue.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "417a6c87614fae87332e56fd5bdbf5d3257638f8",
+      "size": 6220
+    },
+    {
+      "path": "crates/kernel/src/polynomial_solution_set.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "98618bffb141a4fc0d698a6e40cef0c2f9a43821",
+      "size": 14195
+    },
+    {
+      "path": "crates/kernel/src/problem_result.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0acfcc30860b34162ace016c94a991993789ea1b",
+      "size": 69015
+    },
+    {
+      "path": "crates/kernel/src/problem_result",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "8938f01eef565851653a5f39cfd5bcd2b8bbc899"
+    },
+    {
+      "path": "crates/kernel/src/problem_result/README.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "256c9f3ee407c59f6cdf105cf456c291ea1bfc01",
+      "size": 16689
+    },
+    {
+      "path": "crates/kernel/src/problem_result/methods.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "33934fa02c52c5105c681809a64c73b54c5a633e",
+      "size": 15293
+    },
+    {
+      "path": "crates/kernel/src/problem_result/native.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7255088fffe7aeb7976f8578f8e68bf91a474f49",
+      "size": 17316
+    },
+    {
+      "path": "crates/kernel/src/problem_result/wire.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d16cb56a72998a80d9a313706b7d5db78485c07f",
+      "size": 42621
+    },
+    {
+      "path": "crates/kernel/src/problem_result/wire",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "09da560ab17d2e7a0171864b3685840d4b5456fc"
+    },
+    {
+      "path": "crates/kernel/src/problem_result/wire/school.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5cf0d1762e16a83fb28bdaedc5e7e68d960ecfe7",
+      "size": 56536
+    },
+    {
+      "path": "crates/kernel/src/problem_result/wire/school",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "a1272b0df5ec3cfb7b7dfe95fc1da24cb00fd42a"
+    },
+    {
+      "path": "crates/kernel/src/problem_result/wire/school/analytic.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "22888faa6a4e01986f5fcd52b5298ba7acb044e5",
+      "size": 9048
+    },
+    {
+      "path": "crates/kernel/src/problem_result/wire/school/teaching.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b1694070ed84625f8b4633688e74921a922a73a4",
+      "size": 13682
+    },
+    {
+      "path": "crates/kernel/src/problem_result/wire/solution.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e67a4ab17ede25c27573062bdc478bb87c48e216",
+      "size": 15261
+    },
+    {
+      "path": "crates/kernel/src/proof_graph.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e58eb53a89270d5de504a12d6e56d075b373c816",
+      "size": 13197
+    },
+    {
+      "path": "crates/kernel/src/quadratic.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "35654b7ee49b71122154496ad9c5e88757cd18e4",
+      "size": 8000
+    },
+    {
+      "path": "crates/kernel/src/quadratic_field.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "558742952fc7ff9bd4e81fb0f2af84c1f589888b",
+      "size": 11863
+    },
+    {
+      "path": "crates/kernel/src/quartic_factor.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d99dc66318d1b928f4441036c0a2613b9eb1b8f0",
+      "size": 4776
+    },
+    {
+      "path": "crates/kernel/src/rational_equation.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "198cd35513b7f5b76baee55acae8f1072c60b2a9",
+      "size": 6113
+    },
+    {
+      "path": "crates/kernel/src/rational_expression.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "bd3e1762b04fadb9f9ff375ae12041a7ae6370be",
+      "size": 6319
+    },
+    {
+      "path": "crates/kernel/src/rational_factorization.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "3cbab7f5fcfffa811c93d27e44603317b33dcce6",
+      "size": 17154
+    },
+    {
+      "path": "crates/kernel/src/rational_function.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "36e2c69adbe455d4f2435eee24a04c3da9d9a073",
+      "size": 12897
+    },
+    {
+      "path": "crates/kernel/src/rational_quadratic.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "65c89a86875546f001c75dec224c61e3024e0b8d",
+      "size": 4384
+    },
+    {
+      "path": "crates/kernel/src/real_root_isolation.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7ba79d6725508dbb74302a86674129d720c89007",
+      "size": 20267
+    },
+    {
+      "path": "crates/kernel/src/root_isolation.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "89b6c3da6bf1cf6e96764bad02fee7cd4767c2d8",
+      "size": 14159
+    },
+    {
+      "path": "crates/kernel/src/solution_certificates.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "1f9c331529ed5876a1d52c76ade9a261ee8d9c2c",
+      "size": 17215
+    },
+    {
+      "path": "crates/kernel/src/solve_linear.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d7fb4a44f61b6d015b17d3f9e7ef7b620fccb4fd",
+      "size": 8456
+    },
+    {
+      "path": "crates/kernel/src/square_free.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9ec7bd7087362221b6d2c5c0c17d62363e5f6b13",
+      "size": 11773
+    },
+    {
+      "path": "crates/kernel/src/step_records.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "daa968cd9b9fda51827be62f69fe16d84c43dd27",
+      "size": 73719
+    },
+    {
+      "path": "crates/kernel/src/step_records",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "4bb78807e7426f02d934d836b2cbd41daa769550"
+    },
+    {
+      "path": "crates/kernel/src/step_records/division_trace.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c984360dfad1e3966d55da4e680353ff2db786ab",
+      "size": 10696
+    },
+    {
+      "path": "crates/kernel/src/step_records/quadratic.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b278b1743c41b0457e2bbd414196f7625e10d22b",
+      "size": 4304
+    },
+    {
+      "path": "crates/kernel/src/sturm_count.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "239b36c1691b583af427484356bae007bd2257a6",
+      "size": 17231
+    },
+    {
+      "path": "crates/kernel/src/trigonometry.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "af24a6b9192f74a32b47a8cdee79646d2f5aa5b1",
+      "size": 36371
+    },
+    {
+      "path": "crates/kernel/src/verification.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "fa6d1edb8bbc6eca20fda999b497211ed567ad98",
+      "size": 10765
+    },
+    {
+      "path": "crates/kernel/tests",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "af4c8fe21985be54fa76e3ba32f64a45a17b6763"
+    },
+    {
+      "path": "crates/kernel/tests/absolute_equations.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "44981a612db33ca23111e4156713afd3ef03dd08",
+      "size": 11481
+    },
+    {
+      "path": "crates/kernel/tests/algebraic.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8d38bc163851c0f34724161223a8d945b7df0631",
+      "size": 5412
+    },
+    {
+      "path": "crates/kernel/tests/algebraic_extension.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "93b55ad8f8afd11e7d1e7c423dc0a4cdfb0a8d3c",
+      "size": 5092
+    },
+    {
+      "path": "crates/kernel/tests/analytic_constants.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e83e8a111388e258c82bc424e07259a4ce516b07",
+      "size": 16143
+    },
+    {
+      "path": "crates/kernel/tests/analytic_differentiation.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "eb8ec15937424fbe5e6cc796573bb143932fca80",
+      "size": 4351
+    },
+    {
+      "path": "crates/kernel/tests/assumptions.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "18c2d694b1c9c68d806fd820f5367d46dec5719d",
+      "size": 4473
+    },
+    {
+      "path": "crates/kernel/tests/bound_substitution.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "51f3d338e95056216bee5ed6d73a0b5c45bb4ef4",
+      "size": 4228
+    },
+    {
+      "path": "crates/kernel/tests/calculus_rule_checks.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f2d5c78887a140788ec08b4b705b796bdec7c957",
+      "size": 13894
+    },
+    {
+      "path": "crates/kernel/tests/conditional_rewrite.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5593829dd38b4029187132b2d2abc8ab5896c78f",
+      "size": 5500
+    },
+    {
+      "path": "crates/kernel/tests/context.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ebdf6f5dd2f0e1cc7b0022339eaea8893d0022ab",
+      "size": 5136
+    },
+    {
+      "path": "crates/kernel/tests/continuous_equations.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "32f07de9de7fdfdaedeb48a270eae46a3702fa25",
+      "size": 6371
+    },
+    {
+      "path": "crates/kernel/tests/continuous_sequences.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5fc42cfdc8ae30c324fd2a7592f4c214090b58fa",
+      "size": 6614
+    },
+    {
+      "path": "crates/kernel/tests/continuous_solution_wire.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "68f74b33bf359fa39c47a522a29925fe8c376038",
+      "size": 2946
+    },
+    {
+      "path": "crates/kernel/tests/continuous_teaching.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d64569e40aabf044290626887a5bc182a676f98b",
+      "size": 6099
+    },
+    {
+      "path": "crates/kernel/tests/continuous_trig.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "194c461ccf138a75714fc7162ce56777d6f209b3",
+      "size": 5188
+    },
+    {
+      "path": "crates/kernel/tests/continuous_vectors.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "19ed815fce720f0d1577062e3eedc51dfb2dc5f2",
+      "size": 9091
+    },
+    {
+      "path": "crates/kernel/tests/definedness.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9ef9bbe3fd6b958ced2d6fa44e939d7ca461e08d",
+      "size": 3796
+    },
+    {
+      "path": "crates/kernel/tests/derivation_render.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c5e6d065b35d17bfd171183756e4c313ea46575e",
+      "size": 11651
+    },
+    {
+      "path": "crates/kernel/tests/differentiation.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8654dea6e1c073dba3b43259d1b2a45f4e9f7b37",
+      "size": 3354
+    },
+    {
+      "path": "crates/kernel/tests/distribute.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "18b503390a98d5c4a239609c241518d40c4595a8",
+      "size": 5614
+    },
+    {
+      "path": "crates/kernel/tests/division_trace.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5cbdf66e71826e61d13de48189b453f673dd588a",
+      "size": 6865
+    },
+    {
+      "path": "crates/kernel/tests/domain_operations.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "780a95cac64c2bd077e1edca659c53485cbd5284",
+      "size": 5801
+    },
+    {
+      "path": "crates/kernel/tests/domain_preconditions.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9e66e62fb6bf7ad72d84c8021e37a83211ab0ebf",
+      "size": 8807
+    },
+    {
+      "path": "crates/kernel/tests/domain_provenance.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0d53e16c91e247814c601ac0ffb681ba2dc966f3",
+      "size": 12344
+    },
+    {
+      "path": "crates/kernel/tests/elementary_integration.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9bb2a6c231e35d1ca3be52bfa98c8e3ee7dca309",
+      "size": 17487
+    },
+    {
+      "path": "crates/kernel/tests/exact_matrix.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e58330254d6976b68ac405f2782e44de13c76405",
+      "size": 4136
+    },
+    {
+      "path": "crates/kernel/tests/expand_polynomial.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "09205f9ecf551aab73e30b01fbd9f8dd1ae8c289",
+      "size": 7228
+    },
+    {
+      "path": "crates/kernel/tests/expansion.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5103eacf93b174000427871b463867b1e86fbdca",
+      "size": 6439
+    },
+    {
+      "path": "crates/kernel/tests/extended_gcd.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "6f2783fcf2245989f74f3437bb3bd6ad4f8af778",
+      "size": 2375
+    },
+    {
+      "path": "crates/kernel/tests/extension_minimal.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "1d2e3b4eec4ac4f75be9a9752bc8b26361137cd4",
+      "size": 3153
+    },
+    {
+      "path": "crates/kernel/tests/forged_evidence.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "3b484f37ce5a80bb51c4bc4b14ee48fdce144321",
+      "size": 12939
+    },
+    {
+      "path": "crates/kernel/tests/groebner.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "124eae16b4b321a016f81af8b65eba5e44db9c97",
+      "size": 15439
+    },
+    {
+      "path": "crates/kernel/tests/inequalities.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4f6cb07f734565269bc05e9a4998892978f27d72",
+      "size": 12802
+    },
+    {
+      "path": "crates/kernel/tests/integration.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e0b6d2d5a32ea5e7fb607603d7f25c5c1163a21f",
+      "size": 11639
+    },
+    {
+      "path": "crates/kernel/tests/integration_dispatch.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "86242ade8f11a7f4b79cb94c3665e142a18a8fad",
+      "size": 14803
+    },
+    {
+      "path": "crates/kernel/tests/limits.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "502c10137bdfedbfe0582d0ffedeeec4aaae32b9",
+      "size": 10927
+    },
+    {
+      "path": "crates/kernel/tests/linear_system_expr.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a1b254fb6551356f78a8d132799c81f81686e65e",
+      "size": 6881
+    },
+    {
+      "path": "crates/kernel/tests/metamorphic_regressions.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e11073906b5f467b9005e27a49daaca367c93767",
+      "size": 14437
+    },
+    {
+      "path": "crates/kernel/tests/modular_reconstruction.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9b7b886162eb128f52b9cb3c233e49ae5a3e857c",
+      "size": 1788
+    },
+    {
+      "path": "crates/kernel/tests/multivariate_derivation.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9adf2e904dc83c569193adc220fe5a4bcd538802",
+      "size": 14724
+    },
+    {
+      "path": "crates/kernel/tests/multivariate_division.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "fcbe1eb224b64758bda31268c0209fe484d84390",
+      "size": 4332
+    },
+    {
+      "path": "crates/kernel/tests/multivariate_expr.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "75451d9707df526ae232937f58c273cc3bbba9b5",
+      "size": 15066
+    },
+    {
+      "path": "crates/kernel/tests/multivariate_polynomial.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c85dcea2c02bc98cecf5c0cbe6240bcbebeab281",
+      "size": 7597
+    },
+    {
+      "path": "crates/kernel/tests/poly_convert.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "414c57ee857c8ec4994f05a87dfe9aee89897682",
+      "size": 3992
+    },
+    {
+      "path": "crates/kernel/tests/poly_division.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "eb8a1e9a75267eb45c456766a6f091c527b06822",
+      "size": 4981
+    },
+    {
+      "path": "crates/kernel/tests/polynomial.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f4dbc265a7e44303ac394e141bf268e9d6a05672",
+      "size": 4969
+    },
+    {
+      "path": "crates/kernel/tests/polynomial_equation_dispatch.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c254e19ed31616fb04fed57fc04d79b7122e1f0e",
+      "size": 10709
+    },
+    {
+      "path": "crates/kernel/tests/polynomial_residue.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "1746b9f9644a21aa8453ab5561008a3c2fe48eec",
+      "size": 3429
+    },
+    {
+      "path": "crates/kernel/tests/polynomial_solution_set.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5c928c20a768dcff3bc6fc6ed8e2ef7197930b15",
+      "size": 12958
+    },
+    {
+      "path": "crates/kernel/tests/problem_result.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d3b52212203eaf2941b2969ab55566d11f553ed2",
+      "size": 26905
+    },
+    {
+      "path": "crates/kernel/tests/problem_result_native.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d3fedc58c70e1d031827181b57e85a11cc3cf7a9",
+      "size": 10566
+    },
+    {
+      "path": "crates/kernel/tests/proof_graph.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "13275d3b7e398b1bc5694d177bda01c64a2c7199",
+      "size": 7213
+    },
+    {
+      "path": "crates/kernel/tests/quadratic.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "107e83c8aa7aeb0a752cf5ff536ade81e3c3f3cf",
+      "size": 3322
+    },
+    {
+      "path": "crates/kernel/tests/quadratic_field.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "6c1c183dbb71e4808ebd3b4f88178e72b03fd3a9",
+      "size": 6071
+    },
+    {
+      "path": "crates/kernel/tests/quartic_factorization.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e95282f0c0c889176edb68386e3d738ac780f5d6",
+      "size": 1978
+    },
+    {
+      "path": "crates/kernel/tests/rational_equation.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "456252e8c0851bdc93d795c02f9179f7b61035e0",
+      "size": 3724
+    },
+    {
+      "path": "crates/kernel/tests/rational_expression.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b53a018249400889f2235498c297f91961d3ddc2",
+      "size": 3380
+    },
+    {
+      "path": "crates/kernel/tests/rational_factorization.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8fe1bae2f2871348ae4172724d9414e9413d51c6",
+      "size": 3816
+    },
+    {
+      "path": "crates/kernel/tests/rational_function.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8735eaf8f0e2f57a25b99869b2b3e48d6a3cf950",
+      "size": 4423
+    },
+    {
+      "path": "crates/kernel/tests/rational_quadratic.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "3fc4d554a39d5419052a2a050ea697e1d188655c",
+      "size": 3585
+    },
+    {
+      "path": "crates/kernel/tests/root_isolation.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "db611fdeba9f4ce35d0aad2a877a5e8053e16bb3",
+      "size": 7537
+    },
+    {
+      "path": "crates/kernel/tests/semantic_function_integration.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "90861f2130e12c64e6413c91ccb5639e78eff5cf",
+      "size": 1780
+    },
+    {
+      "path": "crates/kernel/tests/solution_certificates.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "02a4e0665e6cc6aa0d8448c04d831614ad4188e9",
+      "size": 20606
+    },
+    {
+      "path": "crates/kernel/tests/solve_linear.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2bc70d763230db256647ef33da256503cf8b6653",
+      "size": 9089
+    },
+    {
+      "path": "crates/kernel/tests/square_free.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a800a043ad927ce2752304ee8310f4d6f4ce4d63",
+      "size": 6217
+    },
+    {
+      "path": "crates/kernel/tests/step_records.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c9ec3db3df514cd0b46d33ee260f2c9e3ebec641",
+      "size": 15422
+    },
+    {
+      "path": "crates/kernel/tests/sturm_count.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c1e4ebc91f43f884fa45e7903a5a458c6ef85e1b",
+      "size": 9054
+    },
+    {
+      "path": "crates/kernel/tests/substitution.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "852967b1e9e3c5e6abd5884f26119e7cd18846ce",
+      "size": 4250
+    },
+    {
+      "path": "crates/kernel/tests/symbolic_derivative.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "de1e99fe2604288e255774aae859ff18b21edf1a",
+      "size": 6734
+    },
+    {
+      "path": "crates/kernel/tests/trigonometry.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5190aeeeef66e7592279d3b0402bdea0325b468f",
+      "size": 13092
+    },
+    {
+      "path": "crates/kernel/tests/verification.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "56365f3f8c0d697fd95cb4a0bae9ae1ed3fd5599",
+      "size": 3085
+    },
+    {
+      "path": "crates/kernel/tests/wave2_independent_certificates.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f791d35917ed8da998deb02390bbf58af2cf7f7b",
+      "size": 7400
+    },
+    {
+      "path": "crates/kernel/tests/wave3_w19_mutations.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9afa17d8d13475bfc5de7acbd14bc43459e9c97b",
+      "size": 5876
+    },
+    {
+      "path": "crates/kernel/tests/work_budget.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2b7ee3ef31f1682748e6f8fbc40d9aacda724181",
+      "size": 6130
+    },
+    {
+      "path": "crates/mathema",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "774381ebbeabb4a7027c0bc50fd9f2b0dd012699"
+    },
+    {
+      "path": "crates/mathema/Cargo.toml",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "31c200839da692294e7ab56a13c6ec04d838f39f",
+      "size": 360
+    },
+    {
+      "path": "crates/mathema/src",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "eaee2e284f4663fdc9d4fb3c61ab11d98ecca535"
+    },
+    {
+      "path": "crates/mathema/src/condition.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ac480d18a4437884a554a490023d519bbc2612ca",
+      "size": 1083
+    },
+    {
+      "path": "crates/mathema/src/definedness.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e7a80e8f428d02c3f29e180c4dccedf07daeccf1",
+      "size": 20822
+    },
+    {
+      "path": "crates/mathema/src/equation.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c4e33520182f5be74f5f749410bf7c3eb01184b4",
+      "size": 482
+    },
+    {
+      "path": "crates/mathema/src/expr.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "6d24d60f2743898d7bd18d6740811a4fc9463556",
+      "size": 16671
+    },
+    {
+      "path": "crates/mathema/src/expr",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "014fbd6d7c70e1ced7482bc239bc6222ef3b8a20"
+    },
+    {
+      "path": "crates/mathema/src/expr/tests.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "90991b6f18076347148d86ff189e16edd794d349",
+      "size": 19613
+    },
+    {
+      "path": "crates/mathema/src/lib.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "32da8fbd747faca0211ca43cc71b2d0ecd1f8261",
+      "size": 738
+    },
+    {
+      "path": "crates/mathema/src/number",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "fef7d7decbd857556be8ee75eb072ddd37320166"
+    },
+    {
+      "path": "crates/mathema/src/number/integer.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7005696d91c9717dc93af4c9b91f4ca9f5a925b2",
+      "size": 7585
+    },
+    {
+      "path": "crates/mathema/src/number/mod.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "273cd023e6d69fbfb23c6a4c5dfafce047840b85",
+      "size": 101
+    },
+    {
+      "path": "crates/mathema/src/number/rational.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7befaddfa422aa8426fcf660794f9f65e2c67e30",
+      "size": 5390
+    },
+    {
+      "path": "crates/mathema/src/symbol.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "fb9ac16e7c10349200ffbfaef5734bd2c83e0b70",
+      "size": 1148
+    },
+    {
+      "path": "crates/mathema/tests",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "cf50bf0f3c8ed60d5030ac6d8cb86a0ddb08e119"
+    },
+    {
+      "path": "crates/mathema/tests/analytic_domain.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d28b392892ec69309f7807785b43e6559f1551f6",
+      "size": 1953
+    },
+    {
+      "path": "crates/mathema/tests/scalars.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "260ac3de8f7d23aa1aa48729c6d7bc7ac4f9e3a4",
+      "size": 10731
+    },
+    {
+      "path": "crates/mathema/tests/views.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "cbccc57c25f1c72a15ab206bf3fd03329435723c",
+      "size": 1982
+    },
+    {
+      "path": "crates/python",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "f8d3c3ef3219eaf93ba3c7b1b6d0777050cfb558"
+    },
+    {
+      "path": "crates/python/Cargo.toml",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e8337e0aa46c67768a81799ae719a58988b4749a",
+      "size": 463
+    },
+    {
+      "path": "crates/python/README.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ff2571740bb1ee4659a85622f31f51edb5d76023",
+      "size": 29487
+    },
+    {
+      "path": "crates/python/pyproject.toml",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "13bfce54d5a9414ed3798fc96f16f6c4e02a37ea",
+      "size": 1126
+    },
+    {
+      "path": "crates/python/python",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "0b802759621574c380978f7cc5a47bffa7074c59"
+    },
+    {
+      "path": "crates/python/python/mathematishia",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "9a69c025f8633c0c5a07ee1959bb6016ce3fd3fd"
+    },
+    {
+      "path": "crates/python/python/mathematishia/__init__.py",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "3fcf4728994573342bea0a26f9d0c05625709365",
+      "size": 46560
+    },
+    {
+      "path": "crates/python/src",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "2fc09e7e76b02abb10fad461522b3fefd9a47c9c"
+    },
+    {
+      "path": "crates/python/src/advanced_operations.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a9e6452bb9fe84a1ea2c2a40ca1ed2062e75f883",
+      "size": 6877
+    },
+    {
+      "path": "crates/python/src/checked_results.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9c0c21d528512beadb5774eae597f9dc9160de88",
+      "size": 3933
+    },
+    {
+      "path": "crates/python/src/legacy_parity.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c9916bed502ff5d1a00471c3841c4e8cb685923a",
+      "size": 9593
+    },
+    {
+      "path": "crates/python/src/lib.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "00eef31d2fee22d7c8afc3d175aa228c5bdffb6d",
+      "size": 77246
+    },
+    {
+      "path": "crates/python/src/real_analysis.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f696395dbf14a234edcdec7a2ba7de5f7a5050d1",
+      "size": 8727
+    },
+    {
+      "path": "crates/python/tests",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "2dac44699bc3ed739aa51491124fd38a476bc5a6"
+    },
+    {
+      "path": "crates/python/tests/test_advanced_operations.py",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d707070ca85df89c83ef0b0db62fdee9b1c554c3",
+      "size": 3500
+    },
+    {
+      "path": "crates/python/tests/test_checked_results.py",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9e4d2b83ba13525b202de74b6e587e02d4345f9c",
+      "size": 3669
+    },
+    {
+      "path": "crates/python/tests/test_delivery_api.py",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e4c97c48d7e48770153aefa743e43d1d98f4b456",
+      "size": 9261
+    },
+    {
+      "path": "crates/python/tests/test_expansion_integration.py",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "85c09165bc213261629888aecf98962945a3f274",
+      "size": 9154
+    },
+    {
+      "path": "crates/python/tests/test_factored_inequality_acceptance.py",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "98338a32f32df1f819bc378b0552134a42257cff",
+      "size": 1441
+    },
+    {
+      "path": "crates/python/tests/test_legacy_parity.py",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "aaccbe502c2bd5e2e99705fd86cc7962ceab2421",
+      "size": 4593
+    },
+    {
+      "path": "crates/python/tests/test_package.py",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ee693fb9a86b11873287331c396ab69098492579",
+      "size": 28678
+    },
+    {
+      "path": "crates/python/tests/test_real_analysis.py",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "15766c21407fbee145d1628d2692d3715262274e",
+      "size": 4154
+    },
+    {
+      "path": "crates/python/tests/test_school_strategies.py",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "1a17191749ceb53a7d1b81dd3f4dd56be797859a",
+      "size": 8025
+    },
+    {
+      "path": "crates/python/tests/test_sequences.py",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "16b3ac50329dd5e4645eae6e58f3cc5b3bd8e5f9",
+      "size": 1183
+    },
+    {
+      "path": "crates/python/tests/test_solution.py",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "07b14774213172266ee4e10abee972a27bee22bd",
+      "size": 5909
+    },
+    {
+      "path": "docs",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "5e9483df96ccb41b0fc851dd95572aa46960aaba"
+    },
+    {
+      "path": "docs/design",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "0f403e4680edfea8f08bbb8722c7af4918475186"
+    },
+    {
+      "path": "docs/design/algebraic-extensions.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8fc462421e4da9a174524736f4cd9d6b59069518",
+      "size": 1645
+    },
+    {
+      "path": "docs/design/analytic-calculus.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4d5b543360a173738536dbe40cb1040c44854c17",
+      "size": 2192
+    },
+    {
+      "path": "docs/design/assumptions.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "63faf8648dc3ed38c3cf24069a1e4a4cd64133f9",
+      "size": 1344
+    },
+    {
+      "path": "docs/design/cas-platform.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "27e148a2bc9cc4aa2d2f36d496b2d81c5fc322dd",
+      "size": 4648
+    },
+    {
+      "path": "docs/design/checked-result-contract.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d9a012f38a19e99a5de9dd0c07c5b51cd74ba863",
+      "size": 2651
+    },
+    {
+      "path": "docs/design/definedness.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2d160924f87e30e1e151a185eeeda464f6b13c81",
+      "size": 3993
+    },
+    {
+      "path": "docs/design/derivations.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7416893786a2f8b81b1f8234efea54e684bb3f2f",
+      "size": 3177
+    },
+    {
+      "path": "docs/design/determinism.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "04729bfa8a4a5fcee538cc03d45d9c424626f981",
+      "size": 646
+    },
+    {
+      "path": "docs/design/domains.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "bc86c943f9102e0a2c4afbf78ad7168b15b8e981",
+      "size": 7079
+    },
+    {
+      "path": "docs/design/evaluation.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "3bdd9c96294f0f498c46c324c6cbcacdf17ff73c",
+      "size": 1366
+    },
+    {
+      "path": "docs/design/exact-matrices.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ce9f82a7a5cb0df3276c144aa15f3fb4a2e2a889",
+      "size": 1633
+    },
+    {
+      "path": "docs/design/expressions.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "29d743b4622878b503308544f3672bb07f34a4c3",
+      "size": 4136
+    },
+    {
+      "path": "docs/design/finite-field-polynomials.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "42debefdbc394ad2ff92afb89f06c14a83c38351",
+      "size": 1330
+    },
+    {
+      "path": "docs/design/hensel-lifting.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "bf24e8d3ab235ba660e547008a31ed87ec7542a0",
+      "size": 1397
+    },
+    {
+      "path": "docs/design/mathema-surface.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "df25fb6a492c1b475c3e33f5f1ab60f29b56205c",
+      "size": 1995
+    },
+    {
+      "path": "docs/design/multivariate-division.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2367a595b1a1001270f5167a8e2bf39c8ea65e91",
+      "size": 1840
+    },
+    {
+      "path": "docs/design/polynomial-bezout.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9c3c923168b8f18dd48a95addae8ef336a90fb24",
+      "size": 1421
+    },
+    {
+      "path": "docs/design/polynomial-quotients.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c4dd5268d5e5a422bd169e7f0709739f059d7003",
+      "size": 1358
+    },
+    {
+      "path": "docs/design/quadratic-fields.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ad94d11838c85ec447be0808c319a94b41de118a",
+      "size": 1473
+    },
+    {
+      "path": "docs/design/rational-expressions.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4464b162cb0a4f908131473162a4b8635a85bae1",
+      "size": 2674
+    },
+    {
+      "path": "docs/design/rational-factorization.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "08e43a4d439cbdc872327a11798c65794fc86c71",
+      "size": 2288
+    },
+    {
+      "path": "docs/release",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "5b4db8b0e51547363982fd8811c5ab051dc5b398"
+    },
+    {
+      "path": "docs/release/pypi.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8c1cd4b1e0b316c64e239ad74fccb6535f86ea7c",
+      "size": 1472
+    },
+    {
+      "path": "docs/research",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "a7cfb93be80a00e71f2ff5246fe57402e449e266"
+    },
+    {
+      "path": "docs/research/architecture-survey.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "3759ef81345325f165cc3cbd6e957d8cfbd66f3f",
+      "size": 2076
+    },
+    {
+      "path": "docs/research/licensing.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7a677c42d8a0855b9ec1bdb54fa4ef4444af699d",
+      "size": 721
+    },
+    {
+      "path": "rust-toolchain.toml",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c3f67b6771b777215340531caf051bc25cef066c",
+      "size": 86
+    },
+    {
+      "path": "tests",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "db679074976d085dcb8e58c06b6960deffbac31f"
+    },
+    {
+      "path": "tests/independent_qa",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "4d08ad11c6e6842da7b7e9c2e2b5e55228f7f242"
+    },
+    {
+      "path": "tests/independent_qa/README.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "65ad131de1ef352127348a790fc5bdf2e696b5c1",
+      "size": 1699
+    },
+    {
+      "path": "tests/independent_qa/solution_v2_adversarial.tsv",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "58d09a92cce0f7b77a1df70010addaea939d3682",
+      "size": 11700
+    },
+    {
+      "path": "tests/independent_qa/wave2_held_out.tsv",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f3463041f095d68022ecb14535dd1d51d16e09a6",
+      "size": 22613
+    },
+    {
+      "path": "tests/independent_qa/wave3_w19_README.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "346e84ee8bd0f686d83e839bb9a65bec8df508fb",
+      "size": 2066
+    },
+    {
+      "path": "tests/independent_qa/wave3_w19_cases.tsv",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "162c383abbe51d11993eb025a25cfa269b3d439b",
+      "size": 28768
+    },
+    {
+      "path": "tests/problem_corpus",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "b87af9284ae52f7573bb58d362565f4d55ad64fb"
+    },
+    {
+      "path": "tests/problem_corpus/SCHOOL_BREADTH.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9352bb3dbf930c367d9745e9717ea0d658970185",
+      "size": 5510
+    },
+    {
+      "path": "tests/problem_corpus/SOLUTION_V2.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "de3130b3c84a36d72c6f256807711a6df42a6ea2",
+      "size": 5046
+    },
+    {
+      "path": "tests/problem_corpus/school_breadth.rs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "29fb2f747837f6ab7dec738ab29d48e3dd5ab466",
+      "size": 10673
+    },
+    {
+      "path": "tests/problem_corpus/school_breadth.tsv",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "eb8b1baf7cf0a9b603be68c5de21b25d0b883312",
+      "size": 38030
+    },
+    {
+      "path": "tests/problem_corpus/school_breadth_oracle.mjs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "3e579a8a7eb7b2f741126e9d8a66ce2f2d16a68c",
+      "size": 2671
+    },
+    {
+      "path": "tests/problem_corpus/school_breadth_partial.tsv",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d1955e7f39b885d170280c9bc3ca8d3ffb110252",
+      "size": 1025
+    },
+    {
+      "path": "tests/problem_corpus/school_routed.tsv",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "40406f22be8b43b4c8e5bd1965a96a75d950144c",
+      "size": 59327
+    },
+    {
+      "path": "tests/problem_corpus/solution_v2_public.tsv",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "68947258863de452213eeeef4214bf0020a4f472",
+      "size": 40958
+    },
+    {
+      "path": "tests/problem_corpus/user_questions.tsv",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "936eac734a80881673f33a7afe8afeac39e6c41d",
+      "size": 28328
+    }
+  ]
+}

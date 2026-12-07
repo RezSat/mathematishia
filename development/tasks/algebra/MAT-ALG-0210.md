@@ -1,0 +1,21 @@
+# MAT-ALG-0210 — Recombine complete certified factors of monic integral square-free polynomials
+
+Specification v1, review-gated draft. Baseline 3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50; priority 82; large; high risk; Rust and local-shell; issue #185. Prerequisites: MAT-AUD-0001, MAT-SEM-0001, MAT-ALG-0001, MAT-VER-0001, MAT-ALG-0209. Reverse edges derived from registry. Owner assigns execution; no dispatcher gate.
+
+## Mathematical specification and implementation
+Existing RationalFactorization factors/unresolved and verify_rational_factorization; old irreducibility mechanisms bounded degree and modular witnesses. Scope monic integral square-free input degree<=8; use MAT-ALG-0209 as recursive splitting proof, preserve old API. New proof tree leaf Linear or CertifiedIrreducible (verified existing modular witness or exhaustive certificate); internal node exact monic G,H with proper positive degrees and F=GH. If a split proof available, recurse on lower degrees, deterministic order by degree then exact coefficients. Child coefficients may exceed existing input cap: do not silently widen; unresolved leaf retains factor and reason. On resource/unsupported at root or descendant return partial tree, with product exactly F and unresolved monic factors. Constant 1 => complete empty product; zero invalid for factorization. Check square-free once plus descendant inheritance from factorization of square-free F; assert via gcd if external witness. Verify tree recursively bound to original root, internal products, strict degree decrease, no repeated leaf (square-free), leaf irreducibility or unresolved status. Complete iff every leaf independently irreducible; exact product alone does not certify completeness. Preserve original factorization path; if extending existing RationalFactorization certificate variants requires API changes, use separate internal type first then reviewed adapter. Depth<=7, nodes<=15, sum final degrees=n, cumulative work across recursion not fresh context; budget reserves enough to return certified partial or refuse whole result, never lose cofactor.
+
+Keys: F=(x−1)(x²+1)(x²+2) degree5: leaves one linear and two Q-irreducible quadratics (negative discriminants). F=x⁴+1 singleton irreducible (shift Eisenstein); F=(x²−2)^2 rejected as not square-free. F=(x³+x+1)(x³+x²+1), both irreducible by rational root test ±1, product exact, degree6. Zero vs unit behavior. Mutate node product, mark unresolved complete, missing cofactor, duplicate leaf, wrong parent, nonmonic split, recursion cap; reject. Input permuted construction same deterministic final ordering, scaling outside monic scope rejected.
+
+## Proposed exclusive paths
+- crates/kernel/src/rational_factorization.rs
+- crates/kernel/tests/complete_monic_factorization.rs
+Paths absent at baseline are planned. Do not alter public contracts without reviewed migration. Reuse checked exact types and existing kernel operations; no external CAS, no new dependencies. Check bit/work/degree/term caps before allocation, cumulative budgets across all child calls and verification; stricter existing caps win. Refusal is not proof of nonexistence. No approximate equality or unverified proof promotion.
+
+## Acceptance
+Public keys above are coordinator-derived, not an executed Mathematishia test suite or independent review. Independent reviewer adds unseen fixtures and invalid witness mutations, validates mathematical proof and source binding; test limit at boundary and one below, determinism, legacy regressions and malformed data. Require actual cargo fmt --all -- --check, cargo check --workspace --all-targets --all-features --locked, cargo clippy --workspace --all-targets --all-features --locked -- -D warnings, cargo test --workspace --all-features --locked, seven exact-head CI jobs, independent review and post-merge evidence. Report unrun checks; no task completed on specification alone.
+
+## Research references
+- ALG-006: [square-free and modular factorization](../../research/05_SYMBOLIC_ALGEBRA.md)
+- ALG-052: [complete modular rational factoring (Zassenhaus-style) and lattice alternative](../../research/31_FACTORING_GROEBNER_AND_ELIMINATION.md)
+- [Owner scope](../../contracts/task-library-owner-scope.md)

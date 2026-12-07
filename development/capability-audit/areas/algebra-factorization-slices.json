@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "baseline": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+  "source": "development/capability-audit/target-coverage.json",
+  "index_semantics": "1-based original requirement position; direct bounded slice mapping only",
+  "items": [
+    {
+      "requirement_index": 4,
+      "category": "A",
+      "capability": "Algebraic numbers",
+      "task_ids": [
+        "MAT-ALG-0212"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 6,
+      "category": "A",
+      "capability": "Exact and approximate arithmetic",
+      "task_ids": [
+        "MAT-ALG-0212"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 41,
+      "category": "C",
+      "capability": "Factoring",
+      "task_ids": [
+        "MAT-ALG-0208",
+        "MAT-ALG-0209",
+        "MAT-ALG-0210",
+        "MAT-ALG-0211"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 42,
+      "category": "C",
+      "capability": "Rational expressions",
+      "task_ids": [
+        "MAT-ALG-0211"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 45,
+      "category": "C",
+      "capability": "Polynomial factorization",
+      "task_ids": [
+        "MAT-ALG-0208",
+        "MAT-ALG-0209",
+        "MAT-ALG-0210",
+        "MAT-ALG-0211"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 48,
+      "category": "C",
+      "capability": "Algebraic extensions",
+      "task_ids": [
+        "MAT-ALG-0212",
+        "MAT-ALG-0213"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 53,
+      "category": "C",
+      "capability": "Gröbner bases",
+      "task_ids": [
+        "MAT-ALG-0213"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 55,
+      "category": "C",
+      "capability": "Elimination",
+      "task_ids": [
+        "MAT-ALG-0213"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    }
+  ]
+}

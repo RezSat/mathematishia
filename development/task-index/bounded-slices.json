@@ -1,0 +1,1933 @@
+{
+  "schema_version": 1,
+  "baseline": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+  "tasks": [
+    {
+      "id": "MAT-SEM-0101",
+      "title": "Expose native bounded radical extraction through checked public routes",
+      "subsystem": "semantics",
+      "type": "implementation",
+      "priority": 93,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001"
+      ],
+      "research_ids": [
+        "ALG-003",
+        "ALG-044",
+        "ALG-047",
+        "ALG-041",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-SEM-0101.md",
+      "owns": [
+        "crates/kernel/src/problem_result/wire/school.rs",
+        "crates/frontend/src/school.rs",
+        "crates/cli/src/lib.rs",
+        "crates/python/src/lib.rs",
+        "crates/kernel/tests/radical_public_routes.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-GEO-0101",
+      "title": "Expose existing verified exact vector operations",
+      "subsystem": "geometry",
+      "type": "implementation",
+      "priority": 92,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001"
+      ],
+      "research_ids": [
+        "ALG-029",
+        "ALG-041",
+        "ALG-070"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-GEO-0101.md",
+      "owns": [
+        "crates/cli/src/lib.rs",
+        "crates/python/src/lib.rs",
+        "crates/kernel/src/problem_result/wire/solution.rs",
+        "crates/kernel/tests/vector_public_routes.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-CAL-0101",
+      "title": "Exact decomposition for three to eight distinct rational simple poles",
+      "subsystem": "calculus",
+      "type": "implementation",
+      "priority": 91,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001",
+        "MAT-CAL-0001"
+      ],
+      "research_ids": [
+        "ALG-016",
+        "ALG-055"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-CAL-0101.md",
+      "owns": [
+        "crates/kernel/src/elementary_integration/partial_fractions.rs",
+        "crates/kernel/tests/multi_simple_poles.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-CAL-0102",
+      "title": "Exact integration for one rational pole of order three through eight",
+      "subsystem": "calculus",
+      "type": "implementation",
+      "priority": 90,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001",
+        "MAT-CAL-0001"
+      ],
+      "research_ids": [
+        "ALG-016",
+        "ALG-055",
+        "ALG-056"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-CAL-0102.md",
+      "owns": [
+        "crates/kernel/src/elementary_integration/partial_fractions.rs",
+        "crates/kernel/tests/higher_repeated_pole.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-CAL-0103",
+      "title": "Review real irreducible quadratic partial-fraction primitive",
+      "subsystem": "calculus",
+      "type": "implementation",
+      "priority": 72,
+      "complexity": "expert",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001",
+        "MAT-CAL-0001"
+      ],
+      "research_ids": [
+        "ALG-055",
+        "ALG-056",
+        "ALG-060"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-CAL-0103.md",
+      "owns": [
+        "crates/kernel/src/elementary_integration/partial_fractions.rs",
+        "crates/kernel/tests/irreducible_quadratic_integral.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-ALG-0101",
+      "title": "Distinct-degree finite-field factorization certificate",
+      "subsystem": "algebra",
+      "type": "implementation",
+      "priority": 84,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001",
+        "MAT-ALG-0002"
+      ],
+      "research_ids": [
+        "ALG-006",
+        "ALG-051"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-ALG-0101.md",
+      "owns": [
+        "crates/kernel/src/finite_field_factorization.rs",
+        "crates/kernel/tests/finite_field_ddf.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-ALG-0102",
+      "title": "Bounded equal-degree factor splitting after DDF",
+      "subsystem": "algebra",
+      "type": "implementation",
+      "priority": 79,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001",
+        "MAT-ALG-0101"
+      ],
+      "research_ids": [
+        "ALG-051",
+        "ALG-052"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-ALG-0102.md",
+      "owns": [
+        "crates/kernel/src/finite_field_factorization.rs",
+        "crates/kernel/tests/finite_field_edf.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-NTH-0101",
+      "title": "Exact generalized integer Chinese remainder theorem",
+      "subsystem": "number_theory",
+      "type": "implementation",
+      "priority": 82,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 2,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001",
+        "MAT-NTH-0201"
+      ],
+      "research_ids": [
+        "ALG-033",
+        "ALG-077"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-NTH-0101.md",
+      "owns": [
+        "crates/kernel/src/integer_congruence.rs",
+        "crates/kernel/src/lib.rs",
+        "crates/kernel/tests/integer_congruence.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-NTH-0102",
+      "title": "Complete two-variable linear integer equation families",
+      "subsystem": "number_theory",
+      "type": "implementation",
+      "priority": 77,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 2,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001",
+        "MAT-NTH-0201"
+      ],
+      "research_ids": [
+        "ALG-033",
+        "ALG-077"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-NTH-0102.md",
+      "owns": [
+        "crates/kernel/src/integer_congruence.rs",
+        "crates/kernel/tests/linear_diophantine.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-NUM-0101",
+      "title": "Exact rational closed-interval arithmetic reference kernel",
+      "subsystem": "numerics",
+      "type": "implementation",
+      "priority": 88,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001",
+        "MAT-NUM-0001"
+      ],
+      "research_ids": [
+        "ALG-037",
+        "ALG-059"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/numerical.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-NUM-0101.md",
+      "owns": [
+        "crates/kernel/src/certified_interval.rs",
+        "crates/kernel/src/lib.rs",
+        "crates/kernel/tests/certified_interval.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-NUM-0102",
+      "title": "Dyadic enclosure for nonnegative rational square root",
+      "subsystem": "numerics",
+      "type": "implementation",
+      "priority": 86,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-NUM-0001",
+        "MAT-NUM-0101"
+      ],
+      "research_ids": [
+        "ALG-059",
+        "ALG-060"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/numerical.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-NUM-0102.md",
+      "owns": [
+        "crates/kernel/src/certified_interval.rs",
+        "crates/kernel/tests/sqrt_enclosure.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-NUM-0103",
+      "title": "Certified exp on small exact rational arguments",
+      "subsystem": "numerics",
+      "type": "implementation",
+      "priority": 80,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-NUM-0001",
+        "MAT-NUM-0101"
+      ],
+      "research_ids": [
+        "ALG-060"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/numerical.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-NUM-0103.md",
+      "owns": [
+        "crates/kernel/src/certified_interval.rs",
+        "crates/kernel/tests/exp_enclosure.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-NUM-0104",
+      "title": "Certified polynomial bisection with optional uniqueness",
+      "subsystem": "numerics",
+      "type": "implementation",
+      "priority": 80,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-NUM-0001",
+        "MAT-NUM-0101"
+      ],
+      "research_ids": [
+        "ALG-007",
+        "ALG-038",
+        "ALG-061"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/numerical.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-NUM-0104.md",
+      "owns": [
+        "crates/kernel/src/certified_interval.rs",
+        "crates/kernel/tests/certified_bisection.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-NUM-0105",
+      "title": "Certified composite Simpson for bounded rational polynomials",
+      "subsystem": "numerics",
+      "type": "implementation",
+      "priority": 72,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-NUM-0001",
+        "MAT-NUM-0101"
+      ],
+      "research_ids": [
+        "ALG-039",
+        "ALG-062"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/numerical.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-NUM-0105.md",
+      "owns": [
+        "crates/kernel/src/certified_interval.rs",
+        "crates/kernel/tests/simpson_enclosure.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-SER-0101",
+      "title": "Finite polynomial Taylor coefficients at a rational center",
+      "subsystem": "series",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001"
+      ],
+      "research_ids": [
+        "ALG-021",
+        "ALG-064"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-SER-0101.md",
+      "owns": [
+        "crates/kernel/src/polynomial_series.rs",
+        "crates/kernel/src/lib.rs",
+        "crates/kernel/tests/polynomial_series.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-SER-0102",
+      "title": "Bounded exact linear recurrence prefix and verification",
+      "subsystem": "series",
+      "type": "implementation",
+      "priority": 75,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001"
+      ],
+      "research_ids": [
+        "ALG-020",
+        "ALG-063"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-SER-0102.md",
+      "owns": [
+        "crates/kernel/src/polynomial_series.rs",
+        "crates/kernel/tests/linear_recurrence.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-SER-0103",
+      "title": "Complete exact geometric-series convergence classification",
+      "subsystem": "series",
+      "type": "implementation",
+      "priority": 73,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001"
+      ],
+      "research_ids": [
+        "ALG-020",
+        "ALG-021",
+        "ALG-063"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-SER-0103.md",
+      "owns": [
+        "crates/kernel/src/polynomial_series.rs",
+        "crates/kernel/tests/geometric_series_convergence.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-SER-0104",
+      "title": "Exact Gamma and Beta at positive integer arguments",
+      "subsystem": "series",
+      "type": "implementation",
+      "priority": 69,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001"
+      ],
+      "research_ids": [
+        "ALG-023",
+        "ALG-065"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-SER-0104.md",
+      "owns": [
+        "crates/kernel/src/special_values.rs",
+        "crates/kernel/src/lib.rs",
+        "crates/kernel/tests/special_integer_values.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-TRN-0101",
+      "title": "Bounded unilateral Laplace transform of polynomial times exponential",
+      "subsystem": "transforms",
+      "type": "implementation",
+      "priority": 67,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001",
+        "MAT-SER-0104"
+      ],
+      "research_ids": [
+        "ALG-022",
+        "ALG-065"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-TRN-0101.md",
+      "owns": [
+        "crates/kernel/src/transforms.rs",
+        "crates/kernel/src/lib.rs",
+        "crates/kernel/tests/laplace_polynomial_exp.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-ODE-0101",
+      "title": "First-order constant-coefficient linear ODE with polynomial forcing",
+      "subsystem": "ode",
+      "type": "implementation",
+      "priority": 68,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001"
+      ],
+      "research_ids": [
+        "ALG-024",
+        "ALG-025",
+        "ALG-073"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-ODE-0101.md",
+      "owns": [
+        "crates/kernel/src/linear_ode.rs",
+        "crates/kernel/src/lib.rs",
+        "crates/kernel/tests/linear_ode_polynomial.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-MVC-0101",
+      "title": "Exact gradient and Hessian of rational multivariate polynomials",
+      "subsystem": "multivariate",
+      "type": "implementation",
+      "priority": 77,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001"
+      ],
+      "research_ids": [
+        "ALG-018",
+        "ALG-066"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-MVC-0101.md",
+      "owns": [
+        "crates/kernel/src/multivariate_calculus.rs",
+        "crates/kernel/src/lib.rs",
+        "crates/kernel/tests/polynomial_gradient_hessian.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-MVC-0102",
+      "title": "Classify stationary point of exact two-variable quadratic",
+      "subsystem": "multivariate",
+      "type": "implementation",
+      "priority": 69,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001",
+        "MAT-MVC-0101"
+      ],
+      "research_ids": [
+        "ALG-018",
+        "ALG-019",
+        "ALG-066"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-MVC-0102.md",
+      "owns": [
+        "crates/kernel/src/multivariate_calculus.rs",
+        "crates/kernel/tests/quadratic_stationary.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-MVC-0103",
+      "title": "Exact double polynomial integrals over rational rectangles",
+      "subsystem": "multivariate",
+      "type": "implementation",
+      "priority": 68,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001",
+        "MAT-MVC-0101"
+      ],
+      "research_ids": [
+        "ALG-019",
+        "ALG-066"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-MVC-0103.md",
+      "owns": [
+        "crates/kernel/src/multivariate_calculus.rs",
+        "crates/kernel/tests/rectangle_integral.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-LIN-0101",
+      "title": "Exact rational matrix characteristic polynomial (small dimensions)",
+      "subsystem": "linear_algebra",
+      "type": "implementation",
+      "priority": 73,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001"
+      ],
+      "research_ids": [
+        "ALG-026",
+        "ALG-027",
+        "ALG-068"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-LIN-0101.md",
+      "owns": [
+        "crates/kernel/src/exact_matrix.rs",
+        "crates/kernel/tests/characteristic_polynomial.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-GEO-0102",
+      "title": "Exact intersection of two affine lines in the plane",
+      "subsystem": "geometry",
+      "type": "implementation",
+      "priority": 71,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001"
+      ],
+      "research_ids": [
+        "ALG-029",
+        "ALG-030",
+        "ALG-070"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-GEO-0102.md",
+      "owns": [
+        "crates/kernel/src/coordinate_geometry.rs",
+        "crates/kernel/src/lib.rs",
+        "crates/kernel/tests/affine_line_intersection.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-GEO-0103",
+      "title": "Exact orientation and segment intersection predicates",
+      "subsystem": "geometry",
+      "type": "implementation",
+      "priority": 66,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001",
+        "MAT-GEO-0102"
+      ],
+      "research_ids": [
+        "ALG-030",
+        "ALG-070"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-GEO-0103.md",
+      "owns": [
+        "crates/kernel/src/coordinate_geometry.rs",
+        "crates/kernel/tests/segment_intersections.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-STA-0101",
+      "title": "Exact bounded integer factorial and binomial coefficient",
+      "subsystem": "statistics",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001"
+      ],
+      "research_ids": [
+        "ALG-031",
+        "ALG-033"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-STA-0101.md",
+      "owns": [
+        "crates/kernel/src/discrete_probability.rs",
+        "crates/kernel/src/lib.rs",
+        "crates/kernel/tests/combinatorial_counts.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-STA-0102",
+      "title": "Exact binomial PMF and finite CDF",
+      "subsystem": "statistics",
+      "type": "implementation",
+      "priority": 76,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001",
+        "MAT-STA-0101"
+      ],
+      "research_ids": [
+        "ALG-031",
+        "ALG-074"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-STA-0102.md",
+      "owns": [
+        "crates/kernel/src/discrete_probability.rs",
+        "crates/kernel/tests/binomial_probability.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-STA-0103",
+      "title": "Exact rational descriptive mean and variance",
+      "subsystem": "statistics",
+      "type": "implementation",
+      "priority": 75,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001"
+      ],
+      "research_ids": [
+        "ALG-032",
+        "ALG-075"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-STA-0103.md",
+      "owns": [
+        "crates/kernel/src/descriptive_statistics.rs",
+        "crates/kernel/src/lib.rs",
+        "crates/kernel/tests/exact_moments.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-STA-0104",
+      "title": "Exact simple least-squares regression with intercept",
+      "subsystem": "statistics",
+      "type": "implementation",
+      "priority": 67,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001",
+        "MAT-STA-0103"
+      ],
+      "research_ids": [
+        "ALG-028",
+        "ALG-032",
+        "ALG-075"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-STA-0104.md",
+      "owns": [
+        "crates/kernel/src/descriptive_statistics.rs",
+        "crates/kernel/tests/exact_simple_regression.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-DIS-0101",
+      "title": "Certified shortest paths for finite nonnegative weighted graphs",
+      "subsystem": "discrete",
+      "type": "implementation",
+      "priority": 71,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001"
+      ],
+      "research_ids": [
+        "ALG-034",
+        "ALG-077"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-DIS-0101.md",
+      "owns": [
+        "crates/kernel/src/graph_algorithms.rs",
+        "crates/kernel/src/lib.rs",
+        "crates/kernel/tests/shortest_paths.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-DIS-0102",
+      "title": "Certified bounded integral max flow and min cut",
+      "subsystem": "discrete",
+      "type": "implementation",
+      "priority": 63,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001",
+        "MAT-DIS-0101"
+      ],
+      "research_ids": [
+        "ALG-034",
+        "ALG-077"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-DIS-0102.md",
+      "owns": [
+        "crates/kernel/src/graph_algorithms.rs",
+        "crates/kernel/tests/max_flow_certificate.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-DIS-0103",
+      "title": "Finite group Cayley-table validator",
+      "subsystem": "discrete",
+      "type": "implementation",
+      "priority": 62,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001"
+      ],
+      "research_ids": [
+        "ALG-077"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-DIS-0103.md",
+      "owns": [
+        "crates/kernel/src/finite_algebra.rs",
+        "crates/kernel/src/lib.rs",
+        "crates/kernel/tests/finite_group_validation.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-APP-0101",
+      "title": "Exact compound interest and fixed annuity present value",
+      "subsystem": "applied",
+      "type": "implementation",
+      "priority": 72,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001",
+        "MAT-SER-0103"
+      ],
+      "research_ids": [
+        "ALG-035",
+        "ALG-076"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-APP-0101.md",
+      "owns": [
+        "crates/kernel/src/financial_math.rs",
+        "crates/kernel/src/lib.rs",
+        "crates/kernel/tests/exact_finance.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-APP-0102",
+      "title": "Exact linear unit conversion and dimensional compatibility",
+      "subsystem": "applied",
+      "type": "implementation",
+      "priority": 67,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001"
+      ],
+      "research_ids": [
+        "ALG-035",
+        "ALG-076"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-APP-0102.md",
+      "owns": [
+        "crates/kernel/src/units.rs",
+        "crates/kernel/src/lib.rs",
+        "crates/kernel/tests/exact_units.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-APP-0103",
+      "title": "Exact constant-acceleration kinematics in one dimension",
+      "subsystem": "applied",
+      "type": "implementation",
+      "priority": 62,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001",
+        "MAT-APP-0102"
+      ],
+      "research_ids": [
+        "ALG-035",
+        "ALG-076"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-APP-0103.md",
+      "owns": [
+        "crates/kernel/src/mechanics.rs",
+        "crates/kernel/src/lib.rs",
+        "crates/kernel/tests/constant_acceleration.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-OPT-0101",
+      "title": "Independent exact LP primal-dual optimality verifier",
+      "subsystem": "optimization",
+      "type": "implementation",
+      "priority": 65,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001"
+      ],
+      "research_ids": [
+        "ALG-036",
+        "ALG-071"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-OPT-0101.md",
+      "owns": [
+        "crates/kernel/src/linear_optimization.rs",
+        "crates/kernel/src/lib.rs",
+        "crates/kernel/tests/lp_optimality_certificate.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-NUM-0106",
+      "title": "Exact polynomial interpolation at distinct rational nodes",
+      "subsystem": "numerics",
+      "type": "implementation",
+      "priority": 65,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001",
+        "MAT-NUM-0001"
+      ],
+      "research_ids": [
+        "ALG-039"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/numerical.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-NUM-0106.md",
+      "owns": [
+        "crates/kernel/src/polynomial_interpolation.rs",
+        "crates/kernel/src/lib.rs",
+        "crates/kernel/tests/exact_interpolation.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-IO-0101",
+      "title": "Opt-in exact scientific notation lexical admission",
+      "subsystem": "input_output",
+      "type": "implementation",
+      "priority": 73,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001"
+      ],
+      "research_ids": [
+        "ALG-040",
+        "ALG-044",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-IO-0101.md",
+      "owns": [
+        "crates/frontend/src/natural.rs",
+        "crates/frontend/tests/scientific_notation.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-EDU-0101",
+      "title": "Checked teaching trace for generalized rational simple-pole integration",
+      "subsystem": "education",
+      "type": "implementation",
+      "priority": 65,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001",
+        "MAT-CAL-0101"
+      ],
+      "research_ids": [
+        "ALG-017",
+        "ALG-055",
+        "ALG-080"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-EDU-0101.md",
+      "owns": [
+        "crates/kernel/src/step_records.rs",
+        "crates/kernel/src/problem_result/wire/school/teaching.rs",
+        "crates/kernel/tests/multi_pole_teaching.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-EDU-0102",
+      "title": "Deterministic bounded linear-equation practice generation",
+      "subsystem": "education",
+      "type": "implementation",
+      "priority": 60,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001"
+      ],
+      "research_ids": [
+        "ALG-009",
+        "ALG-017",
+        "ALG-080"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-EDU-0102.md",
+      "owns": [
+        "crates/kernel/src/practice_generation.rs",
+        "crates/kernel/src/lib.rs",
+        "crates/kernel/tests/linear_practice.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-VIS-0101",
+      "title": "Discontinuity-aware rational plotting data (explicit function)",
+      "subsystem": "visualization",
+      "type": "implementation",
+      "priority": 61,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001",
+        "MAT-NUM-0001",
+        "MAT-NUM-0101"
+      ],
+      "research_ids": [
+        "ALG-010",
+        "ALG-014",
+        "ALG-042",
+        "ALG-079"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/numerical.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-VIS-0101.md",
+      "owns": [
+        "crates/kernel/src/plot_data.rs",
+        "crates/kernel/src/lib.rs",
+        "crates/kernel/tests/rational_plot_segments.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-SOL-0101",
+      "title": "Review certified general algebraic inequality endpoints",
+      "subsystem": "equations",
+      "type": "implementation",
+      "priority": 74,
+      "complexity": "expert",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 2,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001",
+        "MAT-ALG-0201",
+        "MAT-ALG-0202",
+        "MAT-ALG-0203"
+      ],
+      "research_ids": [
+        "ALG-007",
+        "ALG-010",
+        "ALG-048",
+        "ALG-053"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-SOL-0101.md",
+      "owns": [
+        "crates/kernel/src/inequalities.rs",
+        "crates/kernel/tests/algebraic_inequality_endpoints.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-TRI-0101",
+      "title": "Review exact symbolic inverse-angle periodic families",
+      "subsystem": "trigonometry",
+      "type": "implementation",
+      "priority": 72,
+      "complexity": "expert",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001",
+        "MAT-NUM-0001"
+      ],
+      "research_ids": [
+        "ALG-011",
+        "ALG-012",
+        "ALG-072"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/numerical.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-TRI-0101.md",
+      "owns": [
+        "crates/kernel/src/trigonometry.rs",
+        "crates/kernel/tests/inverse_angle_periodic.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    },
+    {
+      "id": "MAT-ADV-0101",
+      "title": "Review exact residue at a rational simple pole",
+      "subsystem": "advanced",
+      "type": "implementation",
+      "priority": 58,
+      "complexity": "expert",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0001"
+      ],
+      "research_ids": [
+        "ALG-055",
+        "ALG-065",
+        "ALG-077"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-ADV-0101.md",
+      "owns": [
+        "crates/kernel/src/complex_analysis.rs",
+        "crates/kernel/src/lib.rs",
+        "crates/kernel/tests/simple_residue.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Pinned source reconciliation, prerequisite verified integration, independent mathematical specification/acceptance review; proposed signatures and limits require audit"
+      ]
+    }
+  ]
+}

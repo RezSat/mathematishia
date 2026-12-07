@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "baseline": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+  "tasks": [
+    {
+      "id": "MAT-SOL-0201",
+      "title": "Finite Boolean combinations of univariate rational sign constraints",
+      "subsystem": "equations",
+      "type": "implementation",
+      "priority": 76,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-SOL-0101",
+        "MAT-ALG-0203"
+      ],
+      "research_ids": [
+        "ALG-009",
+        "ALG-010",
+        "ALG-053"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/equations/MAT-SOL-0201.md",
+      "owns": [
+        "crates/kernel/src/univariate_semialgebraic.rs",
+        "crates/kernel/tests/univariate_semialgebraic.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical/specification review; prerequisite integrated evidence; confirm exact API and shared budget against pinned source. Owner-managed execution; no dispatcher gate."
+      ]
+    }
+  ]
+}

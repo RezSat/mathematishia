@@ -1,0 +1,521 @@
+{
+  "schema_version": 1,
+  "repository_baseline": "986929633a0b3b98293f43a1802ab6079edac099",
+  "later_main_observed": "14da67afbb477fdaf7bb944ae9d649d7164557d5",
+  "repository_initial_findings": [
+    {
+      "id": "F-001",
+      "capability": "Immutable expression representation",
+      "initial_status": "I",
+      "evidence": "`crates/mathema/src/expr.rs`: `Expr(Arc<ExprNode>)`, integer/rational/symbol/add/mul/pow/unary function; structural Eq/Hash, local normalization. Arc sharing is not global hash-consing.",
+      "document": "01_REPOSITORY_AUDIT.md"
+    },
+    {
+      "id": "F-002",
+      "capability": "Domain provenance",
+      "initial_status": "P",
+      "evidence": "`crates/mathema/src/definedness.rs`: `DomainExpression` carries conditions, optional construction domain and external-history flag; `check_construction_domain`, `divide`, `pow`, `rebuild_with_expression`. Plain Expr cannot recover erased conditions. `crates/kernel/src/domain_operations.rs::substitute_domain`, `rewrite_domain_once`; #41 remains open.",
+      "document": "01_REPOSITORY_AUDIT.md"
+    },
+    {
+      "id": "F-003",
+      "capability": "Exact numbers",
+      "initial_status": "I",
+      "evidence": "`crates/mathema/src/lib.rs` exports Integer/Rational; `crates/mathema/Cargo.toml` depends on num-bigint 0.4.6 and num-integer 0.1.46; number.rs fetch 404, actual nested module path pending. No arbitrary-precision analytic arithmetic verified.",
+      "document": "01_REPOSITORY_AUDIT.md"
+    },
+    {
+      "id": "F-004",
+      "capability": "Assumptions",
+      "initial_status": "B",
+      "evidence": "`crates/kernel/src/assumptions.rs::Assumptions::assess`, `assess_bounded`, `premise_implies`; inspect contradiction completeness before expanding.",
+      "document": "01_REPOSITORY_AUDIT.md"
+    },
+    {
+      "id": "F-005",
+      "capability": "Rational functions",
+      "initial_status": "B",
+      "evidence": "`crates/kernel/src/rational_function.rs::RationalFunction` includes `excluded_zero_sets`, `algebraically_equivalent`, `restrict_nonzero`, `differentiate`, `evaluate`. Equality in Q(x) must not imply equality as partial functions.",
+      "document": "01_REPOSITORY_AUDIT.md"
+    },
+    {
+      "id": "F-006",
+      "capability": "Polynomial arithmetic",
+      "initial_status": "I",
+      "evidence": "`crates/kernel/src/lib.rs` registers polynomial, poly_division, extended_gcd, square_free, multivariate_polynomial, multivariate_division, expand_polynomial. Detailed body audit pending.",
+      "document": "01_REPOSITORY_AUDIT.md"
+    },
+    {
+      "id": "F-007",
+      "capability": "Rational factorization",
+      "initial_status": "P/B",
+      "evidence": "`rational_factorization.rs::RationalFactorization::{factors,unresolved,is_complete}`; coefficient candidate cap 100000, candidates 4096; docs describe bounded quartic and Hensel. `finite_field_factorization.rs` degree 8, candidates 20000, tests `rejects_modified_factor_evidence`, `grid_reconstructs_every_degree_four_binary_polynomial`. Complete general factorization not established.",
+      "document": "01_REPOSITORY_AUDIT.md"
+    },
+    {
+      "id": "F-008",
+      "capability": "Gr\u00f6bner",
+      "initial_status": "B",
+      "evidence": "`groebner.rs::GroebnerCertificate`: basis, representations, generator_reductions, pairs; hard limits include max generators 8 and basis 12; docs say 3 variables, lex order. Check all pair and ideal-equality verifier paths.",
+      "document": "01_REPOSITORY_AUDIT.md"
+    },
+    {
+      "id": "F-009",
+      "capability": "Algebraic fields",
+      "initial_status": "B/P",
+      "evidence": "kernel exports CertifiedAlgebraicField, AlgebraicExtensionElement, ExactQuadraticRoot, QuadraticBranch. Docs: degrees 2\u20138 certified abstract extensions, separate embedded quadratics, no cross-field general arithmetic.",
+      "document": "01_REPOSITORY_AUDIT.md"
+    },
+    {
+      "id": "F-010",
+      "capability": "Root certificates",
+      "initial_status": "B/P",
+      "evidence": "`solution_certificates.rs::SolutionSetCertificate` binds left/right, variable, domain, residual, factors, solutions; `verify_solution_set`. Docs say higher cofactors unresolved.",
+      "document": "01_REPOSITORY_AUDIT.md"
+    },
+    {
+      "id": "F-011",
+      "capability": "Real isolation",
+      "initial_status": "B",
+      "evidence": "`sturm_count.rs::SturmCountCertificate` sequence/divisions/signs/variations/count; `real_root_isolation.rs::RealRootIsolation` enclosing count and intervals, `verify_real_root_isolation`. Docs restrict to nonzero square-free unrestricted Q[x].",
+      "document": "01_REPOSITORY_AUDIT.md"
+    },
+    {
+      "id": "F-012",
+      "capability": "Inequalities",
+      "initial_status": "B",
+      "evidence": "kernel exports `solve_rational_inequality`, `verify_inequality_result`, interval bounds; docs restrict critical factors to degree 2. #149 open.",
+      "document": "01_REPOSITORY_AUDIT.md"
+    },
+    {
+      "id": "F-013",
+      "capability": "Trig",
+      "initial_status": "B",
+      "evidence": "`trigonometry.rs::PiMultiple`, `SpecialAngleCertificate`, `reduced_tick`, `sine_table`, `PeriodicFamily` export; hard input bits 4096, evidence bits 16. General inverse-angle targets not established (#150).",
+      "document": "01_REPOSITORY_AUDIT.md"
+    },
+    {
+      "id": "F-014",
+      "capability": "Limits",
+      "initial_status": "B",
+      "evidence": "`limits.rs::RationalLimit`, `LimitFactor`, `AnalyticFiniteLimit` exports. PR #163 merged: shifted rational-point standard limits; `crates/cli/tests/school_strategies.rs::compiled_school_limit_checks_a_shifted_analytic_point`. Radical rationalization outstanding.",
+      "document": "01_REPOSITORY_AUDIT.md"
+    },
+    {
+      "id": "F-015",
+      "capability": "Integration",
+      "initial_status": "B/P",
+      "evidence": "`elementary_integration.rs::ElementaryAntiderivative` source, primitive, conditions, slope/intercept, derivative evidence. Exports polynomial/trig/exponential substitution and logarithmic primitive. Guessed logarithmic.rs path 404; locate actual module. #152 partial fractions open.",
+      "document": "01_REPOSITORY_AUDIT.md"
+    },
+    {
+      "id": "F-016",
+      "capability": "Matrices",
+      "initial_status": "B",
+      "evidence": "`exact_matrix.rs::ExactMatrix`, `ReducedMatrix`, `LinearSystemSolution`, `verify_matrix_inverse`, `verify_linear_system_vector`; MAX_MATRIX_DIM=16. Symbolic/numeric/eigen operations not established.",
+      "document": "01_REPOSITORY_AUDIT.md"
+    },
+    {
+      "id": "F-017",
+      "capability": "Teaching",
+      "initial_status": "P/T",
+      "evidence": "`step_records.rs::StepRecord` index, claim, rule, premises, conditions, evidence; `StepRecords` domain, source_conditions, conclusion. 128 steps, 8192 nodes, 128 tree nodes, 32 conditions, 1e6 work cap. #155, #157 open. Local evidence != full classroom derivation.",
+      "document": "01_REPOSITORY_AUDIT.md"
+    },
+    {
+      "id": "F-018",
+      "capability": "Result protocol",
+      "initial_status": "I/P",
+      "evidence": "`problem_result.rs::ProblemRequest`, `ProblemOutcome`, `ExactAnswer`, `ProblemResult`, checked_by, restrictions, steps. README advertises JSON and Python parity; individual dispatch paths require audit.",
+      "document": "01_REPOSITORY_AUDIT.md"
+    },
+    {
+      "id": "F-019",
+      "capability": "Parsing",
+      "initial_status": "B",
+      "evidence": "`crates/frontend/src/lib.rs::ParseErrorKind`, tokenizer, advanced/natural/problem/school submodules. 32768 input bytes, 4096 tokens, depth 256, 256 decimal digits; legacy scientific notation refused. PR #161 reversed periodic equations merged.",
+      "document": "01_REPOSITORY_AUDIT.md"
+    },
+    {
+      "id": "F-020",
+      "capability": "Resource ceilings",
+      "initial_status": "P",
+      "evidence": "`context.rs::ResourceLimits` nodes/depth/scalar bits/polynomial degree/distribution/work/intermediate bits/symbolic powers/rational conditions. Not OS memory/time isolation.",
+      "document": "01_REPOSITORY_AUDIT.md"
+    },
+    {
+      "id": "F-021",
+      "capability": "CLI/Python",
+      "initial_status": "I/P",
+      "evidence": "`crates/cli/src/main.rs` calls run, stdout or stderr/exit 2; `crates/python/src/lib.rs` imports Rust kernel, advanced_operations, checked_results, legacy_parity, real_analysis. Full API parity not verified.",
+      "document": "01_REPOSITORY_AUDIT.md"
+    },
+    {
+      "id": "F-022",
+      "capability": "Corpus",
+      "initial_status": "I",
+      "evidence": "`crates/cli/tests/real_world_corpus.rs` includes `tests/problem_corpus/user_questions.tsv`; test compiled_cli_answers_or_honestly_refuses_student_questions. README claims 170 legacy, 292 breadth, 126 held-out; denominator and keys still need audit.",
+      "document": "01_REPOSITORY_AUDIT.md"
+    },
+    {
+      "id": "F-023",
+      "capability": "Series, ODE/PDE, geometry, statistics, numeric certified, plotting, applied",
+      "initial_status": "N",
+      "evidence": "No corresponding broad subsystem established from inspected kernel exports. PR #160 and #162 open for bounded sequence and vector increments; do not count as merged. Full tree scan required before declaring missing.",
+      "document": "01_REPOSITORY_AUDIT.md"
+    }
+  ],
+  "repository_delta": {
+    "document": "01_REPOSITORY_AUDIT.md",
+    "warning": "Initial classifications require reconciliation with merged PR159\u2013165, 167, 169; do not infer ancestry without verification."
+  },
+  "competitor_categories": {
+    "A": "algebra",
+    "E": "equations",
+    "C": "calculus",
+    "L": "linear algebra",
+    "O": "ODE",
+    "S": "series/transforms",
+    "G": "geometry/graphics",
+    "N": "number theory",
+    "P": "probability/statistics",
+    "T": "teaching",
+    "U": "applied",
+    "X": "certified numerics"
+  },
+  "competitor_status": {
+    "D": "documented",
+    "B": "bounded/specialist emphasis",
+    "?": "not established; not absence"
+  },
+  "competitor_matrix": [
+    {
+      "system": "Symbolab",
+      "capabilities": {
+        "A": "D",
+        "E": "D",
+        "C": "D",
+        "L": "D",
+        "O": "?",
+        "S": "D",
+        "G": "D",
+        "N": "?",
+        "P": "?",
+        "T": "D",
+        "U": "D",
+        "X": "?"
+      }
+    },
+    {
+      "system": "SymPy",
+      "capabilities": {
+        "A": "D",
+        "E": "D",
+        "C": "D",
+        "L": "D",
+        "O": "D",
+        "S": "?",
+        "G": "?",
+        "N": "?",
+        "P": "?",
+        "T": "?",
+        "U": "D",
+        "X": "?"
+      }
+    },
+    {
+      "system": "WolframAlpha",
+      "capabilities": {
+        "A": "D",
+        "E": "D",
+        "C": "D",
+        "L": "D",
+        "O": "D",
+        "S": "?",
+        "G": "D",
+        "N": "D",
+        "P": "D",
+        "T": "D",
+        "U": "D",
+        "X": "?"
+      }
+    },
+    {
+      "system": "Mathematica",
+      "capabilities": {
+        "A": "D",
+        "E": "D",
+        "C": "D",
+        "L": "?",
+        "O": "?",
+        "S": "?",
+        "G": "?",
+        "N": "?",
+        "P": "?",
+        "T": "?",
+        "U": "?",
+        "X": "?"
+      }
+    },
+    {
+      "system": "SageMath",
+      "capabilities": {
+        "A": "D",
+        "E": "?",
+        "C": "?",
+        "L": "?",
+        "O": "?",
+        "S": "?",
+        "G": "?",
+        "N": "D",
+        "P": "?",
+        "T": "?",
+        "U": "?",
+        "X": "?"
+      }
+    },
+    {
+      "system": "GeoGebra",
+      "capabilities": {
+        "A": "D",
+        "E": "D",
+        "C": "?",
+        "L": "?",
+        "O": "?",
+        "S": "?",
+        "G": "D",
+        "N": "?",
+        "P": "?",
+        "T": "?",
+        "U": "?",
+        "X": "?"
+      }
+    },
+    {
+      "system": "Maxima",
+      "capabilities": {
+        "A": "D",
+        "E": "D",
+        "C": "D",
+        "L": "D",
+        "O": "D",
+        "S": "D",
+        "G": "D",
+        "N": "?",
+        "P": "?",
+        "T": "?",
+        "U": "?",
+        "X": "?"
+      }
+    },
+    {
+      "system": "Giac/Xcas",
+      "capabilities": {
+        "A": "D",
+        "E": "?",
+        "C": "?",
+        "L": "?",
+        "O": "D",
+        "S": "?",
+        "G": "D",
+        "N": "?",
+        "P": "?",
+        "T": "?",
+        "U": "?",
+        "X": "?"
+      }
+    },
+    {
+      "system": "FriCAS",
+      "capabilities": {
+        "A": "D",
+        "E": "?",
+        "C": "?",
+        "L": "?",
+        "O": "?",
+        "S": "?",
+        "G": "?",
+        "N": "?",
+        "P": "?",
+        "T": "?",
+        "U": "?",
+        "X": "?"
+      }
+    },
+    {
+      "system": "PARI/GP",
+      "capabilities": {
+        "A": "D",
+        "E": "?",
+        "C": "B",
+        "L": "D",
+        "O": "?",
+        "S": "D",
+        "G": "?",
+        "N": "D",
+        "P": "?",
+        "T": "?",
+        "U": "?",
+        "X": "B"
+      }
+    },
+    {
+      "system": "FLINT",
+      "capabilities": {
+        "A": "D",
+        "E": "?",
+        "C": "?",
+        "L": "D",
+        "O": "?",
+        "S": "D",
+        "G": "?",
+        "N": "D",
+        "P": "?",
+        "T": "?",
+        "U": "?",
+        "X": "D"
+      }
+    },
+    {
+      "system": "Singular",
+      "capabilities": {
+        "A": "D",
+        "E": "?",
+        "C": "?",
+        "L": "D",
+        "O": "?",
+        "S": "?",
+        "G": "B",
+        "N": "?",
+        "P": "?",
+        "T": "?",
+        "U": "?",
+        "X": "?"
+      }
+    },
+    {
+      "system": "Maple",
+      "capabilities": {
+        "A": "D",
+        "E": "D",
+        "C": "D",
+        "L": "D",
+        "O": "D",
+        "S": "?",
+        "G": "D",
+        "N": "?",
+        "P": "D",
+        "T": "D",
+        "U": "?",
+        "X": "?"
+      }
+    }
+  ],
+  "runtime_probes": {
+    "engine": "SymPy 1.14.0; SciPy numerical tail",
+    "file": "competitor_probes.json",
+    "passed": 25,
+    "total": 25,
+    "other_competitors": "not executed",
+    "caveat": "bounded observed behavior; no claim universal correctness or speed"
+  },
+  "second_pinned_baseline": "696ba7e08a56c02644e9fa93f42e02b360710ec2",
+  "second_ci_run": "https://github.com/RezSat/mathematishia/actions/runs/47502816482",
+  "repository_second_findings": [
+    {
+      "id": "F-024",
+      "capability": "main protection",
+      "status": "verified metadata; review count 0",
+      "document": "28_REPOSITORY_DELTA_AND_TRUST_AUDIT.md"
+    },
+    {
+      "id": "F-025",
+      "capability": "source provenance trust boundary",
+      "status": "potential API contract hazard; not demonstrated public CLI bug",
+      "document": "28_REPOSITORY_DELTA_AND_TRUST_AUDIT.md"
+    },
+    {
+      "id": "F-026",
+      "capability": "exact rational representation",
+      "status": "static inspected, canonical and bounded by work policy",
+      "document": "28_REPOSITORY_DELTA_AND_TRUST_AUDIT.md"
+    },
+    {
+      "id": "F-027",
+      "capability": "two-pole partial fractions",
+      "status": "bounded, public, actual verifier inspected; CI evidence",
+      "document": "28_REPOSITORY_DELTA_AND_TRUST_AUDIT.md"
+    },
+    {
+      "id": "F-028",
+      "capability": "sequence public exposure",
+      "status": "bounded, max 128 terms; public adapter and tests",
+      "document": "28_REPOSITORY_DELTA_AND_TRUST_AUDIT.md"
+    },
+    {
+      "id": "F-029",
+      "capability": "rational vectors",
+      "status": "kernel bounded; further public exposure not established",
+      "document": "28_REPOSITORY_DELTA_AND_TRUST_AUDIT.md"
+    },
+    {
+      "id": "F-030",
+      "capability": "versioned result and teaching projection",
+      "status": "implemented with limits; incomplete educational evidence",
+      "document": "28_REPOSITORY_DELTA_AND_TRUST_AUDIT.md"
+    },
+    {
+      "id": "F-031",
+      "capability": "v2 corpus denominator",
+      "status": "31 public valid, 13 adversarial valid, 3 malformed, fetched counts",
+      "document": "28_REPOSITORY_DELTA_AND_TRUST_AUDIT.md"
+    },
+    {
+      "id": "F-032",
+      "capability": "integrated merge developments",
+      "status": "PR179 integrated increments; parent issues remain scope-dependent",
+      "document": "28_REPOSITORY_DELTA_AND_TRUST_AUDIT.md"
+    },
+    {
+      "id": "F-033",
+      "capability": "worker execution and quota constraints",
+      "status": "documentation plus actual connector evidence, quotas unverified",
+      "document": "35_ENGINEERING_AND_ACCEPTANCE.md"
+    }
+  ],
+  "reference_examples": {
+    "file": "research_reference_results.json",
+    "passed": 180,
+    "total": 180,
+    "template_groups": 15,
+    "held_out": false
+  },
+  "operation_level_document": "36_COMPETITOR_RUNTIME_AND_OPERATION_MATRIX.md",
+  "later_main_observed_final": "05a576f40432392f22324f4a3d1f1678d43042d1",
+  "repository_final_findings": [
+    {
+      "id": "F-034",
+      "capability": "bounded radical factors and quotients",
+      "status": "native API inspected; public route not confirmed",
+      "document": "40_FINAL_REPOSITORY_OBSERVATION.md"
+    },
+    {
+      "id": "F-035",
+      "capability": "order-two rational repeated pole integration",
+      "status": "bounded source and verifier inspected; unified route documented",
+      "document": "40_FINAL_REPOSITORY_OBSERVATION.md"
+    },
+    {
+      "id": "F-036",
+      "capability": "extended rational vectors",
+      "status": "bounded native methods inspected; public route unverified",
+      "document": "40_FINAL_REPOSITORY_OBSERVATION.md"
+    },
+    {
+      "id": "F-037",
+      "capability": "v2 regression target 150/50",
+      "status": "actual TSV counts; CI classification report documented, not independently rerun",
+      "document": "40_FINAL_REPOSITORY_OBSERVATION.md"
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "baseline": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+  "source": "development/capability-audit/target-coverage.json",
+  "index_semantics": "1-based original requirement position; bounded planning only",
+  "items": [
+    {
+      "requirement_index": 1,
+      "category": "A",
+      "capability": "Arbitrary-precision integers",
+      "task_ids": [
+        "MAT-NTH-0201"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 5,
+      "category": "A",
+      "capability": "Transcendental constants",
+      "task_ids": [
+        "MAT-NUM-0201"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 8,
+      "category": "A",
+      "capability": "Arbitrary-precision numerical computation",
+      "task_ids": [
+        "MAT-NUM-0201",
+        "MAT-NUM-0202"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 9,
+      "category": "A",
+      "capability": "Expression representation",
+      "task_ids": [
+        "MAT-SEM-0201"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 10,
+      "category": "A",
+      "capability": "Mathematical sets",
+      "task_ids": [
+        "MAT-SEM-0202"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 11,
+      "category": "A",
+      "capability": "Relations",
+      "task_ids": [
+        "MAT-SEM-0202"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 13,
+      "category": "A",
+      "capability": "Assumptions",
+      "task_ids": [
+        "MAT-SEM-0203"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 14,
+      "category": "A",
+      "capability": "Domains",
+      "task_ids": [
+        "MAT-SEM-0201",
+        "MAT-SEM-0203"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 15,
+      "category": "A",
+      "capability": "Definedness",
+      "task_ids": [
+        "MAT-SEM-0201"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 16,
+      "category": "A",
+      "capability": "Mathematical logic",
+      "task_ids": [
+        "MAT-SEM-0203"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 18,
+      "category": "A",
+      "capability": "Substitution",
+      "task_ids": [
+        "MAT-SEM-0201"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 20,
+      "category": "A",
+      "capability": "Mathematical verification",
+      "task_ids": [
+        "MAT-SEM-0201"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 22,
+      "category": "B",
+      "capability": "Fractions",
+      "task_ids": [
+        "MAT-ARI-0201"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 23,
+      "category": "B",
+      "capability": "Decimals",
+      "task_ids": [
+        "MAT-ARI-0201"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 24,
+      "category": "B",
+      "capability": "Percentages",
+      "task_ids": [
+        "MAT-ARI-0202"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 25,
+      "category": "B",
+      "capability": "Ratios and proportions",
+      "task_ids": [
+        "MAT-ARI-0202"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 30,
+      "category": "B",
+      "capability": "Logarithms",
+      "task_ids": [
+        "MAT-NUM-0202"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 32,
+      "category": "B",
+      "capability": "Number conversions",
+      "task_ids": [
+        "MAT-ARI-0201"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 34,
+      "category": "B",
+      "capability": "Divisibility",
+      "task_ids": [
+        "MAT-NTH-0201",
+        "MAT-NTH-0203"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 35,
+      "category": "B",
+      "capability": "Prime factorization",
+      "task_ids": [
+        "MAT-NTH-0203"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 36,
+      "category": "B",
+      "capability": "Greatest common divisors",
+      "task_ids": [
+        "MAT-NTH-0201"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 38,
+      "category": "B",
+      "capability": "Modular arithmetic",
+      "task_ids": [
+        "MAT-NTH-0201",
+        "MAT-NTH-0202"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 52,
+      "category": "C",
+      "capability": "Conditional rewriting",
+      "task_ids": [
+        "MAT-SEM-0203"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 77,
+      "category": "D",
+      "capability": "Interval and set solutions",
+      "task_ids": [
+        "MAT-SEM-0202"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 234,
+      "category": "M",
+      "capability": "Number theory",
+      "task_ids": [
+        "MAT-NTH-0202",
+        "MAT-NTH-0203"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    },
+    {
+      "requirement_index": 263,
+      "category": "O",
+      "capability": "Certified numerical approximations",
+      "task_ids": [
+        "MAT-NUM-0202"
+      ],
+      "coverage": "bounded_planning_slice_only",
+      "implementation_status": "not_verified_by_this_batch"
+    }
+  ]
+}

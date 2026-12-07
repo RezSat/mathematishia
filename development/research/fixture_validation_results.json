@@ -1,0 +1,297 @@
+{
+  "total": 25,
+  "passed": 25,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "K-001",
+      "algorithm": "ALG-001",
+      "problem": "1/6+1/15",
+      "expected": "7/30",
+      "computed": "7/30",
+      "passed": true
+    },
+    {
+      "id": "K-002",
+      "algorithm": "ALG-003",
+      "problem": "sqrt(8)^2 equals (2sqrt(2))^2",
+      "expected": "8",
+      "computed": "8",
+      "passed": true
+    },
+    {
+      "id": "K-003",
+      "algorithm": "ALG-005",
+      "problem": "(x-1)(x+1) polynomial ascending coefficients",
+      "expected": [
+        "-1",
+        "0",
+        "1"
+      ],
+      "computed": [
+        "-1",
+        "0",
+        "1"
+      ],
+      "passed": true
+    },
+    {
+      "id": "K-004",
+      "algorithm": "ALG-006",
+      "problem": "Hensel root of x\u00b2-2 mod 49 at 10",
+      "expected": "0",
+      "computed": "0",
+      "passed": true
+    },
+    {
+      "id": "K-005",
+      "algorithm": "ALG-009",
+      "problem": "roots -2,3 of x\u00b2-x-6",
+      "expected": [
+        "0",
+        "0"
+      ],
+      "computed": [
+        "0",
+        "0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "K-006",
+      "algorithm": "ALG-009",
+      "problem": "recompose quadratic from roots -2,3",
+      "expected": [
+        "-6",
+        "-1",
+        "1"
+      ],
+      "computed": [
+        "-6",
+        "-1",
+        "1"
+      ],
+      "passed": true
+    },
+    {
+      "id": "K-007",
+      "algorithm": "ALG-007",
+      "problem": "Sturm count x\u00b2-2 on (-2,2) with provided sequence",
+      "expected": "2",
+      "computed": "2",
+      "passed": true
+    },
+    {
+      "id": "K-008",
+      "algorithm": "ALG-010",
+      "problem": "sign samples of (x-1)(x+1) at -2,0,2",
+      "expected": [
+        "3",
+        "-1",
+        "3"
+      ],
+      "computed": [
+        "3",
+        "-1",
+        "3"
+      ],
+      "passed": true
+    },
+    {
+      "id": "K-009",
+      "algorithm": "ALG-013",
+      "problem": "derivative coefficients of 3x\u00b3-2x+5",
+      "expected": [
+        "-2",
+        "0",
+        "9"
+      ],
+      "computed": [
+        "-2",
+        "0",
+        "9"
+      ],
+      "passed": true
+    },
+    {
+      "id": "K-010",
+      "algorithm": "ALG-016",
+      "problem": "1/(x\u00b2-1): numerator recomposition for residues -1/2,+1/2 at -1,+1",
+      "expected": [
+        "1",
+        "0"
+      ],
+      "computed": [
+        "1",
+        "0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "K-011",
+      "algorithm": "ALG-020",
+      "problem": "AP 3,7,11,15,19 sum",
+      "expected": "55",
+      "computed": "55",
+      "passed": true
+    },
+    {
+      "id": "K-012",
+      "algorithm": "ALG-020",
+      "problem": "GP 2,6,18,54,162 sum",
+      "expected": "242",
+      "computed": "242",
+      "passed": true
+    },
+    {
+      "id": "K-013",
+      "algorithm": "ALG-023",
+      "problem": "Beta(2,3) via polynomial integral \u222b(x-2x\u00b2+x\u00b3)",
+      "expected": "1/12",
+      "computed": "1/12",
+      "passed": true
+    },
+    {
+      "id": "K-014",
+      "algorithm": "ALG-026",
+      "problem": "det [[2,1],[1,3]]",
+      "expected": "5",
+      "computed": "5",
+      "passed": true
+    },
+    {
+      "id": "K-015",
+      "algorithm": "ALG-026",
+      "problem": "inverse product [[2,1],[1,3]] with inverse [[3,-1],[-1,2]]/5",
+      "expected": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "computed": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "K-016",
+      "algorithm": "ALG-029",
+      "problem": "dot [1,2,3] and [4,-1,2]",
+      "expected": "8",
+      "computed": "8",
+      "passed": true
+    },
+    {
+      "id": "K-017",
+      "algorithm": "ALG-029",
+      "problem": "cross [1,2,3] and [4,-1,2]",
+      "expected": [
+        "7",
+        "10",
+        "-9"
+      ],
+      "computed": [
+        "7",
+        "10",
+        "-9"
+      ],
+      "passed": true
+    },
+    {
+      "id": "K-018",
+      "algorithm": "ALG-031",
+      "problem": "binomial n=4 p=1/3 total probability",
+      "expected": "1",
+      "computed": "1",
+      "passed": true
+    },
+    {
+      "id": "K-019",
+      "algorithm": "ALG-031",
+      "problem": "binomial n=4 p=1/3 variance",
+      "expected": "8/9",
+      "computed": "8/9",
+      "passed": true
+    },
+    {
+      "id": "K-020",
+      "algorithm": "ALG-032",
+      "problem": "sample variance of [1,2,3]",
+      "expected": "1",
+      "computed": "1",
+      "passed": true
+    },
+    {
+      "id": "K-021",
+      "algorithm": "ALG-033",
+      "problem": "CRT x=23 mod 3,5,7",
+      "expected": [
+        "2",
+        "3",
+        "2"
+      ],
+      "computed": [
+        "2",
+        "3",
+        "2"
+      ],
+      "passed": true
+    },
+    {
+      "id": "K-022",
+      "algorithm": "ALG-035",
+      "problem": "IRR discount roots of -100+230v-132v\u00b2",
+      "expected": [
+        "0",
+        "0"
+      ],
+      "computed": [
+        "0",
+        "0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "K-023",
+      "algorithm": "ALG-036",
+      "problem": "primal and dual LP objectives at (2,2) and (2,1)",
+      "expected": [
+        "10",
+        "10"
+      ],
+      "computed": [
+        "10",
+        "10"
+      ],
+      "passed": true
+    },
+    {
+      "id": "K-024",
+      "algorithm": "ALG-039",
+      "problem": "Simpson exact integral x\u00b3 over [0,2]",
+      "expected": "4",
+      "computed": "4",
+      "passed": true
+    },
+    {
+      "id": "K-025",
+      "algorithm": "ALG-035",
+      "problem": "1 km/2h in m/s",
+      "expected": "5/36",
+      "computed": "5/36",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,1641 @@
+{
+  "metadata": {
+    "python": "3.13.5",
+    "sympy": "1.14.0",
+    "scipy": "1.17.0",
+    "mpmath": "1.3.0",
+    "environment": "offline sandbox; no Mathematishia runtime",
+    "source_paths": {
+      "Poly": "polys/polytools.py",
+      "groebner": "polys/polytools.py",
+      "solveset": "solvers/solveset.py",
+      "integrate": "integrals/integrals.py",
+      "dsolve": "solvers/ode/ode.py",
+      "Matrix": "matrices/dense.py"
+    }
+  },
+  "passed": 180,
+  "total": 180,
+  "cases": [
+    {
+      "id": "RF2-001",
+      "topic": "rational arithmetic",
+      "input": "-6/2+-7/4",
+      "expected": "-19/4",
+      "observed": "-19/4",
+      "pass_": true,
+      "method": "Python Fraction vs SymPy Rational"
+    },
+    {
+      "id": "RF2-002",
+      "topic": "rational multiplication",
+      "input": "-6/2*-7/4",
+      "expected": "21/4",
+      "observed": "21/4",
+      "pass_": true,
+      "method": "Python Fraction vs SymPy Rational"
+    },
+    {
+      "id": "RF2-003",
+      "topic": "polynomial roots",
+      "input": "x**2 + 4*x - 12",
+      "expected": "{-6, 2}",
+      "observed": "{-6, 2}",
+      "pass_": true,
+      "method": "constructed factored roots vs solveset"
+    },
+    {
+      "id": "RF2-004",
+      "topic": "multiplicity",
+      "input": "x**3 + 10*x**2 + 12*x - 72",
+      "expected": "{-6: 2, 2: 1}",
+      "observed": "{2: 1, -6: 2}",
+      "pass_": true,
+      "method": "constructed roots vs roots"
+    },
+    {
+      "id": "RF2-005",
+      "topic": "polynomial division",
+      "input": "(x**3 + 11*x**2 + 16*x - 84)/(x + 6)",
+      "expected": "x**2 + 5*x - 14",
+      "observed": "x**2 + 5*x - 14",
+      "pass_": true,
+      "method": "constructed quotient vs division"
+    },
+    {
+      "id": "RF2-006",
+      "topic": "derivative",
+      "input": "2 - 5*x**2",
+      "expected": "-10*x",
+      "observed": "-10*x",
+      "pass_": true,
+      "method": "monomial rule vs diff"
+    },
+    {
+      "id": "RF2-007",
+      "topic": "definite integral",
+      "input": "-5*x",
+      "expected": "-5/2",
+      "observed": "-5/2",
+      "pass_": true,
+      "method": "closed form vs integrate"
+    },
+    {
+      "id": "RF2-008",
+      "topic": "arithmetic sequence",
+      "input": "a=-3,d=-7/4,n=1",
+      "expected": "-3",
+      "observed": "-3",
+      "pass_": true,
+      "method": "direct enumeration vs formula"
+    },
+    {
+      "id": "RF2-009",
+      "topic": "geometric sequence",
+      "input": "a=-3,r=-1/2,n=1",
+      "expected": "-3",
+      "observed": "-3",
+      "pass_": true,
+      "method": "direct enumeration vs closed form"
+    },
+    {
+      "id": "RF2-010",
+      "topic": "determinant",
+      "input": "Matrix([[-6, 2], [-7, 4]])",
+      "expected": "-10",
+      "observed": "-10",
+      "pass_": true,
+      "method": "2x2 expansion vs Matrix.det"
+    },
+    {
+      "id": "RF2-011",
+      "topic": "matrix inverse",
+      "input": "Matrix([[1, 1], [0, 2]])",
+      "expected": "Matrix([[1, -1/2], [0, 1/2]])",
+      "observed": "Matrix([[1, -1/2], [0, 1/2]])",
+      "pass_": true,
+      "method": "triangular inverse by hand vs Matrix.inv"
+    },
+    {
+      "id": "RF2-012",
+      "topic": "binomial probability",
+      "input": "N=5,p=1/13,k=1",
+      "expected": "103680/371293",
+      "observed": "0.27924038427872333",
+      "pass_": true,
+      "method": "exact combinatorics vs SciPy numerical; tolerance only"
+    },
+    {
+      "id": "RF2-013",
+      "topic": "annuity present value",
+      "input": "payment=1000,i=1/100,n=5",
+      "expected": "51010050100000/10510100501",
+      "observed": "51010050100000/10510100501",
+      "pass_": true,
+      "method": "direct discounted cashflow vs formula"
+    },
+    {
+      "id": "RF2-014",
+      "topic": "partial fractions",
+      "input": "(-19*x - 5)/(4*(x - 1)*(x + 1))",
+      "expected": "-7/(4*(x + 1)) - 3/(x - 1)",
+      "observed": "-7/(4*(x + 1)) - 3/(x - 1)",
+      "pass_": true,
+      "method": "constructed residues vs apart; poles ±n retained externally"
+    },
+    {
+      "id": "RF2-015",
+      "topic": "geometry orientation",
+      "input": "[(0, 0), (1, -6), (2, -7)]",
+      "expected": "5",
+      "observed": "5",
+      "pass_": true,
+      "method": "cross product vs homogeneous determinant"
+    },
+    {
+      "id": "RF2-016",
+      "topic": "rational arithmetic",
+      "input": "-5/3+-5/5",
+      "expected": "-8/3",
+      "observed": "-8/3",
+      "pass_": true,
+      "method": "Python Fraction vs SymPy Rational"
+    },
+    {
+      "id": "RF2-017",
+      "topic": "rational multiplication",
+      "input": "-5/3*-5/5",
+      "expected": "5/3",
+      "observed": "5/3",
+      "pass_": true,
+      "method": "Python Fraction vs SymPy Rational"
+    },
+    {
+      "id": "RF2-018",
+      "topic": "polynomial roots",
+      "input": "x**2 + 2*x - 15",
+      "expected": "{-5, 3}",
+      "observed": "{-5, 3}",
+      "pass_": true,
+      "method": "constructed factored roots vs solveset"
+    },
+    {
+      "id": "RF2-019",
+      "topic": "multiplicity",
+      "input": "x**3 + 7*x**2 - 5*x - 75",
+      "expected": "{-5: 2, 3: 1}",
+      "observed": "{3: 1, -5: 2}",
+      "pass_": true,
+      "method": "constructed roots vs roots"
+    },
+    {
+      "id": "RF2-020",
+      "topic": "polynomial division",
+      "input": "(x**3 + 7*x**2 - 5*x - 75)/(x + 5)",
+      "expected": "x**2 + 2*x - 15",
+      "observed": "x**2 + 2*x - 15",
+      "pass_": true,
+      "method": "constructed quotient vs division"
+    },
+    {
+      "id": "RF2-021",
+      "topic": "derivative",
+      "input": "x**3 - 5*x**2 + 3",
+      "expected": "3*x**2 - 10*x",
+      "observed": "3*x**2 - 10*x",
+      "pass_": true,
+      "method": "monomial rule vs diff"
+    },
+    {
+      "id": "RF2-022",
+      "topic": "definite integral",
+      "input": "x**2 - 5*x",
+      "expected": "-13/6",
+      "observed": "-13/6",
+      "pass_": true,
+      "method": "closed form vs integrate"
+    },
+    {
+      "id": "RF2-023",
+      "topic": "arithmetic sequence",
+      "input": "a=-5/3,d=-1,n=2",
+      "expected": "-13/3",
+      "observed": "-13/3",
+      "pass_": true,
+      "method": "direct enumeration vs formula"
+    },
+    {
+      "id": "RF2-024",
+      "topic": "geometric sequence",
+      "input": "a=-5/3,r=0,n=2",
+      "expected": "-5/3",
+      "observed": "-5/3",
+      "pass_": true,
+      "method": "direct enumeration vs closed form"
+    },
+    {
+      "id": "RF2-025",
+      "topic": "determinant",
+      "input": "Matrix([[-5, 3], [-5, 5]])",
+      "expected": "-10",
+      "observed": "-10",
+      "pass_": true,
+      "method": "2x2 expansion vs Matrix.det"
+    },
+    {
+      "id": "RF2-026",
+      "topic": "matrix inverse",
+      "input": "Matrix([[1, 2], [0, 2]])",
+      "expected": "Matrix([[1, -1], [0, 1/2]])",
+      "observed": "Matrix([[1, -1], [0, 1/2]])",
+      "pass_": true,
+      "method": "triangular inverse by hand vs Matrix.inv"
+    },
+    {
+      "id": "RF2-027",
+      "topic": "binomial probability",
+      "input": "N=5,p=2/13,k=2",
+      "expected": "53240/371293",
+      "observed": "0.14339079918016231",
+      "pass_": true,
+      "method": "exact combinatorics vs SciPy numerical; tolerance only"
+    },
+    {
+      "id": "RF2-028",
+      "topic": "annuity present value",
+      "input": "payment=1000,i=1/50,n=5",
+      "expected": "1626262550000/345025251",
+      "observed": "1626262550000/345025251",
+      "pass_": true,
+      "method": "direct discounted cashflow vs formula"
+    },
+    {
+      "id": "RF2-029",
+      "topic": "partial fractions",
+      "input": "4*(-2*x - 1)/(3*(x - 2)*(x + 2))",
+      "expected": "-1/(x + 2) - 5/(3*(x - 2))",
+      "observed": "-1/(x + 2) - 5/(3*(x - 2))",
+      "pass_": true,
+      "method": "constructed residues vs apart; poles ±n retained externally"
+    },
+    {
+      "id": "RF2-030",
+      "topic": "geometry orientation",
+      "input": "[(0, 0), (2, -5), (3, -5)]",
+      "expected": "5",
+      "observed": "5",
+      "pass_": true,
+      "method": "cross product vs homogeneous determinant"
+    },
+    {
+      "id": "RF2-031",
+      "topic": "rational arithmetic",
+      "input": "-4/4+-3/6",
+      "expected": "-3/2",
+      "observed": "-3/2",
+      "pass_": true,
+      "method": "Python Fraction vs SymPy Rational"
+    },
+    {
+      "id": "RF2-032",
+      "topic": "rational multiplication",
+      "input": "-4/4*-3/6",
+      "expected": "1/2",
+      "observed": "1/2",
+      "pass_": true,
+      "method": "Python Fraction vs SymPy Rational"
+    },
+    {
+      "id": "RF2-033",
+      "topic": "polynomial roots",
+      "input": "x**2 - 16",
+      "expected": "{-4, 4}",
+      "observed": "{-4, 4}",
+      "pass_": true,
+      "method": "constructed factored roots vs solveset"
+    },
+    {
+      "id": "RF2-034",
+      "topic": "multiplicity",
+      "input": "x**3 + 4*x**2 - 16*x - 64",
+      "expected": "{-4: 2, 4: 1}",
+      "observed": "{4: 1, -4: 2}",
+      "pass_": true,
+      "method": "constructed roots vs roots"
+    },
+    {
+      "id": "RF2-035",
+      "topic": "polynomial division",
+      "input": "(x**3 + 3*x**2 - 16*x - 48)/(x + 4)",
+      "expected": "x**2 - x - 12",
+      "observed": "x**2 - x - 12",
+      "pass_": true,
+      "method": "constructed quotient vs division"
+    },
+    {
+      "id": "RF2-036",
+      "topic": "derivative",
+      "input": "x**4 - 4*x**2 + 4",
+      "expected": "4*x**3 - 8*x",
+      "observed": "4*x**3 - 8*x",
+      "pass_": true,
+      "method": "monomial rule vs diff"
+    },
+    {
+      "id": "RF2-037",
+      "topic": "definite integral",
+      "input": "x**3 - 4*x",
+      "expected": "-7/4",
+      "observed": "-7/4",
+      "pass_": true,
+      "method": "closed form vs integrate"
+    },
+    {
+      "id": "RF2-038",
+      "topic": "arithmetic sequence",
+      "input": "a=-1,d=-1/2,n=3",
+      "expected": "-9/2",
+      "observed": "-9/2",
+      "pass_": true,
+      "method": "direct enumeration vs formula"
+    },
+    {
+      "id": "RF2-039",
+      "topic": "geometric sequence",
+      "input": "a=-1,r=1/2,n=3",
+      "expected": "-7/4",
+      "observed": "-7/4",
+      "pass_": true,
+      "method": "direct enumeration vs closed form"
+    },
+    {
+      "id": "RF2-040",
+      "topic": "determinant",
+      "input": "Matrix([[-4, 4], [-3, 6]])",
+      "expected": "-12",
+      "observed": "-12",
+      "pass_": true,
+      "method": "2x2 expansion vs Matrix.det"
+    },
+    {
+      "id": "RF2-041",
+      "topic": "matrix inverse",
+      "input": "Matrix([[1, 3], [0, 2]])",
+      "expected": "Matrix([[1, -3/2], [0, 1/2]])",
+      "observed": "Matrix([[1, -3/2], [0, 1/2]])",
+      "pass_": true,
+      "method": "triangular inverse by hand vs Matrix.inv"
+    },
+    {
+      "id": "RF2-042",
+      "topic": "binomial probability",
+      "input": "N=5,p=3/13,k=3",
+      "expected": "27000/371293",
+      "observed": "0.0727188500725842",
+      "pass_": true,
+      "method": "exact combinatorics vs SciPy numerical; tolerance only"
+    },
+    {
+      "id": "RF2-043",
+      "topic": "annuity present value",
+      "input": "payment=1000,i=3/100,n=5",
+      "expected": "53091358100000/11592740743",
+      "observed": "53091358100000/11592740743",
+      "pass_": true,
+      "method": "direct discounted cashflow vs formula"
+    },
+    {
+      "id": "RF2-044",
+      "topic": "partial fractions",
+      "input": "3*(-x - 1)/(2*(x - 3)*(x + 3))",
+      "expected": "-1/(2*(x + 3)) - 1/(x - 3)",
+      "observed": "-1/(2*(x + 3)) - 1/(x - 3)",
+      "pass_": true,
+      "method": "constructed residues vs apart; poles ±n retained externally"
+    },
+    {
+      "id": "RF2-045",
+      "topic": "geometry orientation",
+      "input": "[(0, 0), (3, -4), (4, -3)]",
+      "expected": "7",
+      "observed": "7",
+      "pass_": true,
+      "method": "cross product vs homogeneous determinant"
+    },
+    {
+      "id": "RF2-046",
+      "topic": "rational arithmetic",
+      "input": "-3/5+-1/7",
+      "expected": "-26/35",
+      "observed": "-26/35",
+      "pass_": true,
+      "method": "Python Fraction vs SymPy Rational"
+    },
+    {
+      "id": "RF2-047",
+      "topic": "rational multiplication",
+      "input": "-3/5*-1/7",
+      "expected": "3/35",
+      "observed": "3/35",
+      "pass_": true,
+      "method": "Python Fraction vs SymPy Rational"
+    },
+    {
+      "id": "RF2-048",
+      "topic": "polynomial roots",
+      "input": "x**2 - 2*x - 15",
+      "expected": "{-3, 5}",
+      "observed": "{-3, 5}",
+      "pass_": true,
+      "method": "constructed factored roots vs solveset"
+    },
+    {
+      "id": "RF2-049",
+      "topic": "multiplicity",
+      "input": "x**3 + x**2 - 21*x - 45",
+      "expected": "{-3: 2, 5: 1}",
+      "observed": "{5: 1, -3: 2}",
+      "pass_": true,
+      "method": "constructed roots vs roots"
+    },
+    {
+      "id": "RF2-050",
+      "topic": "polynomial division",
+      "input": "(x**3 - x**2 - 17*x - 15)/(x + 3)",
+      "expected": "x**2 - 4*x - 5",
+      "observed": "x**2 - 4*x - 5",
+      "pass_": true,
+      "method": "constructed quotient vs division"
+    },
+    {
+      "id": "RF2-051",
+      "topic": "derivative",
+      "input": "x**5 - 3*x**2 + 5",
+      "expected": "5*x**4 - 6*x",
+      "observed": "5*x**4 - 6*x",
+      "pass_": true,
+      "method": "monomial rule vs diff"
+    },
+    {
+      "id": "RF2-052",
+      "topic": "definite integral",
+      "input": "x**4 - 3*x",
+      "expected": "-13/10",
+      "observed": "-13/10",
+      "pass_": true,
+      "method": "closed form vs integrate"
+    },
+    {
+      "id": "RF2-053",
+      "topic": "arithmetic sequence",
+      "input": "a=-3/5,d=-1/7,n=4",
+      "expected": "-114/35",
+      "observed": "-114/35",
+      "pass_": true,
+      "method": "direct enumeration vs formula"
+    },
+    {
+      "id": "RF2-054",
+      "topic": "geometric sequence",
+      "input": "a=-3/5,r=1,n=4",
+      "expected": "-12/5",
+      "observed": "-12/5",
+      "pass_": true,
+      "method": "direct enumeration vs closed form"
+    },
+    {
+      "id": "RF2-055",
+      "topic": "determinant",
+      "input": "Matrix([[-3, 5], [-1, 7]])",
+      "expected": "-16",
+      "observed": "-16",
+      "pass_": true,
+      "method": "2x2 expansion vs Matrix.det"
+    },
+    {
+      "id": "RF2-056",
+      "topic": "matrix inverse",
+      "input": "Matrix([[1, 4], [0, 2]])",
+      "expected": "Matrix([[1, -2], [0, 1/2]])",
+      "observed": "Matrix([[1, -2], [0, 1/2]])",
+      "pass_": true,
+      "method": "triangular inverse by hand vs Matrix.inv"
+    },
+    {
+      "id": "RF2-057",
+      "topic": "binomial probability",
+      "input": "N=5,p=4/13,k=4",
+      "expected": "11520/371293",
+      "observed": "0.031026709364302563",
+      "pass_": true,
+      "method": "exact combinatorics vs SciPy numerical; tolerance only"
+    },
+    {
+      "id": "RF2-058",
+      "topic": "annuity present value",
+      "input": "payment=1000,i=1/25,n=5",
+      "expected": "6611721875/1485172",
+      "observed": "6611721875/1485172",
+      "pass_": true,
+      "method": "direct discounted cashflow vs formula"
+    },
+    {
+      "id": "RF2-059",
+      "topic": "partial fractions",
+      "input": "2*(-13*x - 32)/(35*(x - 4)*(x + 4))",
+      "expected": "-1/(7*(x + 4)) - 3/(5*(x - 4))",
+      "observed": "-1/(7*(x + 4)) - 3/(5*(x - 4))",
+      "pass_": true,
+      "method": "constructed residues vs apart; poles ±n retained externally"
+    },
+    {
+      "id": "RF2-060",
+      "topic": "geometry orientation",
+      "input": "[(0, 0), (4, -3), (5, -1)]",
+      "expected": "11",
+      "observed": "11",
+      "pass_": true,
+      "method": "cross product vs homogeneous determinant"
+    },
+    {
+      "id": "RF2-061",
+      "topic": "rational arithmetic",
+      "input": "-2/6+1/8",
+      "expected": "-5/24",
+      "observed": "-5/24",
+      "pass_": true,
+      "method": "Python Fraction vs SymPy Rational"
+    },
+    {
+      "id": "RF2-062",
+      "topic": "rational multiplication",
+      "input": "-2/6*1/8",
+      "expected": "-1/24",
+      "observed": "-1/24",
+      "pass_": true,
+      "method": "Python Fraction vs SymPy Rational"
+    },
+    {
+      "id": "RF2-063",
+      "topic": "polynomial roots",
+      "input": "x**2 - 4*x - 12",
+      "expected": "{-2, 6}",
+      "observed": "{-2, 6}",
+      "pass_": true,
+      "method": "constructed factored roots vs solveset"
+    },
+    {
+      "id": "RF2-064",
+      "topic": "multiplicity",
+      "input": "x**3 - 2*x**2 - 20*x - 24",
+      "expected": "{-2: 2, 6: 1}",
+      "observed": "{6: 1, -2: 2}",
+      "pass_": true,
+      "method": "constructed roots vs roots"
+    },
+    {
+      "id": "RF2-065",
+      "topic": "polynomial division",
+      "input": "(x**3 - 5*x**2 - 8*x + 12)/(x + 2)",
+      "expected": "x**2 - 7*x + 6",
+      "observed": "x**2 - 7*x + 6",
+      "pass_": true,
+      "method": "constructed quotient vs division"
+    },
+    {
+      "id": "RF2-066",
+      "topic": "derivative",
+      "input": "x**6 - 2*x**2 + 6",
+      "expected": "6*x**5 - 4*x",
+      "observed": "6*x**5 - 4*x",
+      "pass_": true,
+      "method": "monomial rule vs diff"
+    },
+    {
+      "id": "RF2-067",
+      "topic": "definite integral",
+      "input": "x**5 - 2*x",
+      "expected": "-5/6",
+      "observed": "-5/6",
+      "pass_": true,
+      "method": "closed form vs integrate"
+    },
+    {
+      "id": "RF2-068",
+      "topic": "arithmetic sequence",
+      "input": "a=-1/3,d=1/8,n=5",
+      "expected": "-5/12",
+      "observed": "-5/12",
+      "pass_": true,
+      "method": "direct enumeration vs formula"
+    },
+    {
+      "id": "RF2-069",
+      "topic": "geometric sequence",
+      "input": "a=-1/3,r=-1,n=5",
+      "expected": "-1/3",
+      "observed": "-1/3",
+      "pass_": true,
+      "method": "direct enumeration vs closed form"
+    },
+    {
+      "id": "RF2-070",
+      "topic": "determinant",
+      "input": "Matrix([[-2, 6], [1, 8]])",
+      "expected": "-22",
+      "observed": "-22",
+      "pass_": true,
+      "method": "2x2 expansion vs Matrix.det"
+    },
+    {
+      "id": "RF2-071",
+      "topic": "matrix inverse",
+      "input": "Matrix([[1, 5], [0, 2]])",
+      "expected": "Matrix([[1, -5/2], [0, 1/2]])",
+      "observed": "Matrix([[1, -5/2], [0, 1/2]])",
+      "pass_": true,
+      "method": "triangular inverse by hand vs Matrix.inv"
+    },
+    {
+      "id": "RF2-072",
+      "topic": "binomial probability",
+      "input": "N=5,p=5/13,k=0",
+      "expected": "32768/371293",
+      "observed": "0.08825375108068295",
+      "pass_": true,
+      "method": "exact combinatorics vs SciPy numerical; tolerance only"
+    },
+    {
+      "id": "RF2-073",
+      "topic": "annuity present value",
+      "input": "payment=1000,i=1/20,n=5",
+      "expected": "17682020000/4084101",
+      "observed": "17682020000/4084101",
+      "pass_": true,
+      "method": "direct discounted cashflow vs formula"
+    },
+    {
+      "id": "RF2-074",
+      "topic": "partial fractions",
+      "input": "5*(-x - 11)/(24*(x - 5)*(x + 5))",
+      "expected": "1/(8*(x + 5)) - 1/(3*(x - 5))",
+      "observed": "1/(8*(x + 5)) - 1/(3*(x - 5))",
+      "pass_": true,
+      "method": "constructed residues vs apart; poles ±n retained externally"
+    },
+    {
+      "id": "RF2-075",
+      "topic": "geometry orientation",
+      "input": "[(0, 0), (5, -2), (6, 1)]",
+      "expected": "17",
+      "observed": "17",
+      "pass_": true,
+      "method": "cross product vs homogeneous determinant"
+    },
+    {
+      "id": "RF2-076",
+      "topic": "rational arithmetic",
+      "input": "-1/7+3/9",
+      "expected": "4/21",
+      "observed": "4/21",
+      "pass_": true,
+      "method": "Python Fraction vs SymPy Rational"
+    },
+    {
+      "id": "RF2-077",
+      "topic": "rational multiplication",
+      "input": "-1/7*3/9",
+      "expected": "-1/21",
+      "observed": "-1/21",
+      "pass_": true,
+      "method": "Python Fraction vs SymPy Rational"
+    },
+    {
+      "id": "RF2-078",
+      "topic": "polynomial roots",
+      "input": "x**2 - 6*x - 7",
+      "expected": "{-1, 7}",
+      "observed": "{-1, 7}",
+      "pass_": true,
+      "method": "constructed factored roots vs solveset"
+    },
+    {
+      "id": "RF2-079",
+      "topic": "multiplicity",
+      "input": "x**3 - 5*x**2 - 13*x - 7",
+      "expected": "{-1: 2, 7: 1}",
+      "observed": "{7: 1, -1: 2}",
+      "pass_": true,
+      "method": "constructed roots vs roots"
+    },
+    {
+      "id": "RF2-080",
+      "topic": "polynomial division",
+      "input": "(x**3 - 9*x**2 + 11*x + 21)/(x + 1)",
+      "expected": "x**2 - 10*x + 21",
+      "observed": "x**2 - 10*x + 21",
+      "pass_": true,
+      "method": "constructed quotient vs division"
+    },
+    {
+      "id": "RF2-081",
+      "topic": "derivative",
+      "input": "x**7 - x**2 + 7",
+      "expected": "7*x**6 - 2*x",
+      "observed": "7*x**6 - 2*x",
+      "pass_": true,
+      "method": "monomial rule vs diff"
+    },
+    {
+      "id": "RF2-082",
+      "topic": "definite integral",
+      "input": "x**6 - x",
+      "expected": "-5/14",
+      "observed": "-5/14",
+      "pass_": true,
+      "method": "closed form vs integrate"
+    },
+    {
+      "id": "RF2-083",
+      "topic": "arithmetic sequence",
+      "input": "a=-1/7,d=1/3,n=6",
+      "expected": "29/7",
+      "observed": "29/7",
+      "pass_": true,
+      "method": "direct enumeration vs formula"
+    },
+    {
+      "id": "RF2-084",
+      "topic": "geometric sequence",
+      "input": "a=-1/7,r=-1/2,n=6",
+      "expected": "-3/32",
+      "observed": "-3/32",
+      "pass_": true,
+      "method": "direct enumeration vs closed form"
+    },
+    {
+      "id": "RF2-085",
+      "topic": "determinant",
+      "input": "Matrix([[-1, 7], [3, 9]])",
+      "expected": "-30",
+      "observed": "-30",
+      "pass_": true,
+      "method": "2x2 expansion vs Matrix.det"
+    },
+    {
+      "id": "RF2-086",
+      "topic": "matrix inverse",
+      "input": "Matrix([[1, 6], [0, 2]])",
+      "expected": "Matrix([[1, -3], [0, 1/2]])",
+      "observed": "Matrix([[1, -3], [0, 1/2]])",
+      "pass_": true,
+      "method": "triangular inverse by hand vs Matrix.inv"
+    },
+    {
+      "id": "RF2-087",
+      "topic": "binomial probability",
+      "input": "N=5,p=6/13,k=1",
+      "expected": "72030/371293",
+      "observed": "0.19399773224919403",
+      "pass_": true,
+      "method": "exact combinatorics vs SciPy numerical; tolerance only"
+    },
+    {
+      "id": "RF2-088",
+      "topic": "annuity present value",
+      "input": "payment=1000,i=3/50,n=5",
+      "expected": "1761591550000/418195493",
+      "observed": "1761591550000/418195493",
+      "pass_": true,
+      "method": "direct discounted cashflow vs formula"
+    },
+    {
+      "id": "RF2-089",
+      "topic": "partial fractions",
+      "input": "4*(x - 15)/(21*(x - 6)*(x + 6))",
+      "expected": "1/(3*(x + 6)) - 1/(7*(x - 6))",
+      "observed": "1/(3*(x + 6)) - 1/(7*(x - 6))",
+      "pass_": true,
+      "method": "constructed residues vs apart; poles ±n retained externally"
+    },
+    {
+      "id": "RF2-090",
+      "topic": "geometry orientation",
+      "input": "[(0, 0), (6, -1), (7, 3)]",
+      "expected": "25",
+      "observed": "25",
+      "pass_": true,
+      "method": "cross product vs homogeneous determinant"
+    },
+    {
+      "id": "RF2-091",
+      "topic": "rational arithmetic",
+      "input": "0/8+5/10",
+      "expected": "1/2",
+      "observed": "1/2",
+      "pass_": true,
+      "method": "Python Fraction vs SymPy Rational"
+    },
+    {
+      "id": "RF2-092",
+      "topic": "rational multiplication",
+      "input": "0/8*5/10",
+      "expected": "0",
+      "observed": "0",
+      "pass_": true,
+      "method": "Python Fraction vs SymPy Rational"
+    },
+    {
+      "id": "RF2-093",
+      "topic": "polynomial roots",
+      "input": "x**2 - 8*x",
+      "expected": "{0, 8}",
+      "observed": "{0, 8}",
+      "pass_": true,
+      "method": "constructed factored roots vs solveset"
+    },
+    {
+      "id": "RF2-094",
+      "topic": "multiplicity",
+      "input": "x**3 - 8*x**2",
+      "expected": "{0: 2, 8: 1}",
+      "observed": "{8: 1, 0: 2}",
+      "pass_": true,
+      "method": "constructed roots vs roots"
+    },
+    {
+      "id": "RF2-095",
+      "topic": "polynomial division",
+      "input": "(x**3 - 13*x**2 + 40*x)/(x)",
+      "expected": "x**2 - 13*x + 40",
+      "observed": "x**2 - 13*x + 40",
+      "pass_": true,
+      "method": "constructed quotient vs division"
+    },
+    {
+      "id": "RF2-096",
+      "topic": "derivative",
+      "input": "x**8 + 8",
+      "expected": "8*x**7",
+      "observed": "8*x**7",
+      "pass_": true,
+      "method": "monomial rule vs diff"
+    },
+    {
+      "id": "RF2-097",
+      "topic": "definite integral",
+      "input": "x**7",
+      "expected": "1/8",
+      "observed": "1/8",
+      "pass_": true,
+      "method": "closed form vs integrate"
+    },
+    {
+      "id": "RF2-098",
+      "topic": "arithmetic sequence",
+      "input": "a=0,d=1/2,n=7",
+      "expected": "21/2",
+      "observed": "21/2",
+      "pass_": true,
+      "method": "direct enumeration vs formula"
+    },
+    {
+      "id": "RF2-099",
+      "topic": "geometric sequence",
+      "input": "a=0,r=0,n=7",
+      "expected": "0",
+      "observed": "0",
+      "pass_": true,
+      "method": "direct enumeration vs closed form"
+    },
+    {
+      "id": "RF2-100",
+      "topic": "determinant",
+      "input": "Matrix([[0, 8], [5, 10]])",
+      "expected": "-40",
+      "observed": "-40",
+      "pass_": true,
+      "method": "2x2 expansion vs Matrix.det"
+    },
+    {
+      "id": "RF2-101",
+      "topic": "matrix inverse",
+      "input": "Matrix([[1, 7], [0, 2]])",
+      "expected": "Matrix([[1, -7/2], [0, 1/2]])",
+      "observed": "Matrix([[1, -7/2], [0, 1/2]])",
+      "pass_": true,
+      "method": "triangular inverse by hand vs Matrix.inv"
+    },
+    {
+      "id": "RF2-102",
+      "topic": "binomial probability",
+      "input": "N=5,p=7/13,k=2",
+      "expected": "105840/371293",
+      "observed": "0.28505789228453",
+      "pass_": true,
+      "method": "exact combinatorics vs SciPy numerical; tolerance only"
+    },
+    {
+      "id": "RF2-103",
+      "topic": "annuity present value",
+      "input": "payment=1000,i=7/100,n=5",
+      "expected": "57507390100000/14025517307",
+      "observed": "57507390100000/14025517307",
+      "pass_": true,
+      "method": "direct discounted cashflow vs formula"
+    },
+    {
+      "id": "RF2-104",
+      "topic": "partial fractions",
+      "input": "1/(2*(x + 7))",
+      "expected": "1/(2*(x + 7))",
+      "observed": "1/(2*(x + 7))",
+      "pass_": true,
+      "method": "constructed residues vs apart; poles ±n retained externally"
+    },
+    {
+      "id": "RF2-105",
+      "topic": "geometry orientation",
+      "input": "[(0, 0), (7, 0), (8, 5)]",
+      "expected": "35",
+      "observed": "35",
+      "pass_": true,
+      "method": "cross product vs homogeneous determinant"
+    },
+    {
+      "id": "RF2-106",
+      "topic": "rational arithmetic",
+      "input": "1/9+7/11",
+      "expected": "74/99",
+      "observed": "74/99",
+      "pass_": true,
+      "method": "Python Fraction vs SymPy Rational"
+    },
+    {
+      "id": "RF2-107",
+      "topic": "rational multiplication",
+      "input": "1/9*7/11",
+      "expected": "7/99",
+      "observed": "7/99",
+      "pass_": true,
+      "method": "Python Fraction vs SymPy Rational"
+    },
+    {
+      "id": "RF2-108",
+      "topic": "polynomial roots",
+      "input": "x**2 - 10*x + 9",
+      "expected": "{1, 9}",
+      "observed": "{1, 9}",
+      "pass_": true,
+      "method": "constructed factored roots vs solveset"
+    },
+    {
+      "id": "RF2-109",
+      "topic": "multiplicity",
+      "input": "x**3 - 11*x**2 + 19*x - 9",
+      "expected": "{1: 2, 9: 1}",
+      "observed": "{9: 1, 1: 2}",
+      "pass_": true,
+      "method": "constructed roots vs roots"
+    },
+    {
+      "id": "RF2-110",
+      "topic": "polynomial division",
+      "input": "(x**3 - 17*x**2 + 79*x - 63)/(x - 1)",
+      "expected": "x**2 - 16*x + 63",
+      "observed": "x**2 - 16*x + 63",
+      "pass_": true,
+      "method": "constructed quotient vs division"
+    },
+    {
+      "id": "RF2-111",
+      "topic": "derivative",
+      "input": "x**9 + x**2 + 9",
+      "expected": "9*x**8 + 2*x",
+      "observed": "9*x**8 + 2*x",
+      "pass_": true,
+      "method": "monomial rule vs diff"
+    },
+    {
+      "id": "RF2-112",
+      "topic": "definite integral",
+      "input": "x**8 + x",
+      "expected": "11/18",
+      "observed": "11/18",
+      "pass_": true,
+      "method": "closed form vs integrate"
+    },
+    {
+      "id": "RF2-113",
+      "topic": "arithmetic sequence",
+      "input": "a=1/9,d=7/11,n=8",
+      "expected": "1852/99",
+      "observed": "1852/99",
+      "pass_": true,
+      "method": "direct enumeration vs formula"
+    },
+    {
+      "id": "RF2-114",
+      "topic": "geometric sequence",
+      "input": "a=1/9,r=1/2,n=8",
+      "expected": "85/384",
+      "observed": "85/384",
+      "pass_": true,
+      "method": "direct enumeration vs closed form"
+    },
+    {
+      "id": "RF2-115",
+      "topic": "determinant",
+      "input": "Matrix([[1, 9], [7, 11]])",
+      "expected": "-52",
+      "observed": "-52",
+      "pass_": true,
+      "method": "2x2 expansion vs Matrix.det"
+    },
+    {
+      "id": "RF2-116",
+      "topic": "matrix inverse",
+      "input": "Matrix([[1, 8], [0, 2]])",
+      "expected": "Matrix([[1, -4], [0, 1/2]])",
+      "observed": "Matrix([[1, -4], [0, 1/2]])",
+      "pass_": true,
+      "method": "triangular inverse by hand vs Matrix.inv"
+    },
+    {
+      "id": "RF2-117",
+      "topic": "binomial probability",
+      "input": "N=5,p=8/13,k=3",
+      "expected": "128000/371293",
+      "observed": "0.3447412151589177",
+      "pass_": true,
+      "method": "exact combinatorics vs SciPy numerical; tolerance only"
+    },
+    {
+      "id": "RF2-118",
+      "topic": "annuity present value",
+      "input": "payment=1000,i=2/25,n=5",
+      "expected": "57291025000/14348907",
+      "observed": "57291025000/14348907",
+      "pass_": true,
+      "method": "direct discounted cashflow vs formula"
+    },
+    {
+      "id": "RF2-119",
+      "topic": "partial fractions",
+      "input": "2*(37*x - 208)/(99*(x - 8)*(x + 8))",
+      "expected": "7/(11*(x + 8)) + 1/(9*(x - 8))",
+      "observed": "7/(11*(x + 8)) + 1/(9*(x - 8))",
+      "pass_": true,
+      "method": "constructed residues vs apart; poles ±n retained externally"
+    },
+    {
+      "id": "RF2-120",
+      "topic": "geometry orientation",
+      "input": "[(0, 0), (8, 1), (9, 7)]",
+      "expected": "47",
+      "observed": "47",
+      "pass_": true,
+      "method": "cross product vs homogeneous determinant"
+    },
+    {
+      "id": "RF2-121",
+      "topic": "rational arithmetic",
+      "input": "2/10+9/12",
+      "expected": "19/20",
+      "observed": "19/20",
+      "pass_": true,
+      "method": "Python Fraction vs SymPy Rational"
+    },
+    {
+      "id": "RF2-122",
+      "topic": "rational multiplication",
+      "input": "2/10*9/12",
+      "expected": "3/20",
+      "observed": "3/20",
+      "pass_": true,
+      "method": "Python Fraction vs SymPy Rational"
+    },
+    {
+      "id": "RF2-123",
+      "topic": "polynomial roots",
+      "input": "x**2 - 12*x + 20",
+      "expected": "{2, 10}",
+      "observed": "{2, 10}",
+      "pass_": true,
+      "method": "constructed factored roots vs solveset"
+    },
+    {
+      "id": "RF2-124",
+      "topic": "multiplicity",
+      "input": "x**3 - 14*x**2 + 44*x - 40",
+      "expected": "{2: 2, 10: 1}",
+      "observed": "{10: 1, 2: 2}",
+      "pass_": true,
+      "method": "constructed roots vs roots"
+    },
+    {
+      "id": "RF2-125",
+      "topic": "polynomial division",
+      "input": "(x**3 - 21*x**2 + 128*x - 180)/(x - 2)",
+      "expected": "x**2 - 19*x + 90",
+      "observed": "x**2 - 19*x + 90",
+      "pass_": true,
+      "method": "constructed quotient vs division"
+    },
+    {
+      "id": "RF2-126",
+      "topic": "derivative",
+      "input": "x**10 + 2*x**2 + 10",
+      "expected": "10*x**9 + 4*x",
+      "observed": "10*x**9 + 4*x",
+      "pass_": true,
+      "method": "monomial rule vs diff"
+    },
+    {
+      "id": "RF2-127",
+      "topic": "definite integral",
+      "input": "x**9 + 2*x",
+      "expected": "11/10",
+      "observed": "11/10",
+      "pass_": true,
+      "method": "closed form vs integrate"
+    },
+    {
+      "id": "RF2-128",
+      "topic": "arithmetic sequence",
+      "input": "a=1/5,d=3/4,n=9",
+      "expected": "144/5",
+      "observed": "144/5",
+      "pass_": true,
+      "method": "direct enumeration vs formula"
+    },
+    {
+      "id": "RF2-129",
+      "topic": "geometric sequence",
+      "input": "a=1/5,r=1,n=9",
+      "expected": "9/5",
+      "observed": "9/5",
+      "pass_": true,
+      "method": "direct enumeration vs closed form"
+    },
+    {
+      "id": "RF2-130",
+      "topic": "determinant",
+      "input": "Matrix([[2, 10], [9, 12]])",
+      "expected": "-66",
+      "observed": "-66",
+      "pass_": true,
+      "method": "2x2 expansion vs Matrix.det"
+    },
+    {
+      "id": "RF2-131",
+      "topic": "matrix inverse",
+      "input": "Matrix([[1, 9], [0, 2]])",
+      "expected": "Matrix([[1, -9/2], [0, 1/2]])",
+      "observed": "Matrix([[1, -9/2], [0, 1/2]])",
+      "pass_": true,
+      "method": "triangular inverse by hand vs Matrix.inv"
+    },
+    {
+      "id": "RF2-132",
+      "topic": "binomial probability",
+      "input": "N=5,p=9/13,k=4",
+      "expected": "131220/371293",
+      "observed": "0.35341361135275945",
+      "pass_": true,
+      "method": "exact combinatorics vs SciPy numerical; tolerance only"
+    },
+    {
+      "id": "RF2-133",
+      "topic": "annuity present value",
+      "input": "payment=1000,i=9/100,n=5",
+      "expected": "59847106100000/15386239549",
+      "observed": "59847106100000/15386239549",
+      "pass_": true,
+      "method": "direct discounted cashflow vs formula"
+    },
+    {
+      "id": "RF2-134",
+      "topic": "partial fractions",
+      "input": "(19*x - 99)/(20*(x - 9)*(x + 9))",
+      "expected": "3/(4*(x + 9)) + 1/(5*(x - 9))",
+      "observed": "3/(4*(x + 9)) + 1/(5*(x - 9))",
+      "pass_": true,
+      "method": "constructed residues vs apart; poles ±n retained externally"
+    },
+    {
+      "id": "RF2-135",
+      "topic": "geometry orientation",
+      "input": "[(0, 0), (9, 2), (10, 9)]",
+      "expected": "61",
+      "observed": "61",
+      "pass_": true,
+      "method": "cross product vs homogeneous determinant"
+    },
+    {
+      "id": "RF2-136",
+      "topic": "rational arithmetic",
+      "input": "3/11+11/13",
+      "expected": "160/143",
+      "observed": "160/143",
+      "pass_": true,
+      "method": "Python Fraction vs SymPy Rational"
+    },
+    {
+      "id": "RF2-137",
+      "topic": "rational multiplication",
+      "input": "3/11*11/13",
+      "expected": "3/13",
+      "observed": "3/13",
+      "pass_": true,
+      "method": "Python Fraction vs SymPy Rational"
+    },
+    {
+      "id": "RF2-138",
+      "topic": "polynomial roots",
+      "input": "x**2 - 14*x + 33",
+      "expected": "{3, 11}",
+      "observed": "{3, 11}",
+      "pass_": true,
+      "method": "constructed factored roots vs solveset"
+    },
+    {
+      "id": "RF2-139",
+      "topic": "multiplicity",
+      "input": "x**3 - 17*x**2 + 75*x - 99",
+      "expected": "{3: 2, 11: 1}",
+      "observed": "{11: 1, 3: 2}",
+      "pass_": true,
+      "method": "constructed roots vs roots"
+    },
+    {
+      "id": "RF2-140",
+      "topic": "polynomial division",
+      "input": "(x**3 - 25*x**2 + 187*x - 363)/(x - 3)",
+      "expected": "x**2 - 22*x + 121",
+      "observed": "x**2 - 22*x + 121",
+      "pass_": true,
+      "method": "constructed quotient vs division"
+    },
+    {
+      "id": "RF2-141",
+      "topic": "derivative",
+      "input": "x**11 + 3*x**2 + 11",
+      "expected": "11*x**10 + 6*x",
+      "observed": "11*x**10 + 6*x",
+      "pass_": true,
+      "method": "monomial rule vs diff"
+    },
+    {
+      "id": "RF2-142",
+      "topic": "definite integral",
+      "input": "x**10 + 3*x",
+      "expected": "35/22",
+      "observed": "35/22",
+      "pass_": true,
+      "method": "closed form vs integrate"
+    },
+    {
+      "id": "RF2-143",
+      "topic": "arithmetic sequence",
+      "input": "a=3/11,d=11/13,n=10",
+      "expected": "5835/143",
+      "observed": "5835/143",
+      "pass_": true,
+      "method": "direct enumeration vs formula"
+    },
+    {
+      "id": "RF2-144",
+      "topic": "geometric sequence",
+      "input": "a=3/11,r=-1,n=10",
+      "expected": "0",
+      "observed": "0",
+      "pass_": true,
+      "method": "direct enumeration vs closed form"
+    },
+    {
+      "id": "RF2-145",
+      "topic": "determinant",
+      "input": "Matrix([[3, 11], [11, 13]])",
+      "expected": "-82",
+      "observed": "-82",
+      "pass_": true,
+      "method": "2x2 expansion vs Matrix.det"
+    },
+    {
+      "id": "RF2-146",
+      "topic": "matrix inverse",
+      "input": "Matrix([[1, 10], [0, 2]])",
+      "expected": "Matrix([[1, -5], [0, 1/2]])",
+      "observed": "Matrix([[1, -5], [0, 1/2]])",
+      "pass_": true,
+      "method": "triangular inverse by hand vs Matrix.inv"
+    },
+    {
+      "id": "RF2-147",
+      "topic": "binomial probability",
+      "input": "N=5,p=10/13,k=0",
+      "expected": "243/371293",
+      "observed": "0.0006544696506532566",
+      "pass_": true,
+      "method": "exact combinatorics vs SciPy numerical; tolerance only"
+    },
+    {
+      "id": "RF2-148",
+      "topic": "annuity present value",
+      "input": "payment=1000,i=1/10,n=5",
+      "expected": "610510000/161051",
+      "observed": "610510000/161051",
+      "pass_": true,
+      "method": "direct discounted cashflow vs formula"
+    },
+    {
+      "id": "RF2-149",
+      "topic": "partial fractions",
+      "input": "20*(8*x - 41)/(143*(x - 10)*(x + 10))",
+      "expected": "11/(13*(x + 10)) + 3/(11*(x - 10))",
+      "observed": "11/(13*(x + 10)) + 3/(11*(x - 10))",
+      "pass_": true,
+      "method": "constructed residues vs apart; poles ±n retained externally"
+    },
+    {
+      "id": "RF2-150",
+      "topic": "geometry orientation",
+      "input": "[(0, 0), (10, 3), (11, 11)]",
+      "expected": "77",
+      "observed": "77",
+      "pass_": true,
+      "method": "cross product vs homogeneous determinant"
+    },
+    {
+      "id": "RF2-151",
+      "topic": "rational arithmetic",
+      "input": "4/12+13/14",
+      "expected": "53/42",
+      "observed": "53/42",
+      "pass_": true,
+      "method": "Python Fraction vs SymPy Rational"
+    },
+    {
+      "id": "RF2-152",
+      "topic": "rational multiplication",
+      "input": "4/12*13/14",
+      "expected": "13/42",
+      "observed": "13/42",
+      "pass_": true,
+      "method": "Python Fraction vs SymPy Rational"
+    },
+    {
+      "id": "RF2-153",
+      "topic": "polynomial roots",
+      "input": "x**2 - 16*x + 48",
+      "expected": "{4, 12}",
+      "observed": "{4, 12}",
+      "pass_": true,
+      "method": "constructed factored roots vs solveset"
+    },
+    {
+      "id": "RF2-154",
+      "topic": "multiplicity",
+      "input": "x**3 - 20*x**2 + 112*x - 192",
+      "expected": "{4: 2, 12: 1}",
+      "observed": "{12: 1, 4: 2}",
+      "pass_": true,
+      "method": "constructed roots vs roots"
+    },
+    {
+      "id": "RF2-155",
+      "topic": "polynomial division",
+      "input": "(x**3 - 29*x**2 + 256*x - 624)/(x - 4)",
+      "expected": "x**2 - 25*x + 156",
+      "observed": "x**2 - 25*x + 156",
+      "pass_": true,
+      "method": "constructed quotient vs division"
+    },
+    {
+      "id": "RF2-156",
+      "topic": "derivative",
+      "input": "x**12 + 4*x**2 + 12",
+      "expected": "12*x**11 + 8*x",
+      "observed": "12*x**11 + 8*x",
+      "pass_": true,
+      "method": "monomial rule vs diff"
+    },
+    {
+      "id": "RF2-157",
+      "topic": "definite integral",
+      "input": "x**11 + 4*x",
+      "expected": "25/12",
+      "observed": "25/12",
+      "pass_": true,
+      "method": "closed form vs integrate"
+    },
+    {
+      "id": "RF2-158",
+      "topic": "arithmetic sequence",
+      "input": "a=1/3,d=13/14,n=11",
+      "expected": "2299/42",
+      "observed": "2299/42",
+      "pass_": true,
+      "method": "direct enumeration vs formula"
+    },
+    {
+      "id": "RF2-159",
+      "topic": "geometric sequence",
+      "input": "a=1/3,r=-1/2,n=11",
+      "expected": "683/3072",
+      "observed": "683/3072",
+      "pass_": true,
+      "method": "direct enumeration vs closed form"
+    },
+    {
+      "id": "RF2-160",
+      "topic": "determinant",
+      "input": "Matrix([[4, 12], [13, 14]])",
+      "expected": "-100",
+      "observed": "-100",
+      "pass_": true,
+      "method": "2x2 expansion vs Matrix.det"
+    },
+    {
+      "id": "RF2-161",
+      "topic": "matrix inverse",
+      "input": "Matrix([[1, 11], [0, 2]])",
+      "expected": "Matrix([[1, -11/2], [0, 1/2]])",
+      "observed": "Matrix([[1, -11/2], [0, 1/2]])",
+      "pass_": true,
+      "method": "triangular inverse by hand vs Matrix.inv"
+    },
+    {
+      "id": "RF2-162",
+      "topic": "binomial probability",
+      "input": "N=5,p=11/13,k=1",
+      "expected": "880/371293",
+      "observed": "0.002370095854217559",
+      "pass_": true,
+      "method": "exact combinatorics vs SciPy numerical; tolerance only"
+    },
+    {
+      "id": "RF2-163",
+      "topic": "annuity present value",
+      "input": "payment=1000,i=11/100,n=5",
+      "expected": "62278014100000/16850581551",
+      "observed": "62278014100000/16850581551",
+      "pass_": true,
+      "method": "direct discounted cashflow vs formula"
+    },
+    {
+      "id": "RF2-164",
+      "topic": "partial fractions",
+      "input": "(53*x - 275)/(42*(x - 11)*(x + 11))",
+      "expected": "13/(14*(x + 11)) + 1/(3*(x - 11))",
+      "observed": "13/(14*(x + 11)) + 1/(3*(x - 11))",
+      "pass_": true,
+      "method": "constructed residues vs apart; poles ±n retained externally"
+    },
+    {
+      "id": "RF2-165",
+      "topic": "geometry orientation",
+      "input": "[(0, 0), (11, 4), (12, 13)]",
+      "expected": "95",
+      "observed": "95",
+      "pass_": true,
+      "method": "cross product vs homogeneous determinant"
+    },
+    {
+      "id": "RF2-166",
+      "topic": "rational arithmetic",
+      "input": "5/13+15/15",
+      "expected": "18/13",
+      "observed": "18/13",
+      "pass_": true,
+      "method": "Python Fraction vs SymPy Rational"
+    },
+    {
+      "id": "RF2-167",
+      "topic": "rational multiplication",
+      "input": "5/13*15/15",
+      "expected": "5/13",
+      "observed": "5/13",
+      "pass_": true,
+      "method": "Python Fraction vs SymPy Rational"
+    },
+    {
+      "id": "RF2-168",
+      "topic": "polynomial roots",
+      "input": "x**2 - 18*x + 65",
+      "expected": "{5, 13}",
+      "observed": "{5, 13}",
+      "pass_": true,
+      "method": "constructed factored roots vs solveset"
+    },
+    {
+      "id": "RF2-169",
+      "topic": "multiplicity",
+      "input": "x**3 - 23*x**2 + 155*x - 325",
+      "expected": "{5: 2, 13: 1}",
+      "observed": "{13: 1, 5: 2}",
+      "pass_": true,
+      "method": "constructed roots vs roots"
+    },
+    {
+      "id": "RF2-170",
+      "topic": "polynomial division",
+      "input": "(x**3 - 33*x**2 + 335*x - 975)/(x - 5)",
+      "expected": "x**2 - 28*x + 195",
+      "observed": "x**2 - 28*x + 195",
+      "pass_": true,
+      "method": "constructed quotient vs division"
+    },
+    {
+      "id": "RF2-171",
+      "topic": "derivative",
+      "input": "x**13 + 5*x**2 + 13",
+      "expected": "13*x**12 + 10*x",
+      "observed": "13*x**12 + 10*x",
+      "pass_": true,
+      "method": "monomial rule vs diff"
+    },
+    {
+      "id": "RF2-172",
+      "topic": "definite integral",
+      "input": "x**12 + 5*x",
+      "expected": "67/26",
+      "observed": "67/26",
+      "pass_": true,
+      "method": "closed form vs integrate"
+    },
+    {
+      "id": "RF2-173",
+      "topic": "arithmetic sequence",
+      "input": "a=5/13,d=1,n=12",
+      "expected": "918/13",
+      "observed": "918/13",
+      "pass_": true,
+      "method": "direct enumeration vs formula"
+    },
+    {
+      "id": "RF2-174",
+      "topic": "geometric sequence",
+      "input": "a=5/13,r=0,n=12",
+      "expected": "5/13",
+      "observed": "5/13",
+      "pass_": true,
+      "method": "direct enumeration vs closed form"
+    },
+    {
+      "id": "RF2-175",
+      "topic": "determinant",
+      "input": "Matrix([[5, 13], [15, 15]])",
+      "expected": "-120",
+      "observed": "-120",
+      "pass_": true,
+      "method": "2x2 expansion vs Matrix.det"
+    },
+    {
+      "id": "RF2-176",
+      "topic": "matrix inverse",
+      "input": "Matrix([[1, 12], [0, 2]])",
+      "expected": "Matrix([[1, -6], [0, 1/2]])",
+      "observed": "Matrix([[1, -6], [0, 1/2]])",
+      "pass_": true,
+      "method": "triangular inverse by hand vs Matrix.inv"
+    },
+    {
+      "id": "RF2-177",
+      "topic": "binomial probability",
+      "input": "N=5,p=12/13,k=2",
+      "expected": "1440/371293",
+      "observed": "0.0038783386705378135",
+      "pass_": true,
+      "method": "exact combinatorics vs SciPy numerical; tolerance only"
+    },
+    {
+      "id": "RF2-178",
+      "topic": "annuity present value",
+      "input": "payment=1000,i=3/25,n=5",
+      "expected": "7754940625/2151296",
+      "observed": "7754940625/2151296",
+      "pass_": true,
+      "method": "direct discounted cashflow vs formula"
+    },
+    {
+      "id": "RF2-179",
+      "topic": "partial fractions",
+      "input": "6*(3*x - 16)/(13*(x - 12)*(x + 12))",
+      "expected": "1/(x + 12) + 5/(13*(x - 12))",
+      "observed": "1/(x + 12) + 5/(13*(x - 12))",
+      "pass_": true,
+      "method": "constructed residues vs apart; poles ±n retained externally"
+    },
+    {
+      "id": "RF2-180",
+      "topic": "geometry orientation",
+      "input": "[(0, 0), (12, 5), (13, 15)]",
+      "expected": "115",
+      "observed": "115",
+      "pass_": true,
+      "method": "cross product vs homogeneous determinant"
+    }
+  ]
+}

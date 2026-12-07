@@ -1,0 +1,440 @@
+{
+  "schema_version": 1,
+  "baseline": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+  "tasks": [
+    {
+      "id": "MAT-RES-0001",
+      "title": "Import and hash-verify original research library",
+      "subsystem": "research",
+      "type": "research",
+      "priority": 100,
+      "complexity": "medium",
+      "capability": [
+        "coordinator",
+        "github-read"
+      ],
+      "status": "verification_pending",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [],
+      "research_ids": [
+        "G-001"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/architecture/FOUNDATIONS.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-RES-0001.md",
+      "owns": [
+        "development/research"
+      ],
+      "risk": "high",
+      "blockers": [
+        "55 research files and master directive hash verified on PR branch; independent review and verified integration pending"
+      ]
+    },
+    {
+      "id": "MAT-AUD-0001",
+      "title": "Reconcile source inventory, public routes and independent test evidence",
+      "subsystem": "audit",
+      "type": "verification",
+      "priority": 99,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read",
+        "trusted-test-host"
+      ],
+      "status": "research_in_progress",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-RES-0001"
+      ],
+      "research_ids": [
+        "G-001",
+        "G-002",
+        "G-003",
+        "G-022"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/architecture/FOUNDATIONS.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-AUD-0001.md",
+      "owns": [
+        "development/capability-audit"
+      ],
+      "risk": "high",
+      "blockers": [
+        "315-entry inventory and targeted source delta audited; full symbol/public-route audit and independent Rust execution pending"
+      ]
+    },
+    {
+      "id": "MAT-SEM-0001",
+      "title": "Review source binding, domain and result contract",
+      "subsystem": "semantics",
+      "type": "architecture",
+      "priority": 98,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-RES-0001",
+        "MAT-AUD-0001"
+      ],
+      "research_ids": [
+        "A-002",
+        "A-004",
+        "ALG-044",
+        "ALG-045"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/architecture/FOUNDATIONS.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-SEM-0001.md",
+      "owns": [
+        "development/contracts/domain-result.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Expert review and live audit required"
+      ]
+    },
+    {
+      "id": "MAT-ALG-0001",
+      "title": "Review ring/field representations and exact conversion boundaries",
+      "subsystem": "algebra",
+      "type": "architecture",
+      "priority": 95,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read"
+      ],
+      "status": "blocked",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-SEM-0001"
+      ],
+      "research_ids": [
+        "A-001",
+        "A-003"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/architecture/FOUNDATIONS.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-ALG-0001.md",
+      "owns": [
+        "development/contracts/representations.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Domain/result decision and source audit required"
+      ]
+    },
+    {
+      "id": "MAT-NUM-0001",
+      "title": "Review certified numerical precision and enclosure contract",
+      "subsystem": "numerics",
+      "type": "architecture",
+      "priority": 94,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read"
+      ],
+      "status": "blocked",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-SEM-0001",
+        "MAT-ALG-0001"
+      ],
+      "research_ids": [
+        "A-005",
+        "ALG-059"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/architecture/FOUNDATIONS.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-NUM-0001.md",
+      "owns": [
+        "development/contracts/numerical.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Backend license and rounding evaluation required"
+      ]
+    },
+    {
+      "id": "MAT-OPS-0001",
+      "title": "Review worker host and transactional lease/fencing contract",
+      "subsystem": "operations",
+      "type": "architecture",
+      "priority": 98,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read"
+      ],
+      "status": "superseded",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-RES-0001"
+      ],
+      "research_ids": [
+        "A-007",
+        "A-008",
+        "A-010"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/architecture/FOUNDATIONS.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-OPS-0001.md",
+      "owns": [
+        "development/contracts/lease.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Owner override 2026-12-07: orchestration outside task-library mission. Historical evidence preserved; not completed."
+      ]
+    },
+    {
+      "id": "MAT-VER-0001",
+      "title": "Review independent acceptance and integration authority",
+      "subsystem": "verification",
+      "type": "architecture",
+      "priority": 97,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read"
+      ],
+      "status": "blocked",
+      "spec_version": 2,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001"
+      ],
+      "research_ids": [
+        "A-009",
+        "A-010"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/architecture/FOUNDATIONS.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-VER-0001.md",
+      "owns": [
+        "development/contracts/acceptance.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical reviewer, protected fixture custody, and exact-head acceptance evidence still required; owner controls execution and integration."
+      ]
+    },
+    {
+      "id": "MAT-OPS-0002",
+      "title": "Implement deterministic dispatcher after lease design approval",
+      "subsystem": "operations",
+      "type": "implementation",
+      "priority": 90,
+      "complexity": "large",
+      "capability": [
+        "coordinator",
+        "github-read"
+      ],
+      "status": "superseded",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-OPS-0001",
+        "MAT-VER-0001"
+      ],
+      "research_ids": [
+        "A-006",
+        "A-008",
+        "A-010"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/architecture/FOUNDATIONS.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-OPS-0002.md",
+      "owns": [
+        "development/dispatcher"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Owner override 2026-12-07: orchestration outside task-library mission. Historical evidence preserved; not completed."
+      ]
+    },
+    {
+      "id": "MAT-OPS-0003",
+      "title": "Qualify concurrent claims and worker recovery",
+      "subsystem": "operations",
+      "type": "verification",
+      "priority": 89,
+      "complexity": "large",
+      "capability": [
+        "coordinator",
+        "github-read",
+        "trusted-test-host"
+      ],
+      "status": "superseded",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-OPS-0002"
+      ],
+      "research_ids": [
+        "A-009",
+        "A-010"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/architecture/FOUNDATIONS.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-OPS-0003.md",
+      "owns": [
+        "development/verification"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Owner override 2026-12-07: orchestration outside task-library mission. Historical evidence preserved; not completed."
+      ]
+    },
+    {
+      "id": "MAT-REL-0001",
+      "title": "Define objective release gates and capability coverage map",
+      "subsystem": "release",
+      "type": "architecture",
+      "priority": 85,
+      "complexity": "medium",
+      "capability": [
+        "coordinator",
+        "github-read"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001"
+      ],
+      "research_ids": [
+        "A-004",
+        "A-009"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/architecture/FOUNDATIONS.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-REL-0001.md",
+      "owns": [
+        "development/releases"
+      ],
+      "risk": "high",
+      "blockers": [
+        "337 requirements indexed and draft release gates; independent coverage and release evidence pending"
+      ]
+    },
+    {
+      "id": "MAT-ALG-0002",
+      "title": "Specify remaining bounded polynomial and rational factorization gaps",
+      "subsystem": "algebra",
+      "type": "research",
+      "priority": 84,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read"
+      ],
+      "status": "blocked",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-ALG-0001",
+        "MAT-AUD-0001"
+      ],
+      "research_ids": [
+        "ALG-006",
+        "ALG-051",
+        "ALG-052"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/architecture/FOUNDATIONS.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-ALG-0002.md",
+      "owns": [
+        "development/algorithms/factorization"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Reconcile existing factorization coverage; advanced theorem gates"
+      ]
+    },
+    {
+      "id": "MAT-CAL-0001",
+      "title": "Specify rational integration beyond certified order-two repeated pole",
+      "subsystem": "calculus",
+      "type": "research",
+      "priority": 83,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read"
+      ],
+      "status": "blocked",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-ALG-0001",
+        "MAT-SEM-0001",
+        "MAT-AUD-0001"
+      ],
+      "research_ids": [
+        "ALG-055",
+        "ALG-056"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/architecture/FOUNDATIONS.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/pending/MAT-CAL-0001.md",
+      "owns": [
+        "development/algorithms/rational-integration"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Review exact domain and existing routes; no duplicate order-two task"
+      ]
+    }
+  ]
+}

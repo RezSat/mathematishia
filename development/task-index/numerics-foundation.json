@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "baseline": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+  "tasks": [
+    {
+      "id": "MAT-NUM-0201",
+      "title": "Certified rational enclosure of pi via Machin identity",
+      "subsystem": "numerics",
+      "type": "implementation",
+      "priority": 82,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-NUM-0001",
+        "MAT-NUM-0101"
+      ],
+      "research_ids": [
+        "ALG-037",
+        "ALG-060"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/contracts/numerical.md"
+      ],
+      "spec": "development/tasks/numerics/MAT-NUM-0201.md",
+      "owns": [
+        "crates/kernel/src/certified_constants.rs",
+        "crates/kernel/tests/pi_enclosure.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical specification review, audited API/resource limits and prerequisite integration evidence required. Owner manages execution."
+      ]
+    },
+    {
+      "id": "MAT-NUM-0202",
+      "title": "Certified natural logarithm near one via atanh series",
+      "subsystem": "numerics",
+      "type": "implementation",
+      "priority": 80,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-NUM-0001",
+        "MAT-NUM-0101"
+      ],
+      "research_ids": [
+        "ALG-037",
+        "ALG-060"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/contracts/numerical.md"
+      ],
+      "spec": "development/tasks/numerics/MAT-NUM-0202.md",
+      "owns": [
+        "crates/kernel/src/certified_constants.rs",
+        "crates/kernel/tests/log_enclosure.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical specification review, audited API/resource limits and prerequisite integration evidence required. Owner manages execution."
+      ]
+    }
+  ]
+}

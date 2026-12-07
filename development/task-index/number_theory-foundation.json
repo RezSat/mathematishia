@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "baseline": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+  "tasks": [
+    {
+      "id": "MAT-NTH-0201",
+      "title": "Checked Euclidean integer quotient and Bézout certificate",
+      "subsystem": "number_theory",
+      "type": "implementation",
+      "priority": 93,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001"
+      ],
+      "research_ids": [
+        "ALG-001",
+        "ALG-033",
+        "ALG-077"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/number_theory/MAT-NTH-0201.md",
+      "owns": [
+        "crates/mathema/src/number/integer.rs",
+        "crates/kernel/src/integer_congruence.rs",
+        "crates/kernel/tests/integer_bezout.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical specification review, audited API/resource limits and prerequisite integration evidence required. Owner manages execution."
+      ]
+    },
+    {
+      "id": "MAT-NTH-0202",
+      "title": "Integer modular inverse and signed modular exponentiation",
+      "subsystem": "number_theory",
+      "type": "implementation",
+      "priority": 88,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-NTH-0201"
+      ],
+      "research_ids": [
+        "ALG-033",
+        "ALG-077"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/number_theory/MAT-NTH-0202.md",
+      "owns": [
+        "crates/kernel/src/integer_congruence.rs",
+        "crates/kernel/tests/integer_modular_power.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical specification review, audited API/resource limits and prerequisite integration evidence required. Owner manages execution."
+      ]
+    },
+    {
+      "id": "MAT-NTH-0203",
+      "title": "Complete bounded positive integer prime factorization",
+      "subsystem": "number_theory",
+      "type": "implementation",
+      "priority": 79,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-NTH-0201"
+      ],
+      "research_ids": [
+        "ALG-033",
+        "ALG-047",
+        "ALG-077"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/number_theory/MAT-NTH-0203.md",
+      "owns": [
+        "crates/kernel/src/integer_factorization.rs",
+        "crates/kernel/tests/integer_factorization.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical specification review, audited API/resource limits and prerequisite integration evidence required. Owner manages execution."
+      ]
+    }
+  ]
+}

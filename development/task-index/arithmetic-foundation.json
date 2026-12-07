@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "baseline": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+  "tasks": [
+    {
+      "id": "MAT-ARI-0201",
+      "title": "Exact recurring decimal and rational radix conversion",
+      "subsystem": "arithmetic",
+      "type": "implementation",
+      "priority": 83,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-NTH-0201"
+      ],
+      "research_ids": [
+        "ALG-001",
+        "ALG-047",
+        "ALG-040",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/arithmetic/MAT-ARI-0201.md",
+      "owns": [
+        "crates/kernel/src/radix_conversion.rs",
+        "crates/kernel/tests/radix_conversion.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical specification review, audited API/resource limits and prerequisite integration evidence required. Owner manages execution."
+      ]
+    },
+    {
+      "id": "MAT-ARI-0202",
+      "title": "Exact percentage and ratio/proportion operations with explicit conventions",
+      "subsystem": "arithmetic",
+      "type": "implementation",
+      "priority": 79,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": null,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001"
+      ],
+      "research_ids": [
+        "ALG-001",
+        "ALG-035",
+        "ALG-076"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/arithmetic/MAT-ARI-0202.md",
+      "owns": [
+        "crates/kernel/src/elementary_arithmetic.rs",
+        "crates/kernel/tests/percentage_ratio.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical specification review, audited API/resource limits and prerequisite integration evidence required. Owner manages execution."
+      ]
+    }
+  ]
+}

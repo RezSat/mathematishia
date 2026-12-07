@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "baseline": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+  "category": "B",
+  "audit_status": "partial_source_reconciliation",
+  "items": [
+    {
+      "requirement_index": 22,
+      "capability": "Fractions",
+      "classification": "source_implemented_bounded_api",
+      "evidence": "Rational::new and exact frontend literal/division; CLI/Python exact rationals; recurring conversion planned",
+      "direct_candidate_task_ids": [
+        "MAT-ARI-0201"
+      ],
+      "runtime_test_status": "not_independently_executed",
+      "public_route_status": "partial documentation/symbol inspection; full route audit pending",
+      "remaining": "Review actual source tests and public routes; independently execute; decompose uncovered subdomains; no full capability or release claim."
+    },
+    {
+      "requirement_index": 23,
+      "capability": "Decimals",
+      "classification": "source_implemented_bounded_api",
+      "evidence": "frontend/src/lib.rs finite decimal lowering exact, max256; scientific refused legacy; recurring not admitted",
+      "direct_candidate_task_ids": [
+        "MAT-ARI-0201",
+        "MAT-IO-0101"
+      ],
+      "runtime_test_status": "not_independently_executed",
+      "public_route_status": "partial documentation/symbol inspection; full route audit pending",
+      "remaining": "Review actual source tests and public routes; independently execute; decompose uncovered subdomains; no full capability or release claim."
+    },
+    {
+      "requirement_index": 24,
+      "capability": "Percentages",
+      "classification": "not_established_in_inspected_routes",
+      "evidence": "frontend school/natural symbol scan and CLI PARITY/Python README no dedicated percent operation; full source route audit pending",
+      "direct_candidate_task_ids": [
+        "MAT-ARI-0202"
+      ],
+      "runtime_test_status": "not_independently_executed",
+      "public_route_status": "partial documentation/symbol inspection; full route audit pending",
+      "remaining": "Review actual source tests and public routes; independently execute; decompose uncovered subdomains; no full capability or release claim."
+    },
+    {
+      "requirement_index": 25,
+      "capability": "Ratios and proportions",
+      "classification": "not_established_in_inspected_routes",
+      "evidence": "exact rationals available; structured ratio/proportion route not established in inspected docs",
+      "direct_candidate_task_ids": [
+        "MAT-ARI-0202"
+      ],
+      "runtime_test_status": "not_independently_executed",
+      "public_route_status": "partial documentation/symbol inspection; full route audit pending",
+      "remaining": "Review actual source tests and public routes; independently execute; decompose uncovered subdomains; no full capability or release claim."
+    },
+    {
+      "requirement_index": 26,
+      "capability": "Order of operations",
+      "classification": "source_implemented_bounded_api",
+      "evidence": "frontend/src/lib.rs grammar, leading negative lower precedence than power, multiplication/division left associative; full tests/notation expansion pending",
+      "direct_candidate_task_ids": [
+        "MAT-IO-0101"
+      ],
+      "runtime_test_status": "not_independently_executed",
+      "public_route_status": "partial documentation/symbol inspection; full route audit pending",
+      "remaining": "Review actual source tests and public routes; independently execute; decompose uncovered subdomains; no full capability or release claim."
+    },
+    {
+      "requirement_index": 27,
+      "capability": "Scientific notation",
+      "classification": "explicitly_unsupported_legacy",
+      "evidence": "frontend ParseErrorKind::UnsupportedScientificNotation, docs grammar rejects scientific notation",
+      "direct_candidate_task_ids": [
+        "MAT-IO-0101"
+      ],
+      "runtime_test_status": "not_independently_executed",
+      "public_route_status": "partial documentation/symbol inspection; full route audit pending",
+      "remaining": "Review actual source tests and public routes; independently execute; decompose uncovered subdomains; no full capability or release claim."
+    },
+    {
+      "requirement_index": 28,
+      "capability": "Roots and radicals",
+      "classification": "partial",
+      "evidence": "Integer/Rational exact_sqrt, analytic_semantics bounded radicals; natural parser bounded sqrt; no arbitrary radical claims",
+      "direct_candidate_task_ids": [
+        "MAT-SEM-0101",
+        "MAT-NUM-0102",
+        "MAT-ALG-0202"
+      ],
+      "runtime_test_status": "not_independently_executed",
+      "public_route_status": "partial documentation/symbol inspection; full route audit pending",
+      "remaining": "Review actual source tests and public routes; independently execute; decompose uncovered subdomains; no full capability or release claim."
+    },
+    {
+      "requirement_index": 29,
+      "capability": "Exponents",
+      "classification": "partial",
+      "evidence": "Expr::pow and DomainExpression pow/integer; legacy parser integer powers; real-power derivative scoped; general numeric exponent not established",
+      "direct_candidate_task_ids": [
+        "MAT-NUM-0103",
+        "MAT-NTH-0202"
+      ],
+      "runtime_test_status": "not_independently_executed",
+      "public_route_status": "partial documentation/symbol inspection; full route audit pending",
+      "remaining": "Review actual source tests and public routes; independently execute; decompose uncovered subdomains; no full capability or release claim."
+    },
+    {
+      "requirement_index": 30,
+      "capability": "Logarithms",
+      "classification": "partial",
+      "evidence": "Expr::log, analytic_constants log_one; real derivative routes; natural log admission gated; numeric log missing",
+      "direct_candidate_task_ids": [
+        "MAT-NUM-0202"
+      ],
+      "runtime_test_status": "not_independently_executed",
+      "public_route_status": "partial documentation/symbol inspection; full route audit pending",
+      "remaining": "Review actual source tests and public routes; independently execute; decompose uncovered subdomains; no full capability or release claim."
+    },
+    {
+      "requirement_index": 31,
+      "capability": "Absolute values",
+      "classification": "partial",
+      "evidence": "frontend school/natural bounded affine absolute equations; kernel absolute_equations.rs; general piecewise abs not established",
+      "direct_candidate_task_ids": [
+        "MAT-SOL-0201"
+      ],
+      "runtime_test_status": "not_independently_executed",
+      "public_route_status": "partial documentation/symbol inspection; full route audit pending",
+      "remaining": "Review actual source tests and public routes; independently execute; decompose uncovered subdomains; no full capability or release claim."
+    },
+    {
+      "requirement_index": 32,
+      "capability": "Number conversions",
+      "classification": "partial",
+      "evidence": "Integer decimal parse, Rational finite decimal exact lowering; bounded narrowing try_i64 not truncating; general radix conversion planned",
+      "direct_candidate_task_ids": [
+        "MAT-ARI-0201"
+      ],
+      "runtime_test_status": "not_independently_executed",
+      "public_route_status": "partial documentation/symbol inspection; full route audit pending",
+      "remaining": "Review actual source tests and public routes; independently execute; decompose uncovered subdomains; no full capability or release claim."
+    },
+    {
+      "requirement_index": 33,
+      "capability": "Units",
+      "classification": "no_dedicated_module_established",
+      "evidence": "baseline tree and audited docs no dedicated units module; not proof of source-wide absence",
+      "direct_candidate_task_ids": [
+        "MAT-APP-0102"
+      ],
+      "runtime_test_status": "not_independently_executed",
+      "public_route_status": "partial documentation/symbol inspection; full route audit pending",
+      "remaining": "Review actual source tests and public routes; independently execute; decompose uncovered subdomains; no full capability or release claim."
+    },
+    {
+      "requirement_index": 34,
+      "capability": "Divisibility",
+      "classification": "source_implemented_bounded_api",
+      "evidence": "Integer::divide_exact, modulo_positive; no ordinary integer division semantics",
+      "direct_candidate_task_ids": [
+        "MAT-NTH-0201",
+        "MAT-NTH-0203"
+      ],
+      "runtime_test_status": "not_independently_executed",
+      "public_route_status": "partial documentation/symbol inspection; full route audit pending",
+      "remaining": "Review actual source tests and public routes; independently execute; decompose uncovered subdomains; no full capability or release claim."
+    },
+    {
+      "requirement_index": 35,
+      "capability": "Prime factorization",
+      "classification": "not_established_in_inspected_routes",
+      "evidence": "Integer gcd/lcm and finite-field polynomial factoring not integer prime factoring; no dedicated integer_factorization module",
+      "direct_candidate_task_ids": [
+        "MAT-NTH-0203"
+      ],
+      "runtime_test_status": "not_independently_executed",
+      "public_route_status": "partial documentation/symbol inspection; full route audit pending",
+      "remaining": "Review actual source tests and public routes; independently execute; decompose uncovered subdomains; no full capability or release claim."
+    },
+    {
+      "requirement_index": 36,
+      "capability": "Greatest common divisors",
+      "classification": "source_implemented_bounded_api",
+      "evidence": "Integer::gcd nonnegative; tests exact_division_and_sign_invariants; public egcd is polynomial",
+      "direct_candidate_task_ids": [
+        "MAT-NTH-0201"
+      ],
+      "runtime_test_status": "not_independently_executed",
+      "public_route_status": "partial documentation/symbol inspection; full route audit pending",
+      "remaining": "Review actual source tests and public routes; independently execute; decompose uncovered subdomains; no full capability or release claim."
+    },
+    {
+      "requirement_index": 37,
+      "capability": "Least common multiples",
+      "classification": "source_implemented_bounded_api",
+      "evidence": "Integer::lcm nonnegative, zero if either zero; tests exact_division_and_sign_invariants",
+      "direct_candidate_task_ids": [
+        "MAT-NTH-0101"
+      ],
+      "runtime_test_status": "not_independently_executed",
+      "public_route_status": "partial documentation/symbol inspection; full route audit pending",
+      "remaining": "Review actual source tests and public routes; independently execute; decompose uncovered subdomains; no full capability or release claim."
+    },
+    {
+      "requirement_index": 38,
+      "capability": "Modular arithmetic",
+      "classification": "partial",
+      "evidence": "Integer modulo_positive/modulo_u32; public modop is polynomial Q[x]/(m), not integer; small field ops native",
+      "direct_candidate_task_ids": [
+        "MAT-NTH-0201",
+        "MAT-NTH-0202",
+        "MAT-NTH-0101"
+      ],
+      "runtime_test_status": "not_independently_executed",
+      "public_route_status": "partial documentation/symbol inspection; full route audit pending",
+      "remaining": "Review actual source tests and public routes; independently execute; decompose uncovered subdomains; no full capability or release claim."
+    }
+  ]
+}

@@ -1,0 +1,337 @@
+{
+  "schema_version": 1,
+  "baseline": "3b4526bb12b9ce55daaeb2a42f35b80ee29b2f50",
+  "tasks": [
+    {
+      "id": "MAT-REL-0002",
+      "title": "Qualify and integrate cross-platform release candidate pipeline",
+      "subsystem": "release",
+      "type": "verification",
+      "priority": 99,
+      "complexity": "large",
+      "capability": [
+        "github-read",
+        "trusted-test-host"
+      ],
+      "status": "verification_pending",
+      "spec_version": 1,
+      "issue": 187,
+      "depends_on": [],
+      "research_ids": [
+        "A-004",
+        "A-009"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/releases/GATES.md"
+      ],
+      "spec": "development/tasks/release/MAT-REL-0002.md",
+      "owns": [
+        ".github/workflows/release.yml",
+        "scripts/release",
+        "crates/cli/src/lib.rs",
+        "docs/release/pypi.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Focused PR #188 needs exact-head qualification, independent review and integration"
+      ]
+    },
+    {
+      "id": "MAT-REL-0003",
+      "title": "Qualify publishing authority, protected tags and PyPI name",
+      "subsystem": "release",
+      "type": "architecture",
+      "priority": 98,
+      "complexity": "medium",
+      "capability": [
+        "github-read",
+        "trusted-test-host"
+      ],
+      "status": "blocked",
+      "spec_version": 1,
+      "issue": 187,
+      "depends_on": [],
+      "research_ids": [
+        "A-004",
+        "A-009"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/releases/GATES.md"
+      ],
+      "spec": "development/tasks/release/MAT-REL-0003.md",
+      "owns": [
+        "docs/release/publisher-evidence.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Prerequisite evidence and independent specification review required; owner alone authorizes publishing"
+      ]
+    },
+    {
+      "id": "MAT-REL-0004",
+      "title": "Rehearse release publication in isolated TestPyPI environment",
+      "subsystem": "release",
+      "type": "verification",
+      "priority": 97,
+      "complexity": "medium",
+      "capability": [
+        "github-read",
+        "trusted-test-host"
+      ],
+      "status": "blocked",
+      "spec_version": 1,
+      "issue": 187,
+      "depends_on": [
+        "MAT-REL-0002",
+        "MAT-REL-0003"
+      ],
+      "research_ids": [
+        "A-004",
+        "A-009"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/releases/GATES.md"
+      ],
+      "spec": "development/tasks/release/MAT-REL-0004.md",
+      "owns": [
+        ".github/workflows/release-rehearsal.yml",
+        "docs/release/rehearsal-evidence.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Prerequisite evidence and independent specification review required; owner alone authorizes publishing"
+      ]
+    },
+    {
+      "id": "MAT-REL-0005",
+      "title": "Cut first meaningful v0.1.0 experimental baseline",
+      "subsystem": "release",
+      "type": "integration",
+      "priority": 96,
+      "complexity": "large",
+      "capability": [
+        "github-read",
+        "trusted-test-host"
+      ],
+      "status": "blocked",
+      "spec_version": 1,
+      "issue": 187,
+      "depends_on": [
+        "MAT-REL-0002",
+        "MAT-REL-0003",
+        "MAT-REL-0004"
+      ],
+      "research_ids": [
+        "A-004",
+        "A-009"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/releases/GATES.md"
+      ],
+      "spec": "development/tasks/release/MAT-REL-0005.md",
+      "owns": [
+        "docs/release/notes/0.1.0.md",
+        "CHANGELOG.md",
+        "docs/release/evidence/0.1.0.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Prerequisite evidence and independent specification review required; owner alone authorizes publishing"
+      ]
+    },
+    {
+      "id": "MAT-REL-0006",
+      "title": "Verify public installation, hashes and version identity after release",
+      "subsystem": "release",
+      "type": "verification",
+      "priority": 95,
+      "complexity": "large",
+      "capability": [
+        "github-read",
+        "trusted-test-host"
+      ],
+      "status": "blocked",
+      "spec_version": 1,
+      "issue": 187,
+      "depends_on": [
+        "MAT-REL-0005"
+      ],
+      "research_ids": [
+        "A-004",
+        "A-009"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/releases/GATES.md"
+      ],
+      "spec": "development/tasks/release/MAT-REL-0006.md",
+      "owns": [
+        "docs/release/evidence/public-install-0.1.0.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Prerequisite evidence and independent specification review required; owner alone authorizes publishing"
+      ]
+    },
+    {
+      "id": "MAT-REL-0007",
+      "title": "Establish repeatable version bump, changelog and compatibility policy",
+      "subsystem": "release",
+      "type": "architecture",
+      "priority": 90,
+      "complexity": "medium",
+      "capability": [
+        "github-read",
+        "trusted-test-host"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 187,
+      "depends_on": [],
+      "research_ids": [
+        "A-004",
+        "A-009"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/releases/GATES.md"
+      ],
+      "spec": "development/tasks/release/MAT-REL-0007.md",
+      "owns": [
+        "docs/release/version-policy.md",
+        "scripts/release/bump_version.py"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Prerequisite evidence and independent specification review required; owner alone authorizes publishing"
+      ]
+    },
+    {
+      "id": "MAT-REL-0008",
+      "title": "Extend supported distribution targets and Python versions after qualification",
+      "subsystem": "release",
+      "type": "research",
+      "priority": 88,
+      "complexity": "expert",
+      "capability": [
+        "github-read",
+        "trusted-test-host"
+      ],
+      "status": "research_required",
+      "spec_version": 1,
+      "issue": 187,
+      "depends_on": [
+        "MAT-REL-0002"
+      ],
+      "research_ids": [
+        "A-004",
+        "A-009"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/releases/GATES.md"
+      ],
+      "spec": "development/tasks/release/MAT-REL-0008.md",
+      "owns": [
+        "docs/release/platform-qualification.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Prerequisite evidence and independent specification review required; owner alone authorizes publishing"
+      ]
+    },
+    {
+      "id": "MAT-REL-0009",
+      "title": "Harden release provenance, supply chain and reproducibility",
+      "subsystem": "release",
+      "type": "implementation",
+      "priority": 89,
+      "complexity": "large",
+      "capability": [
+        "github-read",
+        "trusted-test-host"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 187,
+      "depends_on": [
+        "MAT-REL-0002"
+      ],
+      "research_ids": [
+        "A-004",
+        "A-009"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/releases/GATES.md"
+      ],
+      "spec": "development/tasks/release/MAT-REL-0009.md",
+      "owns": [
+        "scripts/release/provenance.py",
+        "docs/release/provenance.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Prerequisite evidence and independent specification review required; owner alone authorizes publishing"
+      ]
+    },
+    {
+      "id": "MAT-REL-0010",
+      "title": "Publish subsequent capability milestones and maintain release quality",
+      "subsystem": "release",
+      "type": "integration",
+      "priority": 82,
+      "complexity": "expert",
+      "capability": [
+        "github-read",
+        "trusted-test-host"
+      ],
+      "status": "blocked",
+      "spec_version": 1,
+      "issue": 187,
+      "depends_on": [
+        "MAT-REL-0001",
+        "MAT-REL-0006",
+        "MAT-REL-0007"
+      ],
+      "research_ids": [
+        "A-004",
+        "A-009"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/releases/GATES.md"
+      ],
+      "spec": "development/tasks/release/MAT-REL-0010.md",
+      "owns": [
+        "development/releases/MILESTONES.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Prerequisite evidence and independent specification review required; owner alone authorizes publishing"
+      ]
+    }
+  ]
+}

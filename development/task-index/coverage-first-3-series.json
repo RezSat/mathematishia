@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "baseline": "35a70963130ca49beca2fb3de0117ff974a65898",
+  "tasks": [
+    {
+      "id": "MAT-SER-0401",
+      "title": "Rational telescoping finite-sum certificates",
+      "subsystem": "series",
+      "type": "implementation",
+      "priority": 77,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-SER-0301",
+        "MAT-SEM-0302"
+      ],
+      "research_ids": [
+        "ALG-063",
+        "ALG-064"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/series/MAT-SER-0401.md",
+      "owns": [
+        "crates/kernel/src/telescoping.rs",
+        "crates/kernel/tests/telescoping_mat_ser_0401.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent specification review, source/API reconciliation and verified prerequisite integration."
+      ]
+    },
+    {
+      "id": "MAT-SER-0402",
+      "title": "Hypergeometric Gosper and creative-telescoping design",
+      "subsystem": "series",
+      "type": "research",
+      "priority": 73,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read"
+      ],
+      "status": "research_required",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-SER-0401",
+        "MAT-ALG-0205"
+      ],
+      "research_ids": [
+        "ALG-063",
+        "ALG-064"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/series/MAT-SER-0402.md",
+      "owns": [
+        "development/architecture/MAT-SER-0402.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Primary mathematical theorem/design decision and independent review before implementation."
+      ]
+    },
+    {
+      "id": "MAT-SER-0403",
+      "title": "Asymptotic expansion with explicit remainder bounds",
+      "subsystem": "series",
+      "type": "implementation",
+      "priority": 77,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-NUM-0301"
+      ],
+      "research_ids": [
+        "ALG-014",
+        "ALG-064",
+        "ALG-065"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/series/MAT-SER-0403.md",
+      "owns": [
+        "crates/kernel/src/asymptotics.rs",
+        "crates/kernel/tests/asymptotics_mat_ser_0403.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent specification review, source/API reconciliation and verified prerequisite integration."
+      ]
+    }
+  ]
+}

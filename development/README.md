@@ -19,3 +19,5 @@ Concurrent release addition preserved: [release shard](task-index/releases.json)
 
 ## Coverage-first expansion
 Source baseline 35a70963130ca49beca2fb3de0117ff974a65898; branch work/coverage-first-185. [337-position direct ledger](capability-audit/coverage-first-direct.json), new coverage-first-* task shards, latest [checkpoint](coordinator/CHECKPOINT.md). 217 specification IDs; draft/ research only, no ready/completed promotion. Bounded candidate links and parity planning are not comprehensive mathematical decomposition. Owner scope remains active.
+
+Breadth batch 3 adds advanced bounded slices and targeted research; 247 spec IDs, 80/80 algorithm traceability. See [coverage ledger](capability-audit/coverage-first-direct.json) and latest checkpoint. No readiness promotion or verified full scope.

@@ -233,6 +233,201 @@
       ],
       "status": "bounded_specification_drafted",
       "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+    },
+    {
+      "id": "X-026",
+      "title": "Ordered Groebner bases and full certified F4-style scheduler",
+      "task_ids": [
+        "MAT-ALG-0901",
+        "MAT-ALG-0902"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+    },
+    {
+      "id": "X-027",
+      "title": "Rational reconstruction from modular residues",
+      "task_ids": [
+        "MAT-ALG-0903"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+    },
+    {
+      "id": "X-028",
+      "title": "Characteristic-p square-free factorization in finite extensions",
+      "task_ids": [
+        "MAT-ALG-0904"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+    },
+    {
+      "id": "X-029",
+      "title": "Exact complex algebraic identity and arithmetic",
+      "task_ids": [
+        "MAT-ALG-0905",
+        "MAT-ALG-0906"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+    },
+    {
+      "id": "X-030",
+      "title": "Scoped elementary integration decision and named non-elementary primitives",
+      "task_ids": [
+        "MAT-CAL-0901",
+        "MAT-CAL-0904"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+    },
+    {
+      "id": "X-031",
+      "title": "Differential tower derivation and normal Hermite reduction",
+      "task_ids": [
+        "MAT-CAL-0902",
+        "MAT-CAL-0903"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+    },
+    {
+      "id": "X-032",
+      "title": "Discrete Fourier transform and FFT",
+      "task_ids": [
+        "MAT-SER-0901"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+    },
+    {
+      "id": "X-033",
+      "title": "Exact NTT polynomial convolution",
+      "task_ids": [
+        "MAT-ALG-0907"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+    },
+    {
+      "id": "X-034",
+      "title": "Continued fractions and Pell equations",
+      "task_ids": [
+        "MAT-NTH-0901"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+    },
+    {
+      "id": "X-035",
+      "title": "Arithmetic functions and prime sieve",
+      "task_ids": [
+        "MAT-NTH-0902"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+    },
+    {
+      "id": "X-036",
+      "title": "Negative-edge shortest paths, SCC and bipartite matching",
+      "task_ids": [
+        "MAT-DIS-0901",
+        "MAT-DIS-0902"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+    },
+    {
+      "id": "X-037",
+      "title": "Validated finite-difference PDE reference methods",
+      "task_ids": [
+        "MAT-ODE-0901",
+        "MAT-ODE-0902"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+    },
+    {
+      "id": "X-038",
+      "title": "Forward automatic differentiation",
+      "task_ids": [
+        "MAT-NUM-0901"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+    },
+    {
+      "id": "X-039",
+      "title": "Additional continuous distribution families",
+      "task_ids": [
+        "MAT-STA-0901"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+    },
+    {
+      "id": "X-040",
+      "title": "Multinomial and Dirichlet-multinomial",
+      "task_ids": [
+        "MAT-STA-0902"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+    },
+    {
+      "id": "X-041",
+      "title": "Principal component analysis",
+      "task_ids": [
+        "MAT-STA-0903"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+    },
+    {
+      "id": "X-042",
+      "title": "Fixed-income duration and convexity",
+      "task_ids": [
+        "MAT-APP-0901"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+    },
+    {
+      "id": "X-043",
+      "title": "Exact polygon triangulation",
+      "task_ids": [
+        "MAT-GEO-0901"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+    },
+    {
+      "id": "X-044",
+      "title": "Exact convex polyhedron measures",
+      "task_ids": [
+        "MAT-GEO-0902"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+    },
+    {
+      "id": "X-045",
+      "title": "Validated streamline data",
+      "task_ids": [
+        "MAT-VIS-0901"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+    },
+    {
+      "id": "X-046",
+      "title": "Checked applied mathematical derivations",
+      "task_ids": [
+        "MAT-EDU-0901"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
     }
   ]
 }

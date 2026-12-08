@@ -25,3 +25,6 @@ Private checked result/certificate construction, original guards and source bind
 - ALG-065: [Laplace, Fourier and special-function algorithms with domains](../../research/34_UNDERGRADUATE_AND_APPLIED_ALGORITHMS.md)
 - ALG-072: [inverse trigonometric and parametric equation sets](../../research/38_REMAINING_DOMAIN_ALGORITHMS.md)
 - [Owner scope](../../contracts/task-library-owner-scope.md)
+
+## Reference verification addendum
+External reference check: NIST DLMF §4.13, equation 4.13.1 and real-branch description, https://dlmf.nist.gov/4.13, opened in this session. Real branch ranges agree; independent numerical proof review remains.

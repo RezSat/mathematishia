@@ -24,3 +24,6 @@ Private checked result/certificate construction, original guards and source bind
 - ALG-065: [Laplace, Fourier and special-function algorithms with domains](../../research/34_UNDERGRADUATE_AND_APPLIED_ALGORITHMS.md)
 - ALG-073: [differential equations — symbolic classifications and verified solutions](../../research/38_REMAINING_DOMAIN_ALGORITHMS.md)
 - [Owner scope](../../contracts/task-library-owner-scope.md)
+
+## Reference verification addendum
+External reference check: NIST DLMF §9.2, equations 9.2.1 and 9.2.3–9.2.6, https://dlmf.nist.gov/9.2, opened in this session. The stated Airy equation and initial constants agree; independent algorithm review remains.

@@ -126,7 +126,14 @@
         "MAT-NUM-0103"
       ],
       "public_parity_task_ids": [
-        "MAT-API-0619"
+        "MAT-API-0619",
+        "MAT-API-2096",
+        "MAT-API-2097",
+        "MAT-API-2098",
+        "MAT-API-2099",
+        "MAT-API-2100",
+        "MAT-API-2101",
+        "MAT-API-2102"
       ],
       "source_evidence": "See A.json/B.json partial source classification; not independent execution.",
       "planning_status": "partial_scope_only",
@@ -155,7 +162,14 @@
         "MAT-API-0802",
         "MAT-API-1103",
         "MAT-API-1201",
-        "MAT-API-1302"
+        "MAT-API-1302",
+        "MAT-API-2096",
+        "MAT-API-2097",
+        "MAT-API-2098",
+        "MAT-API-2099",
+        "MAT-API-2100",
+        "MAT-API-2101",
+        "MAT-API-2102"
       ],
       "source_evidence": "See A.json/B.json partial source classification; not independent execution.",
       "planning_status": "partial_scope_only",
@@ -179,7 +193,14 @@
       "public_parity_task_ids": [
         "MAT-API-0619",
         "MAT-API-1103",
-        "MAT-API-1302"
+        "MAT-API-1302",
+        "MAT-API-2096",
+        "MAT-API-2097",
+        "MAT-API-2098",
+        "MAT-API-2099",
+        "MAT-API-2100",
+        "MAT-API-2101",
+        "MAT-API-2102"
       ],
       "source_evidence": "See A.json/B.json partial source classification; not independent execution.",
       "planning_status": "partial_scope_only",
@@ -197,7 +218,14 @@
         "MAT-NUM-0701"
       ],
       "public_parity_task_ids": [
-        "MAT-API-0619"
+        "MAT-API-0619",
+        "MAT-API-2096",
+        "MAT-API-2097",
+        "MAT-API-2098",
+        "MAT-API-2099",
+        "MAT-API-2100",
+        "MAT-API-2101",
+        "MAT-API-2102"
       ],
       "source_evidence": "See A.json/B.json partial source classification; not independent execution.",
       "planning_status": "partial_scope_only",
@@ -665,7 +693,13 @@
       ],
       "public_parity_task_ids": [
         "MAT-API-0302",
-        "MAT-API-0617"
+        "MAT-API-0617",
+        "MAT-API-2085",
+        "MAT-API-2086",
+        "MAT-API-2087",
+        "MAT-API-2088",
+        "MAT-API-2089",
+        "MAT-API-2090"
       ],
       "source_evidence": "See A.json/B.json partial source classification; not independent execution.",
       "planning_status": "partial_scope_only",
@@ -712,7 +746,12 @@
         "MAT-API-0302",
         "MAT-API-0616",
         "MAT-API-0810",
-        "MAT-API-1204"
+        "MAT-API-1204",
+        "MAT-API-2080",
+        "MAT-API-2081",
+        "MAT-API-2082",
+        "MAT-API-2083",
+        "MAT-API-2084"
       ],
       "source_evidence": "See A.json/B.json partial source classification; not independent execution.",
       "planning_status": "partial_scope_only",
@@ -782,7 +821,12 @@
         "MAT-API-0501",
         "MAT-API-0616",
         "MAT-API-0801",
-        "MAT-API-1002"
+        "MAT-API-1002",
+        "MAT-API-2080",
+        "MAT-API-2081",
+        "MAT-API-2082",
+        "MAT-API-2083",
+        "MAT-API-2084"
       ],
       "source_evidence": "See A.json/B.json partial source classification; not independent execution.",
       "planning_status": "partial_scope_only",
@@ -1651,7 +1695,12 @@
         "MAT-API-0303",
         "MAT-API-0616",
         "MAT-API-0810",
-        "MAT-API-1002"
+        "MAT-API-1002",
+        "MAT-API-2080",
+        "MAT-API-2081",
+        "MAT-API-2082",
+        "MAT-API-2083",
+        "MAT-API-2084"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -2509,7 +2558,12 @@
         "MAT-API-2025",
         "MAT-API-2026",
         "MAT-API-2027",
-        "MAT-API-2028"
+        "MAT-API-2028",
+        "MAT-API-2091",
+        "MAT-API-2092",
+        "MAT-API-2093",
+        "MAT-API-2094",
+        "MAT-API-2095"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -3291,7 +3345,12 @@
         "MAT-API-2037",
         "MAT-API-2038",
         "MAT-API-2039",
-        "MAT-API-2040"
+        "MAT-API-2040",
+        "MAT-API-2091",
+        "MAT-API-2092",
+        "MAT-API-2093",
+        "MAT-API-2094",
+        "MAT-API-2095"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -3323,7 +3382,12 @@
         "MAT-API-2037",
         "MAT-API-2038",
         "MAT-API-2039",
-        "MAT-API-2040"
+        "MAT-API-2040",
+        "MAT-API-2091",
+        "MAT-API-2092",
+        "MAT-API-2093",
+        "MAT-API-2094",
+        "MAT-API-2095"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -4479,7 +4543,10 @@
         "MAT-API-2055",
         "MAT-API-2056",
         "MAT-API-2057",
-        "MAT-API-2058"
+        "MAT-API-2058",
+        "MAT-API-2059",
+        "MAT-API-2060",
+        "MAT-API-2061"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -4510,7 +4577,10 @@
         "MAT-API-2055",
         "MAT-API-2056",
         "MAT-API-2057",
-        "MAT-API-2058"
+        "MAT-API-2058",
+        "MAT-API-2059",
+        "MAT-API-2060",
+        "MAT-API-2061"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -4548,7 +4618,10 @@
         "MAT-API-2055",
         "MAT-API-2056",
         "MAT-API-2057",
-        "MAT-API-2058"
+        "MAT-API-2058",
+        "MAT-API-2059",
+        "MAT-API-2060",
+        "MAT-API-2061"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -4611,7 +4684,10 @@
         "MAT-API-0811",
         "MAT-API-1102",
         "MAT-API-1104",
-        "MAT-API-1203"
+        "MAT-API-1203",
+        "MAT-API-2059",
+        "MAT-API-2060",
+        "MAT-API-2061"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -4637,7 +4713,10 @@
         "MAT-API-0612",
         "MAT-API-0807",
         "MAT-API-1004",
-        "MAT-API-1203"
+        "MAT-API-1203",
+        "MAT-API-2059",
+        "MAT-API-2060",
+        "MAT-API-2061"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -4660,7 +4739,13 @@
         "MAT-API-0305",
         "MAT-API-0613",
         "MAT-API-1001",
-        "MAT-API-1204"
+        "MAT-API-1204",
+        "MAT-API-2062",
+        "MAT-API-2063",
+        "MAT-API-2064",
+        "MAT-API-2065",
+        "MAT-API-2066",
+        "MAT-API-2067"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -4677,7 +4762,13 @@
       ],
       "public_parity_task_ids": [
         "MAT-API-0305",
-        "MAT-API-0613"
+        "MAT-API-0613",
+        "MAT-API-2062",
+        "MAT-API-2063",
+        "MAT-API-2064",
+        "MAT-API-2065",
+        "MAT-API-2066",
+        "MAT-API-2067"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -4699,7 +4790,13 @@
         "MAT-API-0305",
         "MAT-API-0613",
         "MAT-API-1001",
-        "MAT-API-1204"
+        "MAT-API-1204",
+        "MAT-API-2062",
+        "MAT-API-2063",
+        "MAT-API-2064",
+        "MAT-API-2065",
+        "MAT-API-2066",
+        "MAT-API-2067"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -4716,7 +4813,13 @@
       ],
       "public_parity_task_ids": [
         "MAT-API-0305",
-        "MAT-API-0613"
+        "MAT-API-0613",
+        "MAT-API-2062",
+        "MAT-API-2063",
+        "MAT-API-2064",
+        "MAT-API-2065",
+        "MAT-API-2066",
+        "MAT-API-2067"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -4735,7 +4838,13 @@
       "public_parity_task_ids": [
         "MAT-API-0305",
         "MAT-API-0613",
-        "MAT-API-1205"
+        "MAT-API-1205",
+        "MAT-API-2062",
+        "MAT-API-2063",
+        "MAT-API-2064",
+        "MAT-API-2065",
+        "MAT-API-2066",
+        "MAT-API-2067"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -4754,7 +4863,13 @@
       "public_parity_task_ids": [
         "MAT-API-0305",
         "MAT-API-0613",
-        "MAT-API-1205"
+        "MAT-API-1205",
+        "MAT-API-2062",
+        "MAT-API-2063",
+        "MAT-API-2064",
+        "MAT-API-2065",
+        "MAT-API-2066",
+        "MAT-API-2067"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -4773,7 +4888,13 @@
       "public_parity_task_ids": [
         "MAT-API-0305",
         "MAT-API-0613",
-        "MAT-API-1205"
+        "MAT-API-1205",
+        "MAT-API-2062",
+        "MAT-API-2063",
+        "MAT-API-2064",
+        "MAT-API-2065",
+        "MAT-API-2066",
+        "MAT-API-2067"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -4805,7 +4926,13 @@
         "MAT-API-1103",
         "MAT-API-1202",
         "MAT-API-1205",
-        "MAT-API-1303"
+        "MAT-API-1303",
+        "MAT-API-2062",
+        "MAT-API-2063",
+        "MAT-API-2064",
+        "MAT-API-2065",
+        "MAT-API-2066",
+        "MAT-API-2067"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -4826,7 +4953,13 @@
         "MAT-API-0305",
         "MAT-API-0613",
         "MAT-API-1101",
-        "MAT-API-1205"
+        "MAT-API-1205",
+        "MAT-API-2062",
+        "MAT-API-2063",
+        "MAT-API-2064",
+        "MAT-API-2065",
+        "MAT-API-2066",
+        "MAT-API-2067"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -4849,7 +4982,13 @@
         "MAT-API-0305",
         "MAT-API-0613",
         "MAT-API-1001",
-        "MAT-API-1204"
+        "MAT-API-1204",
+        "MAT-API-2062",
+        "MAT-API-2063",
+        "MAT-API-2064",
+        "MAT-API-2065",
+        "MAT-API-2066",
+        "MAT-API-2067"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -4879,7 +5018,13 @@
         "MAT-API-1001",
         "MAT-API-1101",
         "MAT-API-1202",
-        "MAT-API-1303"
+        "MAT-API-1303",
+        "MAT-API-2062",
+        "MAT-API-2063",
+        "MAT-API-2064",
+        "MAT-API-2065",
+        "MAT-API-2066",
+        "MAT-API-2067"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -4907,7 +5052,13 @@
         "MAT-API-0806",
         "MAT-API-1001",
         "MAT-API-1202",
-        "MAT-API-1303"
+        "MAT-API-1303",
+        "MAT-API-2062",
+        "MAT-API-2063",
+        "MAT-API-2064",
+        "MAT-API-2065",
+        "MAT-API-2066",
+        "MAT-API-2067"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -4931,7 +5082,13 @@
         "MAT-API-0613",
         "MAT-API-0806",
         "MAT-API-1001",
-        "MAT-API-1101"
+        "MAT-API-1101",
+        "MAT-API-2062",
+        "MAT-API-2063",
+        "MAT-API-2064",
+        "MAT-API-2065",
+        "MAT-API-2066",
+        "MAT-API-2067"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -4953,7 +5110,13 @@
         "MAT-API-0305",
         "MAT-API-0613",
         "MAT-API-1001",
-        "MAT-API-1101"
+        "MAT-API-1101",
+        "MAT-API-2062",
+        "MAT-API-2063",
+        "MAT-API-2064",
+        "MAT-API-2065",
+        "MAT-API-2066",
+        "MAT-API-2067"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -4997,7 +5160,13 @@
         "MAT-API-1103",
         "MAT-API-1202",
         "MAT-API-1203",
-        "MAT-API-1303"
+        "MAT-API-1303",
+        "MAT-API-2062",
+        "MAT-API-2063",
+        "MAT-API-2064",
+        "MAT-API-2065",
+        "MAT-API-2066",
+        "MAT-API-2067"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5018,7 +5187,13 @@
       "public_parity_task_ids": [
         "MAT-API-0305",
         "MAT-API-0613",
-        "MAT-API-1001"
+        "MAT-API-1001",
+        "MAT-API-2062",
+        "MAT-API-2063",
+        "MAT-API-2064",
+        "MAT-API-2065",
+        "MAT-API-2066",
+        "MAT-API-2067"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5040,7 +5215,13 @@
         "MAT-API-0305",
         "MAT-API-0613",
         "MAT-API-1001",
-        "MAT-API-1103"
+        "MAT-API-1103",
+        "MAT-API-2062",
+        "MAT-API-2063",
+        "MAT-API-2064",
+        "MAT-API-2065",
+        "MAT-API-2066",
+        "MAT-API-2067"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5084,7 +5265,13 @@
         "MAT-API-1001",
         "MAT-API-1103",
         "MAT-API-1202",
-        "MAT-API-1303"
+        "MAT-API-1303",
+        "MAT-API-2062",
+        "MAT-API-2063",
+        "MAT-API-2064",
+        "MAT-API-2065",
+        "MAT-API-2066",
+        "MAT-API-2067"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5114,7 +5301,13 @@
         "MAT-API-1101",
         "MAT-API-1102",
         "MAT-API-1203",
-        "MAT-API-1303"
+        "MAT-API-1303",
+        "MAT-API-2062",
+        "MAT-API-2063",
+        "MAT-API-2064",
+        "MAT-API-2065",
+        "MAT-API-2066",
+        "MAT-API-2067"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5134,7 +5327,13 @@
       "public_parity_task_ids": [
         "MAT-API-0305",
         "MAT-API-0613",
-        "MAT-API-1204"
+        "MAT-API-1204",
+        "MAT-API-2062",
+        "MAT-API-2063",
+        "MAT-API-2064",
+        "MAT-API-2065",
+        "MAT-API-2066",
+        "MAT-API-2067"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5158,7 +5357,12 @@
         "MAT-API-0614",
         "MAT-API-0811",
         "MAT-API-1205",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2068",
+        "MAT-API-2069",
+        "MAT-API-2070",
+        "MAT-API-2071",
+        "MAT-API-2072"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5181,7 +5385,12 @@
         "MAT-API-0305",
         "MAT-API-0614",
         "MAT-API-0811",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2068",
+        "MAT-API-2069",
+        "MAT-API-2070",
+        "MAT-API-2071",
+        "MAT-API-2072"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5199,7 +5408,12 @@
       ],
       "public_parity_task_ids": [
         "MAT-API-0305",
-        "MAT-API-0614"
+        "MAT-API-0614",
+        "MAT-API-2068",
+        "MAT-API-2069",
+        "MAT-API-2070",
+        "MAT-API-2071",
+        "MAT-API-2072"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5219,7 +5433,12 @@
       "public_parity_task_ids": [
         "MAT-API-0305",
         "MAT-API-0614",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2068",
+        "MAT-API-2069",
+        "MAT-API-2070",
+        "MAT-API-2071",
+        "MAT-API-2072"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5238,7 +5457,12 @@
       "public_parity_task_ids": [
         "MAT-API-0305",
         "MAT-API-0614",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2068",
+        "MAT-API-2069",
+        "MAT-API-2070",
+        "MAT-API-2071",
+        "MAT-API-2072"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5256,7 +5480,12 @@
       "public_parity_task_ids": [
         "MAT-API-0305",
         "MAT-API-0614",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2068",
+        "MAT-API-2069",
+        "MAT-API-2070",
+        "MAT-API-2071",
+        "MAT-API-2072"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5275,7 +5504,12 @@
       "public_parity_task_ids": [
         "MAT-API-0305",
         "MAT-API-0614",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2068",
+        "MAT-API-2069",
+        "MAT-API-2070",
+        "MAT-API-2071",
+        "MAT-API-2072"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5299,7 +5533,12 @@
         "MAT-API-0305",
         "MAT-API-0614",
         "MAT-API-1205",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2068",
+        "MAT-API-2069",
+        "MAT-API-2070",
+        "MAT-API-2071",
+        "MAT-API-2072"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5327,7 +5566,12 @@
         "MAT-API-2020",
         "MAT-API-2021",
         "MAT-API-2022",
-        "MAT-API-2023"
+        "MAT-API-2023",
+        "MAT-API-2068",
+        "MAT-API-2069",
+        "MAT-API-2070",
+        "MAT-API-2071",
+        "MAT-API-2072"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5352,7 +5596,12 @@
         "MAT-API-0614",
         "MAT-API-0811",
         "MAT-API-1003",
-        "MAT-API-1205"
+        "MAT-API-1205",
+        "MAT-API-2068",
+        "MAT-API-2069",
+        "MAT-API-2070",
+        "MAT-API-2071",
+        "MAT-API-2072"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5374,7 +5623,12 @@
         "MAT-API-0614",
         "MAT-API-0811",
         "MAT-API-1003",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2068",
+        "MAT-API-2069",
+        "MAT-API-2070",
+        "MAT-API-2071",
+        "MAT-API-2072"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5397,7 +5651,12 @@
         "MAT-API-0305",
         "MAT-API-0614",
         "MAT-API-0811",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2068",
+        "MAT-API-2069",
+        "MAT-API-2070",
+        "MAT-API-2071",
+        "MAT-API-2072"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5421,7 +5680,12 @@
         "MAT-API-0305",
         "MAT-API-0614",
         "MAT-API-0811",
-        "MAT-API-1205"
+        "MAT-API-1205",
+        "MAT-API-2068",
+        "MAT-API-2069",
+        "MAT-API-2070",
+        "MAT-API-2071",
+        "MAT-API-2072"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5444,7 +5708,12 @@
       "public_parity_task_ids": [
         "MAT-API-0305",
         "MAT-API-0614",
-        "MAT-API-0811"
+        "MAT-API-0811",
+        "MAT-API-2068",
+        "MAT-API-2069",
+        "MAT-API-2070",
+        "MAT-API-2071",
+        "MAT-API-2072"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5467,7 +5736,12 @@
         "MAT-API-0305",
         "MAT-API-0614",
         "MAT-API-0811",
-        "MAT-API-1205"
+        "MAT-API-1205",
+        "MAT-API-2068",
+        "MAT-API-2069",
+        "MAT-API-2070",
+        "MAT-API-2071",
+        "MAT-API-2072"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5492,7 +5766,14 @@
         "MAT-API-0615",
         "MAT-API-0808",
         "MAT-API-0812",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2073",
+        "MAT-API-2074",
+        "MAT-API-2075",
+        "MAT-API-2076",
+        "MAT-API-2077",
+        "MAT-API-2078",
+        "MAT-API-2079"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5512,7 +5793,14 @@
       "public_parity_task_ids": [
         "MAT-API-0305",
         "MAT-API-0615",
-        "MAT-API-0808"
+        "MAT-API-0808",
+        "MAT-API-2073",
+        "MAT-API-2074",
+        "MAT-API-2075",
+        "MAT-API-2076",
+        "MAT-API-2077",
+        "MAT-API-2078",
+        "MAT-API-2079"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5536,7 +5824,14 @@
         "MAT-API-0615",
         "MAT-API-0808",
         "MAT-API-0812",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2073",
+        "MAT-API-2074",
+        "MAT-API-2075",
+        "MAT-API-2076",
+        "MAT-API-2077",
+        "MAT-API-2078",
+        "MAT-API-2079"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5560,7 +5855,14 @@
         "MAT-API-0615",
         "MAT-API-0808",
         "MAT-API-0812",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2073",
+        "MAT-API-2074",
+        "MAT-API-2075",
+        "MAT-API-2076",
+        "MAT-API-2077",
+        "MAT-API-2078",
+        "MAT-API-2079"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5588,7 +5890,14 @@
         "MAT-API-0615",
         "MAT-API-0808",
         "MAT-API-0809",
-        "MAT-API-1004"
+        "MAT-API-1004",
+        "MAT-API-2073",
+        "MAT-API-2074",
+        "MAT-API-2075",
+        "MAT-API-2076",
+        "MAT-API-2077",
+        "MAT-API-2078",
+        "MAT-API-2079"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5613,7 +5922,14 @@
         "MAT-API-0305",
         "MAT-API-0615",
         "MAT-API-0808",
-        "MAT-API-1204"
+        "MAT-API-1204",
+        "MAT-API-2073",
+        "MAT-API-2074",
+        "MAT-API-2075",
+        "MAT-API-2076",
+        "MAT-API-2077",
+        "MAT-API-2078",
+        "MAT-API-2079"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5643,7 +5959,14 @@
         "MAT-API-0615",
         "MAT-API-0808",
         "MAT-API-0809",
-        "MAT-API-1204"
+        "MAT-API-1204",
+        "MAT-API-2073",
+        "MAT-API-2074",
+        "MAT-API-2075",
+        "MAT-API-2076",
+        "MAT-API-2077",
+        "MAT-API-2078",
+        "MAT-API-2079"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5671,7 +5994,14 @@
         "MAT-API-0305",
         "MAT-API-0615",
         "MAT-API-0808",
-        "MAT-API-1204"
+        "MAT-API-1204",
+        "MAT-API-2073",
+        "MAT-API-2074",
+        "MAT-API-2075",
+        "MAT-API-2076",
+        "MAT-API-2077",
+        "MAT-API-2078",
+        "MAT-API-2079"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5689,7 +6019,14 @@
       ],
       "public_parity_task_ids": [
         "MAT-API-0305",
-        "MAT-API-0615"
+        "MAT-API-0615",
+        "MAT-API-2073",
+        "MAT-API-2074",
+        "MAT-API-2075",
+        "MAT-API-2076",
+        "MAT-API-2077",
+        "MAT-API-2078",
+        "MAT-API-2079"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5707,7 +6044,14 @@
       ],
       "public_parity_task_ids": [
         "MAT-API-0305",
-        "MAT-API-0615"
+        "MAT-API-0615",
+        "MAT-API-2073",
+        "MAT-API-2074",
+        "MAT-API-2075",
+        "MAT-API-2076",
+        "MAT-API-2077",
+        "MAT-API-2078",
+        "MAT-API-2079"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5744,7 +6088,14 @@
         "MAT-API-0809",
         "MAT-API-1004",
         "MAT-API-1204",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2073",
+        "MAT-API-2074",
+        "MAT-API-2075",
+        "MAT-API-2076",
+        "MAT-API-2077",
+        "MAT-API-2078",
+        "MAT-API-2079"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5782,7 +6133,14 @@
         "MAT-API-1004",
         "MAT-API-1104",
         "MAT-API-1204",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2073",
+        "MAT-API-2074",
+        "MAT-API-2075",
+        "MAT-API-2076",
+        "MAT-API-2077",
+        "MAT-API-2078",
+        "MAT-API-2079"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5818,7 +6176,14 @@
         "MAT-API-1004",
         "MAT-API-1104",
         "MAT-API-1204",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2073",
+        "MAT-API-2074",
+        "MAT-API-2075",
+        "MAT-API-2076",
+        "MAT-API-2077",
+        "MAT-API-2078",
+        "MAT-API-2079"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5848,7 +6213,14 @@
         "MAT-API-0809",
         "MAT-API-1104",
         "MAT-API-1204",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2073",
+        "MAT-API-2074",
+        "MAT-API-2075",
+        "MAT-API-2076",
+        "MAT-API-2077",
+        "MAT-API-2078",
+        "MAT-API-2079"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5886,7 +6258,14 @@
         "MAT-API-1104",
         "MAT-API-1202",
         "MAT-API-1204",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2073",
+        "MAT-API-2074",
+        "MAT-API-2075",
+        "MAT-API-2076",
+        "MAT-API-2077",
+        "MAT-API-2078",
+        "MAT-API-2079"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5906,7 +6285,14 @@
       "public_parity_task_ids": [
         "MAT-API-0305",
         "MAT-API-0615",
-        "MAT-API-1104"
+        "MAT-API-1104",
+        "MAT-API-2073",
+        "MAT-API-2074",
+        "MAT-API-2075",
+        "MAT-API-2076",
+        "MAT-API-2077",
+        "MAT-API-2078",
+        "MAT-API-2079"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5949,7 +6335,14 @@
         "MAT-API-0809",
         "MAT-API-1104",
         "MAT-API-1204",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2073",
+        "MAT-API-2074",
+        "MAT-API-2075",
+        "MAT-API-2076",
+        "MAT-API-2077",
+        "MAT-API-2078",
+        "MAT-API-2079"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -5978,7 +6371,14 @@
         "MAT-API-0305",
         "MAT-API-0615",
         "MAT-API-0808",
-        "MAT-API-1004"
+        "MAT-API-1004",
+        "MAT-API-2073",
+        "MAT-API-2074",
+        "MAT-API-2075",
+        "MAT-API-2076",
+        "MAT-API-2077",
+        "MAT-API-2078",
+        "MAT-API-2079"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -6024,7 +6424,14 @@
         "MAT-API-1004",
         "MAT-API-1104",
         "MAT-API-1204",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2073",
+        "MAT-API-2074",
+        "MAT-API-2075",
+        "MAT-API-2076",
+        "MAT-API-2077",
+        "MAT-API-2078",
+        "MAT-API-2079"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -6045,7 +6452,14 @@
         "MAT-API-0305",
         "MAT-API-0615",
         "MAT-API-0808",
-        "MAT-API-0809"
+        "MAT-API-0809",
+        "MAT-API-2073",
+        "MAT-API-2074",
+        "MAT-API-2075",
+        "MAT-API-2076",
+        "MAT-API-2077",
+        "MAT-API-2078",
+        "MAT-API-2079"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -6082,7 +6496,12 @@
         "MAT-API-0810",
         "MAT-API-1002",
         "MAT-API-1104",
-        "MAT-API-1204"
+        "MAT-API-1204",
+        "MAT-API-2080",
+        "MAT-API-2081",
+        "MAT-API-2082",
+        "MAT-API-2083",
+        "MAT-API-2084"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -6105,7 +6524,12 @@
         "MAT-API-0306",
         "MAT-API-0616",
         "MAT-API-0810",
-        "MAT-API-1104"
+        "MAT-API-1104",
+        "MAT-API-2080",
+        "MAT-API-2081",
+        "MAT-API-2082",
+        "MAT-API-2083",
+        "MAT-API-2084"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -6122,7 +6546,12 @@
       ],
       "public_parity_task_ids": [
         "MAT-API-0306",
-        "MAT-API-0616"
+        "MAT-API-0616",
+        "MAT-API-2080",
+        "MAT-API-2081",
+        "MAT-API-2082",
+        "MAT-API-2083",
+        "MAT-API-2084"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -6149,7 +6578,12 @@
         "MAT-API-0810",
         "MAT-API-1002",
         "MAT-API-1104",
-        "MAT-API-1204"
+        "MAT-API-1204",
+        "MAT-API-2080",
+        "MAT-API-2081",
+        "MAT-API-2082",
+        "MAT-API-2083",
+        "MAT-API-2084"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -6170,7 +6604,12 @@
         "MAT-API-0306",
         "MAT-API-0616",
         "MAT-API-0810",
-        "MAT-API-1104"
+        "MAT-API-1104",
+        "MAT-API-2080",
+        "MAT-API-2081",
+        "MAT-API-2082",
+        "MAT-API-2083",
+        "MAT-API-2084"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -6206,7 +6645,12 @@
         "MAT-API-2008",
         "MAT-API-2009",
         "MAT-API-2010",
-        "MAT-API-2011"
+        "MAT-API-2011",
+        "MAT-API-2080",
+        "MAT-API-2081",
+        "MAT-API-2082",
+        "MAT-API-2083",
+        "MAT-API-2084"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -6235,7 +6679,12 @@
         "MAT-API-0810",
         "MAT-API-1002",
         "MAT-API-1104",
-        "MAT-API-1204"
+        "MAT-API-1204",
+        "MAT-API-2080",
+        "MAT-API-2081",
+        "MAT-API-2082",
+        "MAT-API-2083",
+        "MAT-API-2084"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -6265,7 +6714,12 @@
         "MAT-API-0810",
         "MAT-API-1002",
         "MAT-API-1204",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2080",
+        "MAT-API-2081",
+        "MAT-API-2082",
+        "MAT-API-2083",
+        "MAT-API-2084"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -6293,7 +6747,12 @@
         "MAT-API-0810",
         "MAT-API-1002",
         "MAT-API-1204",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2080",
+        "MAT-API-2081",
+        "MAT-API-2082",
+        "MAT-API-2083",
+        "MAT-API-2084"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -6316,7 +6775,12 @@
         "MAT-API-0306",
         "MAT-API-0616",
         "MAT-API-1002",
-        "MAT-API-1204"
+        "MAT-API-1204",
+        "MAT-API-2080",
+        "MAT-API-2081",
+        "MAT-API-2082",
+        "MAT-API-2083",
+        "MAT-API-2084"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -6459,7 +6923,12 @@
         "MAT-API-1203",
         "MAT-API-1204",
         "MAT-API-1301",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2080",
+        "MAT-API-2081",
+        "MAT-API-2082",
+        "MAT-API-2083",
+        "MAT-API-2084"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -6485,7 +6954,13 @@
         "MAT-API-0306",
         "MAT-API-0617",
         "MAT-API-0812",
-        "MAT-API-1303"
+        "MAT-API-1303",
+        "MAT-API-2085",
+        "MAT-API-2086",
+        "MAT-API-2087",
+        "MAT-API-2088",
+        "MAT-API-2089",
+        "MAT-API-2090"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -6507,7 +6982,13 @@
         "MAT-API-0306",
         "MAT-API-0617",
         "MAT-API-0812",
-        "MAT-API-1303"
+        "MAT-API-1303",
+        "MAT-API-2085",
+        "MAT-API-2086",
+        "MAT-API-2087",
+        "MAT-API-2088",
+        "MAT-API-2089",
+        "MAT-API-2090"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -6530,7 +7011,13 @@
         "MAT-API-0306",
         "MAT-API-0617",
         "MAT-API-0812",
-        "MAT-API-1303"
+        "MAT-API-1303",
+        "MAT-API-2085",
+        "MAT-API-2086",
+        "MAT-API-2087",
+        "MAT-API-2088",
+        "MAT-API-2089",
+        "MAT-API-2090"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -6549,7 +7036,13 @@
       "public_parity_task_ids": [
         "MAT-API-0306",
         "MAT-API-0617",
-        "MAT-API-0812"
+        "MAT-API-0812",
+        "MAT-API-2085",
+        "MAT-API-2086",
+        "MAT-API-2087",
+        "MAT-API-2088",
+        "MAT-API-2089",
+        "MAT-API-2090"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -6572,7 +7065,13 @@
         "MAT-API-0617",
         "MAT-API-0808",
         "MAT-API-0812",
-        "MAT-API-1303"
+        "MAT-API-1303",
+        "MAT-API-2085",
+        "MAT-API-2086",
+        "MAT-API-2087",
+        "MAT-API-2088",
+        "MAT-API-2089",
+        "MAT-API-2090"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -6592,7 +7091,13 @@
       "public_parity_task_ids": [
         "MAT-API-0306",
         "MAT-API-0617",
-        "MAT-API-1303"
+        "MAT-API-1303",
+        "MAT-API-2085",
+        "MAT-API-2086",
+        "MAT-API-2087",
+        "MAT-API-2088",
+        "MAT-API-2089",
+        "MAT-API-2090"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -6608,7 +7113,13 @@
       ],
       "public_parity_task_ids": [
         "MAT-API-0306",
-        "MAT-API-0617"
+        "MAT-API-0617",
+        "MAT-API-2085",
+        "MAT-API-2086",
+        "MAT-API-2087",
+        "MAT-API-2088",
+        "MAT-API-2089",
+        "MAT-API-2090"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -6624,7 +7135,13 @@
       ],
       "public_parity_task_ids": [
         "MAT-API-0306",
-        "MAT-API-0617"
+        "MAT-API-0617",
+        "MAT-API-2085",
+        "MAT-API-2086",
+        "MAT-API-2087",
+        "MAT-API-2088",
+        "MAT-API-2089",
+        "MAT-API-2090"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -6640,7 +7157,13 @@
       ],
       "public_parity_task_ids": [
         "MAT-API-0306",
-        "MAT-API-0617"
+        "MAT-API-0617",
+        "MAT-API-2085",
+        "MAT-API-2086",
+        "MAT-API-2087",
+        "MAT-API-2088",
+        "MAT-API-2089",
+        "MAT-API-2090"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -6659,7 +7182,13 @@
       ],
       "public_parity_task_ids": [
         "MAT-API-0306",
-        "MAT-API-0617"
+        "MAT-API-0617",
+        "MAT-API-2085",
+        "MAT-API-2086",
+        "MAT-API-2087",
+        "MAT-API-2088",
+        "MAT-API-2089",
+        "MAT-API-2090"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -6701,7 +7230,12 @@
         "MAT-API-1104",
         "MAT-API-1202",
         "MAT-API-1303",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2091",
+        "MAT-API-2092",
+        "MAT-API-2093",
+        "MAT-API-2094",
+        "MAT-API-2095"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -6734,7 +7268,12 @@
         "MAT-API-0810",
         "MAT-API-1002",
         "MAT-API-1104",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2091",
+        "MAT-API-2092",
+        "MAT-API-2093",
+        "MAT-API-2094",
+        "MAT-API-2095"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -6755,7 +7294,13 @@
         "MAT-API-0306",
         "MAT-API-0617",
         "MAT-API-1203",
-        "MAT-API-1303"
+        "MAT-API-1303",
+        "MAT-API-2085",
+        "MAT-API-2086",
+        "MAT-API-2087",
+        "MAT-API-2088",
+        "MAT-API-2089",
+        "MAT-API-2090"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -6773,7 +7318,13 @@
       ],
       "public_parity_task_ids": [
         "MAT-API-0306",
-        "MAT-API-0617"
+        "MAT-API-0617",
+        "MAT-API-2085",
+        "MAT-API-2086",
+        "MAT-API-2087",
+        "MAT-API-2088",
+        "MAT-API-2089",
+        "MAT-API-2090"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -6796,7 +7347,14 @@
         "MAT-API-0306",
         "MAT-API-0619",
         "MAT-API-0803",
-        "MAT-API-0805"
+        "MAT-API-0805",
+        "MAT-API-2096",
+        "MAT-API-2097",
+        "MAT-API-2098",
+        "MAT-API-2099",
+        "MAT-API-2100",
+        "MAT-API-2101",
+        "MAT-API-2102"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -6861,7 +7419,17 @@
         "MAT-API-2049",
         "MAT-API-2050",
         "MAT-API-2051",
-        "MAT-API-2052"
+        "MAT-API-2052",
+        "MAT-API-2059",
+        "MAT-API-2060",
+        "MAT-API-2061",
+        "MAT-API-2096",
+        "MAT-API-2097",
+        "MAT-API-2098",
+        "MAT-API-2099",
+        "MAT-API-2100",
+        "MAT-API-2101",
+        "MAT-API-2102"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -6881,7 +7449,14 @@
         "MAT-API-0306",
         "MAT-API-0619",
         "MAT-API-0806",
-        "MAT-API-1201"
+        "MAT-API-1201",
+        "MAT-API-2096",
+        "MAT-API-2097",
+        "MAT-API-2098",
+        "MAT-API-2099",
+        "MAT-API-2100",
+        "MAT-API-2101",
+        "MAT-API-2102"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -6903,7 +7478,14 @@
         "MAT-API-0306",
         "MAT-API-0619",
         "MAT-API-0806",
-        "MAT-API-1302"
+        "MAT-API-1302",
+        "MAT-API-2096",
+        "MAT-API-2097",
+        "MAT-API-2098",
+        "MAT-API-2099",
+        "MAT-API-2100",
+        "MAT-API-2101",
+        "MAT-API-2102"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -6935,7 +7517,14 @@
         "MAT-API-1103",
         "MAT-API-1203",
         "MAT-API-1301",
-        "MAT-API-1302"
+        "MAT-API-1302",
+        "MAT-API-2096",
+        "MAT-API-2097",
+        "MAT-API-2098",
+        "MAT-API-2099",
+        "MAT-API-2100",
+        "MAT-API-2101",
+        "MAT-API-2102"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -6982,7 +7571,14 @@
         "MAT-API-1101",
         "MAT-API-1202",
         "MAT-API-1203",
-        "MAT-API-1303"
+        "MAT-API-1303",
+        "MAT-API-2096",
+        "MAT-API-2097",
+        "MAT-API-2098",
+        "MAT-API-2099",
+        "MAT-API-2100",
+        "MAT-API-2101",
+        "MAT-API-2102"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -7016,7 +7612,19 @@
         "MAT-API-0812",
         "MAT-API-1104",
         "MAT-API-1202",
-        "MAT-API-1303"
+        "MAT-API-1303",
+        "MAT-API-2091",
+        "MAT-API-2092",
+        "MAT-API-2093",
+        "MAT-API-2094",
+        "MAT-API-2095",
+        "MAT-API-2096",
+        "MAT-API-2097",
+        "MAT-API-2098",
+        "MAT-API-2099",
+        "MAT-API-2100",
+        "MAT-API-2101",
+        "MAT-API-2102"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -7092,7 +7700,22 @@
         "MAT-API-1203",
         "MAT-API-1301",
         "MAT-API-1302",
-        "MAT-API-1303"
+        "MAT-API-1303",
+        "MAT-API-2059",
+        "MAT-API-2060",
+        "MAT-API-2061",
+        "MAT-API-2091",
+        "MAT-API-2092",
+        "MAT-API-2093",
+        "MAT-API-2094",
+        "MAT-API-2095",
+        "MAT-API-2096",
+        "MAT-API-2097",
+        "MAT-API-2098",
+        "MAT-API-2099",
+        "MAT-API-2100",
+        "MAT-API-2101",
+        "MAT-API-2102"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -7130,7 +7753,22 @@
         "MAT-API-0803",
         "MAT-API-0812",
         "MAT-API-1103",
-        "MAT-API-1203"
+        "MAT-API-1203",
+        "MAT-API-2059",
+        "MAT-API-2060",
+        "MAT-API-2061",
+        "MAT-API-2091",
+        "MAT-API-2092",
+        "MAT-API-2093",
+        "MAT-API-2094",
+        "MAT-API-2095",
+        "MAT-API-2096",
+        "MAT-API-2097",
+        "MAT-API-2098",
+        "MAT-API-2099",
+        "MAT-API-2100",
+        "MAT-API-2101",
+        "MAT-API-2102"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -7171,7 +7809,14 @@
         "MAT-API-1101",
         "MAT-API-1202",
         "MAT-API-1203",
-        "MAT-API-1303"
+        "MAT-API-1303",
+        "MAT-API-2096",
+        "MAT-API-2097",
+        "MAT-API-2098",
+        "MAT-API-2099",
+        "MAT-API-2100",
+        "MAT-API-2101",
+        "MAT-API-2102"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -7198,7 +7843,14 @@
         "MAT-API-0306",
         "MAT-API-0619",
         "MAT-API-1103",
-        "MAT-API-1302"
+        "MAT-API-1302",
+        "MAT-API-2096",
+        "MAT-API-2097",
+        "MAT-API-2098",
+        "MAT-API-2099",
+        "MAT-API-2100",
+        "MAT-API-2101",
+        "MAT-API-2102"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -7223,7 +7875,14 @@
         "MAT-API-0306",
         "MAT-API-0619",
         "MAT-API-1103",
-        "MAT-API-1302"
+        "MAT-API-1302",
+        "MAT-API-2096",
+        "MAT-API-2097",
+        "MAT-API-2098",
+        "MAT-API-2099",
+        "MAT-API-2100",
+        "MAT-API-2101",
+        "MAT-API-2102"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -7254,7 +7913,11 @@
         "MAT-API-0620",
         "MAT-API-0812",
         "MAT-API-1205",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2103",
+        "MAT-API-2104",
+        "MAT-API-2105",
+        "MAT-API-2106"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -7285,7 +7948,11 @@
         "MAT-API-0620",
         "MAT-API-0812",
         "MAT-API-1205",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2103",
+        "MAT-API-2104",
+        "MAT-API-2105",
+        "MAT-API-2106"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -7304,7 +7971,11 @@
       "public_parity_task_ids": [
         "MAT-API-0306",
         "MAT-API-0620",
-        "MAT-API-1205"
+        "MAT-API-1205",
+        "MAT-API-2103",
+        "MAT-API-2104",
+        "MAT-API-2105",
+        "MAT-API-2106"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -7322,7 +7993,11 @@
       "public_parity_task_ids": [
         "MAT-API-0306",
         "MAT-API-0620",
-        "MAT-API-1205"
+        "MAT-API-1205",
+        "MAT-API-2103",
+        "MAT-API-2104",
+        "MAT-API-2105",
+        "MAT-API-2106"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -7352,7 +8027,11 @@
         "MAT-API-0620",
         "MAT-API-0812",
         "MAT-API-1205",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2103",
+        "MAT-API-2104",
+        "MAT-API-2105",
+        "MAT-API-2106"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -7383,7 +8062,11 @@
         "MAT-API-0620",
         "MAT-API-0812",
         "MAT-API-1205",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2103",
+        "MAT-API-2104",
+        "MAT-API-2105",
+        "MAT-API-2106"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -7405,7 +8088,11 @@
       "public_parity_task_ids": [
         "MAT-API-0306",
         "MAT-API-0620",
-        "MAT-API-1205"
+        "MAT-API-1205",
+        "MAT-API-2103",
+        "MAT-API-2104",
+        "MAT-API-2105",
+        "MAT-API-2106"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -7427,7 +8114,11 @@
       "public_parity_task_ids": [
         "MAT-API-0306",
         "MAT-API-0620",
-        "MAT-API-1205"
+        "MAT-API-1205",
+        "MAT-API-2103",
+        "MAT-API-2104",
+        "MAT-API-2105",
+        "MAT-API-2106"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -7446,7 +8137,11 @@
       "public_parity_task_ids": [
         "MAT-API-0306",
         "MAT-API-0620",
-        "MAT-API-1205"
+        "MAT-API-1205",
+        "MAT-API-2103",
+        "MAT-API-2104",
+        "MAT-API-2105",
+        "MAT-API-2106"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -7474,7 +8169,11 @@
         "MAT-API-0620",
         "MAT-API-0812",
         "MAT-API-1205",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2103",
+        "MAT-API-2104",
+        "MAT-API-2105",
+        "MAT-API-2106"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -7501,7 +8200,11 @@
         "MAT-API-0620",
         "MAT-API-0812",
         "MAT-API-1205",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2103",
+        "MAT-API-2104",
+        "MAT-API-2105",
+        "MAT-API-2106"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -7524,7 +8227,11 @@
         "MAT-API-0306",
         "MAT-API-0620",
         "MAT-API-0812",
-        "MAT-API-1205"
+        "MAT-API-1205",
+        "MAT-API-2103",
+        "MAT-API-2104",
+        "MAT-API-2105",
+        "MAT-API-2106"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -7542,7 +8249,11 @@
       "public_parity_task_ids": [
         "MAT-API-0306",
         "MAT-API-0620",
-        "MAT-API-1205"
+        "MAT-API-1205",
+        "MAT-API-2103",
+        "MAT-API-2104",
+        "MAT-API-2105",
+        "MAT-API-2106"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -7561,7 +8272,11 @@
       "public_parity_task_ids": [
         "MAT-API-0306",
         "MAT-API-0620",
-        "MAT-API-1205"
+        "MAT-API-1205",
+        "MAT-API-2103",
+        "MAT-API-2104",
+        "MAT-API-2105",
+        "MAT-API-2106"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -7579,7 +8294,11 @@
       "public_parity_task_ids": [
         "MAT-API-0306",
         "MAT-API-0620",
-        "MAT-API-1205"
+        "MAT-API-1205",
+        "MAT-API-2103",
+        "MAT-API-2104",
+        "MAT-API-2105",
+        "MAT-API-2106"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -7597,7 +8316,11 @@
       "public_parity_task_ids": [
         "MAT-API-0306",
         "MAT-API-0620",
-        "MAT-API-1205"
+        "MAT-API-1205",
+        "MAT-API-2103",
+        "MAT-API-2104",
+        "MAT-API-2105",
+        "MAT-API-2106"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -7618,7 +8341,11 @@
         "MAT-API-0306",
         "MAT-API-0620",
         "MAT-API-0809",
-        "MAT-API-1205"
+        "MAT-API-1205",
+        "MAT-API-2103",
+        "MAT-API-2104",
+        "MAT-API-2105",
+        "MAT-API-2106"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -7901,7 +8628,13 @@
       ],
       "public_parity_task_ids": [
         "MAT-API-0306",
-        "MAT-API-0621"
+        "MAT-API-0621",
+        "MAT-API-2107",
+        "MAT-API-2108",
+        "MAT-API-2109",
+        "MAT-API-2110",
+        "MAT-API-2111",
+        "MAT-API-2112"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -7917,7 +8650,13 @@
       ],
       "public_parity_task_ids": [
         "MAT-API-0306",
-        "MAT-API-0621"
+        "MAT-API-0621",
+        "MAT-API-2107",
+        "MAT-API-2108",
+        "MAT-API-2109",
+        "MAT-API-2110",
+        "MAT-API-2111",
+        "MAT-API-2112"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -7933,7 +8672,13 @@
       ],
       "public_parity_task_ids": [
         "MAT-API-0306",
-        "MAT-API-0621"
+        "MAT-API-0621",
+        "MAT-API-2107",
+        "MAT-API-2108",
+        "MAT-API-2109",
+        "MAT-API-2110",
+        "MAT-API-2111",
+        "MAT-API-2112"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -7955,7 +8700,13 @@
         "MAT-API-0306",
         "MAT-API-0621",
         "MAT-API-1104",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2107",
+        "MAT-API-2108",
+        "MAT-API-2109",
+        "MAT-API-2110",
+        "MAT-API-2111",
+        "MAT-API-2112"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -7978,7 +8729,13 @@
         "MAT-API-0306",
         "MAT-API-0621",
         "MAT-API-1104",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2107",
+        "MAT-API-2108",
+        "MAT-API-2109",
+        "MAT-API-2110",
+        "MAT-API-2111",
+        "MAT-API-2112"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -7998,7 +8755,13 @@
       "public_parity_task_ids": [
         "MAT-API-0306",
         "MAT-API-0621",
-        "MAT-API-1205"
+        "MAT-API-1205",
+        "MAT-API-2107",
+        "MAT-API-2108",
+        "MAT-API-2109",
+        "MAT-API-2110",
+        "MAT-API-2111",
+        "MAT-API-2112"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -8015,7 +8778,13 @@
       ],
       "public_parity_task_ids": [
         "MAT-API-0306",
-        "MAT-API-0621"
+        "MAT-API-0621",
+        "MAT-API-2107",
+        "MAT-API-2108",
+        "MAT-API-2109",
+        "MAT-API-2110",
+        "MAT-API-2111",
+        "MAT-API-2112"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -8040,7 +8809,13 @@
         "MAT-API-0621",
         "MAT-API-1104",
         "MAT-API-1205",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2107",
+        "MAT-API-2108",
+        "MAT-API-2109",
+        "MAT-API-2110",
+        "MAT-API-2111",
+        "MAT-API-2112"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -8057,7 +8832,13 @@
       ],
       "public_parity_task_ids": [
         "MAT-API-0306",
-        "MAT-API-0621"
+        "MAT-API-0621",
+        "MAT-API-2107",
+        "MAT-API-2108",
+        "MAT-API-2109",
+        "MAT-API-2110",
+        "MAT-API-2111",
+        "MAT-API-2112"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -8073,7 +8854,13 @@
       ],
       "public_parity_task_ids": [
         "MAT-API-0306",
-        "MAT-API-0621"
+        "MAT-API-0621",
+        "MAT-API-2107",
+        "MAT-API-2108",
+        "MAT-API-2109",
+        "MAT-API-2110",
+        "MAT-API-2111",
+        "MAT-API-2112"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -8093,7 +8880,13 @@
         "MAT-API-0306",
         "MAT-API-0621",
         "MAT-API-0811",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2107",
+        "MAT-API-2108",
+        "MAT-API-2109",
+        "MAT-API-2110",
+        "MAT-API-2111",
+        "MAT-API-2112"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -8109,7 +8902,13 @@
       ],
       "public_parity_task_ids": [
         "MAT-API-0306",
-        "MAT-API-0621"
+        "MAT-API-0621",
+        "MAT-API-2107",
+        "MAT-API-2108",
+        "MAT-API-2109",
+        "MAT-API-2110",
+        "MAT-API-2111",
+        "MAT-API-2112"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -8132,7 +8931,13 @@
         "MAT-API-0306",
         "MAT-API-0621",
         "MAT-API-0811",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2107",
+        "MAT-API-2108",
+        "MAT-API-2109",
+        "MAT-API-2110",
+        "MAT-API-2111",
+        "MAT-API-2112"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -8163,7 +8968,13 @@
         "MAT-API-0811",
         "MAT-API-1104",
         "MAT-API-1205",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2107",
+        "MAT-API-2108",
+        "MAT-API-2109",
+        "MAT-API-2110",
+        "MAT-API-2111",
+        "MAT-API-2112"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",
@@ -8194,7 +9005,13 @@
         "MAT-API-0811",
         "MAT-API-1104",
         "MAT-API-1205",
-        "MAT-API-1304"
+        "MAT-API-1304",
+        "MAT-API-2107",
+        "MAT-API-2108",
+        "MAT-API-2109",
+        "MAT-API-2110",
+        "MAT-API-2111",
+        "MAT-API-2112"
       ],
       "source_evidence": "Prior baseline audit and current tree; individual source/test/route reconciliation outstanding.",
       "planning_status": "partial_scope_only",

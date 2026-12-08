@@ -628,7 +628,7 @@
       "id": "MAT-API-0612",
       "title": "Validated numerical IVP and finite-mode PDE routes",
       "subsystem": "interfaces",
-      "type": "implementation",
+      "type": "integration",
       "priority": 76,
       "complexity": "large",
       "capability": [
@@ -636,7 +636,7 @@
         "local-shell"
       ],
       "status": "specification_drafted",
-      "spec_version": 1,
+      "spec_version": 2,
       "issue": 185,
       "depends_on": [
         "MAT-AUD-0001",
@@ -647,7 +647,10 @@
         "MAT-ODE-0702",
         "MAT-ODE-0703",
         "MAT-ODE-0501",
-        "MAT-ODE-0704"
+        "MAT-ODE-0704",
+        "MAT-API-2059",
+        "MAT-API-2060",
+        "MAT-API-2061"
       ],
       "research_ids": [
         "ALG-041",
@@ -664,25 +667,20 @@
       ],
       "spec": "development/tasks/interfaces/MAT-API-0612.md",
       "owns": [
-        "crates/frontend/src/operation.rs",
-        "crates/kernel/src/problem_result/operation_registry.rs",
-        "crates/cli/src/operation.rs",
-        "crates/python/src/operation.rs",
-        "crates/cli/tests/mat_api_0612.rs",
-        "crates/python/tests/mat_api_0612.py",
         "crates/cli/PARITY.md",
-        "crates/python/README.md"
+        "crates/python/README.md",
+        "development/verification/operation-family-mat-api-0612.md"
       ],
       "risk": "high",
       "blockers": [
-        "Review proposed operation wire contract and exact public source registration; all listed kernel prerequisites must be independently verified and integrated."
+        "Complete independently verified child operation tasks; reconcile shared registration and installed CLI/Python family-level compatibility."
       ]
     },
     {
       "id": "MAT-API-0613",
       "title": "Exact matrix, sparse, tensor and spectral routes",
       "subsystem": "interfaces",
-      "type": "implementation",
+      "type": "integration",
       "priority": 76,
       "complexity": "large",
       "capability": [
@@ -690,7 +688,7 @@
         "local-shell"
       ],
       "status": "specification_drafted",
-      "spec_version": 1,
+      "spec_version": 2,
       "issue": 185,
       "depends_on": [
         "MAT-AUD-0001",
@@ -704,7 +702,13 @@
         "MAT-LIN-0703",
         "MAT-LIN-0704",
         "MAT-LIN-0701",
-        "MAT-LIN-0705"
+        "MAT-LIN-0705",
+        "MAT-API-2062",
+        "MAT-API-2063",
+        "MAT-API-2064",
+        "MAT-API-2065",
+        "MAT-API-2066",
+        "MAT-API-2067"
       ],
       "research_ids": [
         "ALG-041",
@@ -721,25 +725,20 @@
       ],
       "spec": "development/tasks/interfaces/MAT-API-0613.md",
       "owns": [
-        "crates/frontend/src/operation.rs",
-        "crates/kernel/src/problem_result/operation_registry.rs",
-        "crates/cli/src/operation.rs",
-        "crates/python/src/operation.rs",
-        "crates/cli/tests/mat_api_0613.rs",
-        "crates/python/tests/mat_api_0613.py",
         "crates/cli/PARITY.md",
-        "crates/python/README.md"
+        "crates/python/README.md",
+        "development/verification/operation-family-mat-api-0613.md"
       ],
       "risk": "high",
       "blockers": [
-        "Review proposed operation wire contract and exact public source registration; all listed kernel prerequisites must be independently verified and integrated."
+        "Complete independently verified child operation tasks; reconcile shared registration and installed CLI/Python family-level compatibility."
       ]
     },
     {
       "id": "MAT-API-0614",
       "title": "Geometry constructions, predicates and measures routes",
       "subsystem": "interfaces",
-      "type": "implementation",
+      "type": "integration",
       "priority": 76,
       "complexity": "large",
       "capability": [
@@ -747,7 +746,7 @@
         "local-shell"
       ],
       "status": "specification_drafted",
-      "spec_version": 1,
+      "spec_version": 2,
       "issue": 185,
       "depends_on": [
         "MAT-AUD-0001",
@@ -761,7 +760,12 @@
         "MAT-GEO-0701",
         "MAT-GEO-0702",
         "MAT-GEO-0305",
-        "MAT-GEO-0501"
+        "MAT-GEO-0501",
+        "MAT-API-2068",
+        "MAT-API-2069",
+        "MAT-API-2070",
+        "MAT-API-2071",
+        "MAT-API-2072"
       ],
       "research_ids": [
         "ALG-041",
@@ -778,25 +782,20 @@
       ],
       "spec": "development/tasks/interfaces/MAT-API-0614.md",
       "owns": [
-        "crates/frontend/src/operation.rs",
-        "crates/kernel/src/problem_result/operation_registry.rs",
-        "crates/cli/src/operation.rs",
-        "crates/python/src/operation.rs",
-        "crates/cli/tests/mat_api_0614.rs",
-        "crates/python/tests/mat_api_0614.py",
         "crates/cli/PARITY.md",
-        "crates/python/README.md"
+        "crates/python/README.md",
+        "development/verification/operation-family-mat-api-0614.md"
       ],
       "risk": "high",
       "blockers": [
-        "Review proposed operation wire contract and exact public source registration; all listed kernel prerequisites must be independently verified and integrated."
+        "Complete independently verified child operation tasks; reconcile shared registration and installed CLI/Python family-level compatibility."
       ]
     },
     {
       "id": "MAT-API-0615",
       "title": "Probability distribution and statistical inference routes",
       "subsystem": "interfaces",
-      "type": "implementation",
+      "type": "integration",
       "priority": 76,
       "complexity": "large",
       "capability": [
@@ -804,7 +803,7 @@
         "local-shell"
       ],
       "status": "specification_drafted",
-      "spec_version": 1,
+      "spec_version": 2,
       "issue": 185,
       "depends_on": [
         "MAT-AUD-0001",
@@ -827,7 +826,14 @@
         "MAT-STA-0704",
         "MAT-STA-0403",
         "MAT-STA-0503",
-        "MAT-STA-0602"
+        "MAT-STA-0602",
+        "MAT-API-2073",
+        "MAT-API-2074",
+        "MAT-API-2075",
+        "MAT-API-2076",
+        "MAT-API-2077",
+        "MAT-API-2078",
+        "MAT-API-2079"
       ],
       "research_ids": [
         "ALG-041",
@@ -844,25 +850,20 @@
       ],
       "spec": "development/tasks/interfaces/MAT-API-0615.md",
       "owns": [
-        "crates/frontend/src/operation.rs",
-        "crates/kernel/src/problem_result/operation_registry.rs",
-        "crates/cli/src/operation.rs",
-        "crates/python/src/operation.rs",
-        "crates/cli/tests/mat_api_0615.rs",
-        "crates/python/tests/mat_api_0615.py",
         "crates/cli/PARITY.md",
-        "crates/python/README.md"
+        "crates/python/README.md",
+        "development/verification/operation-family-mat-api-0615.md"
       ],
       "risk": "high",
       "blockers": [
-        "Review proposed operation wire contract and exact public source registration; all listed kernel prerequisites must be independently verified and integrated."
+        "Complete independently verified child operation tasks; reconcile shared registration and installed CLI/Python family-level compatibility."
       ]
     },
     {
       "id": "MAT-API-0616",
       "title": "Number theory, discrete structures and graph algorithm routes",
       "subsystem": "interfaces",
-      "type": "implementation",
+      "type": "integration",
       "priority": 76,
       "complexity": "large",
       "capability": [
@@ -870,7 +871,7 @@
         "local-shell"
       ],
       "status": "specification_drafted",
-      "spec_version": 1,
+      "spec_version": 2,
       "issue": 185,
       "depends_on": [
         "MAT-AUD-0001",
@@ -886,7 +887,12 @@
         "MAT-DIS-0101",
         "MAT-DIS-0102",
         "MAT-DIS-0301",
-        "MAT-ADV-0401"
+        "MAT-ADV-0401",
+        "MAT-API-2080",
+        "MAT-API-2081",
+        "MAT-API-2082",
+        "MAT-API-2083",
+        "MAT-API-2084"
       ],
       "research_ids": [
         "ALG-041",
@@ -903,25 +909,20 @@
       ],
       "spec": "development/tasks/interfaces/MAT-API-0616.md",
       "owns": [
-        "crates/frontend/src/operation.rs",
-        "crates/kernel/src/problem_result/operation_registry.rs",
-        "crates/cli/src/operation.rs",
-        "crates/python/src/operation.rs",
-        "crates/cli/tests/mat_api_0616.rs",
-        "crates/python/tests/mat_api_0616.py",
         "crates/cli/PARITY.md",
-        "crates/python/README.md"
+        "crates/python/README.md",
+        "development/verification/operation-family-mat-api-0616.md"
       ],
       "risk": "high",
       "blockers": [
-        "Review proposed operation wire contract and exact public source registration; all listed kernel prerequisites must be independently verified and integrated."
+        "Complete independently verified child operation tasks; reconcile shared registration and installed CLI/Python family-level compatibility."
       ]
     },
     {
       "id": "MAT-API-0617",
       "title": "Applied finance, actuarial, mechanics and dimensional routes",
       "subsystem": "interfaces",
-      "type": "implementation",
+      "type": "integration",
       "priority": 76,
       "complexity": "large",
       "capability": [
@@ -929,7 +930,7 @@
         "local-shell"
       ],
       "status": "specification_drafted",
-      "spec_version": 1,
+      "spec_version": 2,
       "issue": 185,
       "depends_on": [
         "MAT-AUD-0001",
@@ -944,7 +945,13 @@
         "MAT-APP-0402",
         "MAT-APP-0103",
         "MAT-APP-0303",
-        "MAT-APP-0304"
+        "MAT-APP-0304",
+        "MAT-API-2085",
+        "MAT-API-2086",
+        "MAT-API-2087",
+        "MAT-API-2088",
+        "MAT-API-2089",
+        "MAT-API-2090"
       ],
       "research_ids": [
         "ALG-041",
@@ -961,25 +968,20 @@
       ],
       "spec": "development/tasks/interfaces/MAT-API-0617.md",
       "owns": [
-        "crates/frontend/src/operation.rs",
-        "crates/kernel/src/problem_result/operation_registry.rs",
-        "crates/cli/src/operation.rs",
-        "crates/python/src/operation.rs",
-        "crates/cli/tests/mat_api_0617.rs",
-        "crates/python/tests/mat_api_0617.py",
         "crates/cli/PARITY.md",
-        "crates/python/README.md"
+        "crates/python/README.md",
+        "development/verification/operation-family-mat-api-0617.md"
       ],
       "risk": "high",
       "blockers": [
-        "Review proposed operation wire contract and exact public source registration; all listed kernel prerequisites must be independently verified and integrated."
+        "Complete independently verified child operation tasks; reconcile shared registration and installed CLI/Python family-level compatibility."
       ]
     },
     {
       "id": "MAT-API-0618",
       "title": "Optimization and operations-research routes",
       "subsystem": "interfaces",
-      "type": "implementation",
+      "type": "integration",
       "priority": 76,
       "complexity": "large",
       "capability": [
@@ -987,7 +989,7 @@
         "local-shell"
       ],
       "status": "specification_drafted",
-      "spec_version": 1,
+      "spec_version": 2,
       "issue": 185,
       "depends_on": [
         "MAT-AUD-0001",
@@ -999,7 +1001,12 @@
         "MAT-OPT-0501",
         "MAT-OPT-0702",
         "MAT-OPT-0703",
-        "MAT-OPT-0704"
+        "MAT-OPT-0704",
+        "MAT-API-2091",
+        "MAT-API-2092",
+        "MAT-API-2093",
+        "MAT-API-2094",
+        "MAT-API-2095"
       ],
       "research_ids": [
         "ALG-041",
@@ -1016,25 +1023,20 @@
       ],
       "spec": "development/tasks/interfaces/MAT-API-0618.md",
       "owns": [
-        "crates/frontend/src/operation.rs",
-        "crates/kernel/src/problem_result/operation_registry.rs",
-        "crates/cli/src/operation.rs",
-        "crates/python/src/operation.rs",
-        "crates/cli/tests/mat_api_0618.rs",
-        "crates/python/tests/mat_api_0618.py",
         "crates/cli/PARITY.md",
-        "crates/python/README.md"
+        "crates/python/README.md",
+        "development/verification/operation-family-mat-api-0618.md"
       ],
       "risk": "high",
       "blockers": [
-        "Review proposed operation wire contract and exact public source registration; all listed kernel prerequisites must be independently verified and integrated."
+        "Complete independently verified child operation tasks; reconcile shared registration and installed CLI/Python family-level compatibility."
       ]
     },
     {
       "id": "MAT-API-0619",
       "title": "Certified numerical precision, functions, roots and quadrature routes",
       "subsystem": "interfaces",
-      "type": "implementation",
+      "type": "integration",
       "priority": 76,
       "complexity": "large",
       "capability": [
@@ -1042,7 +1044,7 @@
         "local-shell"
       ],
       "status": "specification_drafted",
-      "spec_version": 1,
+      "spec_version": 2,
       "issue": 185,
       "depends_on": [
         "MAT-AUD-0001",
@@ -1059,7 +1061,14 @@
         "MAT-NUM-0306",
         "MAT-NUM-0703",
         "MAT-LIN-0702",
-        "MAT-NUM-0308"
+        "MAT-NUM-0308",
+        "MAT-API-2096",
+        "MAT-API-2097",
+        "MAT-API-2098",
+        "MAT-API-2099",
+        "MAT-API-2100",
+        "MAT-API-2101",
+        "MAT-API-2102"
       ],
       "research_ids": [
         "ALG-041",
@@ -1076,25 +1085,20 @@
       ],
       "spec": "development/tasks/interfaces/MAT-API-0619.md",
       "owns": [
-        "crates/frontend/src/operation.rs",
-        "crates/kernel/src/problem_result/operation_registry.rs",
-        "crates/cli/src/operation.rs",
-        "crates/python/src/operation.rs",
-        "crates/cli/tests/mat_api_0619.rs",
-        "crates/python/tests/mat_api_0619.py",
         "crates/cli/PARITY.md",
-        "crates/python/README.md"
+        "crates/python/README.md",
+        "development/verification/operation-family-mat-api-0619.md"
       ],
       "risk": "high",
       "blockers": [
-        "Review proposed operation wire contract and exact public source registration; all listed kernel prerequisites must be independently verified and integrated."
+        "Complete independently verified child operation tasks; reconcile shared registration and installed CLI/Python family-level compatibility."
       ]
     },
     {
       "id": "MAT-API-0620",
       "title": "Verified education and reproducible practice route specifications",
       "subsystem": "interfaces",
-      "type": "implementation",
+      "type": "integration",
       "priority": 76,
       "complexity": "large",
       "capability": [
@@ -1102,7 +1106,7 @@
         "local-shell"
       ],
       "status": "specification_drafted",
-      "spec_version": 1,
+      "spec_version": 2,
       "issue": 185,
       "depends_on": [
         "MAT-AUD-0001",
@@ -1115,7 +1119,11 @@
         "MAT-EDU-0502",
         "MAT-EDU-0701",
         "MAT-EDU-0702",
-        "MAT-EDU-0303"
+        "MAT-EDU-0303",
+        "MAT-API-2103",
+        "MAT-API-2104",
+        "MAT-API-2105",
+        "MAT-API-2106"
       ],
       "research_ids": [
         "ALG-041",
@@ -1132,25 +1140,20 @@
       ],
       "spec": "development/tasks/interfaces/MAT-API-0620.md",
       "owns": [
-        "crates/frontend/src/operation.rs",
-        "crates/kernel/src/problem_result/operation_registry.rs",
-        "crates/cli/src/operation.rs",
-        "crates/python/src/operation.rs",
-        "crates/cli/tests/mat_api_0620.rs",
-        "crates/python/tests/mat_api_0620.py",
         "crates/cli/PARITY.md",
-        "crates/python/README.md"
+        "crates/python/README.md",
+        "development/verification/operation-family-mat-api-0620.md"
       ],
       "risk": "high",
       "blockers": [
-        "Review proposed operation wire contract and exact public source registration; all listed kernel prerequisites must be independently verified and integrated."
+        "Complete independently verified child operation tasks; reconcile shared registration and installed CLI/Python family-level compatibility."
       ]
     },
     {
       "id": "MAT-API-0621",
       "title": "Structured mathematical visualization route specifications",
       "subsystem": "interfaces",
-      "type": "implementation",
+      "type": "integration",
       "priority": 76,
       "complexity": "large",
       "capability": [
@@ -1158,7 +1161,7 @@
         "local-shell"
       ],
       "status": "specification_drafted",
-      "spec_version": 1,
+      "spec_version": 2,
       "issue": 185,
       "depends_on": [
         "MAT-AUD-0001",
@@ -1172,7 +1175,13 @@
         "MAT-VIS-0701",
         "MAT-VIS-0303",
         "MAT-STA-0307",
-        "MAT-VIS-0501"
+        "MAT-VIS-0501",
+        "MAT-API-2107",
+        "MAT-API-2108",
+        "MAT-API-2109",
+        "MAT-API-2110",
+        "MAT-API-2111",
+        "MAT-API-2112"
       ],
       "research_ids": [
         "ALG-041",
@@ -1189,18 +1198,13 @@
       ],
       "spec": "development/tasks/interfaces/MAT-API-0621.md",
       "owns": [
-        "crates/frontend/src/operation.rs",
-        "crates/kernel/src/problem_result/operation_registry.rs",
-        "crates/cli/src/operation.rs",
-        "crates/python/src/operation.rs",
-        "crates/cli/tests/mat_api_0621.rs",
-        "crates/python/tests/mat_api_0621.py",
         "crates/cli/PARITY.md",
-        "crates/python/README.md"
+        "crates/python/README.md",
+        "development/verification/operation-family-mat-api-0621.md"
       ],
       "risk": "high",
       "blockers": [
-        "Review proposed operation wire contract and exact public source registration; all listed kernel prerequisites must be independently verified and integrated."
+        "Complete independently verified child operation tasks; reconcile shared registration and installed CLI/Python family-level compatibility."
       ]
     },
     {

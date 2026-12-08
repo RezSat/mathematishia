@@ -14,7 +14,7 @@
       "result": "survival,term_assurance,annuity_due,premium,reserve?,timing",
       "key": "l100,80,60 i0 B100 P200/9,V1=25/9",
       "bad": "table missing or conditioning0",
-      "parity_task": "MAT-API-0617",
+      "parity_task": "MAT-API-2085",
       "requirement_indices": [
         33,
         248,
@@ -30,7 +30,8 @@
         260,
         261
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0617"
     },
     {
       "id": "algebraic.primitive_embedding",
@@ -151,7 +152,7 @@
       "result": "equations,solution,provenance",
       "key": "2L10%+3L20%=16%",
       "bad": "missing rate or units",
-      "parity_task": "MAT-API-0617",
+      "parity_task": "MAT-API-2086",
       "requirement_indices": [
         33,
         248,
@@ -167,7 +168,8 @@
         260,
         261
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0617"
     },
     {
       "id": "calculus.area_volume_arc",
@@ -533,7 +535,7 @@
       "result": "exact/enclosure,tail_accuracy,domain",
       "key": "F(2,2) CDF3=3/4",
       "bad": "wrong df or tail precision",
-      "parity_task": "MAT-API-0615",
+      "parity_task": "MAT-API-2073",
       "requirement_indices": [
         214,
         215,
@@ -556,7 +558,8 @@
         232,
         233
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0615"
     },
     {
       "id": "distribution.discrete",
@@ -571,7 +574,7 @@
       "result": "Q or exact symbolic or certified enclosure,quantile endpoint",
       "key": "hypergeom N5,K2,n2 p(k1)=3/5",
       "bad": "wrong failures/trials, fractional k",
-      "parity_task": "MAT-API-0615",
+      "parity_task": "MAT-API-2074",
       "requirement_indices": [
         214,
         215,
@@ -594,7 +597,8 @@
         232,
         233
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0615"
     },
     {
       "id": "education.check_step",
@@ -606,7 +610,7 @@
       "result": "valid|invalid|unknown,relation:equivalence|implication,diagnostic,witness?",
       "key": "x(x−1)=0→x−1=0 loses0",
       "bad": "unproven guard",
-      "parity_task": "MAT-API-0620",
+      "parity_task": "MAT-API-2103",
       "requirement_indices": [
         274,
         275,
@@ -626,7 +630,8 @@
         289,
         290
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0620"
     },
     {
       "id": "education.hint",
@@ -638,7 +643,7 @@
       "result": "checked rule suggestion,conditions,not full answer",
       "key": "linear isolate term hint",
       "bad": "hint invalid under original guard",
-      "parity_task": "MAT-API-0620",
+      "parity_task": "MAT-API-2104",
       "requirement_indices": [
         274,
         275,
@@ -658,7 +663,8 @@
         289,
         290
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0620"
     },
     {
       "id": "education.practice_set",
@@ -670,7 +676,7 @@
       "result": "questions,answer_key separate,seed/version",
       "key": "same seed same questions",
       "bad": "answer leakage or unverified problem",
-      "parity_task": "MAT-API-0620",
+      "parity_task": "MAT-API-2105",
       "requirement_indices": [
         274,
         275,
@@ -690,7 +696,8 @@
         289,
         290
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0620"
     },
     {
       "id": "education.solution_methods",
@@ -706,7 +713,7 @@
       "result": "verified_result,methods:[{id,steps,trace_status}],selection_reason",
       "key": "quadratic roots2,3 factoring/formula both",
       "bad": "invented method or forged step",
-      "parity_task": "MAT-API-0620",
+      "parity_task": "MAT-API-2106",
       "requirement_indices": [
         274,
         275,
@@ -726,7 +733,8 @@
         289,
         290
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0620"
     },
     {
       "id": "equation.exp_log_affine",
@@ -883,7 +891,7 @@
       "result": "all_rates:Set,NPV polynomial proof",
       "key": "−100,230,−132 ->.1,.2",
       "bad": "choose arbitrary single IRR",
-      "parity_task": "MAT-API-0617",
+      "parity_task": "MAT-API-2087",
       "requirement_indices": [
         33,
         248,
@@ -899,7 +907,8 @@
         260,
         261
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0617"
     },
     {
       "id": "finance.loan_schedule",
@@ -911,7 +920,7 @@
       "result": "payment:Q,balances:Vec,interest:Vec,principal_parts:Vec",
       "key": "P100,i.1,n2 payment1210/21",
       "bad": "rate<=−1, currency rounding not exact",
-      "parity_task": "MAT-API-0617",
+      "parity_task": "MAT-API-2088",
       "requirement_indices": [
         33,
         248,
@@ -927,7 +936,8 @@
         260,
         261
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0617"
     },
     {
       "id": "finite_field.extension_operation",
@@ -999,7 +1009,7 @@
       "result": "validity,failed_axiom witness,cosets?",
       "key": "Z/4 ring nonfield",
       "bad": "missing axiom",
-      "parity_task": "MAT-API-0616",
+      "parity_task": "MAT-API-2080",
       "requirement_indices": [
         35,
         38,
@@ -1016,7 +1026,8 @@
         243,
         247
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0616"
     },
     {
       "id": "geometry.conic_classify",
@@ -1028,7 +1039,7 @@
       "result": "kind,rank,center?,invariants",
       "key": "x²−y²=0 crossing lines",
       "bad": "discriminant only ignores degeneracy",
-      "parity_task": "MAT-API-0614",
+      "parity_task": "MAT-API-2068",
       "requirement_indices": [
         199,
         200,
@@ -1046,7 +1057,8 @@
         212,
         213
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0614"
     },
     {
       "id": "geometry.construct",
@@ -1059,7 +1071,7 @@
       "result": "typed node values,statuses,proof predicates",
       "key": "midpoint(0,0),(2,2)=(1,1)",
       "bad": "cyclic, wrong branch",
-      "parity_task": "MAT-API-0614",
+      "parity_task": "MAT-API-2069",
       "requirement_indices": [
         199,
         200,
@@ -1077,7 +1089,8 @@
         212,
         213
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0614"
     },
     {
       "id": "geometry.hull_clip",
@@ -1090,7 +1103,7 @@
       "result": "polygon/segment/point/empty or classification",
       "key": "unit squares overlap half area",
       "bad": "lost touching segment",
-      "parity_task": "MAT-API-0614",
+      "parity_task": "MAT-API-2070",
       "requirement_indices": [
         199,
         200,
@@ -1108,7 +1121,8 @@
         212,
         213
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0614"
     },
     {
       "id": "geometry.intersect",
@@ -1121,7 +1135,7 @@
       "result": "classification,points or affine_set,certificate",
       "key": "unit circles centers(0,0),(1,0): (1/2,±sqrt3/2)",
       "bad": "coincident not two points",
-      "parity_task": "MAT-API-0614",
+      "parity_task": "MAT-API-2071",
       "requirement_indices": [
         199,
         200,
@@ -1139,7 +1153,8 @@
         212,
         213
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0614"
     },
     {
       "id": "geometry.measure",
@@ -1151,7 +1166,7 @@
       "result": "signed/absolute measure:Q,orientation",
       "key": "unit tetra1/6",
       "bad": "self-intersecting polygon",
-      "parity_task": "MAT-API-0614",
+      "parity_task": "MAT-API-2072",
       "requirement_indices": [
         199,
         200,
@@ -1169,7 +1184,8 @@
         212,
         213
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0614"
     },
     {
       "id": "geometry.triangle_sss",
@@ -1213,7 +1229,7 @@
       "result": "path/flow/tree/order or cycle,certificate",
       "key": "triangle weights1,2,3 MST3",
       "bad": "negative shortest-path edge outside scope",
-      "parity_task": "MAT-API-0616",
+      "parity_task": "MAT-API-2081",
       "requirement_indices": [
         35,
         38,
@@ -1230,7 +1246,8 @@
         243,
         247
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0616"
     },
     {
       "id": "integer.factor_certified",
@@ -1243,7 +1260,7 @@
       "result": "unit,prime_factors:[{p:Z,e:N,proof}],unresolved:Z?",
       "key": "8051=83*97",
       "bad": "unresolved cofactor called prime",
-      "parity_task": "MAT-API-0616",
+      "parity_task": "MAT-API-2082",
       "requirement_indices": [
         35,
         38,
@@ -1260,7 +1277,8 @@
         243,
         247
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0616"
     },
     {
       "id": "integer.smith_solve",
@@ -1273,7 +1291,7 @@
       "result": "SNF U,D,V,integer_or_modular_family,count?",
       "key": "2x≡4 mod6 x2,5",
       "bad": "nonunit division",
-      "parity_task": "MAT-API-0616",
+      "parity_task": "MAT-API-2083",
       "requirement_indices": [
         35,
         38,
@@ -1290,7 +1308,8 @@
         243,
         247
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0616"
     },
     {
       "id": "logic.cad_exists_forall",
@@ -1332,7 +1351,7 @@
       "result": "truth,assignment or exhaustive proof",
       "key": "p∨¬p tautology",
       "bad": "partial enumeration unsat",
-      "parity_task": "MAT-API-0616",
+      "parity_task": "MAT-API-2084",
       "requirement_indices": [
         35,
         38,
@@ -1349,7 +1368,8 @@
         243,
         247
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0616"
     },
     {
       "id": "matrix.decompose_exact",
@@ -1363,7 +1383,7 @@
       "result": "factors,permutation?,rank,proof",
       "key": "[[4,2],[2,3]] LDL diag4,2",
       "bad": "non-SPD LDL false",
-      "parity_task": "MAT-API-0613",
+      "parity_task": "MAT-API-2062",
       "requirement_indices": [
         179,
         180,
@@ -1386,7 +1406,8 @@
         197,
         198
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0613"
     },
     {
       "id": "matrix.jordan_exponential",
@@ -1398,7 +1419,7 @@
       "result": "P:Mat,J:Mat,exponential matrix ExprResult,proof",
       "key": "[[2,1],[0,2]] e^(2t)[[1,t],[0,1]]",
       "bad": "noncomplete rational spectrum",
-      "parity_task": "MAT-API-0613",
+      "parity_task": "MAT-API-2063",
       "requirement_indices": [
         179,
         180,
@@ -1421,7 +1442,8 @@
         197,
         198
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0613"
     },
     {
       "id": "matrix.solve_certified",
@@ -1433,7 +1455,7 @@
       "result": "empty witness|unique Vec|affine particular+basis,rank",
       "key": "[[1,2],[2,4]],b(3,6) affine (3,0)+t(-2,1)",
       "bad": "omitted null direction",
-      "parity_task": "MAT-API-0613",
+      "parity_task": "MAT-API-2064",
       "requirement_indices": [
         179,
         180,
@@ -1456,7 +1478,8 @@
         197,
         198
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0613"
     },
     {
       "id": "matrix.sparse_matvec",
@@ -1468,7 +1491,7 @@
       "result": "canonical_CSR,value:Vec",
       "key": "(1,0,3) times(4,5) ->(0,12)",
       "bad": "out-of-bounds index",
-      "parity_task": "MAT-API-0613",
+      "parity_task": "MAT-API-2065",
       "requirement_indices": [
         179,
         180,
@@ -1491,7 +1514,8 @@
         197,
         198
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0613"
     },
     {
       "id": "matrix.spectrum_symmetric",
@@ -1503,7 +1527,7 @@
       "result": "ordered eigenvalues:[Root],multiplicities,complete",
       "key": "[[2,1],[1,2]] eigenvalues1,3",
       "bad": "nonsymmetric",
-      "parity_task": "MAT-API-0613",
+      "parity_task": "MAT-API-2066",
       "requirement_indices": [
         179,
         180,
@@ -1526,7 +1550,8 @@
         197,
         198
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0613"
     },
     {
       "id": "mechanics.evaluate",
@@ -1539,7 +1564,7 @@
       "result": "typed quantity,dimension proof,conditions",
       "key": "m2,a3 force6N",
       "bad": "incompatible dimensions",
-      "parity_task": "MAT-API-0617",
+      "parity_task": "MAT-API-2089",
       "requirement_indices": [
         33,
         248,
@@ -1555,7 +1580,8 @@
         260,
         261
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0617"
     },
     {
       "id": "multivariate.affine_extrema",
@@ -1715,7 +1741,7 @@
       "result": "enclosure,error theorem,actual_step",
       "key": "x³ at1,h.1 [3,151/50]",
       "bad": "missing truncation bound",
-      "parity_task": "MAT-API-0619",
+      "parity_task": "MAT-API-2096",
       "requirement_indices": [
         5,
         6,
@@ -1734,7 +1760,8 @@
         272,
         273
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0619"
     },
     {
       "id": "numeric.elementary_enclose",
@@ -1748,7 +1775,7 @@
       "result": "enclosure:Interval-or-complex-box,domain_status,accuracy",
       "key": "sqrt(3+4i) encloses2+i; log1 exact0",
       "bad": "branch cut crossing, zero log",
-      "parity_task": "MAT-API-0619",
+      "parity_task": "MAT-API-2097",
       "requirement_indices": [
         5,
         6,
@@ -1767,7 +1794,8 @@
         272,
         273
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0619"
     },
     {
       "id": "numeric.integrate_enclose",
@@ -1780,7 +1808,7 @@
       "result": "enclosure,partition,actual_width",
       "key": "∫x²0..1 contains1/3",
       "bad": "pole or non-smooth derivative",
-      "parity_task": "MAT-API-0619",
+      "parity_task": "MAT-API-2098",
       "requirement_indices": [
         5,
         6,
@@ -1799,7 +1827,8 @@
         272,
         273
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0619"
     },
     {
       "id": "numeric.interpolate",
@@ -1811,7 +1840,7 @@
       "result": "polynomial:Poly,identity",
       "key": "(0,1),(1,2),(2,5) ->x²+1",
       "bad": "duplicate node conflicting",
-      "parity_task": "MAT-API-0619",
+      "parity_task": "MAT-API-2099",
       "requirement_indices": [
         5,
         6,
@@ -1830,7 +1859,8 @@
         272,
         273
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0619"
     },
     {
       "id": "numeric.linear_solve_iterative",
@@ -1843,7 +1873,7 @@
       "result": "solution or enclosure, residual,condition/error",
       "key": "diag(2,3),b(2,3) ->(1,1)",
       "bad": "small residual false accuracy",
-      "parity_task": "MAT-API-0619",
+      "parity_task": "MAT-API-2100",
       "requirement_indices": [
         5,
         6,
@@ -1862,7 +1892,8 @@
         272,
         273
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0619"
     },
     {
       "id": "numeric.root_refine",
@@ -1874,7 +1905,7 @@
       "result": "enclosure,existence,uniqueness,complete_scope",
       "key": "x²−2 [1,2] unique",
       "bad": "narrow interval no existence",
-      "parity_task": "MAT-API-0619",
+      "parity_task": "MAT-API-2101",
       "requirement_indices": [
         5,
         6,
@@ -1893,7 +1924,8 @@
         272,
         273
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0619"
     },
     {
       "id": "numeric.round_dyadic",
@@ -1905,7 +1937,7 @@
       "result": "mantissa:Z,exponent:Z,error_bound:Q",
       "key": "p3 9/8 nearest1",
       "bad": "tie wrong, exponent cap",
-      "parity_task": "MAT-API-0619",
+      "parity_task": "MAT-API-2102",
       "requirement_indices": [
         5,
         6,
@@ -1924,7 +1956,8 @@
         272,
         273
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0619"
     },
     {
       "id": "ode.constant_coeff",
@@ -2112,7 +2145,7 @@
       "result": "discrete_values:Vec,continuum_error:Interval,stability",
       "key": "λ100,h.1 two steps1/121",
       "bad": "stability not accuracy",
-      "parity_task": "MAT-API-0612",
+      "parity_task": "MAT-API-2059",
       "requirement_indices": [
         173,
         174,
@@ -2123,7 +2156,8 @@
         269,
         270
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0612"
     },
     {
       "id": "ode.validated_ivp",
@@ -2136,7 +2170,7 @@
       "result": "steps:[{time:Interval,tube:Box,endpoint:Box}],certified_time,accuracy",
       "key": "y'=y from1 step.1 contains exp(.1)",
       "bad": "Picard condition fails, no false accuracy",
-      "parity_task": "MAT-API-0612",
+      "parity_task": "MAT-API-2060",
       "requirement_indices": [
         173,
         174,
@@ -2147,7 +2181,8 @@
         269,
         270
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0612"
     },
     {
       "id": "optimization.box_global",
@@ -2159,7 +2194,7 @@
       "result": "value_enclosure:Interval,feasible_point:Vec,unresolved_boxes",
       "key": "x²−x on[0,1] min−1/4 enclosed",
       "bad": "sample lower bound",
-      "parity_task": "MAT-API-0618",
+      "parity_task": "MAT-API-2091",
       "requirement_indices": [
         104,
         132,
@@ -2170,7 +2205,8 @@
         269,
         270
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0618"
     },
     {
       "id": "optimization.convex_quadratic",
@@ -2182,7 +2218,7 @@
       "result": "optimizer:Vec,value:Q,multipliers,KKT proof",
       "key": "min (x−2)²+(y−2)², x+y<=2 ->(1,1)",
       "bad": "negative multiplier",
-      "parity_task": "MAT-API-0618",
+      "parity_task": "MAT-API-2092",
       "requirement_indices": [
         104,
         132,
@@ -2193,7 +2229,8 @@
         269,
         270
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0618"
     },
     {
       "id": "optimization.integer_program",
@@ -2205,7 +2242,7 @@
       "result": "incumbent,lower/upper_bound,optimality_status",
       "key": "max x+y<=5/2 integers ->2",
       "bad": "unexplored branch marked optimum",
-      "parity_task": "MAT-API-0618",
+      "parity_task": "MAT-API-2093",
       "requirement_indices": [
         104,
         132,
@@ -2216,7 +2253,8 @@
         269,
         270
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0618"
     },
     {
       "id": "optimization.linear_program",
@@ -2229,7 +2267,7 @@
       "result": "optimal primal/dual|infeasible Farkas|unbounded ray|partial",
       "key": "max3x+2y x+y<=4,x<=2,x,y>=0 ->(2,2),10",
       "bad": "missing dual, infeasible basis",
-      "parity_task": "MAT-API-0618",
+      "parity_task": "MAT-API-2094",
       "requirement_indices": [
         104,
         132,
@@ -2240,7 +2278,8 @@
         269,
         270
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0618"
     },
     {
       "id": "optimization.min_cost_flow",
@@ -2252,7 +2291,7 @@
       "result": "flow,cost,potentials or infeasible cut",
       "key": "2×2 assignment [[1,3],[2,1]] cost2",
       "bad": "negative residual cycle",
-      "parity_task": "MAT-API-0618",
+      "parity_task": "MAT-API-2095",
       "requirement_indices": [
         104,
         132,
@@ -2263,7 +2302,8 @@
         269,
         270
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0618"
     },
     {
       "id": "pde.finite_modes",
@@ -2276,7 +2316,7 @@
       "result": "expression:ExprResult,boundary_initial_proof,regularity",
       "key": "heat L1,κ1,mode1 ->e^-π²t sinπx",
       "bad": "zero mode Dirichlet, wrong sign",
-      "parity_task": "MAT-API-0612",
+      "parity_task": "MAT-API-2061",
       "requirement_indices": [
         173,
         174,
@@ -2287,7 +2327,8 @@
         269,
         270
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0612"
     },
     {
       "id": "polynomial.complex_isolate",
@@ -2476,7 +2517,7 @@
       "result": "exact probabilities/moments,conditioning",
       "key": "fair independent Bernoulli sum1/4,1/2,1/4",
       "bad": "zero conditional",
-      "parity_task": "MAT-API-0615",
+      "parity_task": "MAT-API-2075",
       "requirement_indices": [
         214,
         215,
@@ -2499,7 +2540,8 @@
         232,
         233
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0615"
     },
     {
       "id": "sequence.recurrence_nth",
@@ -2734,7 +2776,7 @@
       "result": "SSB,SSW,SST,df,F,p?,assumptions",
       "key": "[1,2],[3,4] F8,df1,2",
       "bad": "zero within variance",
-      "parity_task": "MAT-API-0615",
+      "parity_task": "MAT-API-2076",
       "requirement_indices": [
         214,
         215,
@@ -2757,7 +2799,8 @@
         232,
         233
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0615"
     },
     {
       "id": "statistics.describe",
@@ -2770,7 +2813,7 @@
       "result": "mean,var convention,quantiles,cov/corr optional",
       "key": "[1,2,3,4] median5/2",
       "bad": "sample/population conflation",
-      "parity_task": "MAT-API-0615",
+      "parity_task": "MAT-API-2077",
       "requirement_indices": [
         214,
         215,
@@ -2793,7 +2836,8 @@
         232,
         233
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0615"
     },
     {
       "id": "statistics.regression",
@@ -2807,7 +2851,7 @@
       "result": "coefficients exact/affine/enclosure,residual/loss,rank,assumptions",
       "key": "line x=0,1,2 y=1,2,2 intercept7/6,slope1/2",
       "bad": "rank deficient or λ0",
-      "parity_task": "MAT-API-0615",
+      "parity_task": "MAT-API-2078",
       "requirement_indices": [
         214,
         215,
@@ -2830,7 +2874,8 @@
         232,
         233
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0615"
     },
     {
       "id": "statistics.test",
@@ -2844,7 +2889,7 @@
       "result": "statistic,df?,p_value,decision,assumptions",
       "key": "Fisher [[2,0],[0,2]] two-sided1/3",
       "bad": "round df or unsupported tails",
-      "parity_task": "MAT-API-0615",
+      "parity_task": "MAT-API-2079",
       "requirement_indices": [
         214,
         215,
@@ -2867,7 +2912,8 @@
         232,
         233
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0615"
     },
     {
       "id": "tensor.contract",
@@ -2879,7 +2925,7 @@
       "result": "shape:[N],values:Vec",
       "key": "A[[1,2],[3,4]] contracted vector(1,0)->(1,3)",
       "bad": "duplicate axes",
-      "parity_task": "MAT-API-0613",
+      "parity_task": "MAT-API-2067",
       "requirement_indices": [
         179,
         180,
@@ -2902,7 +2948,8 @@
         197,
         198
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0613"
     },
     {
       "id": "transform.fourier_coefficients",
@@ -3167,7 +3214,7 @@
       "result": "value:Q,dimension,conversion_proof",
       "key": "32°F=0°C",
       "bad": "offset on delta",
-      "parity_task": "MAT-API-0617",
+      "parity_task": "MAT-API-2090",
       "requirement_indices": [
         33,
         248,
@@ -3183,7 +3230,8 @@
         260,
         261
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0617"
     },
     {
       "id": "vector.calculus",
@@ -3270,7 +3318,7 @@
       "result": "classified_cells,edge_roots,regular_arcs,unknown",
       "key": "circle outside [2,3]² no roots",
       "bad": "saddle falsely connected",
-      "parity_task": "MAT-API-0621",
+      "parity_task": "MAT-API-2107",
       "requirement_indices": [
         307,
         308,
@@ -3288,7 +3336,8 @@
         320,
         321
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0621"
     },
     {
       "id": "visual.number_line",
@@ -3300,7 +3349,7 @@
       "result": "segments,endpoint_markers,arrows,uncertainty",
       "key": "x²>=1 two rays closed ±1",
       "bad": "pixel merge semantic endpoints",
-      "parity_task": "MAT-API-0621",
+      "parity_task": "MAT-API-2108",
       "requirement_indices": [
         307,
         308,
@@ -3318,7 +3367,8 @@
         320,
         321
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0621"
     },
     {
       "id": "visual.plot_explicit",
@@ -3331,7 +3381,7 @@
       "result": "segments,cells,exact_landmarks,holes,uncertainty",
       "key": "(x²−1)/(x−1) hole(1,2)",
       "bad": "join across pole",
-      "parity_task": "MAT-API-0621",
+      "parity_task": "MAT-API-2109",
       "requirement_indices": [
         307,
         308,
@@ -3349,7 +3399,8 @@
         320,
         321
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0621"
     },
     {
       "id": "visual.plot_parametric_polar",
@@ -3361,7 +3412,7 @@
       "result": "parameter_cells,coordinate_boxes,samples,status",
       "key": "r1 at0 (1,0)",
       "bad": "negative radius mishandled",
-      "parity_task": "MAT-API-0621",
+      "parity_task": "MAT-API-2110",
       "requirement_indices": [
         307,
         308,
@@ -3379,7 +3430,8 @@
         320,
         321
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0621"
     },
     {
       "id": "visual.statistical_plot",
@@ -3391,7 +3443,7 @@
       "result": "bins/counts/density or quartiles/whiskers/outliers",
       "key": "[0,1,2] edges[0,1,2] counts1,2",
       "bad": "wrong last-bin closure",
-      "parity_task": "MAT-API-0621",
+      "parity_task": "MAT-API-2111",
       "requirement_indices": [
         307,
         308,
@@ -3409,7 +3461,8 @@
         320,
         321
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0621"
     },
     {
       "id": "visual.surface_vector_field",
@@ -3421,7 +3474,7 @@
       "result": "cells,samples,vectors,domain_uncertainty",
       "key": "z=x²+y² at(1,2)=5",
       "bad": "mesh across undefined",
-      "parity_task": "MAT-API-0621",
+      "parity_task": "MAT-API-2112",
       "requirement_indices": [
         307,
         308,
@@ -3439,7 +3492,8 @@
         320,
         321
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0621"
     },
     {
       "id": "polynomial.factor_bivariate_kronecker",

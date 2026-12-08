@@ -77,3 +77,6 @@ PR #190 parent 805499c81e3e6cfdfd6a7de76cd11e75f757ff0f, main source 2671d5a6ff7
 
 ## Sequential public-operation decomposition 1
 Parent e43d16c4c3bc8f5dcc260434a841a9a761366b58. Converted 10 family specs to integration-only without removing their original design; created 58 independently assignable operation implementation specs MAT-API-2001–MAT-API-2058 with only own kernel/shared dependencies, exact catalog arguments/results and fixture keys. Catalog parity_task now points at child and family_integration_task preserves parent. Direct requirement/algorithm/extended links retained. Total 609 task IDs, same 289 mathematical operation proposals (not new math count). No new worker infrastructure, no readiness promotion. NEXT: split remaining depth3 groups then depth6/7 and competitive groups; preserve stable IDs (next 2059).
+
+## Sequential public-operation decomposition 2
+Parent 6c50256c8a9e15a106f380012de0efdc9fea51e3. Converted 10 family specs to integration-only; added 54 individual operation tasks MAT-API-2059–MAT-API-2112. Existing catalog/math count unchanged 289; total 663 IDs. Exact child dependencies, fixture contracts, source proposals and parity links retained. NEXT: depth6 groups, then depth7 and competitive groups; next ID 2113. No readiness promotion.

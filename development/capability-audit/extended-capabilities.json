@@ -782,6 +782,366 @@
       "public_parity_task_ids": [
         "MAT-API-1004"
       ]
+    },
+    {
+      "id": "X-065",
+      "title": "Certified multivariate saturation and elimination ideals",
+      "task_ids": [
+        "MAT-ALG-1101"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1101"
+      ]
+    },
+    {
+      "id": "X-066",
+      "title": "Finite quotient radical detection by trace form",
+      "task_ids": [
+        "MAT-ALG-1102"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1101"
+      ]
+    },
+    {
+      "id": "X-067",
+      "title": "Rational univariate representation of finite radical systems",
+      "task_ids": [
+        "MAT-SOL-1101"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1101"
+      ]
+    },
+    {
+      "id": "X-068",
+      "title": "Fraction-free polynomial subresultant and gcd reference",
+      "task_ids": [
+        "MAT-ALG-1103"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1101"
+      ]
+    },
+    {
+      "id": "X-069",
+      "title": "Modular exact rational linear solve with reconstruction certificate",
+      "task_ids": [
+        "MAT-ALG-1104"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1101"
+      ]
+    },
+    {
+      "id": "X-070",
+      "title": "Complete rational primitive decision without logarithms",
+      "task_ids": [
+        "MAT-CAL-1101"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1102"
+      ]
+    },
+    {
+      "id": "X-071",
+      "title": "Rational-coefficient logarithmic tower polynomial primitive ansatz",
+      "task_ids": [
+        "MAT-CAL-1102"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1102"
+      ]
+    },
+    {
+      "id": "X-072",
+      "title": "Elementary integration of exponential Laurent-polynomial towers",
+      "task_ids": [
+        "MAT-CAL-1103"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1102"
+      ]
+    },
+    {
+      "id": "X-073",
+      "title": "Exact rational antidifference by pole-orbit decomposition",
+      "task_ids": [
+        "MAT-SER-1101"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1102"
+      ]
+    },
+    {
+      "id": "X-074",
+      "title": "Bernoulli numbers and exact Euler–Maclaurin summation",
+      "task_ids": [
+        "MAT-SER-1102"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1102"
+      ]
+    },
+    {
+      "id": "X-075",
+      "title": "Exact Padé approximation and formal rational reconstruction",
+      "task_ids": [
+        "MAT-SER-1103"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1102"
+      ]
+    },
+    {
+      "id": "X-076",
+      "title": "Exact Ore differential operator arithmetic over rational functions",
+      "task_ids": [
+        "MAT-ODE-1101"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1102"
+      ]
+    },
+    {
+      "id": "X-077",
+      "title": "Holonomic sums and products through differential state spaces",
+      "task_ids": [
+        "MAT-ODE-1102"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1102"
+      ]
+    },
+    {
+      "id": "X-078",
+      "title": "Validated analytic continuation of linear holonomic systems",
+      "task_ids": [
+        "MAT-ODE-1103"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1102"
+      ]
+    },
+    {
+      "id": "X-079",
+      "title": "Certified generalized hypergeometric series in a bounded convergence disk",
+      "task_ids": [
+        "MAT-TRN-1101"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1103"
+      ]
+    },
+    {
+      "id": "X-080",
+      "title": "Certified real hypergeometric continuation by Euler integral",
+      "task_ids": [
+        "MAT-TRN-1102"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1103"
+      ]
+    },
+    {
+      "id": "X-081",
+      "title": "Certified complex gamma on a right-half-plane bounded slice",
+      "task_ids": [
+        "MAT-TRN-1103"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1103"
+      ]
+    },
+    {
+      "id": "X-082",
+      "title": "Complex Hurwitz zeta with certified absolutely convergent tail",
+      "task_ids": [
+        "MAT-TRN-1104"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1103"
+      ]
+    },
+    {
+      "id": "X-083",
+      "title": "Elliptic curve group arithmetic over rationals and prime fields",
+      "task_ids": [
+        "MAT-NTH-1101"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1104"
+      ]
+    },
+    {
+      "id": "X-084",
+      "title": "Finite permutation groups with complete bounded enumeration",
+      "task_ids": [
+        "MAT-ADV-1101"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1104"
+      ]
+    },
+    {
+      "id": "X-085",
+      "title": "Exact rational differential forms on affine coordinate charts",
+      "task_ids": [
+        "MAT-ADV-1102"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1104"
+      ]
+    },
+    {
+      "id": "X-086",
+      "title": "Certified complex disk arithmetic and relative accuracy propagation",
+      "task_ids": [
+        "MAT-NUM-1101"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1103"
+      ]
+    },
+    {
+      "id": "X-087",
+      "title": "Adaptive certified Gauss–Legendre panel quadrature",
+      "task_ids": [
+        "MAT-NUM-1102"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1103"
+      ]
+    },
+    {
+      "id": "X-088",
+      "title": "Exact Moore–Penrose pseudoinverse via rank factorization",
+      "task_ids": [
+        "MAT-LIN-1101"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1103"
+      ]
+    },
+    {
+      "id": "X-089",
+      "title": "Exact rational canonical form invariant factors",
+      "task_ids": [
+        "MAT-LIN-1102"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1101"
+      ]
+    },
+    {
+      "id": "X-090",
+      "title": "Certified mixed-integer linear branch and bound",
+      "task_ids": [
+        "MAT-OPT-1101"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1104"
+      ]
+    },
+    {
+      "id": "X-091",
+      "title": "Exact index-one linear differential-algebraic reduction",
+      "task_ids": [
+        "MAT-ODE-1104"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1104"
+      ]
+    },
+    {
+      "id": "X-092",
+      "title": "Exact multinomial contingency tests and certified chi-square approximation",
+      "task_ids": [
+        "MAT-STA-1101"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1104"
+      ]
+    },
+    {
+      "id": "X-093",
+      "title": "Exact ordinary least-squares inference with rank and model checks",
+      "task_ids": [
+        "MAT-STA-1102"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1104"
+      ]
+    },
+    {
+      "id": "X-094",
+      "title": "Certified interval implicit surface exclusion and regular graph patches",
+      "task_ids": [
+        "MAT-VIS-1101"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1104"
+      ]
     }
   ]
 }

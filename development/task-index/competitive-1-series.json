@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "baseline": "2671d5a6ff70659cfa9ead17e87272e358b18090",
+  "tasks": [
+    {
+      "id": "MAT-SER-1101",
+      "title": "Exact rational antidifference by pole-orbit decomposition",
+      "subsystem": "series",
+      "type": "implementation",
+      "priority": 77,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-CAL-0401",
+        "MAT-ALG-0201",
+        "MAT-SER-0301"
+      ],
+      "research_ids": [
+        "ALG-005",
+        "ALG-063",
+        "ALG-064"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/series/MAT-SER-1101.md",
+      "owns": [
+        "crates/kernel/src/rational_antidifference.rs",
+        "crates/kernel/tests/rational_antidifference_ser_1101.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent theorem/fixture review, verified prerequisite integration and source/API/limit reconciliation."
+      ]
+    },
+    {
+      "id": "MAT-SER-1102",
+      "title": "Bernoulli numbers and exact Euler–Maclaurin summation",
+      "subsystem": "series",
+      "type": "implementation",
+      "priority": 77,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-SER-0301",
+        "MAT-CAL-0303",
+        "MAT-NUM-0703"
+      ],
+      "research_ids": [
+        "ALG-021",
+        "ALG-063",
+        "ALG-064",
+        "ALG-062"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/series/MAT-SER-1102.md",
+      "owns": [
+        "crates/kernel/src/euler_maclaurin.rs",
+        "crates/kernel/tests/euler_maclaurin_ser_1102.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent theorem/fixture review, verified prerequisite integration and source/API/limit reconciliation."
+      ]
+    },
+    {
+      "id": "MAT-SER-1103",
+      "title": "Exact Padé approximation and formal rational reconstruction",
+      "subsystem": "series",
+      "type": "implementation",
+      "priority": 77,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-SER-0302",
+        "MAT-LIN-0301"
+      ],
+      "research_ids": [
+        "ALG-021",
+        "ALG-064",
+        "ALG-067"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/series/MAT-SER-1103.md",
+      "owns": [
+        "crates/kernel/src/pade.rs",
+        "crates/kernel/tests/pade_ser_1103.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent theorem/fixture review, verified prerequisite integration and source/API/limit reconciliation."
+      ]
+    }
+  ]
+}

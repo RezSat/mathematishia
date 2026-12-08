@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "baseline": "2671d5a6ff70659cfa9ead17e87272e358b18090",
+  "tasks": [
+    {
+      "id": "MAT-STA-1101",
+      "title": "Exact multinomial contingency tests and certified chi-square approximation",
+      "subsystem": "statistics",
+      "type": "implementation",
+      "priority": 77,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-STA-0601",
+        "MAT-STA-0902"
+      ],
+      "research_ids": [
+        "ALG-031",
+        "ALG-074",
+        "ALG-075"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/statistics/MAT-STA-1101.md",
+      "owns": [
+        "crates/kernel/src/contingency_inference.rs",
+        "crates/kernel/tests/contingency_inference_sta_1101.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent theorem/fixture review, verified prerequisite integration and source/API/limit reconciliation."
+      ]
+    },
+    {
+      "id": "MAT-STA-1102",
+      "title": "Exact ordinary least-squares inference with rank and model checks",
+      "subsystem": "statistics",
+      "type": "implementation",
+      "priority": 77,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-STA-0402",
+        "MAT-STA-0601",
+        "MAT-LIN-1101"
+      ],
+      "research_ids": [
+        "ALG-028",
+        "ALG-032",
+        "ALG-075"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/statistics/MAT-STA-1102.md",
+      "owns": [
+        "crates/kernel/src/ols_inference.rs",
+        "crates/kernel/tests/ols_inference_sta_1102.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent theorem/fixture review, verified prerequisite integration and source/API/limit reconciliation."
+      ]
+    }
+  ]
+}

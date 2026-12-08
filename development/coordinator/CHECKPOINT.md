@@ -89,3 +89,6 @@ Parent 921bd32531b5d3db8ec3b228aab581e814c19df0. Converted 6 family specs to int
 
 ## Sequential public-operation decomposition 5
 Parent bf20641807ddf67145d647da86b1fba02c9062d2. Converted 9 competitive family specs to integration-only; added 65 individual operation tasks MAT-API-2197–MAT-API-2261. Total 812 IDs, 289 proposed operations unchanged. NEXT: last competitive groups, foundational review handoff, corrections and exact-head validation; next ID 2262. No readiness promotion.
+
+## Sequential public-operation decomposition 6
+Parent 61c5a33ac876d4455f84f3c70d8724120adb7f93. Converted 4 competitive family specs to integration-only; added 27 individual operation tasks MAT-API-2262–MAT-API-2288. Total 839 IDs, 289 proposed operations unchanged, all individually assignable (including bootstrap MAT-API-0601). NEXT: foundation review handoff, corrections, full exact-head validation; next ID 2289. No readiness promotion.

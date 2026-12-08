@@ -1,0 +1,1329 @@
+{
+  "schema_version": 1,
+  "baseline": "2671d5a6ff70659cfa9ead17e87272e358b18090",
+  "tasks": [
+    {
+      "id": "MAT-API-2262",
+      "title": "Expose calculus.conic_rationalization through checked Rust, CLI and Python",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-API-0601",
+        "MAT-CAL-1303"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/contracts/operation-wire-draft.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-2262.md",
+      "owns": [
+        "crates/kernel/src/problem_result/operations/calculus_conic_rationalization.rs",
+        "crates/frontend/src/operation/calculus_conic_rationalization.rs",
+        "crates/kernel/src/problem_result/operation_registry.rs",
+        "crates/frontend/src/operation.rs",
+        "crates/cli/tests/operation_calculus_conic_rationalization.rs",
+        "crates/python/tests/test_operation_calculus_conic_rationalization.py",
+        "crates/cli/PARITY.md",
+        "crates/python/README.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Verified operation-specific kernel prerequisites; exact typed request/result and existing registration review; independent acceptance plan."
+      ]
+    },
+    {
+      "id": "MAT-API-2263",
+      "title": "Expose calculus.improper_algebraic through checked Rust, CLI and Python",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-API-0601",
+        "MAT-CAL-1302"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/contracts/operation-wire-draft.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-2263.md",
+      "owns": [
+        "crates/kernel/src/problem_result/operations/calculus_improper_algebraic.rs",
+        "crates/frontend/src/operation/calculus_improper_algebraic.rs",
+        "crates/kernel/src/problem_result/operation_registry.rs",
+        "crates/frontend/src/operation.rs",
+        "crates/cli/tests/operation_calculus_improper_algebraic.rs",
+        "crates/python/tests/test_operation_calculus_improper_algebraic.py",
+        "crates/cli/PARITY.md",
+        "crates/python/README.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Verified operation-specific kernel prerequisites; exact typed request/result and existing registration review; independent acceptance plan."
+      ]
+    },
+    {
+      "id": "MAT-API-2264",
+      "title": "Expose calculus.quadratic_radical_integral through checked Rust, CLI and Python",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-API-0601",
+        "MAT-CAL-1301"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/contracts/operation-wire-draft.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-2264.md",
+      "owns": [
+        "crates/kernel/src/problem_result/operations/calculus_quadratic_radical_integral.rs",
+        "crates/frontend/src/operation/calculus_quadratic_radical_integral.rs",
+        "crates/kernel/src/problem_result/operation_registry.rs",
+        "crates/frontend/src/operation.rs",
+        "crates/cli/tests/operation_calculus_quadratic_radical_integral.rs",
+        "crates/python/tests/test_operation_calculus_quadratic_radical_integral.py",
+        "crates/cli/PARITY.md",
+        "crates/python/README.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Verified operation-specific kernel prerequisites; exact typed request/result and existing registration review; independent acceptance plan."
+      ]
+    },
+    {
+      "id": "MAT-API-2265",
+      "title": "Expose equation.radical_lifted through checked Rust, CLI and Python",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-API-0601",
+        "MAT-SOL-1301"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/contracts/operation-wire-draft.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-2265.md",
+      "owns": [
+        "crates/kernel/src/problem_result/operations/equation_radical_lifted.rs",
+        "crates/frontend/src/operation/equation_radical_lifted.rs",
+        "crates/kernel/src/problem_result/operation_registry.rs",
+        "crates/frontend/src/operation.rs",
+        "crates/cli/tests/operation_equation_radical_lifted.rs",
+        "crates/python/tests/test_operation_equation_radical_lifted.py",
+        "crates/cli/PARITY.md",
+        "crates/python/README.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Verified operation-specific kernel prerequisites; exact typed request/result and existing registration review; independent acceptance plan."
+      ]
+    },
+    {
+      "id": "MAT-API-2266",
+      "title": "Expose polynomial.factor_bivariate_hensel through checked Rust, CLI and Python",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-API-0601",
+        "MAT-ALG-1301"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/contracts/operation-wire-draft.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-2266.md",
+      "owns": [
+        "crates/kernel/src/problem_result/operations/polynomial_factor_bivariate_hensel.rs",
+        "crates/frontend/src/operation/polynomial_factor_bivariate_hensel.rs",
+        "crates/kernel/src/problem_result/operation_registry.rs",
+        "crates/frontend/src/operation.rs",
+        "crates/cli/tests/operation_polynomial_factor_bivariate_hensel.rs",
+        "crates/python/tests/test_operation_polynomial_factor_bivariate_hensel.py",
+        "crates/cli/PARITY.md",
+        "crates/python/README.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Verified operation-specific kernel prerequisites; exact typed request/result and existing registration review; independent acceptance plan."
+      ]
+    },
+    {
+      "id": "MAT-API-2267",
+      "title": "Expose series.implicit_algebraic_branch through checked Rust, CLI and Python",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-API-0601",
+        "MAT-ALG-1302"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/contracts/operation-wire-draft.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-2267.md",
+      "owns": [
+        "crates/kernel/src/problem_result/operations/series_implicit_algebraic_branch.rs",
+        "crates/frontend/src/operation/series_implicit_algebraic_branch.rs",
+        "crates/kernel/src/problem_result/operation_registry.rs",
+        "crates/frontend/src/operation.rs",
+        "crates/cli/tests/operation_series_implicit_algebraic_branch.rs",
+        "crates/python/tests/test_operation_series_implicit_algebraic_branch.py",
+        "crates/cli/PARITY.md",
+        "crates/python/README.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Verified operation-specific kernel prerequisites; exact typed request/result and existing registration review; independent acceptance plan."
+      ]
+    },
+    {
+      "id": "MAT-API-2268",
+      "title": "Expose numeric.complex_elementary through checked Rust, CLI and Python",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-API-0601",
+        "MAT-NUM-1301"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/contracts/operation-wire-draft.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-2268.md",
+      "owns": [
+        "crates/kernel/src/problem_result/operations/numeric_complex_elementary.rs",
+        "crates/frontend/src/operation/numeric_complex_elementary.rs",
+        "crates/kernel/src/problem_result/operation_registry.rs",
+        "crates/frontend/src/operation.rs",
+        "crates/cli/tests/operation_numeric_complex_elementary.rs",
+        "crates/python/tests/test_operation_numeric_complex_elementary.py",
+        "crates/cli/PARITY.md",
+        "crates/python/README.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Verified operation-specific kernel prerequisites; exact typed request/result and existing registration review; independent acceptance plan."
+      ]
+    },
+    {
+      "id": "MAT-API-2269",
+      "title": "Expose numeric.integrate_box through checked Rust, CLI and Python",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-API-0601",
+        "MAT-NUM-1303"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/contracts/operation-wire-draft.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-2269.md",
+      "owns": [
+        "crates/kernel/src/problem_result/operations/numeric_integrate_box.rs",
+        "crates/frontend/src/operation/numeric_integrate_box.rs",
+        "crates/kernel/src/problem_result/operation_registry.rs",
+        "crates/frontend/src/operation.rs",
+        "crates/cli/tests/operation_numeric_integrate_box.rs",
+        "crates/python/tests/test_operation_numeric_integrate_box.py",
+        "crates/cli/PARITY.md",
+        "crates/python/README.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Verified operation-specific kernel prerequisites; exact typed request/result and existing registration review; independent acceptance plan."
+      ]
+    },
+    {
+      "id": "MAT-API-2270",
+      "title": "Expose numeric.reverse_ad through checked Rust, CLI and Python",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-API-0601",
+        "MAT-NUM-1302"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/contracts/operation-wire-draft.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-2270.md",
+      "owns": [
+        "crates/kernel/src/problem_result/operations/numeric_reverse_ad.rs",
+        "crates/frontend/src/operation/numeric_reverse_ad.rs",
+        "crates/kernel/src/problem_result/operation_registry.rs",
+        "crates/frontend/src/operation.rs",
+        "crates/cli/tests/operation_numeric_reverse_ad.rs",
+        "crates/python/tests/test_operation_numeric_reverse_ad.py",
+        "crates/cli/PARITY.md",
+        "crates/python/README.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Verified operation-specific kernel prerequisites; exact typed request/result and existing registration review; independent acceptance plan."
+      ]
+    },
+    {
+      "id": "MAT-API-2271",
+      "title": "Expose series.creative_telescoping through checked Rust, CLI and Python",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-API-0601",
+        "MAT-SER-1301"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/contracts/operation-wire-draft.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-2271.md",
+      "owns": [
+        "crates/kernel/src/problem_result/operations/series_creative_telescoping.rs",
+        "crates/frontend/src/operation/series_creative_telescoping.rs",
+        "crates/kernel/src/problem_result/operation_registry.rs",
+        "crates/frontend/src/operation.rs",
+        "crates/cli/tests/operation_series_creative_telescoping.rs",
+        "crates/python/tests/test_operation_series_creative_telescoping.py",
+        "crates/cli/PARITY.md",
+        "crates/python/README.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Verified operation-specific kernel prerequisites; exact typed request/result and existing registration review; independent acceptance plan."
+      ]
+    },
+    {
+      "id": "MAT-API-2272",
+      "title": "Expose special.hurwitz_zeta_accelerated through checked Rust, CLI and Python",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-API-0601",
+        "MAT-TRN-1301"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/contracts/operation-wire-draft.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-2272.md",
+      "owns": [
+        "crates/kernel/src/problem_result/operations/special_hurwitz_zeta_accelerated.rs",
+        "crates/frontend/src/operation/special_hurwitz_zeta_accelerated.rs",
+        "crates/kernel/src/problem_result/operation_registry.rs",
+        "crates/frontend/src/operation.rs",
+        "crates/cli/tests/operation_special_hurwitz_zeta_accelerated.rs",
+        "crates/python/tests/test_operation_special_hurwitz_zeta_accelerated.py",
+        "crates/cli/PARITY.md",
+        "crates/python/README.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Verified operation-specific kernel prerequisites; exact typed request/result and existing registration review; independent acceptance plan."
+      ]
+    },
+    {
+      "id": "MAT-API-2273",
+      "title": "Expose special.log_gamma_real through checked Rust, CLI and Python",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-API-0601",
+        "MAT-TRN-1302"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/contracts/operation-wire-draft.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-2273.md",
+      "owns": [
+        "crates/kernel/src/problem_result/operations/special_log_gamma_real.rs",
+        "crates/frontend/src/operation/special_log_gamma_real.rs",
+        "crates/kernel/src/problem_result/operation_registry.rs",
+        "crates/frontend/src/operation.rs",
+        "crates/cli/tests/operation_special_log_gamma_real.rs",
+        "crates/python/tests/test_operation_special_log_gamma_real.py",
+        "crates/cli/PARITY.md",
+        "crates/python/README.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Verified operation-specific kernel prerequisites; exact typed request/result and existing registration review; independent acceptance plan."
+      ]
+    },
+    {
+      "id": "MAT-API-2274",
+      "title": "Expose actuarial.multistate_reserve through checked Rust, CLI and Python",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-API-0601",
+        "MAT-APP-1302"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/contracts/operation-wire-draft.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-2274.md",
+      "owns": [
+        "crates/kernel/src/problem_result/operations/actuarial_multistate_reserve.rs",
+        "crates/frontend/src/operation/actuarial_multistate_reserve.rs",
+        "crates/kernel/src/problem_result/operation_registry.rs",
+        "crates/frontend/src/operation.rs",
+        "crates/cli/tests/operation_actuarial_multistate_reserve.rs",
+        "crates/python/tests/test_operation_actuarial_multistate_reserve.py",
+        "crates/cli/PARITY.md",
+        "crates/python/README.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Verified operation-specific kernel prerequisites; exact typed request/result and existing registration review; independent acceptance plan."
+      ]
+    },
+    {
+      "id": "MAT-API-2275",
+      "title": "Expose finance.european_option_model through checked Rust, CLI and Python",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-API-0601",
+        "MAT-APP-1301"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/contracts/operation-wire-draft.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-2275.md",
+      "owns": [
+        "crates/kernel/src/problem_result/operations/finance_european_option_model.rs",
+        "crates/frontend/src/operation/finance_european_option_model.rs",
+        "crates/kernel/src/problem_result/operation_registry.rs",
+        "crates/frontend/src/operation.rs",
+        "crates/cli/tests/operation_finance_european_option_model.rs",
+        "crates/python/tests/test_operation_finance_european_option_model.py",
+        "crates/cli/PARITY.md",
+        "crates/python/README.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Verified operation-specific kernel prerequisites; exact typed request/result and existing registration review; independent acceptance plan."
+      ]
+    },
+    {
+      "id": "MAT-API-2276",
+      "title": "Expose matrix.generalized_symmetric_spectrum through checked Rust, CLI and Python",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-API-0601",
+        "MAT-LIN-1302"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/contracts/operation-wire-draft.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-2276.md",
+      "owns": [
+        "crates/kernel/src/problem_result/operations/matrix_generalized_symmetric_spectrum.rs",
+        "crates/frontend/src/operation/matrix_generalized_symmetric_spectrum.rs",
+        "crates/kernel/src/problem_result/operation_registry.rs",
+        "crates/frontend/src/operation.rs",
+        "crates/cli/tests/operation_matrix_generalized_symmetric_spectrum.rs",
+        "crates/python/tests/test_operation_matrix_generalized_symmetric_spectrum.py",
+        "crates/cli/PARITY.md",
+        "crates/python/README.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Verified operation-specific kernel prerequisites; exact typed request/result and existing registration review; independent acceptance plan."
+      ]
+    },
+    {
+      "id": "MAT-API-2277",
+      "title": "Expose matrix.sparse_ldl through checked Rust, CLI and Python",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-API-0601",
+        "MAT-LIN-1301"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/contracts/operation-wire-draft.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-2277.md",
+      "owns": [
+        "crates/kernel/src/problem_result/operations/matrix_sparse_ldl.rs",
+        "crates/frontend/src/operation/matrix_sparse_ldl.rs",
+        "crates/kernel/src/problem_result/operation_registry.rs",
+        "crates/frontend/src/operation.rs",
+        "crates/cli/tests/operation_matrix_sparse_ldl.rs",
+        "crates/python/tests/test_operation_matrix_sparse_ldl.py",
+        "crates/cli/PARITY.md",
+        "crates/python/README.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Verified operation-specific kernel prerequisites; exact typed request/result and existing registration review; independent acceptance plan."
+      ]
+    },
+    {
+      "id": "MAT-API-2278",
+      "title": "Expose matrix.spd_function through checked Rust, CLI and Python",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-API-0601",
+        "MAT-LIN-1303"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/contracts/operation-wire-draft.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-2278.md",
+      "owns": [
+        "crates/kernel/src/problem_result/operations/matrix_spd_function.rs",
+        "crates/frontend/src/operation/matrix_spd_function.rs",
+        "crates/kernel/src/problem_result/operation_registry.rs",
+        "crates/frontend/src/operation.rs",
+        "crates/cli/tests/operation_matrix_spd_function.rs",
+        "crates/python/tests/test_operation_matrix_spd_function.py",
+        "crates/cli/PARITY.md",
+        "crates/python/README.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Verified operation-specific kernel prerequisites; exact typed request/result and existing registration review; independent acceptance plan."
+      ]
+    },
+    {
+      "id": "MAT-API-2279",
+      "title": "Expose optimization.polynomial_curve_extrema through checked Rust, CLI and Python",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-API-0601",
+        "MAT-OPT-1301"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/contracts/operation-wire-draft.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-2279.md",
+      "owns": [
+        "crates/kernel/src/problem_result/operations/optimization_polynomial_curve_extrema.rs",
+        "crates/frontend/src/operation/optimization_polynomial_curve_extrema.rs",
+        "crates/kernel/src/problem_result/operation_registry.rs",
+        "crates/frontend/src/operation.rs",
+        "crates/cli/tests/operation_optimization_polynomial_curve_extrema.rs",
+        "crates/python/tests/test_operation_optimization_polynomial_curve_extrema.py",
+        "crates/cli/PARITY.md",
+        "crates/python/README.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Verified operation-specific kernel prerequisites; exact typed request/result and existing registration review; independent acceptance plan."
+      ]
+    },
+    {
+      "id": "MAT-API-2280",
+      "title": "Expose education.advanced_methods through checked Rust, CLI and Python",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-API-0601",
+        "MAT-EDU-1302"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/contracts/operation-wire-draft.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-2280.md",
+      "owns": [
+        "crates/kernel/src/problem_result/operations/education_advanced_methods.rs",
+        "crates/frontend/src/operation/education_advanced_methods.rs",
+        "crates/kernel/src/problem_result/operation_registry.rs",
+        "crates/frontend/src/operation.rs",
+        "crates/cli/tests/operation_education_advanced_methods.rs",
+        "crates/python/tests/test_operation_education_advanced_methods.py",
+        "crates/cli/PARITY.md",
+        "crates/python/README.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Verified operation-specific kernel prerequisites; exact typed request/result and existing registration review; independent acceptance plan."
+      ]
+    },
+    {
+      "id": "MAT-API-2281",
+      "title": "Expose education.statistics_steps through checked Rust, CLI and Python",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-API-0601",
+        "MAT-EDU-1301"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/contracts/operation-wire-draft.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-2281.md",
+      "owns": [
+        "crates/kernel/src/problem_result/operations/education_statistics_steps.rs",
+        "crates/frontend/src/operation/education_statistics_steps.rs",
+        "crates/kernel/src/problem_result/operation_registry.rs",
+        "crates/frontend/src/operation.rs",
+        "crates/cli/tests/operation_education_statistics_steps.rs",
+        "crates/python/tests/test_operation_education_statistics_steps.py",
+        "crates/cli/PARITY.md",
+        "crates/python/README.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Verified operation-specific kernel prerequisites; exact typed request/result and existing registration review; independent acceptance plan."
+      ]
+    },
+    {
+      "id": "MAT-API-2282",
+      "title": "Expose geometry.affine_transform through checked Rust, CLI and Python",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-API-0601",
+        "MAT-GEO-1301"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/contracts/operation-wire-draft.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-2282.md",
+      "owns": [
+        "crates/kernel/src/problem_result/operations/geometry_affine_transform.rs",
+        "crates/frontend/src/operation/geometry_affine_transform.rs",
+        "crates/kernel/src/problem_result/operation_registry.rs",
+        "crates/frontend/src/operation.rs",
+        "crates/cli/tests/operation_geometry_affine_transform.rs",
+        "crates/python/tests/test_operation_geometry_affine_transform.py",
+        "crates/cli/PARITY.md",
+        "crates/python/README.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Verified operation-specific kernel prerequisites; exact typed request/result and existing registration review; independent acceptance plan."
+      ]
+    },
+    {
+      "id": "MAT-API-2283",
+      "title": "Expose graph.tsp_exact through checked Rust, CLI and Python",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-API-0601",
+        "MAT-DIS-1301"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/contracts/operation-wire-draft.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-2283.md",
+      "owns": [
+        "crates/kernel/src/problem_result/operations/graph_tsp_exact.rs",
+        "crates/frontend/src/operation/graph_tsp_exact.rs",
+        "crates/kernel/src/problem_result/operation_registry.rs",
+        "crates/frontend/src/operation.rs",
+        "crates/cli/tests/operation_graph_tsp_exact.rs",
+        "crates/python/tests/test_operation_graph_tsp_exact.py",
+        "crates/cli/PARITY.md",
+        "crates/python/README.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Verified operation-specific kernel prerequisites; exact typed request/result and existing registration review; independent acceptance plan."
+      ]
+    },
+    {
+      "id": "MAT-API-2284",
+      "title": "Expose optimization.knapsack_exact through checked Rust, CLI and Python",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-API-0601",
+        "MAT-DIS-1302"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/contracts/operation-wire-draft.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-2284.md",
+      "owns": [
+        "crates/kernel/src/problem_result/operations/optimization_knapsack_exact.rs",
+        "crates/frontend/src/operation/optimization_knapsack_exact.rs",
+        "crates/kernel/src/problem_result/operation_registry.rs",
+        "crates/frontend/src/operation.rs",
+        "crates/cli/tests/operation_optimization_knapsack_exact.rs",
+        "crates/python/tests/test_operation_optimization_knapsack_exact.py",
+        "crates/cli/PARITY.md",
+        "crates/python/README.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Verified operation-specific kernel prerequisites; exact typed request/result and existing registration review; independent acceptance plan."
+      ]
+    },
+    {
+      "id": "MAT-API-2285",
+      "title": "Expose statistics.categorical_association through checked Rust, CLI and Python",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-API-0601",
+        "MAT-STA-1303"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/contracts/operation-wire-draft.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-2285.md",
+      "owns": [
+        "crates/kernel/src/problem_result/operations/statistics_categorical_association.rs",
+        "crates/frontend/src/operation/statistics_categorical_association.rs",
+        "crates/kernel/src/problem_result/operation_registry.rs",
+        "crates/frontend/src/operation.rs",
+        "crates/cli/tests/operation_statistics_categorical_association.rs",
+        "crates/python/tests/test_operation_statistics_categorical_association.py",
+        "crates/cli/PARITY.md",
+        "crates/python/README.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Verified operation-specific kernel prerequisites; exact typed request/result and existing registration review; independent acceptance plan."
+      ]
+    },
+    {
+      "id": "MAT-API-2286",
+      "title": "Expose statistics.rank_test_exact through checked Rust, CLI and Python",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-API-0601",
+        "MAT-STA-1302"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/contracts/operation-wire-draft.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-2286.md",
+      "owns": [
+        "crates/kernel/src/problem_result/operations/statistics_rank_test_exact.rs",
+        "crates/frontend/src/operation/statistics_rank_test_exact.rs",
+        "crates/kernel/src/problem_result/operation_registry.rs",
+        "crates/frontend/src/operation.rs",
+        "crates/cli/tests/operation_statistics_rank_test_exact.rs",
+        "crates/python/tests/test_operation_statistics_rank_test_exact.py",
+        "crates/cli/PARITY.md",
+        "crates/python/README.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Verified operation-specific kernel prerequisites; exact typed request/result and existing registration review; independent acceptance plan."
+      ]
+    },
+    {
+      "id": "MAT-API-2287",
+      "title": "Expose statistics.welch_fractional_df through checked Rust, CLI and Python",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-API-0601",
+        "MAT-STA-1301"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/contracts/operation-wire-draft.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-2287.md",
+      "owns": [
+        "crates/kernel/src/problem_result/operations/statistics_welch_fractional_df.rs",
+        "crates/frontend/src/operation/statistics_welch_fractional_df.rs",
+        "crates/kernel/src/problem_result/operation_registry.rs",
+        "crates/frontend/src/operation.rs",
+        "crates/cli/tests/operation_statistics_welch_fractional_df.rs",
+        "crates/python/tests/test_operation_statistics_welch_fractional_df.py",
+        "crates/cli/PARITY.md",
+        "crates/python/README.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Verified operation-specific kernel prerequisites; exact typed request/result and existing registration review; independent acceptance plan."
+      ]
+    },
+    {
+      "id": "MAT-API-2288",
+      "title": "Expose visualization.contour_certified through checked Rust, CLI and Python",
+      "subsystem": "interfaces",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "medium",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-API-0601",
+        "MAT-VIS-1301"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/contracts/operation-wire-draft.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-2288.md",
+      "owns": [
+        "crates/kernel/src/problem_result/operations/visualization_contour_certified.rs",
+        "crates/frontend/src/operation/visualization_contour_certified.rs",
+        "crates/kernel/src/problem_result/operation_registry.rs",
+        "crates/frontend/src/operation.rs",
+        "crates/cli/tests/operation_visualization_contour_certified.rs",
+        "crates/python/tests/test_operation_visualization_contour_certified.py",
+        "crates/cli/PARITY.md",
+        "crates/python/README.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Verified operation-specific kernel prerequisites; exact typed request/result and existing registration review; independent acceptance plan."
+      ]
+    }
+  ]
+}

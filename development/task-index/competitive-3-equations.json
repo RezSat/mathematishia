@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "baseline": "2671d5a6ff70659cfa9ead17e87272e358b18090",
+  "tasks": [
+    {
+      "id": "MAT-SOL-1301",
+      "title": "Complete bounded rational equations with nested principal square roots",
+      "subsystem": "equations",
+      "type": "implementation",
+      "priority": 75,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 2,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-SEM-1201",
+        "MAT-SOL-0802",
+        "MAT-SOL-1201",
+        "MAT-ALG-1101",
+        "MAT-SOL-1101"
+      ],
+      "research_ids": [
+        "ALG-003",
+        "ALG-009",
+        "ALG-044",
+        "ALG-053"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/equations/MAT-SOL-1301.md",
+      "owns": [
+        "crates/kernel/src/radical_lifting.rs",
+        "crates/kernel/tests/radical_lifting_sol_1301.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent theorem/fixture review, verified prerequisite integration and source/API/limit reconciliation."
+      ]
+    }
+  ]
+}

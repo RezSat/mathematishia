@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "baseline": "2671d5a6ff70659cfa9ead17e87272e358b18090",
+  "tasks": [
+    {
+      "id": "MAT-CAL-1101",
+      "title": "Complete rational primitive decision without logarithms",
+      "subsystem": "calculus",
+      "type": "implementation",
+      "priority": 77,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-CAL-0309",
+        "MAT-ALG-0211"
+      ],
+      "research_ids": [
+        "ALG-005",
+        "ALG-056",
+        "ALG-058"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/calculus/MAT-CAL-1101.md",
+      "owns": [
+        "crates/kernel/src/rational_primitive_decision.rs",
+        "crates/kernel/tests/rational_primitive_decision_cal_1101.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent theorem/fixture review, verified prerequisite integration and source/API/limit reconciliation."
+      ]
+    },
+    {
+      "id": "MAT-CAL-1102",
+      "title": "Rational-coefficient logarithmic tower polynomial primitive ansatz",
+      "subsystem": "calculus",
+      "type": "implementation",
+      "priority": 77,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-CAL-0902",
+        "MAT-CAL-1101"
+      ],
+      "research_ids": [
+        "ALG-015",
+        "ALG-056",
+        "ALG-058"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/calculus/MAT-CAL-1102.md",
+      "owns": [
+        "crates/kernel/src/log_tower_poly_primitive.rs",
+        "crates/kernel/tests/log_tower_poly_primitive_cal_1102.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent theorem/fixture review, verified prerequisite integration and source/API/limit reconciliation."
+      ]
+    },
+    {
+      "id": "MAT-CAL-1103",
+      "title": "Elementary integration of exponential Laurent-polynomial towers",
+      "subsystem": "calculus",
+      "type": "implementation",
+      "priority": 77,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-CAL-0901",
+        "MAT-CAL-0902",
+        "MAT-CAL-0402"
+      ],
+      "research_ids": [
+        "ALG-015",
+        "ALG-055",
+        "ALG-058"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/calculus/MAT-CAL-1103.md",
+      "owns": [
+        "crates/kernel/src/exp_laurent_integral.rs",
+        "crates/kernel/tests/exp_laurent_integral_cal_1103.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent theorem/fixture review, verified prerequisite integration and source/API/limit reconciliation."
+      ]
+    }
+  ]
+}

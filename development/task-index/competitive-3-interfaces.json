@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "baseline": "2671d5a6ff70659cfa9ead17e87272e358b18090",
+  "tasks": [
+    {
+      "id": "MAT-API-1301",
+      "title": "Bivariate factors, algebraic branches and radical integration — Rust/CLI/Python parity",
+      "subsystem": "interfaces",
+      "type": "integration",
+      "priority": 76,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 2,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-API-0601",
+        "MAT-ALG-1301",
+        "MAT-ALG-1302",
+        "MAT-SOL-1301",
+        "MAT-CAL-1301",
+        "MAT-CAL-1302",
+        "MAT-CAL-1303",
+        "MAT-API-2262",
+        "MAT-API-2263",
+        "MAT-API-2264",
+        "MAT-API-2265",
+        "MAT-API-2266",
+        "MAT-API-2267"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078",
+        "ALG-080"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/contracts/operation-wire-draft.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-1301.md",
+      "owns": [
+        "crates/cli/PARITY.md",
+        "crates/python/README.md",
+        "development/verification/operation-family-mat-api-1301.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Complete independently verified child operation tasks; reconcile shared registration and installed CLI/Python family-level compatibility."
+      ]
+    },
+    {
+      "id": "MAT-API-1302",
+      "title": "Symbolic recurrence and certified numerical/special functions — Rust/CLI/Python parity",
+      "subsystem": "interfaces",
+      "type": "integration",
+      "priority": 76,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 2,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-API-0601",
+        "MAT-SER-1301",
+        "MAT-TRN-1301",
+        "MAT-TRN-1302",
+        "MAT-NUM-1301",
+        "MAT-NUM-1302",
+        "MAT-NUM-1303",
+        "MAT-API-2268",
+        "MAT-API-2269",
+        "MAT-API-2270",
+        "MAT-API-2271",
+        "MAT-API-2272",
+        "MAT-API-2273"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078",
+        "ALG-080"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/contracts/operation-wire-draft.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-1302.md",
+      "owns": [
+        "crates/cli/PARITY.md",
+        "crates/python/README.md",
+        "development/verification/operation-family-mat-api-1302.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Complete independently verified child operation tasks; reconcile shared registration and installed CLI/Python family-level compatibility."
+      ]
+    },
+    {
+      "id": "MAT-API-1303",
+      "title": "Matrix functions, constrained optimization and financial mathematics — Rust/CLI/Python parity",
+      "subsystem": "interfaces",
+      "type": "integration",
+      "priority": 76,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 2,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-API-0601",
+        "MAT-LIN-1301",
+        "MAT-LIN-1302",
+        "MAT-LIN-1303",
+        "MAT-OPT-1301",
+        "MAT-APP-1301",
+        "MAT-APP-1302",
+        "MAT-API-2274",
+        "MAT-API-2275",
+        "MAT-API-2276",
+        "MAT-API-2277",
+        "MAT-API-2278",
+        "MAT-API-2279"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078",
+        "ALG-080"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/contracts/operation-wire-draft.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-1303.md",
+      "owns": [
+        "crates/cli/PARITY.md",
+        "crates/python/README.md",
+        "development/verification/operation-family-mat-api-1303.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Complete independently verified child operation tasks; reconcile shared registration and installed CLI/Python family-level compatibility."
+      ]
+    },
+    {
+      "id": "MAT-API-1304",
+      "title": "Statistical, discrete, geometric and educational capability depth — Rust/CLI/Python parity",
+      "subsystem": "interfaces",
+      "type": "integration",
+      "priority": 76,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 2,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-VER-0001",
+        "MAT-API-0601",
+        "MAT-STA-1301",
+        "MAT-STA-1302",
+        "MAT-STA-1303",
+        "MAT-DIS-1301",
+        "MAT-DIS-1302",
+        "MAT-GEO-1301",
+        "MAT-VIS-1301",
+        "MAT-EDU-1301",
+        "MAT-EDU-1302",
+        "MAT-API-2280",
+        "MAT-API-2281",
+        "MAT-API-2282",
+        "MAT-API-2283",
+        "MAT-API-2284",
+        "MAT-API-2285",
+        "MAT-API-2286",
+        "MAT-API-2287",
+        "MAT-API-2288"
+      ],
+      "research_ids": [
+        "ALG-041",
+        "ALG-078",
+        "ALG-080"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md",
+        "development/contracts/operation-wire-draft.md"
+      ],
+      "spec": "development/tasks/interfaces/MAT-API-1304.md",
+      "owns": [
+        "crates/cli/PARITY.md",
+        "crates/python/README.md",
+        "development/verification/operation-family-mat-api-1304.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Complete independently verified child operation tasks; reconcile shared registration and installed CLI/Python family-level compatibility."
+      ]
+    }
+  ]
+}

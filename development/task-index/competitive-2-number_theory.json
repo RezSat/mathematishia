@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "baseline": "2671d5a6ff70659cfa9ead17e87272e358b18090",
+  "tasks": [
+    {
+      "id": "MAT-NTH-1201",
+      "title": "Pocklington primality certificates and bounded recursive construction",
+      "subsystem": "number_theory",
+      "type": "implementation",
+      "priority": 76,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-NTH-0301",
+        "MAT-NTH-0501"
+      ],
+      "research_ids": [
+        "ALG-033",
+        "ALG-047",
+        "ALG-077"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/number_theory/MAT-NTH-1201.md",
+      "owns": [
+        "crates/kernel/src/pocklington.rs",
+        "crates/kernel/tests/pocklington_nth_1201.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent theorem/fixture review, verified prerequisite integration and source/API/limit reconciliation."
+      ]
+    },
+    {
+      "id": "MAT-NTH-1202",
+      "title": "Exact quadratic number-field integers, trace, norm and ideal lattices",
+      "subsystem": "number_theory",
+      "type": "implementation",
+      "priority": 76,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0402",
+        "MAT-ADV-0701",
+        "MAT-NTH-0203"
+      ],
+      "research_ids": [
+        "ALG-033",
+        "ALG-048",
+        "ALG-049",
+        "ALG-077"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/number_theory/MAT-NTH-1202.md",
+      "owns": [
+        "crates/kernel/src/quadratic_integer_ring.rs",
+        "crates/kernel/tests/quadratic_integer_ring_nth_1202.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent theorem/fixture review, verified prerequisite integration and source/API/limit reconciliation."
+      ]
+    }
+  ]
+}

@@ -6,7 +6,7 @@
       "id": "MAT-API-0801",
       "title": "Advanced polynomial, lattice and modular arithmetic routes",
       "subsystem": "interfaces",
-      "type": "implementation",
+      "type": "integration",
       "priority": 76,
       "complexity": "large",
       "capability": [
@@ -14,7 +14,7 @@
         "local-shell"
       ],
       "status": "specification_drafted",
-      "spec_version": 1,
+      "spec_version": 2,
       "issue": 185,
       "depends_on": [
         "MAT-AUD-0001",
@@ -27,7 +27,12 @@
         "MAT-ALG-0603",
         "MAT-ALG-0604",
         "MAT-ALG-0903",
-        "MAT-ALG-0907"
+        "MAT-ALG-0907",
+        "MAT-API-2113",
+        "MAT-API-2114",
+        "MAT-API-2115",
+        "MAT-API-2116",
+        "MAT-API-2117"
       ],
       "research_ids": [
         "ALG-041",
@@ -44,25 +49,20 @@
       ],
       "spec": "development/tasks/interfaces/MAT-API-0801.md",
       "owns": [
-        "crates/frontend/src/operation.rs",
-        "crates/kernel/src/problem_result/operation_registry.rs",
-        "crates/cli/src/operation.rs",
-        "crates/python/src/operation.rs",
-        "crates/cli/tests/mat_api_0801.rs",
-        "crates/python/tests/mat_api_0801.py",
         "crates/cli/PARITY.md",
-        "crates/python/README.md"
+        "crates/python/README.md",
+        "development/verification/operation-family-mat-api-0801.md"
       ],
       "risk": "high",
       "blockers": [
-        "Review exact public schema and types, reconcile actual registration paths, independently verify and integrate each listed kernel prerequisite."
+        "Complete independently verified child operation tasks; reconcile shared registration and installed CLI/Python family-level compatibility."
       ]
     },
     {
       "id": "MAT-API-0802",
       "title": "Selected-field polynomial and complex algebraic routes",
       "subsystem": "interfaces",
-      "type": "implementation",
+      "type": "integration",
       "priority": 76,
       "complexity": "large",
       "capability": [
@@ -70,7 +70,7 @@
         "local-shell"
       ],
       "status": "specification_drafted",
-      "spec_version": 1,
+      "spec_version": 2,
       "issue": 185,
       "depends_on": [
         "MAT-AUD-0001",
@@ -82,7 +82,13 @@
         "MAT-ALG-0905",
         "MAT-ALG-0906",
         "MAT-SOL-0803",
-        "MAT-ALG-0904"
+        "MAT-ALG-0904",
+        "MAT-API-2118",
+        "MAT-API-2119",
+        "MAT-API-2120",
+        "MAT-API-2121",
+        "MAT-API-2122",
+        "MAT-API-2123"
       ],
       "research_ids": [
         "ALG-041",
@@ -99,25 +105,20 @@
       ],
       "spec": "development/tasks/interfaces/MAT-API-0802.md",
       "owns": [
-        "crates/frontend/src/operation.rs",
-        "crates/kernel/src/problem_result/operation_registry.rs",
-        "crates/cli/src/operation.rs",
-        "crates/python/src/operation.rs",
-        "crates/cli/tests/mat_api_0802.rs",
-        "crates/python/tests/mat_api_0802.py",
         "crates/cli/PARITY.md",
-        "crates/python/README.md"
+        "crates/python/README.md",
+        "development/verification/operation-family-mat-api-0802.md"
       ],
       "risk": "high",
       "blockers": [
-        "Review exact public schema and types, reconcile actual registration paths, independently verify and integrate each listed kernel prerequisite."
+        "Complete independently verified child operation tasks; reconcile shared registration and installed CLI/Python family-level compatibility."
       ]
     },
     {
       "id": "MAT-API-0803",
       "title": "Quantified real sets, guarded multivariate rational arithmetic and nonlinear root boxes",
       "subsystem": "interfaces",
-      "type": "implementation",
+      "type": "integration",
       "priority": 76,
       "complexity": "large",
       "capability": [
@@ -125,7 +126,7 @@
         "local-shell"
       ],
       "status": "specification_drafted",
-      "spec_version": 1,
+      "spec_version": 2,
       "issue": 185,
       "depends_on": [
         "MAT-AUD-0001",
@@ -135,7 +136,10 @@
         "MAT-SOL-0801",
         "MAT-SOL-0802",
         "MAT-CAL-0801",
-        "MAT-NUM-0802"
+        "MAT-NUM-0802",
+        "MAT-API-2124",
+        "MAT-API-2125",
+        "MAT-API-2126"
       ],
       "research_ids": [
         "ALG-041",
@@ -152,25 +156,20 @@
       ],
       "spec": "development/tasks/interfaces/MAT-API-0803.md",
       "owns": [
-        "crates/frontend/src/operation.rs",
-        "crates/kernel/src/problem_result/operation_registry.rs",
-        "crates/cli/src/operation.rs",
-        "crates/python/src/operation.rs",
-        "crates/cli/tests/mat_api_0803.rs",
-        "crates/python/tests/mat_api_0803.py",
         "crates/cli/PARITY.md",
-        "crates/python/README.md"
+        "crates/python/README.md",
+        "development/verification/operation-family-mat-api-0803.md"
       ],
       "risk": "high",
       "blockers": [
-        "Review exact public schema and types, reconcile actual registration paths, independently verify and integrate each listed kernel prerequisite."
+        "Complete independently verified child operation tasks; reconcile shared registration and installed CLI/Python family-level compatibility."
       ]
     },
     {
       "id": "MAT-API-0804",
       "title": "Elementary integration decisions and differential tower routes",
       "subsystem": "interfaces",
-      "type": "implementation",
+      "type": "integration",
       "priority": 76,
       "complexity": "large",
       "capability": [
@@ -178,7 +177,7 @@
         "local-shell"
       ],
       "status": "specification_drafted",
-      "spec_version": 1,
+      "spec_version": 2,
       "issue": 185,
       "depends_on": [
         "MAT-AUD-0001",
@@ -192,7 +191,14 @@
         "MAT-CAL-0601",
         "MAT-CAL-0902",
         "MAT-CAL-0903",
-        "MAT-CAL-0904"
+        "MAT-CAL-0904",
+        "MAT-API-2127",
+        "MAT-API-2128",
+        "MAT-API-2129",
+        "MAT-API-2130",
+        "MAT-API-2131",
+        "MAT-API-2132",
+        "MAT-API-2133"
       ],
       "research_ids": [
         "ALG-041",
@@ -209,25 +215,20 @@
       ],
       "spec": "development/tasks/interfaces/MAT-API-0804.md",
       "owns": [
-        "crates/frontend/src/operation.rs",
-        "crates/kernel/src/problem_result/operation_registry.rs",
-        "crates/cli/src/operation.rs",
-        "crates/python/src/operation.rs",
-        "crates/cli/tests/mat_api_0804.rs",
-        "crates/python/tests/mat_api_0804.py",
         "crates/cli/PARITY.md",
-        "crates/python/README.md"
+        "crates/python/README.md",
+        "development/verification/operation-family-mat-api-0804.md"
       ],
       "risk": "high",
       "blockers": [
-        "Review exact public schema and types, reconcile actual registration paths, independently verify and integrate each listed kernel prerequisite."
+        "Complete independently verified child operation tasks; reconcile shared registration and installed CLI/Python family-level compatibility."
       ]
     },
     {
       "id": "MAT-API-0805",
       "title": "Certified special functions, analytic series and discrete transforms",
       "subsystem": "interfaces",
-      "type": "implementation",
+      "type": "integration",
       "priority": 76,
       "complexity": "large",
       "capability": [
@@ -235,7 +236,7 @@
         "local-shell"
       ],
       "status": "specification_drafted",
-      "spec_version": 1,
+      "spec_version": 2,
       "issue": 185,
       "depends_on": [
         "MAT-AUD-0001",
@@ -248,7 +249,15 @@
         "MAT-TRN-0803",
         "MAT-TRN-0804",
         "MAT-NUM-0801",
-        "MAT-SER-0901"
+        "MAT-SER-0901",
+        "MAT-API-2134",
+        "MAT-API-2135",
+        "MAT-API-2136",
+        "MAT-API-2137",
+        "MAT-API-2138",
+        "MAT-API-2139",
+        "MAT-API-2140",
+        "MAT-API-2141"
       ],
       "research_ids": [
         "ALG-041",
@@ -265,25 +274,20 @@
       ],
       "spec": "development/tasks/interfaces/MAT-API-0805.md",
       "owns": [
-        "crates/frontend/src/operation.rs",
-        "crates/kernel/src/problem_result/operation_registry.rs",
-        "crates/cli/src/operation.rs",
-        "crates/python/src/operation.rs",
-        "crates/cli/tests/mat_api_0805.rs",
-        "crates/python/tests/mat_api_0805.py",
         "crates/cli/PARITY.md",
-        "crates/python/README.md"
+        "crates/python/README.md",
+        "development/verification/operation-family-mat-api-0805.md"
       ],
       "risk": "high",
       "blockers": [
-        "Review exact public schema and types, reconcile actual registration paths, independently verify and integrate each listed kernel prerequisite."
+        "Complete independently verified child operation tasks; reconcile shared registration and installed CLI/Python family-level compatibility."
       ]
     },
     {
       "id": "MAT-API-0806",
       "title": "Validated matrix spectral, interpolation and differentiation routes",
       "subsystem": "interfaces",
-      "type": "implementation",
+      "type": "integration",
       "priority": 76,
       "complexity": "large",
       "capability": [
@@ -291,7 +295,7 @@
         "local-shell"
       ],
       "status": "specification_drafted",
-      "spec_version": 1,
+      "spec_version": 2,
       "issue": 185,
       "depends_on": [
         "MAT-AUD-0001",
@@ -303,7 +307,13 @@
         "MAT-LIN-0803",
         "MAT-NUM-0803",
         "MAT-NUM-0804",
-        "MAT-NUM-0901"
+        "MAT-NUM-0901",
+        "MAT-API-2142",
+        "MAT-API-2143",
+        "MAT-API-2144",
+        "MAT-API-2145",
+        "MAT-API-2146",
+        "MAT-API-2147"
       ],
       "research_ids": [
         "ALG-041",
@@ -320,25 +330,20 @@
       ],
       "spec": "development/tasks/interfaces/MAT-API-0806.md",
       "owns": [
-        "crates/frontend/src/operation.rs",
-        "crates/kernel/src/problem_result/operation_registry.rs",
-        "crates/cli/src/operation.rs",
-        "crates/python/src/operation.rs",
-        "crates/cli/tests/mat_api_0806.rs",
-        "crates/python/tests/mat_api_0806.py",
         "crates/cli/PARITY.md",
-        "crates/python/README.md"
+        "crates/python/README.md",
+        "development/verification/operation-family-mat-api-0806.md"
       ],
       "risk": "high",
       "blockers": [
-        "Review exact public schema and types, reconcile actual registration paths, independently verify and integrate each listed kernel prerequisite."
+        "Complete independently verified child operation tasks; reconcile shared registration and installed CLI/Python family-level compatibility."
       ]
     },
     {
       "id": "MAT-API-0807",
       "title": "Regular-singular ODE and validated PDE discretization routes",
       "subsystem": "interfaces",
-      "type": "implementation",
+      "type": "integration",
       "priority": 76,
       "complexity": "large",
       "capability": [
@@ -346,7 +351,7 @@
         "local-shell"
       ],
       "status": "specification_drafted",
-      "spec_version": 1,
+      "spec_version": 2,
       "issue": 185,
       "depends_on": [
         "MAT-AUD-0001",
@@ -356,7 +361,11 @@
         "MAT-ODE-0801",
         "MAT-ODE-0802",
         "MAT-ODE-0901",
-        "MAT-ODE-0902"
+        "MAT-ODE-0902",
+        "MAT-API-2148",
+        "MAT-API-2149",
+        "MAT-API-2150",
+        "MAT-API-2151"
       ],
       "research_ids": [
         "ALG-041",
@@ -373,25 +382,20 @@
       ],
       "spec": "development/tasks/interfaces/MAT-API-0807.md",
       "owns": [
-        "crates/frontend/src/operation.rs",
-        "crates/kernel/src/problem_result/operation_registry.rs",
-        "crates/cli/src/operation.rs",
-        "crates/python/src/operation.rs",
-        "crates/cli/tests/mat_api_0807.rs",
-        "crates/python/tests/mat_api_0807.py",
         "crates/cli/PARITY.md",
-        "crates/python/README.md"
+        "crates/python/README.md",
+        "development/verification/operation-family-mat-api-0807.md"
       ],
       "risk": "high",
       "blockers": [
-        "Review exact public schema and types, reconcile actual registration paths, independently verify and integrate each listed kernel prerequisite."
+        "Complete independently verified child operation tasks; reconcile shared registration and installed CLI/Python family-level compatibility."
       ]
     },
     {
       "id": "MAT-API-0808",
       "title": "Inference, distributions and exact probability model routes",
       "subsystem": "interfaces",
-      "type": "implementation",
+      "type": "integration",
       "priority": 76,
       "complexity": "large",
       "capability": [
@@ -399,7 +403,7 @@
         "local-shell"
       ],
       "status": "specification_drafted",
-      "spec_version": 1,
+      "spec_version": 2,
       "issue": 185,
       "depends_on": [
         "MAT-AUD-0001",
@@ -410,7 +414,14 @@
         "MAT-STA-0802",
         "MAT-STA-0803",
         "MAT-STA-0901",
-        "MAT-STA-0902"
+        "MAT-STA-0902",
+        "MAT-API-2152",
+        "MAT-API-2153",
+        "MAT-API-2154",
+        "MAT-API-2155",
+        "MAT-API-2156",
+        "MAT-API-2157",
+        "MAT-API-2158"
       ],
       "research_ids": [
         "ALG-041",
@@ -427,25 +438,20 @@
       ],
       "spec": "development/tasks/interfaces/MAT-API-0808.md",
       "owns": [
-        "crates/frontend/src/operation.rs",
-        "crates/kernel/src/problem_result/operation_registry.rs",
-        "crates/cli/src/operation.rs",
-        "crates/python/src/operation.rs",
-        "crates/cli/tests/mat_api_0808.rs",
-        "crates/python/tests/mat_api_0808.py",
         "crates/cli/PARITY.md",
-        "crates/python/README.md"
+        "crates/python/README.md",
+        "development/verification/operation-family-mat-api-0808.md"
       ],
       "risk": "high",
       "blockers": [
-        "Review exact public schema and types, reconcile actual registration paths, independently verify and integrate each listed kernel prerequisite."
+        "Complete independently verified child operation tasks; reconcile shared registration and installed CLI/Python family-level compatibility."
       ]
     },
     {
       "id": "MAT-API-0809",
       "title": "Time-series, spectral statistics and resampling routes",
       "subsystem": "interfaces",
-      "type": "implementation",
+      "type": "integration",
       "priority": 76,
       "complexity": "large",
       "capability": [
@@ -453,7 +459,7 @@
         "local-shell"
       ],
       "status": "specification_drafted",
-      "spec_version": 1,
+      "spec_version": 2,
       "issue": 185,
       "depends_on": [
         "MAT-AUD-0001",
@@ -463,7 +469,12 @@
         "MAT-STA-0804",
         "MAT-STA-0903",
         "MAT-STA-0702",
-        "MAT-STA-0705"
+        "MAT-STA-0705",
+        "MAT-API-2159",
+        "MAT-API-2160",
+        "MAT-API-2161",
+        "MAT-API-2162",
+        "MAT-API-2163"
       ],
       "research_ids": [
         "ALG-041",
@@ -480,25 +491,20 @@
       ],
       "spec": "development/tasks/interfaces/MAT-API-0809.md",
       "owns": [
-        "crates/frontend/src/operation.rs",
-        "crates/kernel/src/problem_result/operation_registry.rs",
-        "crates/cli/src/operation.rs",
-        "crates/python/src/operation.rs",
-        "crates/cli/tests/mat_api_0809.rs",
-        "crates/python/tests/mat_api_0809.py",
         "crates/cli/PARITY.md",
-        "crates/python/README.md"
+        "crates/python/README.md",
+        "development/verification/operation-family-mat-api-0809.md"
       ],
       "risk": "high",
       "blockers": [
-        "Review exact public schema and types, reconcile actual registration paths, independently verify and integrate each listed kernel prerequisite."
+        "Complete independently verified child operation tasks; reconcile shared registration and installed CLI/Python family-level compatibility."
       ]
     },
     {
       "id": "MAT-API-0810",
       "title": "Number theory, graph and finite-field linear algebra routes",
       "subsystem": "interfaces",
-      "type": "implementation",
+      "type": "integration",
       "priority": 76,
       "complexity": "large",
       "capability": [
@@ -506,7 +512,7 @@
         "local-shell"
       ],
       "status": "specification_drafted",
-      "spec_version": 1,
+      "spec_version": 2,
       "issue": 185,
       "depends_on": [
         "MAT-AUD-0001",
@@ -518,7 +524,16 @@
         "MAT-NTH-0901",
         "MAT-NTH-0902",
         "MAT-DIS-0901",
-        "MAT-DIS-0902"
+        "MAT-DIS-0902",
+        "MAT-API-2164",
+        "MAT-API-2165",
+        "MAT-API-2166",
+        "MAT-API-2167",
+        "MAT-API-2168",
+        "MAT-API-2169",
+        "MAT-API-2170",
+        "MAT-API-2171",
+        "MAT-API-2172"
       ],
       "research_ids": [
         "ALG-041",
@@ -535,25 +550,20 @@
       ],
       "spec": "development/tasks/interfaces/MAT-API-0810.md",
       "owns": [
-        "crates/frontend/src/operation.rs",
-        "crates/kernel/src/problem_result/operation_registry.rs",
-        "crates/cli/src/operation.rs",
-        "crates/python/src/operation.rs",
-        "crates/cli/tests/mat_api_0810.rs",
-        "crates/python/tests/mat_api_0810.py",
         "crates/cli/PARITY.md",
-        "crates/python/README.md"
+        "crates/python/README.md",
+        "development/verification/operation-family-mat-api-0810.md"
       ],
       "risk": "high",
       "blockers": [
-        "Review exact public schema and types, reconcile actual registration paths, independently verify and integrate each listed kernel prerequisite."
+        "Complete independently verified child operation tasks; reconcile shared registration and installed CLI/Python family-level compatibility."
       ]
     },
     {
       "id": "MAT-API-0811",
       "title": "Exact geometry and validated visualization routes",
       "subsystem": "interfaces",
-      "type": "implementation",
+      "type": "integration",
       "priority": 76,
       "complexity": "large",
       "capability": [
@@ -561,7 +571,7 @@
         "local-shell"
       ],
       "status": "specification_drafted",
-      "spec_version": 1,
+      "spec_version": 2,
       "issue": 185,
       "depends_on": [
         "MAT-AUD-0001",
@@ -570,7 +580,10 @@
         "MAT-API-0601",
         "MAT-GEO-0901",
         "MAT-GEO-0902",
-        "MAT-VIS-0901"
+        "MAT-VIS-0901",
+        "MAT-API-2173",
+        "MAT-API-2174",
+        "MAT-API-2175"
       ],
       "research_ids": [
         "ALG-041",
@@ -587,25 +600,20 @@
       ],
       "spec": "development/tasks/interfaces/MAT-API-0811.md",
       "owns": [
-        "crates/frontend/src/operation.rs",
-        "crates/kernel/src/problem_result/operation_registry.rs",
-        "crates/cli/src/operation.rs",
-        "crates/python/src/operation.rs",
-        "crates/cli/tests/mat_api_0811.rs",
-        "crates/python/tests/mat_api_0811.py",
         "crates/cli/PARITY.md",
-        "crates/python/README.md"
+        "crates/python/README.md",
+        "development/verification/operation-family-mat-api-0811.md"
       ],
       "risk": "high",
       "blockers": [
-        "Review exact public schema and types, reconcile actual registration paths, independently verify and integrate each listed kernel prerequisite."
+        "Complete independently verified child operation tasks; reconcile shared registration and installed CLI/Python family-level compatibility."
       ]
     },
     {
       "id": "MAT-API-0812",
       "title": "Convex optimization, fixed-income mathematics and applied derivation routes",
       "subsystem": "interfaces",
-      "type": "implementation",
+      "type": "integration",
       "priority": 76,
       "complexity": "large",
       "capability": [
@@ -613,7 +621,7 @@
         "local-shell"
       ],
       "status": "specification_drafted",
-      "spec_version": 1,
+      "spec_version": 2,
       "issue": 185,
       "depends_on": [
         "MAT-AUD-0001",
@@ -622,7 +630,10 @@
         "MAT-API-0601",
         "MAT-OPT-0801",
         "MAT-APP-0901",
-        "MAT-EDU-0901"
+        "MAT-EDU-0901",
+        "MAT-API-2176",
+        "MAT-API-2177",
+        "MAT-API-2178"
       ],
       "research_ids": [
         "ALG-041",
@@ -639,18 +650,13 @@
       ],
       "spec": "development/tasks/interfaces/MAT-API-0812.md",
       "owns": [
-        "crates/frontend/src/operation.rs",
-        "crates/kernel/src/problem_result/operation_registry.rs",
-        "crates/cli/src/operation.rs",
-        "crates/python/src/operation.rs",
-        "crates/cli/tests/mat_api_0812.rs",
-        "crates/python/tests/mat_api_0812.py",
         "crates/cli/PARITY.md",
-        "crates/python/README.md"
+        "crates/python/README.md",
+        "development/verification/operation-family-mat-api-0812.md"
       ],
       "risk": "high",
       "blockers": [
-        "Review exact public schema and types, reconcile actual registration paths, independently verify and integrate each listed kernel prerequisite."
+        "Complete independently verified child operation tasks; reconcile shared registration and installed CLI/Python family-level compatibility."
       ]
     }
   ]

@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "baseline": "2671d5a6ff70659cfa9ead17e87272e358b18090",
+  "tasks": [
+    {
+      "id": "MAT-EDU-1301",
+      "title": "Checked probability and statistics worked-solution traces",
+      "subsystem": "education",
+      "type": "implementation",
+      "priority": 75,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-EDU-0901",
+        "MAT-STA-1101",
+        "MAT-STA-1204"
+      ],
+      "research_ids": [
+        "ALG-017",
+        "ALG-031",
+        "ALG-032",
+        "ALG-075",
+        "ALG-080"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/education/MAT-EDU-1301.md",
+      "owns": [
+        "crates/kernel/src/statistics_teaching.rs",
+        "crates/kernel/tests/statistics_teaching_edu_1301.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent theorem/fixture review, verified prerequisite integration and source/API/limit reconciliation."
+      ]
+    },
+    {
+      "id": "MAT-EDU-1302",
+      "title": "Verified ODE and multivariate calculus derivation templates",
+      "subsystem": "education",
+      "type": "implementation",
+      "priority": 75,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-EDU-1202",
+        "MAT-ODE-0301",
+        "MAT-ODE-0401",
+        "MAT-MVC-0303"
+      ],
+      "research_ids": [
+        "ALG-017",
+        "ALG-018",
+        "ALG-019",
+        "ALG-024",
+        "ALG-025",
+        "ALG-073",
+        "ALG-080"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/education/MAT-EDU-1302.md",
+      "owns": [
+        "crates/kernel/src/advanced_teaching.rs",
+        "crates/kernel/tests/advanced_teaching_edu_1302.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent theorem/fixture review, verified prerequisite integration and source/API/limit reconciliation."
+      ]
+    }
+  ]
+}

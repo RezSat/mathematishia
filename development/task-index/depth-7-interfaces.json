@@ -6,7 +6,7 @@
       "id": "MAT-API-1001",
       "title": "Numerical matrix decomposition and minimal polynomial public parity",
       "subsystem": "interfaces",
-      "type": "implementation",
+      "type": "integration",
       "priority": 76,
       "complexity": "large",
       "capability": [
@@ -14,7 +14,7 @@
         "local-shell"
       ],
       "status": "specification_drafted",
-      "spec_version": 1,
+      "spec_version": 2,
       "issue": 185,
       "depends_on": [
         "MAT-AUD-0001",
@@ -24,7 +24,11 @@
         "MAT-LIN-1001",
         "MAT-LIN-1002",
         "MAT-LIN-1003",
-        "MAT-LIN-1004"
+        "MAT-LIN-1004",
+        "MAT-API-2179",
+        "MAT-API-2180",
+        "MAT-API-2181",
+        "MAT-API-2182"
       ],
       "research_ids": [
         "ALG-041",
@@ -41,25 +45,20 @@
       ],
       "spec": "development/tasks/interfaces/MAT-API-1001.md",
       "owns": [
-        "crates/frontend/src/operation.rs",
-        "crates/kernel/src/problem_result/operation_registry.rs",
-        "crates/cli/src/operation.rs",
-        "crates/python/src/operation.rs",
-        "crates/cli/tests/mat_api_1001.rs",
-        "crates/python/tests/mat_api_1001.py",
         "crates/cli/PARITY.md",
-        "crates/python/README.md"
+        "crates/python/README.md",
+        "development/verification/operation-family-mat-api-1001.md"
       ],
       "risk": "high",
       "blockers": [
-        "Verified kernel prerequisites and reviewed exact schemas and public registration source reconciliation."
+        "Complete independently verified child operation tasks; reconcile shared registration and installed CLI/Python family-level compatibility."
       ]
     },
     {
       "id": "MAT-API-1002",
       "title": "Affine quantifier elimination, field and discrete arithmetic public parity",
       "subsystem": "interfaces",
-      "type": "implementation",
+      "type": "integration",
       "priority": 76,
       "complexity": "large",
       "capability": [
@@ -67,7 +66,7 @@
         "local-shell"
       ],
       "status": "specification_drafted",
-      "spec_version": 1,
+      "spec_version": 2,
       "issue": 185,
       "depends_on": [
         "MAT-AUD-0001",
@@ -79,7 +78,13 @@
         "MAT-ALG-1001",
         "MAT-NTH-1001",
         "MAT-NTH-1002",
-        "MAT-DIS-1001"
+        "MAT-DIS-1001",
+        "MAT-API-2183",
+        "MAT-API-2184",
+        "MAT-API-2185",
+        "MAT-API-2186",
+        "MAT-API-2187",
+        "MAT-API-2188"
       ],
       "research_ids": [
         "ALG-041",
@@ -96,25 +101,20 @@
       ],
       "spec": "development/tasks/interfaces/MAT-API-1002.md",
       "owns": [
-        "crates/frontend/src/operation.rs",
-        "crates/kernel/src/problem_result/operation_registry.rs",
-        "crates/cli/src/operation.rs",
-        "crates/python/src/operation.rs",
-        "crates/cli/tests/mat_api_1002.rs",
-        "crates/python/tests/mat_api_1002.py",
         "crates/cli/PARITY.md",
-        "crates/python/README.md"
+        "crates/python/README.md",
+        "development/verification/operation-family-mat-api-1002.md"
       ],
       "risk": "high",
       "blockers": [
-        "Verified kernel prerequisites and reviewed exact schemas and public registration source reconciliation."
+        "Complete independently verified child operation tasks; reconcile shared registration and installed CLI/Python family-level compatibility."
       ]
     },
     {
       "id": "MAT-API-1003",
       "title": "Special-function continuation and exact multivariate calculus public parity",
       "subsystem": "interfaces",
-      "type": "implementation",
+      "type": "integration",
       "priority": 76,
       "complexity": "large",
       "capability": [
@@ -122,7 +122,7 @@
         "local-shell"
       ],
       "status": "specification_drafted",
-      "spec_version": 1,
+      "spec_version": 2,
       "issue": 185,
       "depends_on": [
         "MAT-AUD-0001",
@@ -133,7 +133,12 @@
         "MAT-TRN-1002",
         "MAT-TRN-1003",
         "MAT-MUL-1001",
-        "MAT-MUL-1002"
+        "MAT-MUL-1002",
+        "MAT-API-2189",
+        "MAT-API-2190",
+        "MAT-API-2191",
+        "MAT-API-2192",
+        "MAT-API-2193"
       ],
       "research_ids": [
         "ALG-041",
@@ -150,25 +155,20 @@
       ],
       "spec": "development/tasks/interfaces/MAT-API-1003.md",
       "owns": [
-        "crates/frontend/src/operation.rs",
-        "crates/kernel/src/problem_result/operation_registry.rs",
-        "crates/cli/src/operation.rs",
-        "crates/python/src/operation.rs",
-        "crates/cli/tests/mat_api_1003.rs",
-        "crates/python/tests/mat_api_1003.py",
         "crates/cli/PARITY.md",
-        "crates/python/README.md"
+        "crates/python/README.md",
+        "development/verification/operation-family-mat-api-1003.md"
       ],
       "risk": "high",
       "blockers": [
-        "Verified kernel prerequisites and reviewed exact schemas and public registration source reconciliation."
+        "Complete independently verified child operation tasks; reconcile shared registration and installed CLI/Python family-level compatibility."
       ]
     },
     {
       "id": "MAT-API-1004",
       "title": "Finite-element, inference and secure notation public parity",
       "subsystem": "interfaces",
-      "type": "implementation",
+      "type": "integration",
       "priority": 76,
       "complexity": "large",
       "capability": [
@@ -176,7 +176,7 @@
         "local-shell"
       ],
       "status": "specification_drafted",
-      "spec_version": 1,
+      "spec_version": 2,
       "issue": 185,
       "depends_on": [
         "MAT-AUD-0001",
@@ -185,7 +185,10 @@
         "MAT-API-0601",
         "MAT-ODE-1001",
         "MAT-STA-1001",
-        "MAT-IO-1001"
+        "MAT-IO-1001",
+        "MAT-API-2194",
+        "MAT-API-2195",
+        "MAT-API-2196"
       ],
       "research_ids": [
         "ALG-041",
@@ -202,18 +205,13 @@
       ],
       "spec": "development/tasks/interfaces/MAT-API-1004.md",
       "owns": [
-        "crates/frontend/src/operation.rs",
-        "crates/kernel/src/problem_result/operation_registry.rs",
-        "crates/cli/src/operation.rs",
-        "crates/python/src/operation.rs",
-        "crates/cli/tests/mat_api_1004.rs",
-        "crates/python/tests/mat_api_1004.py",
         "crates/cli/PARITY.md",
-        "crates/python/README.md"
+        "crates/python/README.md",
+        "development/verification/operation-family-mat-api-1004.md"
       ],
       "risk": "high",
       "blockers": [
-        "Verified kernel prerequisites and reviewed exact schemas and public registration source reconciliation."
+        "Complete independently verified child operation tasks; reconcile shared registration and installed CLI/Python family-level compatibility."
       ]
     }
   ]

@@ -92,3 +92,6 @@ Use one bounded canonical fixture per listed positive and negative key, plus wro
 - ALG-041: [wire contracts](../../research/19_INPUT_OUTPUT_SYSTEMS.md)
 - ALG-078: [typed parsing/wire](../../research/38_REMAINING_DOMAIN_ALGORITHMS.md)
 - ALG-080: [independent teaching/answer evidence](../../research/38_REMAINING_DOMAIN_ALGORITHMS.md)
+
+## v2 — independent operation slices and family integration
+The implementation obligations above are now decomposed into individual child tasks: MAT-API-2073, MAT-API-2074, MAT-API-2075, MAT-API-2076, MAT-API-2077, MAT-API-2078, MAT-API-2079. This parent is a family integration task, not another duplicate implementation. Each child can be separately admitted/assigned after its own kernel and shared adapter prerequisites; it does not depend on this parent. After all child tasks have verified integration, check shared registry uniqueness, schema/domain/legacy compatibility, full family fixture corpus across installed Rust/CLI/Python, docs claims and cumulative resource behavior. Record actual evidence and remaining unsupported scope. Original operation specifications remain authoritative historical design evidence. No duplicate kernel or adapter implementation in this parent.

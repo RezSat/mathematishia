@@ -566,6 +566,222 @@
       "public_parity_task_ids": [
         "MAT-API-0812"
       ]
+    },
+    {
+      "id": "X-047",
+      "title": "Certified Householder QR by exact rational reflector reference",
+      "task_ids": [
+        "MAT-LIN-1001"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1001"
+      ]
+    },
+    {
+      "id": "X-048",
+      "title": "Certified least-squares candidate and full-rank error bound",
+      "task_ids": [
+        "MAT-LIN-1002"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1001"
+      ]
+    },
+    {
+      "id": "X-049",
+      "title": "One-sided Jacobi SVD with independent spectral certification",
+      "task_ids": [
+        "MAT-LIN-1003"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1001"
+      ]
+    },
+    {
+      "id": "X-050",
+      "title": "Exact Fourier–Motzkin elimination for strict affine constraints",
+      "task_ids": [
+        "MAT-SOL-1001"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1002"
+      ]
+    },
+    {
+      "id": "X-051",
+      "title": "Boolean affine quantifier elimination with exact witnesses",
+      "task_ids": [
+        "MAT-SOL-1002"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1002"
+      ]
+    },
+    {
+      "id": "X-052",
+      "title": "Bounded finite-extension field factorization by distinct and equal degrees",
+      "task_ids": [
+        "MAT-ALG-1001"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1002"
+      ]
+    },
+    {
+      "id": "X-053",
+      "title": "Certified modular square roots over primes and square-free composites",
+      "task_ids": [
+        "MAT-NTH-1001"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1002"
+      ]
+    },
+    {
+      "id": "X-054",
+      "title": "Gaussian integer Euclidean gcd and Bezout certificates",
+      "task_ids": [
+        "MAT-NTH-1002"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1002"
+      ]
+    },
+    {
+      "id": "X-055",
+      "title": "Exact matrix minimal polynomial via first Krylov dependence",
+      "task_ids": [
+        "MAT-LIN-1004"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1001"
+      ]
+    },
+    {
+      "id": "X-056",
+      "title": "Real gamma continuation and reciprocal gamma at poles",
+      "task_ids": [
+        "MAT-TRN-1001"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1003"
+      ]
+    },
+    {
+      "id": "X-057",
+      "title": "Certified Euler constant and real exponential integral Ei",
+      "task_ids": [
+        "MAT-TRN-1002"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1003"
+      ]
+    },
+    {
+      "id": "X-058",
+      "title": "Real zeta continuation on (0,1) through Dirichlet eta",
+      "task_ids": [
+        "MAT-TRN-1003"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1003"
+      ]
+    },
+    {
+      "id": "X-059",
+      "title": "Exact polynomial integration over rational triangulated polygons",
+      "task_ids": [
+        "MAT-MUL-1001"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1003"
+      ]
+    },
+    {
+      "id": "X-060",
+      "title": "Polynomial conservative fields and certified line integrals",
+      "task_ids": [
+        "MAT-MUL-1002"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1003"
+      ]
+    },
+    {
+      "id": "X-061",
+      "title": "Exact 1D piecewise-linear finite-element Poisson reference",
+      "task_ids": [
+        "MAT-ODE-1001"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1004"
+      ]
+    },
+    {
+      "id": "X-062",
+      "title": "Exact binomial confidence interval by certified tail inversion",
+      "task_ids": [
+        "MAT-STA-1001"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1004"
+      ]
+    },
+    {
+      "id": "X-063",
+      "title": "Exact bounded graph coloring with optimality certificates",
+      "task_ids": [
+        "MAT-DIS-1001"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1002"
+      ]
+    },
+    {
+      "id": "X-064",
+      "title": "Secure bounded Content MathML round-trip and refusal contract",
+      "task_ids": [
+        "MAT-IO-1001"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1004"
+      ]
     }
   ]
 }

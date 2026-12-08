@@ -26,3 +26,5 @@ Breadth batch 4: 281 specification IDs, 80/80 algorithm links retained; further 
 
 ### Depth continuation (PR #189)
 At this checkpoint: 423 specification IDs, 179 proposed operation contracts and 46 bounded extended capability entries with direct parity links. See [CHECKPOINT.md](coordinator/CHECKPOINT.md), [operation catalog](contracts/operation-drafts.json), and [extended capabilities](capability-audit/extended-capabilities.json). Counts are traceability, not implemented functionality or proof of exhaustive scope. Independent review, verified dependencies, source reconciliation and actual tests remain gates.
+
+Depth-7 continuation: 445 specification IDs, 197 proposed operations, 64 extended capability entries linked to parity. Bounded review-gated designs, not implemented functionality or exhaustive scope.

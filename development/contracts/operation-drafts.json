@@ -5572,6 +5572,385 @@
         285
       ],
       "status": "proposed_not_advertised"
+    },
+    {
+      "id": "matrix.householder_qr",
+      "kernel": [
+        "MAT-LIN-1001"
+      ],
+      "domain": "Q",
+      "args": "matrix:Mat,width:Q",
+      "result": "Q,R,residual_bound,orthogonality_bound,rank_status",
+      "key": "[3;4] yields norm5 and exact QR; I exact. [[1,1],[0,0]] rank1. Reject deleted subdiagonal without residual, m<n outside slice, zero reflector division.",
+      "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
+      "parity_task": "MAT-API-1001",
+      "requirement_indices": [
+        179,
+        193,
+        194,
+        196,
+        267,
+        269,
+        271
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "matrix.least_squares_certified",
+      "kernel": [
+        "MAT-LIN-1002"
+      ],
+      "domain": "Q",
+      "args": "matrix:Mat,rhs:Vec,width:Q",
+      "result": "candidate,gradient_residual,error_bound,rank_status",
+      "key": "A=[[1,0],[1,1],[1,2]],b=(1,2,2) ->(7/6,1/2), residual²1/6. A=[1;1],b=(0,2) ->x1, g0 although residual nonzero. Reject unproved s>0.",
+      "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
+      "parity_task": "MAT-API-1001",
+      "requirement_indices": [
+        186,
+        195,
+        196,
+        228,
+        267,
+        269,
+        271
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "matrix.svd_certified",
+      "kernel": [
+        "MAT-LIN-1003"
+      ],
+      "domain": "Q",
+      "args": "matrix:Mat,width:Q",
+      "result": "singular_intervals,U,V,reconstruction_and_orthogonality_bounds,rank_status",
+      "key": "diag(3,4) singular4,3; all-ones 2×2 singular2,0; repeated values nonunique. Reject forged V or individual residual asserted full spectrum.",
+      "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
+      "parity_task": "MAT-API-1001",
+      "requirement_indices": [
+        189,
+        190,
+        193,
+        194,
+        196,
+        267,
+        269
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "matrix.minimal_polynomial",
+      "kernel": [
+        "MAT-LIN-1004"
+      ],
+      "domain": "Q",
+      "args": "matrix:Mat,exponent:Z optional",
+      "result": "monic_polynomial,annihilation_and_minimality_certificate,power optional",
+      "key": "diag(2,2,3) m=(t−2)(t−3); Jordan [[2,1],[0,2]] m=(t−2)²; zero m=t; I m=t−1. Reject annihilation alone as minimality.",
+      "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
+      "parity_task": "MAT-API-1001",
+      "requirement_indices": [
+        179,
+        181,
+        188,
+        191,
+        192,
+        197
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "sets.affine_project",
+      "kernel": [
+        "MAT-SOL-1001"
+      ],
+      "domain": "Q",
+      "args": "variables:[S],constraints:[AffineRelation],eliminate:[S]",
+      "result": "projected_constraints,projection_certificate,witness optional",
+      "key": "∃y y>x ∧ y≤2 ->x<2; y≥x ∧ y≤x all x; y>x ∧ y≤x empty. Reject negative row scaling and open endpoint witness.",
+      "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
+      "parity_task": "MAT-API-1002",
+      "requirement_indices": [
+        10,
+        16,
+        68,
+        73,
+        75,
+        76,
+        77,
+        78,
+        243
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "sets.affine_quantifier_eliminate",
+      "kernel": [
+        "MAT-SOL-1002"
+      ],
+      "domain": "R",
+      "args": "formula:BooleanAst,quantifiers:[Quantifier],variables:[S]",
+      "result": "quantifier_free_formula_or_set,logic_and_projection_certificate",
+      "key": "∀y∃z z>y true; ∃y∀z z≤y false; ∃y:(y<x and y>0) or y=2 all x. Reject swapped quantifiers, lost strictness.",
+      "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
+      "parity_task": "MAT-API-1002",
+      "requirement_indices": [
+        10,
+        16,
+        73,
+        75,
+        76,
+        77,
+        78,
+        243
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "finite_field.factor_extension",
+      "kernel": [
+        "MAT-ALG-1001"
+      ],
+      "domain": "finite",
+      "args": "field:FiniteFieldSpec,polynomial:FieldPoly",
+      "result": "unit,factors,multiplicities,irreducibility_certificates,unresolved_cofactor optional",
+      "key": "F4 α²=α+1, x²+x+1=(x+α)(x+α²); F2 x⁴+x²+1=(x²+x+1)². Reject incomplete product, wrong Frobenius, missing multiplicity.",
+      "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
+      "parity_task": "MAT-API-1002",
+      "requirement_indices": [
+        45,
+        48,
+        239,
+        247
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "number_theory.modular_sqrt",
+      "kernel": [
+        "MAT-NTH-1001"
+      ],
+      "domain": "Z",
+      "args": "value:Z,modulus:Z,prime_factor_certificate optional",
+      "result": "roots,completeness_or_unresolved,local_and_CRT_certificates",
+      "key": "a10,p13 roots6,7; a3,p7 none; a1,M15 roots1,4,11,14. Reject composite as prime and repeated factors.",
+      "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
+      "parity_task": "MAT-API-1002",
+      "requirement_indices": [
+        28,
+        38,
+        71,
+        234,
+        247
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "number_theory.gaussian_gcd",
+      "kernel": [
+        "MAT-NTH-1002"
+      ],
+      "domain": "Z",
+      "args": "left:GaussianInteger,right:GaussianInteger",
+      "result": "gcd,bezout_left,bezout_right,division_trace",
+      "key": "gcd(2,1+i)=1+i; gcd(3,2+i)=1; (3+4i)/(1+i) rounded quotient4, remainder−1. Reject zero divisor and wrong unit scaling.",
+      "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
+      "parity_task": "MAT-API-1002",
+      "requirement_indices": [
+        3,
+        34,
+        36,
+        38,
+        234,
+        237,
+        240
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "graph.chromatic_number",
+      "kernel": [
+        "MAT-DIS-1001"
+      ],
+      "domain": "structured",
+      "args": "vertex_count:N,edges:[[N,N]]",
+      "result": "coloring,lower_bound,upper_bound,optimality_certificate optional",
+      "key": "K3=3,path3=2,C5=3; zero vertices convention0, nonempty edgeless1. Reject omitted branch, self-loop accepted, heuristic lower called proof.",
+      "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
+      "parity_task": "MAT-API-1002",
+      "requirement_indices": [
+        241,
+        242,
+        247,
+        258,
+        259
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "special.gamma_real_continuation",
+      "kernel": [
+        "MAT-TRN-1001"
+      ],
+      "domain": "R",
+      "args": "argument:Q,reciprocal:B,width:Q",
+      "result": "enclosure_or_pole,recurrence_certificate",
+      "key": "Γ(−1/2)=−2√π; Γ(−3/2)=4√π/3; Γ0 pole, reciprocalΓ(−2)=0. Reject near-integer rounding or wrong sign.",
+      "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
+      "parity_task": "MAT-API-1003",
+      "requirement_indices": [
+        160,
+        161,
+        163,
+        263
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "special.exponential_integral_real",
+      "kernel": [
+        "MAT-TRN-1002"
+      ],
+      "domain": "R",
+      "args": "argument:Q,width:Q",
+      "result": "enclosure,series_and_constant_error_bounds,branch_status",
+      "key": "Ei(−1)∈(−1,0) by −∫1∞e^-t/t; Ei1>γ. γ∈[H_n−ln n−1/n,H_n−ln n]. Reject missing constant uncertainty, x0.",
+      "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
+      "parity_task": "MAT-API-1003",
+      "requirement_indices": [
+        160,
+        163,
+        263,
+        269
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "special.zeta_positive_real",
+      "kernel": [
+        "MAT-TRN-1003"
+      ],
+      "domain": "R",
+      "args": "argument:Q,width:Q",
+      "result": "enclosure_or_pole,continuation_and_tail_certificate",
+      "key": "ζ(1/2)<0 by η positive and negative denominator; ζ2>1; η1=ln2 but ζ1 pole. Crosscheck integer series. Reject omitted tail and pole division.",
+      "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
+      "parity_task": "MAT-API-1003",
+      "requirement_indices": [
+        148,
+        149,
+        160,
+        163,
+        263
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "multivariate.integrate_polygon",
+      "kernel": [
+        "MAT-MUL-1001"
+      ],
+      "domain": "Q",
+      "args": "polynomial:MVPoly,vertices:[Vec]",
+      "result": "value,triangulation_and_moment_certificate",
+      "key": "Right unit triangle ∫1=1/2,∫x=1/6,∫xy=1/24; unit square ∫(x²+y²)=2/3. Reject overlapping triangles and signed determinant used unsigned.",
+      "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
+      "parity_task": "MAT-API-1003",
+      "requirement_indices": [
+        121,
+        134,
+        135,
+        208,
+        209
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "vector_field.polynomial_potential",
+      "kernel": [
+        "MAT-MUL-1002"
+      ],
+      "domain": "Q",
+      "args": "field:[MVPoly],start:Vec optional,end:Vec optional,path:[Poly] optional",
+      "result": "potential_or_counterexample,line_integral optional,gradient_certificate",
+      "key": "F=(2xy,x²) φ=x²y, from(0,0) to(1,2) integral2; F=(-y,x) not conservative. Reject punctured-plane curl-free generalization.",
+      "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
+      "parity_task": "MAT-API-1003",
+      "requirement_indices": [
+        126,
+        137,
+        140,
+        142,
+        143
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "pde.poisson_fem_1d",
+      "kernel": [
+        "MAT-ODE-1001"
+      ],
+      "domain": "Q",
+      "args": "nodes:Vec,diffusivities:Vec,forcing:[Poly]",
+      "result": "nodal_solution,discrete_residual,energy,continuum_error optional",
+      "key": "−u''=2 on[0,1], nodes0,1/2,1 ->middle1/4, stiffness4,load1; continuum x(1−x), energy error²1/12. Reject nonpositive k and zero residual called exact continuum.",
+      "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
+      "parity_task": "MAT-API-1004",
+      "requirement_indices": [
+        174,
+        178,
+        266,
+        267,
+        269,
+        271
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "statistics.binomial_confidence",
+      "kernel": [
+        "MAT-STA-1001"
+      ],
+      "domain": "R",
+      "args": "successes:N,trials:N,alpha:Q,width:Q,model:S",
+      "result": "endpoint_enclosures,conservative_interval,coverage_certificate",
+      "key": "n1,k0,α1/20 ->[0,39/40]; k1 ->[1/40,1]; n2,k1 L=1−sqrt(39/40),U=sqrt(39/40). Reject swapped tails and invalid k.",
+      "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
+      "parity_task": "MAT-API-1004",
+      "requirement_indices": [
+        218,
+        224,
+        225,
+        226,
+        231,
+        232
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "notation.mathml_content",
+      "kernel": [
+        "MAT-IO-1001"
+      ],
+      "domain": "structured",
+      "args": "mode:parse|render,input:S,domain:S",
+      "result": "expression_or_xml,guards,diagnostics",
+      "key": "apply divide ci x ci x preserves x≠0; integer2 + rational1/3 ->7/3. Reject csymbol, DTD/entity, mfrac heuristic, oversized tree.",
+      "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
+      "parity_task": "MAT-API-1004",
+      "requirement_indices": [
+        291,
+        294,
+        296,
+        300,
+        301,
+        303,
+        304,
+        334,
+        336
+      ],
+      "status": "proposed_not_advertised"
     }
   ]
 }

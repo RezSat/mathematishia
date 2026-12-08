@@ -23,3 +23,6 @@ Bind certificate to original inputs, test forged/missing components, boundary, m
 - ALG-048: [canonical real algebraic numbers and order](../../research/30_ALGEBRAIC_NUMBERS_AND_CERTIFIED_ROOTS.md)
 - ALG-050: [complex algebraic root isolation by argument principle](../../research/30_ALGEBRAIC_NUMBERS_AND_CERTIFIED_ROOTS.md)
 - [Owner scope](../../contracts/task-library-owner-scope.md)
+
+## v2 dependency refinement
+Prerequisite MAT-ALG-0601 now supplies the explicit bounded algorithm previously left at design level. Use it and verify its evidence before implementation. No readiness promotion.

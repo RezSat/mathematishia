@@ -23,3 +23,6 @@ Native Rust kernel authority; route each reviewed operation through shared subsy
 - ALG-054: [scalable Gröbner bases, F4/F5/FGLM and ideal certificates](../../research/31_FACTORING_GROEBNER_AND_ELIMINATION.md)
 - ALG-067: [fraction-free elimination, exact rank and linear-system certificates](../../research/37_LINEAR_ALGEBRA_GEOMETRY_AND_OPTIMIZATION.md)
 - [Owner scope](../../contracts/task-library-owner-scope.md)
+
+## v2 dependency refinement
+Prerequisite MAT-ALG-0602 now supplies the explicit bounded algorithm previously left at design level. Use it and verify its evidence before implementation. No readiness promotion.

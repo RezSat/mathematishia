@@ -47,7 +47,9 @@
         "MAT-ADV-0301",
         "MAT-ALG-0202",
         "MAT-ALG-0212",
-        "MAT-ALG-0401"
+        "MAT-ALG-0401",
+        "MAT-ALG-0601",
+        "MAT-NUM-0602"
       ],
       "public_parity_task_ids": [],
       "source_evidence": "See A.json/B.json partial source classification; not independent execution.",
@@ -66,7 +68,9 @@
         "MAT-ALG-0206",
         "MAT-ALG-0212",
         "MAT-ALG-0401",
-        "MAT-ALG-0402"
+        "MAT-ALG-0402",
+        "MAT-ALG-0601",
+        "MAT-ALG-0605"
       ],
       "public_parity_task_ids": [],
       "source_evidence": "See A.json/B.json partial source classification; not independent execution.",
@@ -98,7 +102,8 @@
         "MAT-NUM-0302",
         "MAT-ADV-0301",
         "MAT-NUM-0101",
-        "MAT-NUM-0501"
+        "MAT-NUM-0501",
+        "MAT-NUM-0602"
       ],
       "public_parity_task_ids": [],
       "source_evidence": "See A.json/B.json partial source classification; not independent execution.",
@@ -113,7 +118,8 @@
       "core_task_ids": [
         "MAT-NUM-0302",
         "MAT-NUM-0101",
-        "MAT-NUM-0501"
+        "MAT-NUM-0501",
+        "MAT-NUM-0602"
       ],
       "public_parity_task_ids": [],
       "source_evidence": "See A.json/B.json partial source classification; not independent execution.",
@@ -258,7 +264,8 @@
         "MAT-ALG-0301",
         "MAT-SEM-0302",
         "MAT-ALG-0207",
-        "MAT-ALG-0402"
+        "MAT-ALG-0402",
+        "MAT-ALG-0605"
       ],
       "public_parity_task_ids": [],
       "source_evidence": "See A.json/B.json partial source classification; not independent execution.",
@@ -292,7 +299,8 @@
         "MAT-ALG-0202",
         "MAT-SEM-0203",
         "MAT-ALG-0402",
-        "MAT-SEM-0501"
+        "MAT-SEM-0501",
+        "MAT-ALG-0605"
       ],
       "public_parity_task_ids": [],
       "source_evidence": "See A.json/B.json partial source classification; not independent execution.",
@@ -692,7 +700,9 @@
       "core_task_ids": [
         "MAT-ALG-0303",
         "MAT-ALG-0403",
-        "MAT-ALG-0502"
+        "MAT-ALG-0502",
+        "MAT-ALG-0602",
+        "MAT-ALG-0603"
       ],
       "public_parity_task_ids": [
         "MAT-API-0302"
@@ -714,7 +724,8 @@
         "MAT-ALG-0210",
         "MAT-ALG-0211",
         "MAT-ALG-0403",
-        "MAT-ALG-0503"
+        "MAT-ALG-0503",
+        "MAT-ALG-0604"
       ],
       "public_parity_task_ids": [
         "MAT-API-0302"
@@ -729,7 +740,9 @@
       "capability": "Polynomial division",
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
-        "MAT-SEM-0302"
+        "MAT-SEM-0302",
+        "MAT-ALG-0602",
+        "MAT-ALG-0603"
       ],
       "public_parity_task_ids": [
         "MAT-API-0302"
@@ -748,7 +761,8 @@
         "MAT-CAL-0101",
         "MAT-CAL-0102",
         "MAT-CAL-0103",
-        "MAT-CAL-0401"
+        "MAT-CAL-0401",
+        "MAT-CAL-0602"
       ],
       "public_parity_task_ids": [
         "MAT-API-0302"
@@ -769,7 +783,8 @@
         "MAT-ALG-0213",
         "MAT-ALG-0402",
         "MAT-LIN-0403",
-        "MAT-ALG-0501"
+        "MAT-ALG-0501",
+        "MAT-ALG-0605"
       ],
       "public_parity_task_ids": [
         "MAT-API-0302"
@@ -843,7 +858,9 @@
         "MAT-ALG-0207",
         "MAT-ALG-0213",
         "MAT-ALG-0404",
-        "MAT-ALG-0502"
+        "MAT-ALG-0502",
+        "MAT-ALG-0602",
+        "MAT-ALG-0603"
       ],
       "public_parity_task_ids": [
         "MAT-API-0302"
@@ -878,7 +895,9 @@
         "MAT-SOL-0305",
         "MAT-ALG-0213",
         "MAT-ALG-0404",
-        "MAT-ALG-0502"
+        "MAT-ALG-0502",
+        "MAT-ALG-0602",
+        "MAT-ALG-0603"
       ],
       "public_parity_task_ids": [
         "MAT-API-0302"
@@ -959,7 +978,8 @@
         "MAT-ALG-0301",
         "MAT-SOL-0301",
         "MAT-ALG-0201",
-        "MAT-ALG-0401"
+        "MAT-ALG-0401",
+        "MAT-ALG-0601"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303",
@@ -1092,7 +1112,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-SOL-0305",
-        "MAT-SOL-0501"
+        "MAT-SOL-0501",
+        "MAT-SOL-0601"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303"
@@ -1108,7 +1129,9 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-SOL-0305",
-        "MAT-SOL-0306"
+        "MAT-SOL-0306",
+        "MAT-SOL-0601",
+        "MAT-SOL-0602"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303"
@@ -1125,7 +1148,8 @@
       "core_task_ids": [
         "MAT-SOL-0303",
         "MAT-SOL-0306",
-        "MAT-SOL-0501"
+        "MAT-SOL-0501",
+        "MAT-SOL-0601"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303"
@@ -1157,7 +1181,8 @@
       "core_task_ids": [
         "MAT-ALG-0302",
         "MAT-ADV-0301",
-        "MAT-ALG-0401"
+        "MAT-ALG-0401",
+        "MAT-ALG-0601"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303"
@@ -1175,7 +1200,9 @@
         "MAT-SOL-0301",
         "MAT-SOL-0306",
         "MAT-SOL-0101",
-        "MAT-SOL-0401"
+        "MAT-SOL-0401",
+        "MAT-SOL-0601",
+        "MAT-SOL-0602"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303"
@@ -1223,7 +1250,9 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-SOL-0306",
-        "MAT-SOL-0201"
+        "MAT-SOL-0201",
+        "MAT-SOL-0601",
+        "MAT-SOL-0602"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303",
@@ -1240,7 +1269,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-SEM-0202",
-        "MAT-VIS-0501"
+        "MAT-VIS-0501",
+        "MAT-SOL-0601"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303",
@@ -1261,7 +1291,9 @@
         "MAT-SEM-0302",
         "MAT-SOL-0201",
         "MAT-SOL-0402",
-        "MAT-SOL-0501"
+        "MAT-SOL-0501",
+        "MAT-SOL-0601",
+        "MAT-SOL-0602"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303",
@@ -1302,7 +1334,8 @@
         "MAT-SOL-0301",
         "MAT-ALG-0201",
         "MAT-ALG-0401",
-        "MAT-SOL-0402"
+        "MAT-SOL-0402",
+        "MAT-ALG-0601"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303",
@@ -1370,7 +1403,9 @@
         "MAT-NUM-0303",
         "MAT-TRI-0101",
         "MAT-TRI-0401",
-        "MAT-NUM-0502"
+        "MAT-NUM-0502",
+        "MAT-NUM-0601",
+        "MAT-TRI-0601"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303"
@@ -1385,7 +1420,8 @@
       "capability": "Hyperbolic functions",
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
-        "MAT-TRI-0303"
+        "MAT-TRI-0303",
+        "MAT-NUM-0601"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303"
@@ -1400,7 +1436,8 @@
       "capability": "Inverse hyperbolic functions",
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
-        "MAT-TRI-0303"
+        "MAT-TRI-0303",
+        "MAT-NUM-0601"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303"
@@ -1435,7 +1472,8 @@
         "MAT-TRI-0302",
         "MAT-TRI-0304",
         "MAT-TRI-0101",
-        "MAT-TRI-0401"
+        "MAT-TRI-0401",
+        "MAT-TRI-0601"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303"
@@ -1451,7 +1489,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-GEO-0301",
-        "MAT-TRI-0401"
+        "MAT-TRI-0401",
+        "MAT-TRI-0601"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303"
@@ -1728,7 +1767,10 @@
         "MAT-CAL-0103",
         "MAT-CAL-0401",
         "MAT-CAL-0402",
-        "MAT-CAL-0403"
+        "MAT-CAL-0403",
+        "MAT-CAL-0601",
+        "MAT-CAL-0602",
+        "MAT-CAL-0603"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303"
@@ -1795,7 +1837,8 @@
         "MAT-CAL-0103",
         "MAT-CAL-0401",
         "MAT-CAL-0402",
-        "MAT-CAL-0501"
+        "MAT-CAL-0501",
+        "MAT-CAL-0603"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303"
@@ -1861,7 +1904,10 @@
         "MAT-CAL-0001",
         "MAT-CAL-0401",
         "MAT-CAL-0402",
-        "MAT-CAL-0501"
+        "MAT-CAL-0501",
+        "MAT-CAL-0601",
+        "MAT-CAL-0602",
+        "MAT-CAL-0603"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303"
@@ -1893,7 +1939,9 @@
       "core_task_ids": [
         "MAT-CAL-0310",
         "MAT-CAL-0403",
-        "MAT-CAL-0501"
+        "MAT-CAL-0501",
+        "MAT-CAL-0601",
+        "MAT-CAL-0602"
       ],
       "public_parity_task_ids": [
         "MAT-API-0303"
@@ -2365,7 +2413,9 @@
         "MAT-SER-0304",
         "MAT-SER-0102",
         "MAT-SER-0402",
-        "MAT-SER-0501"
+        "MAT-SER-0501",
+        "MAT-SER-0601",
+        "MAT-SER-0603"
       ],
       "public_parity_task_ids": [
         "MAT-API-0304"
@@ -2385,7 +2435,10 @@
         "MAT-SER-0401",
         "MAT-SER-0402",
         "MAT-SEM-0502",
-        "MAT-SER-0501"
+        "MAT-SER-0501",
+        "MAT-SER-0601",
+        "MAT-SER-0602",
+        "MAT-SER-0603"
       ],
       "public_parity_task_ids": [
         "MAT-API-0304"
@@ -2403,7 +2456,10 @@
         "MAT-SER-0303",
         "MAT-SER-0103",
         "MAT-SER-0401",
-        "MAT-SER-0402"
+        "MAT-SER-0402",
+        "MAT-SER-0601",
+        "MAT-SER-0602",
+        "MAT-SER-0603"
       ],
       "public_parity_task_ids": [
         "MAT-API-0304"
@@ -2569,7 +2625,10 @@
         "MAT-SER-0301",
         "MAT-SER-0302",
         "MAT-SER-0304",
-        "MAT-SER-0401"
+        "MAT-SER-0401",
+        "MAT-SER-0601",
+        "MAT-SER-0602",
+        "MAT-SER-0603"
       ],
       "public_parity_task_ids": [
         "MAT-API-0304"
@@ -2605,7 +2664,9 @@
         "MAT-TRN-0301",
         "MAT-TRN-0303",
         "MAT-TRN-0402",
-        "MAT-TRN-0502"
+        "MAT-TRN-0502",
+        "MAT-TRN-0601",
+        "MAT-TRN-0602"
       ],
       "public_parity_task_ids": [
         "MAT-API-0304"
@@ -2622,7 +2683,9 @@
       "core_task_ids": [
         "MAT-TRN-0303",
         "MAT-SER-0104",
-        "MAT-TRN-0402"
+        "MAT-TRN-0402",
+        "MAT-TRN-0601",
+        "MAT-TRN-0602"
       ],
       "public_parity_task_ids": [
         "MAT-API-0304"
@@ -2639,7 +2702,9 @@
       "core_task_ids": [
         "MAT-TRN-0303",
         "MAT-SER-0104",
-        "MAT-TRN-0402"
+        "MAT-TRN-0402",
+        "MAT-TRN-0601",
+        "MAT-TRN-0602"
       ],
       "public_parity_task_ids": [
         "MAT-API-0304"
@@ -2655,7 +2720,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-TRN-0303",
-        "MAT-TRN-0402"
+        "MAT-TRN-0402",
+        "MAT-TRN-0601"
       ],
       "public_parity_task_ids": [
         "MAT-API-0304"
@@ -3378,7 +3444,8 @@
         "MAT-TRI-0401",
         "MAT-GEO-0401",
         "MAT-MVC-0501",
-        "MAT-GEO-0501"
+        "MAT-GEO-0501",
+        "MAT-TRI-0601"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3573,7 +3640,9 @@
       "core_task_ids": [
         "MAT-STA-0303",
         "MAT-STA-0304",
-        "MAT-STA-0501"
+        "MAT-STA-0501",
+        "MAT-TRN-0602",
+        "MAT-STA-0601"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3662,7 +3731,10 @@
         "MAT-STA-0303",
         "MAT-STA-0304",
         "MAT-STA-0306",
-        "MAT-STA-0501"
+        "MAT-STA-0501",
+        "MAT-TRN-0602",
+        "MAT-STA-0601",
+        "MAT-STA-0602"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3680,7 +3752,10 @@
         "MAT-STA-0304",
         "MAT-STA-0306",
         "MAT-STA-0403",
-        "MAT-STA-0501"
+        "MAT-STA-0501",
+        "MAT-TRN-0602",
+        "MAT-STA-0601",
+        "MAT-STA-0602"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3699,7 +3774,10 @@
         "MAT-STA-0306",
         "MAT-STA-0403",
         "MAT-STA-0501",
-        "MAT-STA-0503"
+        "MAT-STA-0503",
+        "MAT-TRN-0602",
+        "MAT-STA-0601",
+        "MAT-STA-0602"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3715,7 +3793,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-STA-0305",
-        "MAT-STA-0402"
+        "MAT-STA-0402",
+        "MAT-STA-0602"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3733,7 +3812,8 @@
         "MAT-LIN-0304",
         "MAT-STA-0305",
         "MAT-STA-0104",
-        "MAT-STA-0402"
+        "MAT-STA-0402",
+        "MAT-STA-0602"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3749,7 +3829,8 @@
       "disposition": "direct_bounded_candidate",
       "core_task_ids": [
         "MAT-STA-0305",
-        "MAT-STA-0503"
+        "MAT-STA-0503",
+        "MAT-STA-0602"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3768,7 +3849,8 @@
         "MAT-STA-0304",
         "MAT-STA-0402",
         "MAT-STA-0501",
-        "MAT-STA-0504"
+        "MAT-STA-0504",
+        "MAT-STA-0601"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3790,7 +3872,9 @@
         "MAT-STA-0401",
         "MAT-STA-0501",
         "MAT-STA-0502",
-        "MAT-NUM-0502"
+        "MAT-NUM-0502",
+        "MAT-TRN-0602",
+        "MAT-STA-0601"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -3810,7 +3894,8 @@
         "MAT-STA-0402",
         "MAT-STA-0403",
         "MAT-STA-0503",
-        "MAT-STA-0504"
+        "MAT-STA-0504",
+        "MAT-STA-0602"
       ],
       "public_parity_task_ids": [
         "MAT-API-0305"
@@ -4014,7 +4099,10 @@
         "MAT-ALG-0302",
         "MAT-ADV-0301",
         "MAT-ADV-0304",
-        "MAT-ALG-0401"
+        "MAT-ALG-0401",
+        "MAT-ALG-0601",
+        "MAT-CAL-0603",
+        "MAT-NUM-0602"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -4031,7 +4119,8 @@
       "core_task_ids": [
         "MAT-ADV-0304",
         "MAT-ADV-0101",
-        "MAT-CAL-0501"
+        "MAT-CAL-0501",
+        "MAT-CAL-0603"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -4070,7 +4159,12 @@
         "MAT-ALG-0502",
         "MAT-ALG-0503",
         "MAT-NTH-0501",
-        "MAT-OPT-0501"
+        "MAT-OPT-0501",
+        "MAT-ALG-0603",
+        "MAT-ALG-0604",
+        "MAT-ALG-0605",
+        "MAT-SOL-0602",
+        "MAT-SER-0602"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -4348,7 +4442,12 @@
         "MAT-NUM-0102",
         "MAT-NUM-0103",
         "MAT-NUM-0501",
-        "MAT-NUM-0502"
+        "MAT-NUM-0502",
+        "MAT-TRN-0601",
+        "MAT-TRN-0602",
+        "MAT-NUM-0601",
+        "MAT-TRI-0601",
+        "MAT-NUM-0602"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -4515,7 +4614,8 @@
         "MAT-NUM-0303",
         "MAT-NUM-0308",
         "MAT-VER-0302",
-        "MAT-NUM-0001"
+        "MAT-NUM-0001",
+        "MAT-NUM-0601"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"
@@ -4533,7 +4633,8 @@
         "MAT-NUM-0301",
         "MAT-NUM-0302",
         "MAT-NUM-0101",
-        "MAT-NUM-0501"
+        "MAT-NUM-0501",
+        "MAT-NUM-0602"
       ],
       "public_parity_task_ids": [
         "MAT-API-0306"

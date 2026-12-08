@@ -70,3 +70,6 @@ Follow [operation-wire-draft.md](../../contracts/operation-wire-draft.md) and [o
 - crates/python/tests/mat_api_0802.py (proposed)
 - crates/cli/PARITY.md (existing)
 - crates/python/README.md (existing)
+
+## v2 — independent operation slices and family integration
+The implementation obligations above are now decomposed into individual child tasks: MAT-API-2118, MAT-API-2119, MAT-API-2120, MAT-API-2121, MAT-API-2122, MAT-API-2123. This parent is a family integration task, not another duplicate implementation. Each child can be separately admitted/assigned after its own kernel and shared adapter prerequisites; it does not depend on this parent. After all child tasks have verified integration, check shared registry uniqueness, schema/domain/legacy compatibility, full family fixture corpus across installed Rust/CLI/Python, docs claims and cumulative resource behavior. Record actual evidence and remaining unsupported scope. Original operation specifications remain authoritative historical design evidence. No duplicate kernel or adapter implementation in this parent.

@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "baseline": "2671d5a6ff70659cfa9ead17e87272e358b18090",
+  "tasks": [
+    {
+      "id": "MAT-CAL-1301",
+      "title": "Exact quadratic-radical primitives with real component certificates",
+      "subsystem": "calculus",
+      "type": "implementation",
+      "priority": 75,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-CAL-0308",
+        "MAT-TRI-0601",
+        "MAT-SEM-1201"
+      ],
+      "research_ids": [
+        "ALG-003",
+        "ALG-015",
+        "ALG-072"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/calculus/MAT-CAL-1301.md",
+      "owns": [
+        "crates/kernel/src/quadratic_radical_primitive.rs",
+        "crates/kernel/tests/quadratic_radical_primitive_cal_1301.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent theorem/fixture review, verified prerequisite integration and source/API/limit reconciliation."
+      ]
+    },
+    {
+      "id": "MAT-CAL-1302",
+      "title": "Certified improper integrals with algebraic endpoint singularities",
+      "subsystem": "calculus",
+      "type": "implementation",
+      "priority": 75,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-NUM-0703",
+        "MAT-SEM-1201",
+        "MAT-CAL-0311"
+      ],
+      "research_ids": [
+        "ALG-015",
+        "ALG-021",
+        "ALG-039",
+        "ALG-062"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/calculus/MAT-CAL-1302.md",
+      "owns": [
+        "crates/kernel/src/algebraic_improper.rs",
+        "crates/kernel/tests/algebraic_improper_cal_1302.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent theorem/fixture review, verified prerequisite integration and source/API/limit reconciliation."
+      ]
+    },
+    {
+      "id": "MAT-CAL-1303",
+      "title": "Certified definite integrals by rational parametrization of a conic radical",
+      "subsystem": "calculus",
+      "type": "implementation",
+      "priority": 75,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-CAL-1301",
+        "MAT-ALG-1101",
+        "MAT-CAL-0801"
+      ],
+      "research_ids": [
+        "ALG-003",
+        "ALG-015",
+        "ALG-055",
+        "ALG-058"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/calculus/MAT-CAL-1303.md",
+      "owns": [
+        "crates/kernel/src/conic_radical_rationalization.rs",
+        "crates/kernel/tests/conic_radical_rationalization_cal_1303.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent theorem/fixture review, verified prerequisite integration and source/API/limit reconciliation."
+      ]
+    }
+  ]
+}

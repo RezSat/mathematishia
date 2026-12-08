@@ -1572,6 +1572,330 @@
       "public_parity_task_ids": [
         "MAT-API-1205"
       ]
+    },
+    {
+      "id": "X-131",
+      "title": "Bivariate monic Hensel lifting and exact complete factor recombination",
+      "task_ids": [
+        "MAT-ALG-1301"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1301"
+      ]
+    },
+    {
+      "id": "X-132",
+      "title": "Exact algebraic power-series branch from implicit regular equation",
+      "task_ids": [
+        "MAT-ALG-1302"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1301"
+      ]
+    },
+    {
+      "id": "X-133",
+      "title": "Complete bounded rational equations with nested principal square roots",
+      "task_ids": [
+        "MAT-SOL-1301"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1301"
+      ]
+    },
+    {
+      "id": "X-134",
+      "title": "Exact quadratic-radical primitives with real component certificates",
+      "task_ids": [
+        "MAT-CAL-1301"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1301"
+      ]
+    },
+    {
+      "id": "X-135",
+      "title": "Certified improper integrals with algebraic endpoint singularities",
+      "task_ids": [
+        "MAT-CAL-1302"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1301"
+      ]
+    },
+    {
+      "id": "X-136",
+      "title": "Certified definite integrals by rational parametrization of a conic radical",
+      "task_ids": [
+        "MAT-CAL-1303"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1301"
+      ]
+    },
+    {
+      "id": "X-137",
+      "title": "Bounded creative telescoping search for hypergeometric binomial sums",
+      "task_ids": [
+        "MAT-SER-1301"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1302"
+      ]
+    },
+    {
+      "id": "X-138",
+      "title": "Accelerated certified Hurwitz zeta via Euler–Maclaurin",
+      "task_ids": [
+        "MAT-TRN-1301"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1302"
+      ]
+    },
+    {
+      "id": "X-139",
+      "title": "Certified real log-gamma by recurrence and Stirling remainder",
+      "task_ids": [
+        "MAT-TRN-1302"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1302"
+      ]
+    },
+    {
+      "id": "X-140",
+      "title": "Certified complex exponential, sine, cosine and principal power",
+      "task_ids": [
+        "MAT-NUM-1301"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1302"
+      ]
+    },
+    {
+      "id": "X-141",
+      "title": "Reverse-mode automatic differentiation on source-bound DAGs",
+      "task_ids": [
+        "MAT-NUM-1302"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1302"
+      ]
+    },
+    {
+      "id": "X-142",
+      "title": "Certified multidimensional box integration by adaptive interval subdivision",
+      "task_ids": [
+        "MAT-NUM-1303"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1302"
+      ]
+    },
+    {
+      "id": "X-143",
+      "title": "Exact sparse Cholesky/LDL factorization with fill and verification caps",
+      "task_ids": [
+        "MAT-LIN-1301"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1303"
+      ]
+    },
+    {
+      "id": "X-144",
+      "title": "Certified generalized symmetric eigenvalues for SPD mass matrices",
+      "task_ids": [
+        "MAT-LIN-1302"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1303"
+      ]
+    },
+    {
+      "id": "X-145",
+      "title": "Certified SPD matrix square root and logarithm via polynomial series",
+      "task_ids": [
+        "MAT-LIN-1303"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1303"
+      ]
+    },
+    {
+      "id": "X-146",
+      "title": "Exact constrained extrema on compact polynomial plane curves",
+      "task_ids": [
+        "MAT-OPT-1301"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1303"
+      ]
+    },
+    {
+      "id": "X-147",
+      "title": "Certified European option pricing formulas and no-arbitrage model checks",
+      "task_ids": [
+        "MAT-APP-1301"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1303"
+      ]
+    },
+    {
+      "id": "X-148",
+      "title": "Exact multi-state actuarial expected cash flows and reserves",
+      "task_ids": [
+        "MAT-APP-1302"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1303"
+      ]
+    },
+    {
+      "id": "X-149",
+      "title": "Certified Welch inference with positive rational degrees of freedom",
+      "task_ids": [
+        "MAT-STA-1301"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1304"
+      ]
+    },
+    {
+      "id": "X-150",
+      "title": "Exact rank-based two-sample and paired permutation tests",
+      "task_ids": [
+        "MAT-STA-1302"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1304"
+      ]
+    },
+    {
+      "id": "X-151",
+      "title": "Exact finite categorical association and Cohen kappa",
+      "task_ids": [
+        "MAT-STA-1303"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1304"
+      ]
+    },
+    {
+      "id": "X-152",
+      "title": "Exact shortest Hamiltonian cycle and traveling-salesman bounds",
+      "task_ids": [
+        "MAT-DIS-1301"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1304"
+      ]
+    },
+    {
+      "id": "X-153",
+      "title": "Exact bounded knapsack and subset-sum dynamic programming",
+      "task_ids": [
+        "MAT-DIS-1302"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1304"
+      ]
+    },
+    {
+      "id": "X-154",
+      "title": "Exact rigid and affine transformations with orientation and metric certificates",
+      "task_ids": [
+        "MAT-GEO-1301"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1304"
+      ]
+    },
+    {
+      "id": "X-155",
+      "title": "Certified adaptive contour and vector-field level-set data in 2D",
+      "task_ids": [
+        "MAT-VIS-1301"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1304"
+      ]
+    },
+    {
+      "id": "X-156",
+      "title": "Checked probability and statistics worked-solution traces",
+      "task_ids": [
+        "MAT-EDU-1301"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1304"
+      ]
+    },
+    {
+      "id": "X-157",
+      "title": "Verified ODE and multivariate calculus derivation templates",
+      "task_ids": [
+        "MAT-EDU-1302"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1304"
+      ]
     }
   ]
 }

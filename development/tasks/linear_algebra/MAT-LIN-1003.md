@@ -25,3 +25,6 @@ Private checked constructors; bind certificate to original input, domain and gua
 - ALG-068: [characteristic polynomials, eigenspaces and matrix functions](../../research/37_LINEAR_ALGEBRA_GEOMETRY_AND_OPTIMIZATION.md)
 - ALG-069: [stable numerical linear algebra and least squares](../../research/37_LINEAR_ALGEBRA_GEOMETRY_AND_OPTIMIZATION.md)
 - [Owner scope](../../contracts/task-library-owner-scope.md)
+
+## Certification capacity clarification
+The proposed 64×32 candidate cap is not an extension of existing matrix allocations or MAT-LIN-0801's order-32 inertia bound. Preflight actual admitted backend dimensions, including m+n for symmetric block inertia, before constructing a matrix. A reviewed exact rational Gram matrix AᵀA may be used for certification only: its eigenvalue counts at s² are obtained by exact inertia of AᵀA−s²I, with nullity counted separately; square-root enclosures give singular intervals and multiplicities. For wide matrices apply the transposed equivalent. This is not a floating normal-equations candidate solver. If the exact Gram backend or active matrix/bit/work caps do not admit this path, return the documented partial/resource outcome, never rank or complete spectrum inferred from tolerance. Require exact rank/nullity or complete verified eigenvalue counts for a complete claim.

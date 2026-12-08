@@ -16,7 +16,7 @@ Required kernel capability: MAT-IO-1202. Locate actual integrated API and checke
 4. Document actual scope, exact sample and refusal; test installed CLI and wheel. Do not advertise other family members. Family integration MAT-API-1205 checks children later; no need to wait for other kernels.
 
 ## Acceptance cases (derived keys, not executed)
-Positive mathematical fixture: (x+1)^2+(x+1) shares x+1, result5 at x1? (2)^2+2=6; verify6. x/x guard x≠0 preserved despite CSE. Reject identifier code injection and generated f64 labeled exact.
+Positive mathematical fixture: (x+1)^2+(x+1) shares x+1; at x=1 the result is 6. x/x guard x≠0 preserved despite CSE. Reject identifier code injection and generated f64 labeled exact.
 Negative and adversarial fixture: Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap
 Instantiate canonical exact request for each key and compare complete semantic payload across Rust/CLI/Python. Add independent unseen case from kernel review, wrong domain, malformed/unknown version/field, duplicate key, oversized scalar/shape/output, forged evidence and resource refusal. Verify enclosure inclusion and actual width, nonunique witnesses mathematically not prose; mutate partial/complete claims. No float equality for exact. Record actual commands, exit codes, exact-head CI, independent review and post-merge evidence; file existence not readiness.
 

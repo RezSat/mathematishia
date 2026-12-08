@@ -17,7 +17,7 @@ Fixture/refusal: x followed by high-right 2 candidates x² vs x*2 if uncertain, 
 
 ### expression.export_ir
 Kernel MAT-IO-1202; domain structured; request source:E,variables:[S],target:ir|rust|python,domain:S; response typed_ir_or_code,guard_and_equivalence_certificate.
-Fixture/refusal: (x+1)^2+(x+1) shares x+1, result5 at x1? (2)^2+2=6; verify6. x/x guard x≠0 preserved despite CSE. Reject identifier code injection and generated f64 labeled exact.
+Fixture/refusal: (x+1)^2+(x+1) shares x+1; at x=1 the result is 6. x/x guard x≠0 preserved despite CSE. Reject identifier code injection and generated f64 labeled exact.
 
 ### education.matrix_steps
 Kernel MAT-EDU-1201; domain Q; request matrix:Mat,rhs:Vec optional,method:rref|determinant,proposed_step optional; response checked_steps,solution_or_det,trace_status.

@@ -6,7 +6,7 @@ v1 | specification_drafted | input_output | #185 | high risk | priority 76 | lar
 Lower admitted source-bound polynomial/rational/elementary expression DAG to typed SSA-like straight-line instructions Constant(Q),Input(index),Add,Mul,Inv,integer Pow,reviewed elementary calls. Topological order, explicit guard checks before partial ops; common subexpression elimination only identical domain-aware nodes, preserve source guards. Verify each instruction corresponds to source DAG and symbolic equivalence of final expression; evaluator calls checked Rust context exact/interval operations. Export deterministic Rust or Python expression/code text only from whitelist, sanitize/mangle identifiers, no execution of arbitrary user code, no dependency imports beyond documented safe standard types; generated approximate code must label numeric semantics and guard handling, exact rational exports use Fraction or documented Rust types. Test generated text via separate sandboxed fixture, not user-provided eval; no JIT. Cap instructions4096,inputs32,output bytes2MiB.
 
 ## Derived acceptance keys and adversarial cases
-(x+1)^2+(x+1) shares x+1, result5 at x1? (2)^2+2=6; verify6. x/x guard x≠0 preserved despite CSE. Reject identifier code injection and generated f64 labeled exact.
+(x+1)^2+(x+1) shares x+1; at x=1 the result is 6. x/x guard x≠0 preserved despite CSE. Reject identifier code injection and generated f64 labeled exact.
 
 ## Public operation
 expression.export_ir (structured): source:E,variables:[S],target:ir|rust|python,domain:S -> typed_ir_or_code,guard_and_equivalence_certificate. Proposed additive operation, not currently advertised. Native Rust authority; linked parity task supplies one shared adapter.

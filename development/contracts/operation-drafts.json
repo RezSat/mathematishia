@@ -7412,7 +7412,7 @@
       "domain": "structured",
       "args": "source:E,variables:[S],target:ir|rust|python,domain:S",
       "result": "typed_ir_or_code,guard_and_equivalence_certificate",
-      "key": "(x+1)^2+(x+1) shares x+1, result5 at x1? (2)^2+2=6; verify6. x/x guard x≠0 preserved despite CSE. Reject identifier code injection and generated f64 labeled exact.",
+      "key": "(x+1)^2+(x+1) shares x+1; at x=1 the result is 6. x/x guard x≠0 preserved despite CSE. Reject identifier code injection and generated f64 labeled exact.",
       "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
       "parity_task": "MAT-API-2258",
       "requirement_indices": [

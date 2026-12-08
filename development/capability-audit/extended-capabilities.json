@@ -319,7 +319,8 @@
       "status": "bounded_specification_drafted",
       "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
       "public_parity_task_ids": [
-        "MAT-API-0801"
+        "MAT-API-0801",
+        "MAT-API-2010"
       ]
     },
     {

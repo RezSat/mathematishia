@@ -86,3 +86,6 @@ Use one bounded canonical fixture per listed positive and negative key, plus wro
 
 ## Dependency reconciliation (v2)
 Additional mandatory verified prerequisites: MAT-ALG-0901. The later concrete algorithm supplies the missing operation; the earlier task does not by itself establish this capability. No readiness promotion.
+
+## v3 — independent operation slices and family integration
+The implementation obligations above are now decomposed into individual child tasks: MAT-API-2006, MAT-API-2007, MAT-API-2008, MAT-API-2009, MAT-API-2010, MAT-API-2011. This parent is a family integration task, not another duplicate implementation. Each child can be separately admitted/assigned after its own kernel and shared adapter prerequisites; it does not depend on this parent. After all child tasks have verified integration, check shared registry uniqueness, schema/domain/legacy compatibility, full family fixture corpus across installed Rust/CLI/Python, docs claims and cumulative resource behavior. Record actual evidence and remaining unsupported scope. Original operation specifications remain authoritative historical design evidence. No duplicate kernel or adapter implementation in this parent.

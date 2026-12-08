@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "baseline": "35a70963130ca49beca2fb3de0117ff974a65898",
+  "tasks": [
+    {
+      "id": "MAT-GEO-0901",
+      "title": "Exact simple polygon triangulation by verified ears",
+      "subsystem": "geometry",
+      "type": "implementation",
+      "priority": 75,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-GEO-0701",
+        "MAT-GEO-0304"
+      ],
+      "research_ids": [
+        "ALG-029",
+        "ALG-030",
+        "ALG-070"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/geometry/MAT-GEO-0901.md",
+      "owns": [
+        "crates/kernel/src/polygon_triangulation.rs",
+        "crates/kernel/tests/polygon_triangulation_mat_geo_0901.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical theorem/specification review, source/API reconciliation, verified prerequisite integration and resource limits."
+      ]
+    },
+    {
+      "id": "MAT-GEO-0902",
+      "title": "Exact oriented closed polyhedron volume from triangular faces",
+      "subsystem": "geometry",
+      "type": "implementation",
+      "priority": 75,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-GEO-0304",
+        "MAT-GEO-0302"
+      ],
+      "research_ids": [
+        "ALG-029",
+        "ALG-030",
+        "ALG-070"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/geometry/MAT-GEO-0902.md",
+      "owns": [
+        "crates/kernel/src/polyhedron_volume.rs",
+        "crates/kernel/tests/polyhedron_volume_mat_geo_0902.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical theorem/specification review, source/API reconciliation, verified prerequisite integration and resource limits."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "baseline": "35a70963130ca49beca2fb3de0117ff974a65898",
+  "tasks": [
+    {
+      "id": "MAT-STA-0701",
+      "title": "Exact finite joint distributions, marginals and independence",
+      "subsystem": "statistics",
+      "type": "implementation",
+      "priority": 77,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-STA-0301"
+      ],
+      "research_ids": [
+        "ALG-031",
+        "ALG-074",
+        "ALG-032"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/statistics/MAT-STA-0701.md",
+      "owns": [
+        "crates/kernel/src/joint_probability.rs",
+        "crates/kernel/tests/joint_probability_mat_sta_0701.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical review, source/API reconciliation, verified prerequisites and resource limits."
+      ]
+    },
+    {
+      "id": "MAT-STA-0702",
+      "title": "Finite Markov chains and exact stationary/absorbing analysis",
+      "subsystem": "statistics",
+      "type": "implementation",
+      "priority": 77,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-LIN-0301",
+        "MAT-SER-0501",
+        "MAT-STA-0301"
+      ],
+      "research_ids": [
+        "ALG-031",
+        "ALG-067",
+        "ALG-074",
+        "ALG-077"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/statistics/MAT-STA-0702.md",
+      "owns": [
+        "crates/kernel/src/markov_chain.rs",
+        "crates/kernel/tests/markov_chain_mat_sta_0702.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical review, source/API reconciliation, verified prerequisites and resource limits."
+      ]
+    },
+    {
+      "id": "MAT-STA-0703",
+      "title": "Exact weighted least squares and bounded polynomial regression",
+      "subsystem": "statistics",
+      "type": "implementation",
+      "priority": 77,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-STA-0402",
+        "MAT-LIN-0301"
+      ],
+      "research_ids": [
+        "ALG-028",
+        "ALG-032",
+        "ALG-075",
+        "ALG-067"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/statistics/MAT-STA-0703.md",
+      "owns": [
+        "crates/kernel/src/weighted_regression.rs",
+        "crates/kernel/tests/weighted_regression_mat_sta_0703.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical review, source/API reconciliation, verified prerequisites and resource limits."
+      ]
+    },
+    {
+      "id": "MAT-STA-0704",
+      "title": "Logistic regression with certified finite objective and gradient checks",
+      "subsystem": "statistics",
+      "type": "implementation",
+      "priority": 77,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-NUM-0301",
+        "MAT-NUM-0501",
+        "MAT-OPT-0704"
+      ],
+      "research_ids": [
+        "ALG-075",
+        "ALG-069",
+        "ALG-071",
+        "ALG-060"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/statistics/MAT-STA-0704.md",
+      "owns": [
+        "crates/kernel/src/logistic_regression.rs",
+        "crates/kernel/tests/logistic_regression_mat_sta_0704.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical review, source/API reconciliation, verified prerequisites and resource limits."
+      ]
+    },
+    {
+      "id": "MAT-STA-0705",
+      "title": "Exact bootstrap resampling and reproducible Monte Carlo semantics",
+      "subsystem": "statistics",
+      "type": "implementation",
+      "priority": 77,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-STA-0103",
+        "MAT-STA-0504"
+      ],
+      "research_ids": [
+        "ALG-031",
+        "ALG-032",
+        "ALG-075"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/statistics/MAT-STA-0705.md",
+      "owns": [
+        "crates/kernel/src/resampling.rs",
+        "crates/kernel/tests/resampling_mat_sta_0705.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical review, source/API reconciliation, verified prerequisites and resource limits."
+      ]
+    }
+  ]
+}

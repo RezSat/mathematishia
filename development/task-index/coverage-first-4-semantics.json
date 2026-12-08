@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "baseline": "35a70963130ca49beca2fb3de0117ff974a65898",
+  "tasks": [
+    {
+      "id": "MAT-SEM-0501",
+      "title": "Capture-avoiding substitution and scoped expression validation",
+      "subsystem": "semantics",
+      "type": "implementation",
+      "priority": 77,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-SEM-0301"
+      ],
+      "research_ids": [
+        "ALG-044",
+        "ALG-045",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/semantics/MAT-SEM-0501.md",
+      "owns": [
+        "crates/mathema/src/scoped_expr.rs",
+        "crates/mathema/src/lib.rs",
+        "crates/mathema/tests/scoped_expr.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical specification review, source/API and resource audit, verified prerequisite integration."
+      ]
+    },
+    {
+      "id": "MAT-SEM-0502",
+      "title": "Exact finite function application and integer bounded sums",
+      "subsystem": "semantics",
+      "type": "implementation",
+      "priority": 77,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-SEM-0501",
+        "MAT-SER-0301"
+      ],
+      "research_ids": [
+        "ALG-045",
+        "ALG-063",
+        "ALG-078"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/semantics/MAT-SEM-0502.md",
+      "owns": [
+        "crates/kernel/src/scoped_eval.rs",
+        "crates/kernel/tests/scoped_eval_mat_sem_0502.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical specification review, source/API and resource audit, verified prerequisite integration."
+      ]
+    }
+  ]
+}

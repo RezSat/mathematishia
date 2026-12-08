@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "baseline": "35a70963130ca49beca2fb3de0117ff974a65898",
+  "tasks": [
+    {
+      "id": "MAT-ALG-0401",
+      "title": "Certified complex rectangular root isolation with bounded splitting",
+      "subsystem": "algebra",
+      "type": "implementation",
+      "priority": 77,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 2,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0302",
+        "MAT-ADV-0301",
+        "MAT-ALG-0601"
+      ],
+      "research_ids": [
+        "ALG-007",
+        "ALG-048",
+        "ALG-050"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/algebra/MAT-ALG-0401.md",
+      "owns": [
+        "crates/kernel/src/complex_roots.rs",
+        "crates/kernel/tests/complex_roots_mat_alg_0401.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent specification review, source/API reconciliation and verified prerequisite integration."
+      ]
+    },
+    {
+      "id": "MAT-ALG-0402",
+      "title": "Finite quotient field embeddings via exact evaluation",
+      "subsystem": "algebra",
+      "type": "implementation",
+      "priority": 77,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0301",
+        "MAT-ALG-0212"
+      ],
+      "research_ids": [
+        "ALG-048",
+        "ALG-049"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/algebra/MAT-ALG-0402.md",
+      "owns": [
+        "crates/kernel/src/embedded_field.rs",
+        "crates/kernel/tests/embedded_field_mat_alg_0402.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent specification review, source/API reconciliation and verified prerequisite integration."
+      ]
+    },
+    {
+      "id": "MAT-ALG-0403",
+      "title": "General multivariate factorization strategy and certificate boundary",
+      "subsystem": "algebra",
+      "type": "research",
+      "priority": 73,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read"
+      ],
+      "status": "research_required",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0211",
+        "MAT-ALG-0303"
+      ],
+      "research_ids": [
+        "ALG-006",
+        "ALG-052",
+        "ALG-054"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/algebra/MAT-ALG-0403.md",
+      "owns": [
+        "development/architecture/MAT-ALG-0403.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Primary mathematical theorem/design decision and independent review before implementation."
+      ]
+    },
+    {
+      "id": "MAT-ALG-0404",
+      "title": "Bounded exact linear algebra F4-style batch reduction research",
+      "subsystem": "algebra",
+      "type": "research",
+      "priority": 73,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read"
+      ],
+      "status": "research_required",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0303",
+        "MAT-ALG-0207"
+      ],
+      "research_ids": [
+        "ALG-008",
+        "ALG-054",
+        "ALG-067"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/algebra/MAT-ALG-0404.md",
+      "owns": [
+        "development/architecture/MAT-ALG-0404.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Primary mathematical theorem/design decision and independent review before implementation."
+      ]
+    }
+  ]
+}

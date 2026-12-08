@@ -1,0 +1,935 @@
+{
+  "schema_version": 1,
+  "baseline": "35a70963130ca49beca2fb3de0117ff974a65898",
+  "items": [
+    {
+      "requirement_index": 3,
+      "category": "A",
+      "capability": "Real and complex numbers",
+      "task_ids": [
+        "MAT-ALG-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 4,
+      "category": "A",
+      "capability": "Algebraic numbers",
+      "task_ids": [
+        "MAT-ALG-0401",
+        "MAT-ALG-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 16,
+      "category": "A",
+      "capability": "Mathematical logic",
+      "task_ids": [
+        "MAT-ADV-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 17,
+      "category": "A",
+      "capability": "Canonicalization",
+      "task_ids": [
+        "MAT-ALG-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 19,
+      "category": "A",
+      "capability": "Equivalence",
+      "task_ids": [
+        "MAT-ALG-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 31,
+      "category": "B",
+      "capability": "Absolute values",
+      "task_ids": [
+        "MAT-SOL-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 33,
+      "category": "B",
+      "capability": "Units",
+      "task_ids": [
+        "MAT-APP-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 41,
+      "category": "C",
+      "capability": "Factoring",
+      "task_ids": [
+        "MAT-ALG-0403"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 44,
+      "category": "C",
+      "capability": "Multivariate polynomials",
+      "task_ids": [
+        "MAT-ALG-0403"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 45,
+      "category": "C",
+      "capability": "Polynomial factorization",
+      "task_ids": [
+        "MAT-ALG-0403"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 47,
+      "category": "C",
+      "capability": "Partial fractions",
+      "task_ids": [
+        "MAT-CAL-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 48,
+      "category": "C",
+      "capability": "Algebraic extensions",
+      "task_ids": [
+        "MAT-ALG-0402",
+        "MAT-LIN-0403"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 53,
+      "category": "C",
+      "capability": "Gröbner bases",
+      "task_ids": [
+        "MAT-ALG-0404"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 55,
+      "category": "C",
+      "capability": "Elimination",
+      "task_ids": [
+        "MAT-ALG-0404"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 57,
+      "category": "C",
+      "capability": "Piecewise expressions",
+      "task_ids": [
+        "MAT-SOL-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 60,
+      "category": "D",
+      "capability": "Higher-degree polynomial equations",
+      "task_ids": [
+        "MAT-ALG-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 63,
+      "category": "D",
+      "capability": "Absolute-value equations",
+      "task_ids": [
+        "MAT-SOL-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 65,
+      "category": "D",
+      "capability": "Logarithmic equations",
+      "task_ids": [
+        "MAT-TRN-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 67,
+      "category": "D",
+      "capability": "Transcendental equations",
+      "task_ids": [
+        "MAT-SOL-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 72,
+      "category": "D",
+      "capability": "Complex-domain equations",
+      "task_ids": [
+        "MAT-ALG-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 73,
+      "category": "D",
+      "capability": "Linear and nonlinear inequalities",
+      "task_ids": [
+        "MAT-SOL-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 78,
+      "category": "D",
+      "capability": "Complete and partial solution sets",
+      "task_ids": [
+        "MAT-SOL-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 79,
+      "category": "D",
+      "capability": "Extraneous root detection",
+      "task_ids": [
+        "MAT-SOL-0401",
+        "MAT-SOL-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 80,
+      "category": "D",
+      "capability": "Certified root isolation",
+      "task_ids": [
+        "MAT-ALG-0401",
+        "MAT-SOL-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 84,
+      "category": "E",
+      "capability": "Inverse trigonometric functions",
+      "task_ids": [
+        "MAT-TRI-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 88,
+      "category": "E",
+      "capability": "Restricted-interval solutions",
+      "task_ids": [
+        "MAT-TRI-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 89,
+      "category": "E",
+      "capability": "Triangle solving",
+      "task_ids": [
+        "MAT-TRI-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 94,
+      "category": "F",
+      "capability": "Infinite limits",
+      "task_ids": [
+        "MAT-SER-0403"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 95,
+      "category": "F",
+      "capability": "Indeterminate forms",
+      "task_ids": [
+        "MAT-SER-0403"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 106,
+      "category": "F",
+      "capability": "Indefinite integration",
+      "task_ids": [
+        "MAT-CAL-0401",
+        "MAT-CAL-0402",
+        "MAT-CAL-0403"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 110,
+      "category": "F",
+      "capability": "Partial fraction integration",
+      "task_ids": [
+        "MAT-CAL-0401",
+        "MAT-CAL-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 113,
+      "category": "F",
+      "capability": "Reduction formulas",
+      "task_ids": [
+        "MAT-CAL-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 114,
+      "category": "F",
+      "capability": "Rational integration algorithms",
+      "task_ids": [
+        "MAT-CAL-0401",
+        "MAT-CAL-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 116,
+      "category": "F",
+      "capability": "Risch-style integration where mathematically and architecturally appropriate",
+      "task_ids": [
+        "MAT-CAL-0403"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 146,
+      "category": "H",
+      "capability": "Recurrence relations",
+      "task_ids": [
+        "MAT-SER-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 147,
+      "category": "H",
+      "capability": "Finite summations",
+      "task_ids": [
+        "MAT-SER-0401",
+        "MAT-SER-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 148,
+      "category": "H",
+      "capability": "Infinite series",
+      "task_ids": [
+        "MAT-SER-0401",
+        "MAT-SER-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 154,
+      "category": "H",
+      "capability": "Fourier transforms",
+      "task_ids": [
+        "MAT-TRN-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 156,
+      "category": "H",
+      "capability": "Inverse transforms",
+      "task_ids": [
+        "MAT-TRN-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 158,
+      "category": "H",
+      "capability": "Generating functions",
+      "task_ids": [
+        "MAT-SER-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 159,
+      "category": "H",
+      "capability": "Asymptotic expansions",
+      "task_ids": [
+        "MAT-SER-0403"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 160,
+      "category": "H",
+      "capability": "Special functions",
+      "task_ids": [
+        "MAT-TRN-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 161,
+      "category": "H",
+      "capability": "Gamma functions",
+      "task_ids": [
+        "MAT-TRN-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 162,
+      "category": "H",
+      "capability": "Beta functions",
+      "task_ids": [
+        "MAT-TRN-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 163,
+      "category": "H",
+      "capability": "Other mathematically justified special-function capabilities",
+      "task_ids": [
+        "MAT-TRN-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 169,
+      "category": "I",
+      "capability": "Higher-order linear ODEs",
+      "task_ids": [
+        "MAT-ODE-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 170,
+      "category": "I",
+      "capability": "Constant-coefficient methods",
+      "task_ids": [
+        "MAT-ODE-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 173,
+      "category": "I",
+      "capability": "Initial-value problems",
+      "task_ids": [
+        "MAT-ODE-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 175,
+      "category": "I",
+      "capability": "Systems of differential equations",
+      "task_ids": [
+        "MAT-ODE-0401",
+        "MAT-ODE-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 177,
+      "category": "I",
+      "capability": "Numerical ODE methods",
+      "task_ids": [
+        "MAT-ODE-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 182,
+      "category": "J",
+      "capability": "Determinants",
+      "task_ids": [
+        "MAT-LIN-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 183,
+      "category": "J",
+      "capability": "Inverses",
+      "task_ids": [
+        "MAT-LIN-0403"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 184,
+      "category": "J",
+      "capability": "Rank",
+      "task_ids": [
+        "MAT-LIN-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 189,
+      "category": "J",
+      "capability": "Eigenvalues",
+      "task_ids": [
+        "MAT-LIN-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 190,
+      "category": "J",
+      "capability": "Eigenvectors",
+      "task_ids": [
+        "MAT-LIN-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 193,
+      "category": "J",
+      "capability": "Matrix decompositions",
+      "task_ids": [
+        "MAT-LIN-0401",
+        "MAT-LIN-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 196,
+      "category": "J",
+      "capability": "Exact and numerical linear algebra",
+      "task_ids": [
+        "MAT-LIN-0401",
+        "MAT-LIN-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 197,
+      "category": "J",
+      "capability": "Symbolic matrices",
+      "task_ids": [
+        "MAT-LIN-0403"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 203,
+      "category": "K",
+      "capability": "Circles",
+      "task_ids": [
+        "MAT-GEO-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 206,
+      "category": "K",
+      "capability": "Intersections",
+      "task_ids": [
+        "MAT-GEO-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 207,
+      "category": "K",
+      "capability": "Angles",
+      "task_ids": [
+        "MAT-TRI-0401",
+        "MAT-GEO-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 211,
+      "category": "K",
+      "capability": "Geometric construction",
+      "task_ids": [
+        "MAT-GEO-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 218,
+      "category": "L",
+      "capability": "Discrete distributions",
+      "task_ids": [
+        "MAT-STA-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 220,
+      "category": "L",
+      "capability": "Expectation",
+      "task_ids": [
+        "MAT-STA-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 221,
+      "category": "L",
+      "capability": "Variance",
+      "task_ids": [
+        "MAT-STA-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 225,
+      "category": "L",
+      "capability": "Confidence intervals",
+      "task_ids": [
+        "MAT-STA-0403"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 226,
+      "category": "L",
+      "capability": "Hypothesis testing",
+      "task_ids": [
+        "MAT-STA-0403"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 227,
+      "category": "L",
+      "capability": "Correlation",
+      "task_ids": [
+        "MAT-STA-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 228,
+      "category": "L",
+      "capability": "Regression",
+      "task_ids": [
+        "MAT-STA-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 230,
+      "category": "L",
+      "capability": "Numerical statistical methods",
+      "task_ids": [
+        "MAT-STA-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 231,
+      "category": "L",
+      "capability": "Distribution functions and quantiles",
+      "task_ids": [
+        "MAT-STA-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 232,
+      "category": "L",
+      "capability": "Statistical interpretation",
+      "task_ids": [
+        "MAT-STA-0402",
+        "MAT-STA-0403"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 241,
+      "category": "M",
+      "capability": "Discrete mathematics",
+      "task_ids": [
+        "MAT-ADV-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 243,
+      "category": "M",
+      "capability": "Mathematical logic",
+      "task_ids": [
+        "MAT-ADV-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 244,
+      "category": "M",
+      "capability": "Complex analysis",
+      "task_ids": [
+        "MAT-ALG-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 247,
+      "category": "M",
+      "capability": "Selected advanced mathematical algorithms justified by research",
+      "task_ids": [
+        "MAT-ALG-0403",
+        "MAT-ALG-0404",
+        "MAT-SER-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 248,
+      "category": "N",
+      "capability": "Financial mathematics",
+      "task_ids": [
+        "MAT-APP-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 249,
+      "category": "N",
+      "capability": "Compound interest",
+      "task_ids": [
+        "MAT-APP-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 251,
+      "category": "N",
+      "capability": "Loan calculations",
+      "task_ids": [
+        "MAT-APP-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 257,
+      "category": "N",
+      "capability": "Dimensional analysis",
+      "task_ids": [
+        "MAT-APP-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 258,
+      "category": "N",
+      "capability": "Optimization",
+      "task_ids": [
+        "MAT-APP-0401",
+        "MAT-OPT-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 259,
+      "category": "N",
+      "capability": "Operations research",
+      "task_ids": [
+        "MAT-OPT-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 261,
+      "category": "N",
+      "capability": "Unit-aware computation",
+      "task_ids": [
+        "MAT-APP-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 262,
+      "category": "O",
+      "capability": "Root-finding",
+      "task_ids": [
+        "MAT-SOL-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 267,
+      "category": "O",
+      "capability": "Numerical linear algebra",
+      "task_ids": [
+        "MAT-LIN-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 268,
+      "category": "O",
+      "capability": "Numerical optimization",
+      "task_ids": [
+        "MAT-OPT-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 269,
+      "category": "O",
+      "capability": "Error estimation",
+      "task_ids": [
+        "MAT-SER-0403",
+        "MAT-ODE-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 270,
+      "category": "O",
+      "capability": "Convergence criteria",
+      "task_ids": [
+        "MAT-ODE-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 271,
+      "category": "O",
+      "capability": "Stability analysis",
+      "task_ids": [
+        "MAT-LIN-0401",
+        "MAT-LIN-0402"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 291,
+      "category": "Q",
+      "capability": "Mathematical expression parsing",
+      "task_ids": [
+        "MAT-IO-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 292,
+      "category": "Q",
+      "capability": "Natural mathematical notation",
+      "task_ids": [
+        "MAT-IO-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 293,
+      "category": "Q",
+      "capability": "Implicit multiplication",
+      "task_ids": [
+        "MAT-IO-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 294,
+      "category": "Q",
+      "capability": "LaTeX parsing",
+      "task_ids": [
+        "MAT-IO-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 295,
+      "category": "Q",
+      "capability": "Unicode mathematical notation",
+      "task_ids": [
+        "MAT-IO-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 300,
+      "category": "Q",
+      "capability": "Ambiguity detection",
+      "task_ids": [
+        "MAT-IO-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 310,
+      "category": "R",
+      "capability": "Implicit plots",
+      "task_ids": [
+        "MAT-VIS-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 311,
+      "category": "R",
+      "capability": "Inequality regions",
+      "task_ids": [
+        "MAT-VIS-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 314,
+      "category": "R",
+      "capability": "Intersections",
+      "task_ids": [
+        "MAT-VIS-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 320,
+      "category": "R",
+      "capability": "Accurate numerical sampling",
+      "task_ids": [
+        "MAT-VIS-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 321,
+      "category": "R",
+      "capability": "Explicit visualization uncertainty",
+      "task_ids": [
+        "MAT-VIS-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    },
+    {
+      "requirement_index": 334,
+      "category": "S",
+      "capability": "Security",
+      "task_ids": [
+        "MAT-IO-0401"
+      ],
+      "coverage": "bounded_candidate_or_research_only"
+    }
+  ]
+}

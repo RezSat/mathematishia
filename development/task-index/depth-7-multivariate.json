@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "baseline": "35a70963130ca49beca2fb3de0117ff974a65898",
+  "tasks": [
+    {
+      "id": "MAT-MUL-1001",
+      "title": "Exact polynomial integration over rational triangulated polygons",
+      "subsystem": "multivariate",
+      "type": "implementation",
+      "priority": 75,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-GEO-0901"
+      ],
+      "research_ids": [
+        "ALG-019",
+        "ALG-066",
+        "ALG-070"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/multivariate/MAT-MUL-1001.md",
+      "owns": [
+        "crates/kernel/src/polygon_integral.rs",
+        "crates/kernel/tests/polygon_integral_mul_1001.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical review, exact source reconciliation, verified prerequisites and reviewed limits/API."
+      ]
+    },
+    {
+      "id": "MAT-MUL-1002",
+      "title": "Polynomial conservative fields and certified line integrals",
+      "subsystem": "multivariate",
+      "type": "implementation",
+      "priority": 75,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-SEM-0201"
+      ],
+      "research_ids": [
+        "ALG-013",
+        "ALG-019",
+        "ALG-066"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/multivariate/MAT-MUL-1002.md",
+      "owns": [
+        "crates/kernel/src/conservative_polynomial.rs",
+        "crates/kernel/tests/conservative_polynomial_mul_1002.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical review, exact source reconciliation, verified prerequisites and reviewed limits/API."
+      ]
+    }
+  ]
+}

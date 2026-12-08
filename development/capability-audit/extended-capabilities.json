@@ -1,0 +1,787 @@
+{
+  "schema_version": 1,
+  "baseline": "35a70963130ca49beca2fb3de0117ff974a65898",
+  "warning": "Additional concrete capabilities selected to broaden mathematical-engine scope. These are bounded drafts, not verified competitor parity or exhaustive additions.",
+  "items": [
+    {
+      "id": "X-001",
+      "title": "Certified complete bounded multivariate factorization by Kronecker embedding",
+      "task_ids": [
+        "MAT-ALG-0801"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0801"
+      ]
+    },
+    {
+      "id": "X-002",
+      "title": "Polynomial arithmetic and root isolation over selected number fields",
+      "task_ids": [
+        "MAT-ALG-0802",
+        "MAT-ALG-0803"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0802"
+      ]
+    },
+    {
+      "id": "X-003",
+      "title": "Bivariate quantified semialgebraic sets with projection normalization",
+      "task_ids": [
+        "MAT-SOL-0801",
+        "MAT-SOL-0802"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0803"
+      ]
+    },
+    {
+      "id": "X-004",
+      "title": "Complex exponential/trigonometric polynomial equation families",
+      "task_ids": [
+        "MAT-SOL-0803"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0802"
+      ]
+    },
+    {
+      "id": "X-005",
+      "title": "Multivariate rational partial-function arithmetic",
+      "task_ids": [
+        "MAT-CAL-0801"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0803"
+      ]
+    },
+    {
+      "id": "X-006",
+      "title": "Elementary logarithmic/exponential/trigonometric extension integration",
+      "task_ids": [
+        "MAT-CAL-0802",
+        "MAT-CAL-0803",
+        "MAT-CAL-0804"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0804"
+      ]
+    },
+    {
+      "id": "X-007",
+      "title": "Analytic radius and remainder for rational generating functions",
+      "task_ids": [
+        "MAT-SER-0801"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0805"
+      ]
+    },
+    {
+      "id": "X-008",
+      "title": "Zeta and polylogarithm real series",
+      "task_ids": [
+        "MAT-TRN-0801"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0805"
+      ]
+    },
+    {
+      "id": "X-009",
+      "title": "Bessel J certified series",
+      "task_ids": [
+        "MAT-TRN-0802"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0805"
+      ]
+    },
+    {
+      "id": "X-010",
+      "title": "Airy function certified series",
+      "task_ids": [
+        "MAT-TRN-0803"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0805"
+      ]
+    },
+    {
+      "id": "X-011",
+      "title": "Complete elliptic integral certified series",
+      "task_ids": [
+        "MAT-TRN-0804"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0805"
+      ]
+    },
+    {
+      "id": "X-012",
+      "title": "Lambert W real branches",
+      "task_ids": [
+        "MAT-NUM-0801"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0805"
+      ]
+    },
+    {
+      "id": "X-013",
+      "title": "Validated multivariate nonlinear root boxes",
+      "task_ids": [
+        "MAT-NUM-0802"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0803"
+      ]
+    },
+    {
+      "id": "X-014",
+      "title": "Symmetric spectral counts and vector/subspace residuals",
+      "task_ids": [
+        "MAT-LIN-0801",
+        "MAT-LIN-0802"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0806"
+      ]
+    },
+    {
+      "id": "X-015",
+      "title": "Certified matrix exponential",
+      "task_ids": [
+        "MAT-LIN-0803"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0806"
+      ]
+    },
+    {
+      "id": "X-016",
+      "title": "Regular-singular differential equations and Frobenius jets",
+      "task_ids": [
+        "MAT-ODE-0801",
+        "MAT-ODE-0802"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0807"
+      ]
+    },
+    {
+      "id": "X-017",
+      "title": "Exact cubic splines",
+      "task_ids": [
+        "MAT-NUM-0803"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0806"
+      ]
+    },
+    {
+      "id": "X-018",
+      "title": "Gaussian quadrature",
+      "task_ids": [
+        "MAT-NUM-0804"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0806"
+      ]
+    },
+    {
+      "id": "X-019",
+      "title": "Rank statistics and exact permutation tests",
+      "task_ids": [
+        "MAT-STA-0801"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0808"
+      ]
+    },
+    {
+      "id": "X-020",
+      "title": "Conjugate Bayesian inference",
+      "task_ids": [
+        "MAT-STA-0802"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0808"
+      ]
+    },
+    {
+      "id": "X-021",
+      "title": "Nonparametric survival estimation",
+      "task_ids": [
+        "MAT-STA-0803"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0808"
+      ]
+    },
+    {
+      "id": "X-022",
+      "title": "Autocovariance and AR forecasting",
+      "task_ids": [
+        "MAT-STA-0804"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0809"
+      ]
+    },
+    {
+      "id": "X-023",
+      "title": "Complex analytic polynomial checks",
+      "task_ids": [
+        "MAT-ADV-0801"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0810"
+      ]
+    },
+    {
+      "id": "X-024",
+      "title": "Finite field linear algebra and coding reference",
+      "task_ids": [
+        "MAT-ADV-0802"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0810"
+      ]
+    },
+    {
+      "id": "X-025",
+      "title": "Strongly convex multivariate minimization",
+      "task_ids": [
+        "MAT-OPT-0801"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0812"
+      ]
+    },
+    {
+      "id": "X-026",
+      "title": "Ordered Groebner bases and full certified F4-style scheduler",
+      "task_ids": [
+        "MAT-ALG-0901",
+        "MAT-ALG-0902"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0801"
+      ]
+    },
+    {
+      "id": "X-027",
+      "title": "Rational reconstruction from modular residues",
+      "task_ids": [
+        "MAT-ALG-0903"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0801"
+      ]
+    },
+    {
+      "id": "X-028",
+      "title": "Characteristic-p square-free factorization in finite extensions",
+      "task_ids": [
+        "MAT-ALG-0904"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0802"
+      ]
+    },
+    {
+      "id": "X-029",
+      "title": "Exact complex algebraic identity and arithmetic",
+      "task_ids": [
+        "MAT-ALG-0905",
+        "MAT-ALG-0906"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0802"
+      ]
+    },
+    {
+      "id": "X-030",
+      "title": "Scoped elementary integration decision and named non-elementary primitives",
+      "task_ids": [
+        "MAT-CAL-0901",
+        "MAT-CAL-0904"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0804"
+      ]
+    },
+    {
+      "id": "X-031",
+      "title": "Differential tower derivation and normal Hermite reduction",
+      "task_ids": [
+        "MAT-CAL-0902",
+        "MAT-CAL-0903"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0804"
+      ]
+    },
+    {
+      "id": "X-032",
+      "title": "Discrete Fourier transform and FFT",
+      "task_ids": [
+        "MAT-SER-0901"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0805"
+      ]
+    },
+    {
+      "id": "X-033",
+      "title": "Exact NTT polynomial convolution",
+      "task_ids": [
+        "MAT-ALG-0907"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0801"
+      ]
+    },
+    {
+      "id": "X-034",
+      "title": "Continued fractions and Pell equations",
+      "task_ids": [
+        "MAT-NTH-0901"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0810"
+      ]
+    },
+    {
+      "id": "X-035",
+      "title": "Arithmetic functions and prime sieve",
+      "task_ids": [
+        "MAT-NTH-0902"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0810"
+      ]
+    },
+    {
+      "id": "X-036",
+      "title": "Negative-edge shortest paths, SCC and bipartite matching",
+      "task_ids": [
+        "MAT-DIS-0901",
+        "MAT-DIS-0902"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0810"
+      ]
+    },
+    {
+      "id": "X-037",
+      "title": "Validated finite-difference PDE reference methods",
+      "task_ids": [
+        "MAT-ODE-0901",
+        "MAT-ODE-0902"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0807"
+      ]
+    },
+    {
+      "id": "X-038",
+      "title": "Forward automatic differentiation",
+      "task_ids": [
+        "MAT-NUM-0901"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0806"
+      ]
+    },
+    {
+      "id": "X-039",
+      "title": "Additional continuous distribution families",
+      "task_ids": [
+        "MAT-STA-0901"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0808"
+      ]
+    },
+    {
+      "id": "X-040",
+      "title": "Multinomial and Dirichlet-multinomial",
+      "task_ids": [
+        "MAT-STA-0902"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0808"
+      ]
+    },
+    {
+      "id": "X-041",
+      "title": "Principal component analysis",
+      "task_ids": [
+        "MAT-STA-0903"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0809"
+      ]
+    },
+    {
+      "id": "X-042",
+      "title": "Fixed-income duration and convexity",
+      "task_ids": [
+        "MAT-APP-0901"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0812"
+      ]
+    },
+    {
+      "id": "X-043",
+      "title": "Exact polygon triangulation",
+      "task_ids": [
+        "MAT-GEO-0901"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0811"
+      ]
+    },
+    {
+      "id": "X-044",
+      "title": "Exact convex polyhedron measures",
+      "task_ids": [
+        "MAT-GEO-0902"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0811"
+      ]
+    },
+    {
+      "id": "X-045",
+      "title": "Validated streamline data",
+      "task_ids": [
+        "MAT-VIS-0901"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0811"
+      ]
+    },
+    {
+      "id": "X-046",
+      "title": "Checked applied mathematical derivations",
+      "task_ids": [
+        "MAT-EDU-0901"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0812"
+      ]
+    },
+    {
+      "id": "X-047",
+      "title": "Certified Householder QR by exact rational reflector reference",
+      "task_ids": [
+        "MAT-LIN-1001"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1001"
+      ]
+    },
+    {
+      "id": "X-048",
+      "title": "Certified least-squares candidate and full-rank error bound",
+      "task_ids": [
+        "MAT-LIN-1002"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1001"
+      ]
+    },
+    {
+      "id": "X-049",
+      "title": "One-sided Jacobi SVD with independent spectral certification",
+      "task_ids": [
+        "MAT-LIN-1003"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1001"
+      ]
+    },
+    {
+      "id": "X-050",
+      "title": "Exact Fourier–Motzkin elimination for strict affine constraints",
+      "task_ids": [
+        "MAT-SOL-1001"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1002"
+      ]
+    },
+    {
+      "id": "X-051",
+      "title": "Boolean affine quantifier elimination with exact witnesses",
+      "task_ids": [
+        "MAT-SOL-1002"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1002"
+      ]
+    },
+    {
+      "id": "X-052",
+      "title": "Bounded finite-extension field factorization by distinct and equal degrees",
+      "task_ids": [
+        "MAT-ALG-1001"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1002"
+      ]
+    },
+    {
+      "id": "X-053",
+      "title": "Certified modular square roots over primes and square-free composites",
+      "task_ids": [
+        "MAT-NTH-1001"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1002"
+      ]
+    },
+    {
+      "id": "X-054",
+      "title": "Gaussian integer Euclidean gcd and Bezout certificates",
+      "task_ids": [
+        "MAT-NTH-1002"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1002"
+      ]
+    },
+    {
+      "id": "X-055",
+      "title": "Exact matrix minimal polynomial via first Krylov dependence",
+      "task_ids": [
+        "MAT-LIN-1004"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1001"
+      ]
+    },
+    {
+      "id": "X-056",
+      "title": "Real gamma continuation and reciprocal gamma at poles",
+      "task_ids": [
+        "MAT-TRN-1001"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1003"
+      ]
+    },
+    {
+      "id": "X-057",
+      "title": "Certified Euler constant and real exponential integral Ei",
+      "task_ids": [
+        "MAT-TRN-1002"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1003"
+      ]
+    },
+    {
+      "id": "X-058",
+      "title": "Real zeta continuation on (0,1) through Dirichlet eta",
+      "task_ids": [
+        "MAT-TRN-1003"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1003"
+      ]
+    },
+    {
+      "id": "X-059",
+      "title": "Exact polynomial integration over rational triangulated polygons",
+      "task_ids": [
+        "MAT-MUL-1001"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1003"
+      ]
+    },
+    {
+      "id": "X-060",
+      "title": "Polynomial conservative fields and certified line integrals",
+      "task_ids": [
+        "MAT-MUL-1002"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1003"
+      ]
+    },
+    {
+      "id": "X-061",
+      "title": "Exact 1D piecewise-linear finite-element Poisson reference",
+      "task_ids": [
+        "MAT-ODE-1001"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1004"
+      ]
+    },
+    {
+      "id": "X-062",
+      "title": "Exact binomial confidence interval by certified tail inversion",
+      "task_ids": [
+        "MAT-STA-1001"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1004"
+      ]
+    },
+    {
+      "id": "X-063",
+      "title": "Exact bounded graph coloring with optimality certificates",
+      "task_ids": [
+        "MAT-DIS-1001"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1002"
+      ]
+    },
+    {
+      "id": "X-064",
+      "title": "Secure bounded Content MathML round-trip and refusal contract",
+      "task_ids": [
+        "MAT-IO-1001"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent theorem/source review and verified kernel and public integration; wider domain not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1004"
+      ]
+    }
+  ]
+}

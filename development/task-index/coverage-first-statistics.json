@@ -1,0 +1,311 @@
+{
+  "schema_version": 1,
+  "baseline": "35a70963130ca49beca2fb3de0117ff974a65898",
+  "tasks": [
+    {
+      "id": "MAT-STA-0301",
+      "title": "Finite probability spaces, conditional probability and Bayes",
+      "subsystem": "statistics",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001"
+      ],
+      "research_ids": [
+        "ALG-031",
+        "ALG-074"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/statistics/MAT-STA-0301.md",
+      "owns": [
+        "crates/kernel/src/finite_probability.rs",
+        "crates/kernel/tests/finite_probability_mat_sta_0301.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent theorem/specification review, exact live source reconciliation, checked API/budget and verified prerequisites."
+      ]
+    },
+    {
+      "id": "MAT-STA-0302",
+      "title": "Hypergeometric and finite combinatorial counts",
+      "subsystem": "statistics",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-STA-0101"
+      ],
+      "research_ids": [
+        "ALG-031",
+        "ALG-074"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/statistics/MAT-STA-0302.md",
+      "owns": [
+        "crates/kernel/src/discrete_distribution.rs",
+        "crates/kernel/tests/discrete_distribution_mat_sta_0302.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent theorem/specification review, exact live source reconciliation, checked API/budget and verified prerequisites."
+      ]
+    },
+    {
+      "id": "MAT-STA-0303",
+      "title": "Continuous uniform and exponential distributions with certified tails",
+      "subsystem": "statistics",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-NUM-0103",
+        "MAT-NUM-0202"
+      ],
+      "research_ids": [
+        "ALG-074",
+        "ALG-060"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/statistics/MAT-STA-0303.md",
+      "owns": [
+        "crates/kernel/src/continuous_distributions.rs",
+        "crates/kernel/tests/continuous_distributions_mat_sta_0303.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent theorem/specification review, exact live source reconciliation, checked API/budget and verified prerequisites."
+      ]
+    },
+    {
+      "id": "MAT-STA-0304",
+      "title": "Normal, Student t, chi-square and F tail certification design",
+      "subsystem": "statistics",
+      "type": "research",
+      "priority": 74,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read"
+      ],
+      "status": "research_required",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-NUM-0001",
+        "MAT-TRN-0303"
+      ],
+      "research_ids": [
+        "ALG-074",
+        "ALG-075",
+        "ALG-062",
+        "ALG-065"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/statistics/MAT-STA-0304.md",
+      "owns": [
+        "development/architecture/MAT-STA-0304.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Resolve specified mathematical decision and produce independently reviewed proof/design before implementation decomposition."
+      ]
+    },
+    {
+      "id": "MAT-STA-0305",
+      "title": "Exact covariance, correlation and one-way ANOVA decomposition",
+      "subsystem": "statistics",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-STA-0103",
+        "MAT-STA-0104"
+      ],
+      "research_ids": [
+        "ALG-032",
+        "ALG-075"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/statistics/MAT-STA-0305.md",
+      "owns": [
+        "crates/kernel/src/statistical_moments.rs",
+        "crates/kernel/tests/statistical_moments_mat_sta_0305.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent theorem/specification review, exact live source reconciliation, checked API/budget and verified prerequisites."
+      ]
+    },
+    {
+      "id": "MAT-STA-0306",
+      "title": "Model-qualified confidence intervals and hypothesis tests",
+      "subsystem": "statistics",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-STA-0304",
+        "MAT-STA-0305"
+      ],
+      "research_ids": [
+        "ALG-075",
+        "ALG-074"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/statistics/MAT-STA-0306.md",
+      "owns": [
+        "crates/kernel/src/inference.rs",
+        "crates/kernel/tests/inference_mat_sta_0306.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent theorem/specification review, exact live source reconciliation, checked API/budget and verified prerequisites."
+      ]
+    },
+    {
+      "id": "MAT-STA-0307",
+      "title": "Deterministic statistical visualization data",
+      "subsystem": "statistics",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-STA-0103"
+      ],
+      "research_ids": [
+        "ALG-032",
+        "ALG-075",
+        "ALG-079"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/statistics/MAT-STA-0307.md",
+      "owns": [
+        "crates/kernel/src/statistical_plot.rs",
+        "crates/kernel/tests/statistical_plot_mat_sta_0307.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent theorem/specification review, exact live source reconciliation, checked API/budget and verified prerequisites."
+      ]
+    }
+  ]
+}

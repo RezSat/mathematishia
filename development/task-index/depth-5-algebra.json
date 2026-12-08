@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "baseline": "35a70963130ca49beca2fb3de0117ff974a65898",
+  "tasks": [
+    {
+      "id": "MAT-ALG-0901",
+      "title": "Complete ordered Buchberger algorithm with ideal-membership certificates",
+      "subsystem": "algebra",
+      "type": "implementation",
+      "priority": 75,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0602",
+        "MAT-ALG-0207"
+      ],
+      "research_ids": [
+        "ALG-008",
+        "ALG-054",
+        "ALG-067"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/algebra/MAT-ALG-0901.md",
+      "owns": [
+        "crates/kernel/src/ordered_groebner.rs",
+        "crates/kernel/tests/ordered_groebner_mat_alg_0901.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical theorem/specification review, source/API reconciliation, verified prerequisite integration and resource limits."
+      ]
+    },
+    {
+      "id": "MAT-ALG-0902",
+      "title": "F4-style full Groebner batch scheduler with verified final basis",
+      "subsystem": "algebra",
+      "type": "implementation",
+      "priority": 75,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0603",
+        "MAT-ALG-0901"
+      ],
+      "research_ids": [
+        "ALG-008",
+        "ALG-054",
+        "ALG-067"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/algebra/MAT-ALG-0902.md",
+      "owns": [
+        "crates/kernel/src/f4_scheduler.rs",
+        "crates/kernel/tests/f4_scheduler_mat_alg_0902.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical theorem/specification review, source/API reconciliation, verified prerequisite integration and resource limits."
+      ]
+    },
+    {
+      "id": "MAT-ALG-0903",
+      "title": "Exact rational reconstruction from modular residues with uniqueness bounds",
+      "subsystem": "algebra",
+      "type": "implementation",
+      "priority": 75,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-NTH-0201",
+        "MAT-NTH-0202"
+      ],
+      "research_ids": [
+        "ALG-005",
+        "ALG-033",
+        "ALG-052",
+        "ALG-067"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/algebra/MAT-ALG-0903.md",
+      "owns": [
+        "crates/kernel/src/rational_reconstruction.rs",
+        "crates/kernel/tests/rational_reconstruction_mat_alg_0903.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical theorem/specification review, source/API reconciliation, verified prerequisite integration and resource limits."
+      ]
+    },
+    {
+      "id": "MAT-ALG-0904",
+      "title": "Characteristic-p square-free factorization over finite extensions",
+      "subsystem": "algebra",
+      "type": "implementation",
+      "priority": 75,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0501",
+        "MAT-ALG-0101"
+      ],
+      "research_ids": [
+        "ALG-006",
+        "ALG-051",
+        "ALG-049"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/algebra/MAT-ALG-0904.md",
+      "owns": [
+        "crates/kernel/src/finite_extension_sqfree.rs",
+        "crates/kernel/tests/finite_extension_sqfree_mat_alg_0904.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical theorem/specification review, source/API reconciliation, verified prerequisite integration and resource limits."
+      ]
+    },
+    {
+      "id": "MAT-ALG-0905",
+      "title": "Exact complex selected-root equality and zero testing",
+      "subsystem": "algebra",
+      "type": "implementation",
+      "priority": 75,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0401",
+        "MAT-ADV-0301"
+      ],
+      "research_ids": [
+        "ALG-048",
+        "ALG-049",
+        "ALG-050",
+        "ALG-007"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/algebra/MAT-ALG-0905.md",
+      "owns": [
+        "crates/kernel/src/complex_root_identity.rs",
+        "crates/kernel/tests/complex_root_identity_mat_alg_0905.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical theorem/specification review, source/API reconciliation, verified prerequisite integration and resource limits."
+      ]
+    },
+    {
+      "id": "MAT-ALG-0906",
+      "title": "Exact complex selected-root addition, multiplication and inverse",
+      "subsystem": "algebra",
+      "type": "implementation",
+      "priority": 75,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0905",
+        "MAT-ALG-0205",
+        "MAT-ADV-0301"
+      ],
+      "research_ids": [
+        "ALG-048",
+        "ALG-049",
+        "ALG-050"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/algebra/MAT-ALG-0906.md",
+      "owns": [
+        "crates/kernel/src/complex_algebraic_ops.rs",
+        "crates/kernel/tests/complex_algebraic_ops_mat_alg_0906.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical theorem/specification review, source/API reconciliation, verified prerequisite integration and resource limits."
+      ]
+    },
+    {
+      "id": "MAT-ALG-0907",
+      "title": "Certified modular NTT convolution and CRT reconstruction",
+      "subsystem": "algebra",
+      "type": "implementation",
+      "priority": 75,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-NTH-0301",
+        "MAT-NTH-0101",
+        "MAT-NTH-0202"
+      ],
+      "research_ids": [
+        "ALG-005",
+        "ALG-033",
+        "ALG-051",
+        "ALG-052"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/algebra/MAT-ALG-0907.md",
+      "owns": [
+        "crates/kernel/src/ntt_convolution.rs",
+        "crates/kernel/tests/ntt_convolution_mat_alg_0907.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical theorem/specification review, source/API reconciliation, verified prerequisite integration and resource limits."
+      ]
+    }
+  ]
+}

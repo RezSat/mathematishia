@@ -16,3 +16,15 @@ Concurrent release addition preserved: [release shard](task-index/releases.json)
 
 ## Current planning priority (owner direction)
 [Coverage-first completion protocol](coordinator/COVERAGE_FIRST.md). The objective is to complete broad mathematical task design before exhausting higher-reasoning usage, not repeatedly polish the first few areas. The owner authorized integration of the 109-record planning baseline as drafts, not certification of implementation readiness. Release infrastructure #188 has merged; publishing remains gated. Use current main after merge, otherwise the open PR branch; preserve historical SHA evidence and recheck actual source.
+
+## Coverage-first expansion
+Source baseline 35a70963130ca49beca2fb3de0117ff974a65898; branch work/coverage-first-185. [337-position direct ledger](capability-audit/coverage-first-direct.json), new coverage-first-* task shards, latest [checkpoint](coordinator/CHECKPOINT.md). 217 specification IDs; draft/ research only, no ready/completed promotion. Bounded candidate links and parity planning are not comprehensive mathematical decomposition. Owner scope remains active.
+
+Breadth batch 3 adds advanced bounded slices and targeted research; 247 spec IDs, 80/80 algorithm traceability. See [coverage ledger](capability-audit/coverage-first-direct.json) and latest checkpoint. No readiness promotion or verified full scope.
+
+Breadth batch 4: 281 specification IDs, 80/80 algorithm links retained; further exact mathematical slices and concrete parity tasks. Draft [PR #189](https://github.com/RezSat/mathematishia/pull/189). Checkpoint and direct coverage ledger remain authoritative; no complete scope or readiness assertion.
+
+### Depth continuation (PR #189)
+At this checkpoint: 423 specification IDs, 179 proposed operation contracts and 46 bounded extended capability entries with direct parity links. See [CHECKPOINT.md](coordinator/CHECKPOINT.md), [operation catalog](contracts/operation-drafts.json), and [extended capabilities](capability-audit/extended-capabilities.json). Counts are traceability, not implemented functionality or proof of exhaustive scope. Independent review, verified dependencies, source reconciliation and actual tests remain gates.
+
+Depth-7 continuation: 445 specification IDs, 197 proposed operations, 64 extended capability entries linked to parity. Bounded review-gated designs, not implemented functionality or exhaustive scope.

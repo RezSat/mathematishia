@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "baseline": "35a70963130ca49beca2fb3de0117ff974a65898",
+  "tasks": [
+    {
+      "id": "MAT-APP-0401",
+      "title": "Exact cash-flow present value and certified bounded IRR roots",
+      "subsystem": "applied",
+      "type": "implementation",
+      "priority": 77,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-APP-0101",
+        "MAT-SOL-0301"
+      ],
+      "research_ids": [
+        "ALG-035",
+        "ALG-076",
+        "ALG-007"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/applied/MAT-APP-0401.md",
+      "owns": [
+        "crates/kernel/src/cashflow_irr.rs",
+        "crates/kernel/tests/cashflow_irr_mat_app_0401.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent specification review, source/API reconciliation and verified prerequisite integration."
+      ]
+    },
+    {
+      "id": "MAT-APP-0402",
+      "title": "Affine temperature units and dimensional algebra",
+      "subsystem": "applied",
+      "type": "implementation",
+      "priority": 77,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-APP-0102"
+      ],
+      "research_ids": [
+        "ALG-035",
+        "ALG-076"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/applied/MAT-APP-0402.md",
+      "owns": [
+        "crates/kernel/src/affine_units.rs",
+        "crates/kernel/tests/affine_units_mat_app_0402.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent specification review, source/API reconciliation and verified prerequisite integration."
+      ]
+    }
+  ]
+}

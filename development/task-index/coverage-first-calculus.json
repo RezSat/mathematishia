@@ -1,0 +1,534 @@
+{
+  "schema_version": 1,
+  "baseline": "35a70963130ca49beca2fb3de0117ff974a65898",
+  "tasks": [
+    {
+      "id": "MAT-CAL-0301",
+      "title": "Rational infinity limits and horizontal/oblique asymptotes",
+      "subsystem": "calculus",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001"
+      ],
+      "research_ids": [
+        "ALG-014",
+        "ALG-005"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/calculus/MAT-CAL-0301.md",
+      "owns": [
+        "crates/kernel/src/rational_infinity.rs",
+        "crates/kernel/tests/rational_infinity_mat_cal_0301.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent theorem/specification review, exact live source reconciliation, checked API/budget and verified prerequisites."
+      ]
+    },
+    {
+      "id": "MAT-CAL-0302",
+      "title": "Finite Taylor-jet limit evaluation at rational centers",
+      "subsystem": "calculus",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-SER-0101"
+      ],
+      "research_ids": [
+        "ALG-013",
+        "ALG-014",
+        "ALG-064"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/calculus/MAT-CAL-0302.md",
+      "owns": [
+        "crates/kernel/src/analytic_jets.rs",
+        "crates/kernel/tests/analytic_jets_mat_cal_0302.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent theorem/specification review, exact live source reconciliation, checked API/budget and verified prerequisites."
+      ]
+    },
+    {
+      "id": "MAT-CAL-0303",
+      "title": "Repeated and implicit differentiation with guarded derivatives",
+      "subsystem": "calculus",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-MVC-0101"
+      ],
+      "research_ids": [
+        "ALG-013",
+        "ALG-018",
+        "ALG-066"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/calculus/MAT-CAL-0303.md",
+      "owns": [
+        "crates/kernel/src/higher_derivatives.rs",
+        "crates/kernel/tests/higher_derivatives_mat_cal_0303.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent theorem/specification review, exact live source reconciliation, checked API/budget and verified prerequisites."
+      ]
+    },
+    {
+      "id": "MAT-CAL-0304",
+      "title": "Piecewise rational continuity and differentiability at rational joins",
+      "subsystem": "calculus",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-SEM-0301"
+      ],
+      "research_ids": [
+        "ALG-013",
+        "ALG-014",
+        "ALG-044"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/calculus/MAT-CAL-0304.md",
+      "owns": [
+        "crates/kernel/src/piecewise_calculus.rs",
+        "crates/kernel/tests/piecewise_calculus_mat_cal_0304.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent theorem/specification review, exact live source reconciliation, checked API/budget and verified prerequisites."
+      ]
+    },
+    {
+      "id": "MAT-CAL-0305",
+      "title": "Certified rational critical points and bounded interval extrema",
+      "subsystem": "calculus",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-SOL-0301",
+        "MAT-ALG-0212"
+      ],
+      "research_ids": [
+        "ALG-007",
+        "ALG-013",
+        "ALG-019"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/calculus/MAT-CAL-0305.md",
+      "owns": [
+        "crates/kernel/src/rational_extrema.rs",
+        "crates/kernel/tests/rational_extrema_mat_cal_0305.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent theorem/specification review, exact live source reconciliation, checked API/budget and verified prerequisites."
+      ]
+    },
+    {
+      "id": "MAT-CAL-0306",
+      "title": "Verified substitution and integration-by-parts templates",
+      "subsystem": "calculus",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001"
+      ],
+      "research_ids": [
+        "ALG-013",
+        "ALG-015",
+        "ALG-017"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/calculus/MAT-CAL-0306.md",
+      "owns": [
+        "crates/kernel/src/integration_templates.rs",
+        "crates/kernel/tests/integration_templates_mat_cal_0306.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent theorem/specification review, exact live source reconciliation, checked API/budget and verified prerequisites."
+      ]
+    },
+    {
+      "id": "MAT-CAL-0307",
+      "title": "Integer powers of sine and cosine via finite reduction",
+      "subsystem": "calculus",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-TRI-0301"
+      ],
+      "research_ids": [
+        "ALG-015",
+        "ALG-012",
+        "ALG-017"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/calculus/MAT-CAL-0307.md",
+      "owns": [
+        "crates/kernel/src/trig_integrals.rs",
+        "crates/kernel/tests/trig_integrals_mat_cal_0307.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent theorem/specification review, exact live source reconciliation, checked API/budget and verified prerequisites."
+      ]
+    },
+    {
+      "id": "MAT-CAL-0308",
+      "title": "Real quadratic-radical substitution domain design",
+      "subsystem": "calculus",
+      "type": "research",
+      "priority": 74,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read"
+      ],
+      "status": "research_required",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-TRI-0101"
+      ],
+      "research_ids": [
+        "ALG-015",
+        "ALG-003",
+        "ALG-072"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/calculus/MAT-CAL-0308.md",
+      "owns": [
+        "development/architecture/MAT-CAL-0308.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Resolve specified mathematical decision and produce independently reviewed proof/design before implementation decomposition."
+      ]
+    },
+    {
+      "id": "MAT-CAL-0309",
+      "title": "Hermite rational reduction over Q",
+      "subsystem": "calculus",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0211",
+        "MAT-CAL-0001"
+      ],
+      "research_ids": [
+        "ALG-016",
+        "ALG-055",
+        "ALG-056"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/calculus/MAT-CAL-0309.md",
+      "owns": [
+        "crates/kernel/src/hermite_reduction.rs",
+        "crates/kernel/tests/hermite_reduction_mat_cal_0309.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent theorem/specification review, exact live source reconciliation, checked API/budget and verified prerequisites."
+      ]
+    },
+    {
+      "id": "MAT-CAL-0310",
+      "title": "Rothstein–Trager logarithmic part and Risch scope decision",
+      "subsystem": "calculus",
+      "type": "research",
+      "priority": 74,
+      "complexity": "expert",
+      "capability": [
+        "coordinator",
+        "github-read"
+      ],
+      "status": "research_required",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-CAL-0309",
+        "MAT-ALG-0205"
+      ],
+      "research_ids": [
+        "ALG-057",
+        "ALG-058",
+        "ALG-055"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/calculus/MAT-CAL-0310.md",
+      "owns": [
+        "development/architecture/MAT-CAL-0310.md"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Resolve specified mathematical decision and produce independently reviewed proof/design before implementation decomposition."
+      ]
+    },
+    {
+      "id": "MAT-CAL-0311",
+      "title": "Definite and improper rational integration with pole detection",
+      "subsystem": "calculus",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-CAL-0309",
+        "MAT-ALG-0201"
+      ],
+      "research_ids": [
+        "ALG-014",
+        "ALG-016",
+        "ALG-055",
+        "ALG-062"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/calculus/MAT-CAL-0311.md",
+      "owns": [
+        "crates/kernel/src/definite_rational.rs",
+        "crates/kernel/tests/definite_rational_mat_cal_0311.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent theorem/specification review, exact live source reconciliation, checked API/budget and verified prerequisites."
+      ]
+    },
+    {
+      "id": "MAT-CAL-0312",
+      "title": "Area between polynomial curves and volume of revolution",
+      "subsystem": "calculus",
+      "type": "implementation",
+      "priority": 78,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-ALG-0201",
+        "MAT-ALG-0203",
+        "MAT-ALG-0212"
+      ],
+      "research_ids": [
+        "ALG-013",
+        "ALG-019",
+        "ALG-039"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/calculus/MAT-CAL-0312.md",
+      "owns": [
+        "crates/kernel/src/integral_applications.rs",
+        "crates/kernel/tests/integral_applications_mat_cal_0312.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent theorem/specification review, exact live source reconciliation, checked API/budget and verified prerequisites."
+      ]
+    }
+  ]
+}

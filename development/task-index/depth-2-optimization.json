@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "baseline": "35a70963130ca49beca2fb3de0117ff974a65898",
+  "tasks": [
+    {
+      "id": "MAT-OPT-0701",
+      "title": "Exact two-phase revised simplex with Farkas and ray certificates",
+      "subsystem": "optimization",
+      "type": "implementation",
+      "priority": 77,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-OPT-0401",
+        "MAT-LIN-0301"
+      ],
+      "research_ids": [
+        "ALG-036",
+        "ALG-071",
+        "ALG-067"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/optimization/MAT-OPT-0701.md",
+      "owns": [
+        "crates/kernel/src/exact_simplex.rs",
+        "crates/kernel/tests/exact_simplex_mat_opt_0701.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical review, source/API reconciliation, verified prerequisites and resource limits."
+      ]
+    },
+    {
+      "id": "MAT-OPT-0702",
+      "title": "Exact transportation and assignment via min-cost flow",
+      "subsystem": "optimization",
+      "type": "implementation",
+      "priority": 77,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-DIS-0102",
+        "MAT-DIS-0101"
+      ],
+      "research_ids": [
+        "ALG-034",
+        "ALG-071",
+        "ALG-077"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/optimization/MAT-OPT-0702.md",
+      "owns": [
+        "crates/kernel/src/min_cost_flow.rs",
+        "crates/kernel/tests/min_cost_flow_mat_opt_0702.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical review, source/API reconciliation, verified prerequisites and resource limits."
+      ]
+    },
+    {
+      "id": "MAT-OPT-0703",
+      "title": "Exact convex quadratic KKT active-set enumeration",
+      "subsystem": "optimization",
+      "type": "implementation",
+      "priority": 77,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-MVC-0303",
+        "MAT-LIN-0502",
+        "MAT-OPT-0401"
+      ],
+      "research_ids": [
+        "ALG-019",
+        "ALG-071",
+        "ALG-067"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/optimization/MAT-OPT-0703.md",
+      "owns": [
+        "crates/kernel/src/convex_qp.rs",
+        "crates/kernel/tests/convex_qp_mat_opt_0703.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical review, source/API reconciliation, verified prerequisites and resource limits."
+      ]
+    },
+    {
+      "id": "MAT-OPT-0704",
+      "title": "Certified global interval branch-and-bound for polynomial box minima",
+      "subsystem": "optimization",
+      "type": "implementation",
+      "priority": 77,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-NUM-0702",
+        "MAT-NUM-0501"
+      ],
+      "research_ids": [
+        "ALG-019",
+        "ALG-039",
+        "ALG-059",
+        "ALG-071"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/optimization/MAT-OPT-0704.md",
+      "owns": [
+        "crates/kernel/src/global_box_min.rs",
+        "crates/kernel/tests/global_box_min_mat_opt_0704.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical review, source/API reconciliation, verified prerequisites and resource limits."
+      ]
+    }
+  ]
+}

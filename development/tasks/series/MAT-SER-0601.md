@@ -9,7 +9,7 @@ Input already verified shift-free Gosper normal form ratio r(k)=a(k)/b(k)*c(k+1)
 
 ## Acceptance fixtures and failure tests
 
-A=B=1,c=1: X=k+C, bound1. A=2,B=1,c=1: X=1. A=k,B=k+1,c=1: X=−1; exceptional n=1 homogeneous X=k+1? check k*(k+2)−(k+1)^2=−1, homogeneous X=k (k(k+1)−(k+1)k=0); test X=k, plus −1 gives c1. Verify candidates via identity. For A=B=1,c=k² bound3, X=k(k−1)(2k−1)/6. Reject missed exceptional n, negative degree as zero solution for nonzero c, forged coefficient row.
+A=B=1,c=1: X=k+C, bound1. A=2,B=1,c=1: X=1. A=k,B=k+1,c=1: X=−1; exceptional n=1: homogeneous X=k since k(k+1)−(k+1)k=0; all X=−1+Ck solve c=1. Verify X=−1 and X=k−1 separately. Verify candidates via identity. For A=B=1,c=k² bound3, X=k(k−1)(2k−1)/6. Reject missed exceptional n, negative degree as zero solution for nonzero c, forged coefficient row.
 
 ## Source and ownership
 
@@ -28,3 +28,6 @@ Use a checked private certificate constructor and explicit result/status; distin
 - ALG-064: [formal power series vs analytic convergence](../../research/34_UNDERGRADUATE_AND_APPLIED_ALGORITHMS.md)
 - ALG-067: [fraction-free elimination, exact rank and linear-system certificates](../../research/37_LINEAR_ALGEBRA_GEOMETRY_AND_OPTIMIZATION.md)
 - [Owner scope](../../contracts/task-library-owner-scope.md)
+
+## Acceptance-key clarification
+The degree-one homogeneous witness is X=k, not k+1. The coefficient system is affine in this fixture; all solutions must be represented or explicitly choose and verify one.

@@ -6,7 +6,7 @@
       "id": "MAT-API-1101",
       "title": "Ideal operations and finite algebraic systems — Rust/CLI/Python parity",
       "subsystem": "interfaces",
-      "type": "implementation",
+      "type": "integration",
       "priority": 76,
       "complexity": "large",
       "capability": [
@@ -14,7 +14,7 @@
         "local-shell"
       ],
       "status": "specification_drafted",
-      "spec_version": 1,
+      "spec_version": 2,
       "issue": 185,
       "depends_on": [
         "MAT-AUD-0001",
@@ -26,7 +26,13 @@
         "MAT-SOL-1101",
         "MAT-ALG-1103",
         "MAT-ALG-1104",
-        "MAT-LIN-1102"
+        "MAT-LIN-1102",
+        "MAT-API-2197",
+        "MAT-API-2198",
+        "MAT-API-2199",
+        "MAT-API-2200",
+        "MAT-API-2201",
+        "MAT-API-2202"
       ],
       "research_ids": [
         "ALG-041",
@@ -43,25 +49,20 @@
       ],
       "spec": "development/tasks/interfaces/MAT-API-1101.md",
       "owns": [
-        "crates/frontend/src/operation.rs",
-        "crates/kernel/src/problem_result/operation_registry.rs",
-        "crates/cli/src/operation.rs",
-        "crates/python/src/operation.rs",
-        "crates/cli/tests/mat_api_1101.rs",
-        "crates/python/tests/mat_api_1101.py",
         "crates/cli/PARITY.md",
-        "crates/python/README.md"
+        "crates/python/README.md",
+        "development/verification/operation-family-mat-api-1101.md"
       ],
       "risk": "high",
       "blockers": [
-        "Kernel prerequisites independently verified and integrated; exact schemas and registration paths reviewed."
+        "Complete independently verified child operation tasks; reconcile shared registration and installed CLI/Python family-level compatibility."
       ]
     },
     {
       "id": "MAT-API-1102",
       "title": "Differential towers, symbolic summation and holonomic functions — Rust/CLI/Python parity",
       "subsystem": "interfaces",
-      "type": "implementation",
+      "type": "integration",
       "priority": 76,
       "complexity": "large",
       "capability": [
@@ -69,7 +70,7 @@
         "local-shell"
       ],
       "status": "specification_drafted",
-      "spec_version": 1,
+      "spec_version": 2,
       "issue": 185,
       "depends_on": [
         "MAT-AUD-0001",
@@ -84,7 +85,16 @@
         "MAT-SER-1103",
         "MAT-ODE-1101",
         "MAT-ODE-1102",
-        "MAT-ODE-1103"
+        "MAT-ODE-1103",
+        "MAT-API-2203",
+        "MAT-API-2204",
+        "MAT-API-2205",
+        "MAT-API-2206",
+        "MAT-API-2207",
+        "MAT-API-2208",
+        "MAT-API-2209",
+        "MAT-API-2210",
+        "MAT-API-2211"
       ],
       "research_ids": [
         "ALG-041",
@@ -101,25 +111,20 @@
       ],
       "spec": "development/tasks/interfaces/MAT-API-1102.md",
       "owns": [
-        "crates/frontend/src/operation.rs",
-        "crates/kernel/src/problem_result/operation_registry.rs",
-        "crates/cli/src/operation.rs",
-        "crates/python/src/operation.rs",
-        "crates/cli/tests/mat_api_1102.rs",
-        "crates/python/tests/mat_api_1102.py",
         "crates/cli/PARITY.md",
-        "crates/python/README.md"
+        "crates/python/README.md",
+        "development/verification/operation-family-mat-api-1102.md"
       ],
       "risk": "high",
       "blockers": [
-        "Kernel prerequisites independently verified and integrated; exact schemas and registration paths reviewed."
+        "Complete independently verified child operation tasks; reconcile shared registration and installed CLI/Python family-level compatibility."
       ]
     },
     {
       "id": "MAT-API-1103",
       "title": "Special functions, certified numerical calculus and linear algebra — Rust/CLI/Python parity",
       "subsystem": "interfaces",
-      "type": "implementation",
+      "type": "integration",
       "priority": 76,
       "complexity": "large",
       "capability": [
@@ -127,7 +132,7 @@
         "local-shell"
       ],
       "status": "specification_drafted",
-      "spec_version": 1,
+      "spec_version": 2,
       "issue": 185,
       "depends_on": [
         "MAT-AUD-0001",
@@ -140,7 +145,14 @@
         "MAT-TRN-1104",
         "MAT-NUM-1101",
         "MAT-NUM-1102",
-        "MAT-LIN-1101"
+        "MAT-LIN-1101",
+        "MAT-API-2212",
+        "MAT-API-2213",
+        "MAT-API-2214",
+        "MAT-API-2215",
+        "MAT-API-2216",
+        "MAT-API-2217",
+        "MAT-API-2218"
       ],
       "research_ids": [
         "ALG-041",
@@ -157,25 +169,20 @@
       ],
       "spec": "development/tasks/interfaces/MAT-API-1103.md",
       "owns": [
-        "crates/frontend/src/operation.rs",
-        "crates/kernel/src/problem_result/operation_registry.rs",
-        "crates/cli/src/operation.rs",
-        "crates/python/src/operation.rs",
-        "crates/cli/tests/mat_api_1103.rs",
-        "crates/python/tests/mat_api_1103.py",
         "crates/cli/PARITY.md",
-        "crates/python/README.md"
+        "crates/python/README.md",
+        "development/verification/operation-family-mat-api-1103.md"
       ],
       "risk": "high",
       "blockers": [
-        "Kernel prerequisites independently verified and integrated; exact schemas and registration paths reviewed."
+        "Complete independently verified child operation tasks; reconcile shared registration and installed CLI/Python family-level compatibility."
       ]
     },
     {
       "id": "MAT-API-1104",
       "title": "Advanced structures, scientific computing and inference — Rust/CLI/Python parity",
       "subsystem": "interfaces",
-      "type": "implementation",
+      "type": "integration",
       "priority": 76,
       "complexity": "large",
       "capability": [
@@ -183,7 +190,7 @@
         "local-shell"
       ],
       "status": "specification_drafted",
-      "spec_version": 1,
+      "spec_version": 2,
       "issue": 185,
       "depends_on": [
         "MAT-AUD-0001",
@@ -197,7 +204,15 @@
         "MAT-ODE-1104",
         "MAT-STA-1101",
         "MAT-STA-1102",
-        "MAT-VIS-1101"
+        "MAT-VIS-1101",
+        "MAT-API-2219",
+        "MAT-API-2220",
+        "MAT-API-2221",
+        "MAT-API-2222",
+        "MAT-API-2223",
+        "MAT-API-2224",
+        "MAT-API-2225",
+        "MAT-API-2226"
       ],
       "research_ids": [
         "ALG-041",
@@ -214,18 +229,13 @@
       ],
       "spec": "development/tasks/interfaces/MAT-API-1104.md",
       "owns": [
-        "crates/frontend/src/operation.rs",
-        "crates/kernel/src/problem_result/operation_registry.rs",
-        "crates/cli/src/operation.rs",
-        "crates/python/src/operation.rs",
-        "crates/cli/tests/mat_api_1104.rs",
-        "crates/python/tests/mat_api_1104.py",
         "crates/cli/PARITY.md",
-        "crates/python/README.md"
+        "crates/python/README.md",
+        "development/verification/operation-family-mat-api-1104.md"
       ],
       "risk": "high",
       "blockers": [
-        "Kernel prerequisites independently verified and integrated; exact schemas and registration paths reviewed."
+        "Complete independently verified child operation tasks; reconcile shared registration and installed CLI/Python family-level compatibility."
       ]
     }
   ]

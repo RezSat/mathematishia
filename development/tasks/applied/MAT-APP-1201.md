@@ -1,6 +1,6 @@
 # MAT-APP-1201 — Exact linear state-space controllability, observability and transfer functions
 
-v1 | specification_drafted | applied | #185 | high risk | priority 76 | large | source 2671d5a6ff70659cfa9ead17e87272e358b18090. Prerequisites: MAT-AUD-0001, MAT-SEM-0001, MAT-ALG-0001, MAT-VER-0001, MAT-LIN-0301, MAT-LIN-1004, MAT-ALG-1103. Owner assigns execution. Extended scope X-110.
+v2 | specification_drafted | applied | #185 | high risk | priority 76 | large | source 2671d5a6ff70659cfa9ead17e87272e358b18090. Prerequisites: MAT-AUD-0001, MAT-SEM-0001, MAT-ALG-0001, MAT-VER-0001, MAT-LIN-0301, MAT-LIN-1004, MAT-ALG-1103, MAT-ALG-0401. Owner assigns execution. Extended scope X-110.
 
 ## Mathematical contract and implementation algorithm
 For constant rational continuous-time system x'=A x+B u, y=Cx+D u, dimensions n≤8, input/output≤4. Construct controllability matrix [B,AB,...,A^(n−1)B], observability stacked [C;CA;...;CA^(n−1)], exact ranks; Kalman tests theorem reviewed. Transfer function G(s)=C(sI−A)^−1B+D with rational-function polynomial matrix inverse via adjugate/determinant or verified linear solve over Q(s), verify (sI−A)X=B and G identity. ROC for zero-state causal Laplace Re s>spectral abscissa of A sufficient, actual poles may cancel; do not infer internal stability from canceled transfer poles. Internal stability iff all eigenvalues Re<0 via complete complex characteristic roots and exact sign of real part; unresolved axis sign explicit. Cap degree8, exact work.
@@ -26,3 +26,6 @@ Use private checked constructors, input-bound proof/certificate, preserve guards
 - ALG-068: [characteristic polynomials, eigenspaces and matrix functions](../../research/37_LINEAR_ALGEBRA_GEOMETRY_AND_OPTIMIZATION.md)
 - ALG-076: [applied mathematics — units, finance and mechanics](../../research/38_REMAINING_DOMAIN_ALGORITHMS.md)
 - [Owner scope](../../contracts/task-library-owner-scope.md)
+
+## Dependency reconciliation
+Internal stability requires complete certified complex characteristic-root isolation. A root rectangle strictly in the left/right half-plane certifies strict sign; any unresolved axis crossing keeps stability unresolved unless exact algebraic axis membership is separately verified. A proved root with nonnegative real part proves not asymptotically stable. Never infer axis sign by rounded approximation.

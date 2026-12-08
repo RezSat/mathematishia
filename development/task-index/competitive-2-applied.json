@@ -14,7 +14,7 @@
         "local-shell"
       ],
       "status": "specification_drafted",
-      "spec_version": 1,
+      "spec_version": 2,
       "issue": 185,
       "depends_on": [
         "MAT-AUD-0001",
@@ -23,7 +23,8 @@
         "MAT-VER-0001",
         "MAT-LIN-0301",
         "MAT-LIN-1004",
-        "MAT-ALG-1103"
+        "MAT-ALG-1103",
+        "MAT-ALG-0401"
       ],
       "research_ids": [
         "ALG-025",

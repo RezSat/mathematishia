@@ -1,6 +1,6 @@
 # MAT-TRN-1103 — Certified complex gamma on a right-half-plane bounded slice
 
-v1 | specification_drafted | transforms | #185 | high risk | priority 77 | large | source 2671d5a6ff70659cfa9ead17e87272e358b18090. Prerequisites: MAT-AUD-0001, MAT-SEM-0001, MAT-ALG-0001, MAT-VER-0001, MAT-NUM-0602, MAT-NUM-0501, MAT-TRN-0601. Owner assigns execution. Extended scope X-081.
+v2 | specification_drafted | transforms | #185 | high risk | priority 77 | large | source 2671d5a6ff70659cfa9ead17e87272e358b18090. Prerequisites: MAT-AUD-0001, MAT-SEM-0001, MAT-ALG-0001, MAT-VER-0001, MAT-NUM-0602, MAT-NUM-0501, MAT-TRN-0601, MAT-NUM-0303. Owner assigns execution. Extended scope X-081.
 
 ## Mathematical contract and implementation algorithm
 For z=a+ib Gaussian rational, a>0, Γ(z)=∫_0∞ exp((z−1)ln t−t)dt with real ln t. Magnitude t^(a−1)e^-t. Reduce a to u∈(0,1] by integer shifts, Γ(z+k)=∏(z+j)Γ(z), choose forward/back exact complex recurrence; for a>1 subtract until positive u, multiply factors, for a≤0 noninteger shift right and divide nonzero factors; poles exactly nonpositive real integers. Near0 integral norm≤ε^u/u; far T≥1 norm≤e^-T. Interior enclose exp((u−1)ln t−t) times cos(b ln t),sin(b ln t) using certified real intervals; quadrature component range times length, tail disk converted rectangular. Verify analytic definition and recurrence by integration by parts on Re>0 and unique meromorphic continuation theorem for shifted points. a,b abs≤8, denominators≤32, cap ε halvings128,T≤128,cells8192. Resource if oscillation/width fails. No complex log Γ branch.
@@ -26,3 +26,6 @@ Use private checked constructors, input-bound proof/certificate, preserve guards
 - ALG-062: [certified quadrature and numerical ODE building blocks](../../research/33_CERTIFIED_NUMERICAL_ANALYSIS.md)
 - ALG-065: [Laplace, Fourier and special-function algorithms with domains](../../research/34_UNDERGRADUATE_AND_APPLIED_ALGORITHMS.md)
 - [Owner scope](../../contracts/task-library-owner-scope.md)
+
+## Dependency reconciliation
+Certified trigonometric interval evaluation of b ln(t) is a mandatory prerequisite; use its reviewed bounded argument reduction and refuse unresolved range.

@@ -1,6 +1,6 @@
 # MAT-SOL-1301 — Complete bounded rational equations with nested principal square roots
 
-v1 | specification_drafted | equations | #185 | high risk | priority 75 | large | source 2671d5a6ff70659cfa9ead17e87272e358b18090. Prerequisites: MAT-AUD-0001, MAT-SEM-0001, MAT-ALG-0001, MAT-VER-0001, MAT-SEM-1201, MAT-SOL-0802, MAT-SOL-1201, MAT-ALG-1101. Owner assigns execution. Extended scope X-133.
+v2 | specification_drafted | equations | #185 | high risk | priority 75 | large | source 2671d5a6ff70659cfa9ead17e87272e358b18090. Prerequisites: MAT-AUD-0001, MAT-SEM-0001, MAT-ALG-0001, MAT-VER-0001, MAT-SEM-1201, MAT-SOL-0802, MAT-SOL-1201, MAT-ALG-1101, MAT-SOL-1101. Owner assigns execution. Extended scope X-133.
 
 ## Mathematical contract and implementation algorithm
 For real equation/inequality built from rational polynomials, rational operations and ≤2 nested principal square roots, lower each sqrt occurrence to fresh auxiliary y_i with y_i²=radicand_i and y_i≥0, topologically ordered so radicand uses earlier auxiliaries. For every denominator add nonzero guard before cross multiplication; inequalities multiply by squared denominator positive (N/D rel0 equivalent N*D rel0 for D≠0). Each original real x in domain has unique auxiliary values by principal root, and any lifted satisfying assignment reconstructs source evaluation. Use exact bivariate CAD for one auxiliary, affine-last CAD only when structure admitted; for two nonlinear auxiliaries rely on RUR for finite equality systems or return unresolved until general CAD. Verify original guards and relation at candidate points; completeness only if lifted quantified projection/finite solving complete. Do not repeatedly square without sign. Cap source nodes256, polynomial degree8, aux2, candidates≤64.
@@ -26,3 +26,6 @@ Use private checked constructors, input-bound proof/certificate, preserve guards
 - ALG-044: [partial-function semantics and checked domain preservation](../../research/29_DOMAIN_LOGIC_AND_PROVENANCE.md)
 - ALG-053: [semialgebraic equations, inequalities and cylindrical algebraic decomposition](../../research/31_FACTORING_GROEBNER_AND_ELIMINATION.md)
 - [Owner scope](../../contracts/task-library-owner-scope.md)
+
+## Dependency reconciliation
+The two-nonlinear-auxiliary finite equality branch depends explicitly on the RUR solver, and all positive-dimensional cases remain unresolved unless admitted CAD proves projection.

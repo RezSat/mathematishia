@@ -83,3 +83,6 @@ Use one bounded canonical fixture per listed positive and negative key, plus wro
 - ALG-041: [wire contracts](../../research/19_INPUT_OUTPUT_SYSTEMS.md)
 - ALG-078: [typed parsing/wire](../../research/38_REMAINING_DOMAIN_ALGORITHMS.md)
 - ALG-080: [independent teaching/answer evidence](../../research/38_REMAINING_DOMAIN_ALGORITHMS.md)
+
+## Dependency reconciliation (v2)
+Additional mandatory verified prerequisites: MAT-ALG-0901. The later concrete algorithm supplies the missing operation; the earlier task does not by itself establish this capability. No readiness promotion.

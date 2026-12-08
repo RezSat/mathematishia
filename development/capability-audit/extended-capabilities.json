@@ -10,7 +10,10 @@
         "MAT-ALG-0801"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0801"
+      ]
     },
     {
       "id": "X-002",
@@ -20,7 +23,10 @@
         "MAT-ALG-0803"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0802"
+      ]
     },
     {
       "id": "X-003",
@@ -30,7 +36,10 @@
         "MAT-SOL-0802"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0803"
+      ]
     },
     {
       "id": "X-004",
@@ -39,7 +48,10 @@
         "MAT-SOL-0803"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0802"
+      ]
     },
     {
       "id": "X-005",
@@ -48,7 +60,10 @@
         "MAT-CAL-0801"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0803"
+      ]
     },
     {
       "id": "X-006",
@@ -59,7 +74,10 @@
         "MAT-CAL-0804"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0804"
+      ]
     },
     {
       "id": "X-007",
@@ -68,7 +86,10 @@
         "MAT-SER-0801"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0805"
+      ]
     },
     {
       "id": "X-008",
@@ -77,7 +98,10 @@
         "MAT-TRN-0801"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0805"
+      ]
     },
     {
       "id": "X-009",
@@ -86,7 +110,10 @@
         "MAT-TRN-0802"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0805"
+      ]
     },
     {
       "id": "X-010",
@@ -95,7 +122,10 @@
         "MAT-TRN-0803"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0805"
+      ]
     },
     {
       "id": "X-011",
@@ -104,7 +134,10 @@
         "MAT-TRN-0804"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0805"
+      ]
     },
     {
       "id": "X-012",
@@ -113,7 +146,10 @@
         "MAT-NUM-0801"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0805"
+      ]
     },
     {
       "id": "X-013",
@@ -122,7 +158,10 @@
         "MAT-NUM-0802"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0803"
+      ]
     },
     {
       "id": "X-014",
@@ -132,7 +171,10 @@
         "MAT-LIN-0802"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0806"
+      ]
     },
     {
       "id": "X-015",
@@ -141,7 +183,10 @@
         "MAT-LIN-0803"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0806"
+      ]
     },
     {
       "id": "X-016",
@@ -151,7 +196,10 @@
         "MAT-ODE-0802"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0807"
+      ]
     },
     {
       "id": "X-017",
@@ -160,7 +208,10 @@
         "MAT-NUM-0803"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0806"
+      ]
     },
     {
       "id": "X-018",
@@ -169,7 +220,10 @@
         "MAT-NUM-0804"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0806"
+      ]
     },
     {
       "id": "X-019",
@@ -178,7 +232,10 @@
         "MAT-STA-0801"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0808"
+      ]
     },
     {
       "id": "X-020",
@@ -187,7 +244,10 @@
         "MAT-STA-0802"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0808"
+      ]
     },
     {
       "id": "X-021",
@@ -196,7 +256,10 @@
         "MAT-STA-0803"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0808"
+      ]
     },
     {
       "id": "X-022",
@@ -205,7 +268,10 @@
         "MAT-STA-0804"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0809"
+      ]
     },
     {
       "id": "X-023",
@@ -214,7 +280,10 @@
         "MAT-ADV-0801"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0810"
+      ]
     },
     {
       "id": "X-024",
@@ -223,7 +292,10 @@
         "MAT-ADV-0802"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0810"
+      ]
     },
     {
       "id": "X-025",
@@ -232,7 +304,10 @@
         "MAT-OPT-0801"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0812"
+      ]
     },
     {
       "id": "X-026",
@@ -242,7 +317,10 @@
         "MAT-ALG-0902"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0801"
+      ]
     },
     {
       "id": "X-027",
@@ -251,7 +329,10 @@
         "MAT-ALG-0903"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0801"
+      ]
     },
     {
       "id": "X-028",
@@ -260,7 +341,10 @@
         "MAT-ALG-0904"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0802"
+      ]
     },
     {
       "id": "X-029",
@@ -270,7 +354,10 @@
         "MAT-ALG-0906"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0802"
+      ]
     },
     {
       "id": "X-030",
@@ -280,7 +367,10 @@
         "MAT-CAL-0904"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0804"
+      ]
     },
     {
       "id": "X-031",
@@ -290,7 +380,10 @@
         "MAT-CAL-0903"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0804"
+      ]
     },
     {
       "id": "X-032",
@@ -299,7 +392,10 @@
         "MAT-SER-0901"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0805"
+      ]
     },
     {
       "id": "X-033",
@@ -308,7 +404,10 @@
         "MAT-ALG-0907"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0801"
+      ]
     },
     {
       "id": "X-034",
@@ -317,7 +416,10 @@
         "MAT-NTH-0901"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0810"
+      ]
     },
     {
       "id": "X-035",
@@ -326,7 +428,10 @@
         "MAT-NTH-0902"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0810"
+      ]
     },
     {
       "id": "X-036",
@@ -336,7 +441,10 @@
         "MAT-DIS-0902"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0810"
+      ]
     },
     {
       "id": "X-037",
@@ -346,7 +454,10 @@
         "MAT-ODE-0902"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0807"
+      ]
     },
     {
       "id": "X-038",
@@ -355,7 +466,10 @@
         "MAT-NUM-0901"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0806"
+      ]
     },
     {
       "id": "X-039",
@@ -364,7 +478,10 @@
         "MAT-STA-0901"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0808"
+      ]
     },
     {
       "id": "X-040",
@@ -373,7 +490,10 @@
         "MAT-STA-0902"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0808"
+      ]
     },
     {
       "id": "X-041",
@@ -382,7 +502,10 @@
         "MAT-STA-0903"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0809"
+      ]
     },
     {
       "id": "X-042",
@@ -391,7 +514,10 @@
         "MAT-APP-0901"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0812"
+      ]
     },
     {
       "id": "X-043",
@@ -400,7 +526,10 @@
         "MAT-GEO-0901"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0811"
+      ]
     },
     {
       "id": "X-044",
@@ -409,7 +538,10 @@
         "MAT-GEO-0902"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0811"
+      ]
     },
     {
       "id": "X-045",
@@ -418,7 +550,10 @@
         "MAT-VIS-0901"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0811"
+      ]
     },
     {
       "id": "X-046",
@@ -427,7 +562,10 @@
         "MAT-EDU-0901"
       ],
       "status": "bounded_specification_drafted",
-      "remaining": "independent theorem and source review, verified integration, operation-specific parity; broader domains not implied"
+      "remaining": "Independent theorem/source review and verified kernel and public-route integration; wider domains not implied.",
+      "public_parity_task_ids": [
+        "MAT-API-0812"
+      ]
     }
   ]
 }

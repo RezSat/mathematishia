@@ -23,3 +23,6 @@ Source baseline 35a70963130ca49beca2fb3de0117ff974a65898; branch work/coverage-f
 Breadth batch 3 adds advanced bounded slices and targeted research; 247 spec IDs, 80/80 algorithm traceability. See [coverage ledger](capability-audit/coverage-first-direct.json) and latest checkpoint. No readiness promotion or verified full scope.
 
 Breadth batch 4: 281 specification IDs, 80/80 algorithm links retained; further exact mathematical slices and concrete parity tasks. Draft [PR #189](https://github.com/RezSat/mathematishia/pull/189). Checkpoint and direct coverage ledger remain authoritative; no complete scope or readiness assertion.
+
+### Depth continuation (PR #189)
+At this checkpoint: 423 specification IDs, 179 proposed operation contracts and 46 bounded extended capability entries with direct parity links. See [CHECKPOINT.md](coordinator/CHECKPOINT.md), [operation catalog](contracts/operation-drafts.json), and [extended capabilities](capability-audit/extended-capabilities.json). Counts are traceability, not implemented functionality or proof of exhaustive scope. Independent review, verified dependencies, source reconciliation and actual tests remain gates.

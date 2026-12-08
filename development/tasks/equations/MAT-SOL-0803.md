@@ -24,3 +24,6 @@ Private checked result/certificate construction, original guards and source bind
 - ALG-060: [certified elementary functions and constants](../../research/33_CERTIFIED_NUMERICAL_ANALYSIS.md)
 - ALG-072: [inverse trigonometric and parametric equation sets](../../research/38_REMAINING_DOMAIN_ALGORITHMS.md)
 - [Owner scope](../../contracts/task-library-owner-scope.md)
+
+## Dependency reconciliation (v2)
+Additional mandatory verified prerequisites: MAT-ALG-0905, MAT-ALG-0906. The later concrete algorithm supplies the missing operation; the earlier task does not by itself establish this capability. No readiness promotion.

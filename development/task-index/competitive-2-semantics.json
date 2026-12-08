@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "baseline": "2671d5a6ff70659cfa9ead17e87272e358b18090",
+  "tasks": [
+    {
+      "id": "MAT-SEM-1201",
+      "title": "Certified rational powers and exponent laws with domain-sensitive rewrites",
+      "subsystem": "semantics",
+      "type": "implementation",
+      "priority": 76,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-SEM-0302",
+        "MAT-ALG-0202",
+        "MAT-ALG-0212"
+      ],
+      "research_ids": [
+        "ALG-002",
+        "ALG-003",
+        "ALG-044",
+        "ALG-048"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/semantics/MAT-SEM-1201.md",
+      "owns": [
+        "crates/kernel/src/rational_power_semantics.rs",
+        "crates/kernel/tests/rational_power_semantics_sem_1201.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent theorem/fixture review, verified prerequisite integration and source/API/limit reconciliation."
+      ]
+    },
+    {
+      "id": "MAT-SEM-1202",
+      "title": "Bounded proof-producing rewrite search and cost-ranked simplification",
+      "subsystem": "semantics",
+      "type": "implementation",
+      "priority": 76,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-SEM-0302",
+        "MAT-SEM-0203",
+        "MAT-CAL-0801"
+      ],
+      "research_ids": [
+        "ALG-002",
+        "ALG-044",
+        "ALG-046"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/semantics/MAT-SEM-1202.md",
+      "owns": [
+        "crates/kernel/src/proof_rewrite_search.rs",
+        "crates/kernel/tests/proof_rewrite_search_sem_1202.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent theorem/fixture review, verified prerequisite integration and source/API/limit reconciliation."
+      ]
+    }
+  ]
+}

@@ -1142,6 +1142,436 @@
       "public_parity_task_ids": [
         "MAT-API-1104"
       ]
+    },
+    {
+      "id": "X-095",
+      "title": "Cross-cancelled checked rational arithmetic with intermediate-size guarantees",
+      "task_ids": [
+        "MAT-ARI-1201"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1201"
+      ]
+    },
+    {
+      "id": "X-096",
+      "title": "Subproduct-tree multipoint evaluation and interpolation",
+      "task_ids": [
+        "MAT-ALG-1201"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1201"
+      ]
+    },
+    {
+      "id": "X-097",
+      "title": "Certified modular polynomial gcd with reconstruction and degree checks",
+      "task_ids": [
+        "MAT-ALG-1202"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1201"
+      ]
+    },
+    {
+      "id": "X-098",
+      "title": "Certified rational powers and exponent laws with domain-sensitive rewrites",
+      "task_ids": [
+        "MAT-SEM-1201"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1201"
+      ]
+    },
+    {
+      "id": "X-099",
+      "title": "Bounded proof-producing rewrite search and cost-ranked simplification",
+      "task_ids": [
+        "MAT-SEM-1202"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1201"
+      ]
+    },
+    {
+      "id": "X-100",
+      "title": "Three-variable semialgebraic elimination with a last affine coordinate",
+      "task_ids": [
+        "MAT-SOL-1201"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1201"
+      ]
+    },
+    {
+      "id": "X-101",
+      "title": "General real CAD projection/lifting theorem and exact-cell representation decision",
+      "task_ids": [
+        "MAT-SOL-1202"
+      ],
+      "status": "research_required",
+      "remaining": "Primary theorem review, representation decision and concrete implementation/public follow-ons.",
+      "public_parity_task_ids": []
+    },
+    {
+      "id": "X-102",
+      "title": "Certified preconditioned conjugate gradient for sparse SPD systems",
+      "task_ids": [
+        "MAT-LIN-1201"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1202"
+      ]
+    },
+    {
+      "id": "X-103",
+      "title": "Bounded GMRES reference with exact Krylov least-squares certificates",
+      "task_ids": [
+        "MAT-LIN-1202"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1202"
+      ]
+    },
+    {
+      "id": "X-104",
+      "title": "Certified Lanczos/Ritz candidates for symmetric sparse matrices",
+      "task_ids": [
+        "MAT-LIN-1203"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1202"
+      ]
+    },
+    {
+      "id": "X-105",
+      "title": "Certified interval linear-system enclosure by contraction",
+      "task_ids": [
+        "MAT-NUM-1201"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1202"
+      ]
+    },
+    {
+      "id": "X-106",
+      "title": "Certified convex box-constrained minimization via projected gradients",
+      "task_ids": [
+        "MAT-OPT-1201"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1202"
+      ]
+    },
+    {
+      "id": "X-107",
+      "title": "Verified nonlinear least-squares trust-region candidate and local certificate",
+      "task_ids": [
+        "MAT-OPT-1202"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1202"
+      ]
+    },
+    {
+      "id": "X-108",
+      "title": "Validated scalar delay differential equation by method of steps",
+      "task_ids": [
+        "MAT-ODE-1201"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1203"
+      ]
+    },
+    {
+      "id": "X-109",
+      "title": "Two-dimensional triangular P1 finite elements for Poisson equations",
+      "task_ids": [
+        "MAT-ODE-1202"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1203"
+      ]
+    },
+    {
+      "id": "X-110",
+      "title": "Exact linear state-space controllability, observability and transfer functions",
+      "task_ids": [
+        "MAT-APP-1201"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1203"
+      ]
+    },
+    {
+      "id": "X-111",
+      "title": "Exact rational discrete filters, convolution and BIBO stability",
+      "task_ids": [
+        "MAT-APP-1202"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1203"
+      ]
+    },
+    {
+      "id": "X-112",
+      "title": "Exact convolution of causal polynomial-exponential functions",
+      "task_ids": [
+        "MAT-TRN-1201"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1203"
+      ]
+    },
+    {
+      "id": "X-113",
+      "title": "Certified complex contour integrals for rational functions on rectangles",
+      "task_ids": [
+        "MAT-TRN-1202"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1203"
+      ]
+    },
+    {
+      "id": "X-114",
+      "title": "Certified real orthogonal polynomials and quadrature recurrences",
+      "task_ids": [
+        "MAT-TRN-1203"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1203"
+      ]
+    },
+    {
+      "id": "X-115",
+      "title": "Pocklington primality certificates and bounded recursive construction",
+      "task_ids": [
+        "MAT-NTH-1201"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1204"
+      ]
+    },
+    {
+      "id": "X-116",
+      "title": "Exact quadratic number-field integers, trace, norm and ideal lattices",
+      "task_ids": [
+        "MAT-NTH-1202"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1204"
+      ]
+    },
+    {
+      "id": "X-117",
+      "title": "Exact indexed tensor symmetries and Einstein contraction",
+      "task_ids": [
+        "MAT-ADV-1201"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1204"
+      ]
+    },
+    {
+      "id": "X-118",
+      "title": "Exact graph spanning-tree counts and Laplacian certificates",
+      "task_ids": [
+        "MAT-DIS-1201"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1204"
+      ]
+    },
+    {
+      "id": "X-119",
+      "title": "Bounded propositional SAT with checkable DPLL certificates",
+      "task_ids": [
+        "MAT-DIS-1202"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1204"
+      ]
+    },
+    {
+      "id": "X-120",
+      "title": "Exact multivariate normal model moments and conditional distributions",
+      "task_ids": [
+        "MAT-STA-1201"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1204"
+      ]
+    },
+    {
+      "id": "X-121",
+      "title": "Certified penalized Poisson regression with convexity bounds",
+      "task_ids": [
+        "MAT-STA-1202"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1204"
+      ]
+    },
+    {
+      "id": "X-122",
+      "title": "Exact empirical distribution and Kolmogorov–Smirnov finite-sample reference",
+      "task_ids": [
+        "MAT-STA-1203"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1204"
+      ]
+    },
+    {
+      "id": "X-123",
+      "title": "Exact multiple-testing adjustment and model-qualified decisions",
+      "task_ids": [
+        "MAT-STA-1204"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1204"
+      ]
+    },
+    {
+      "id": "X-124",
+      "title": "Exact bounded Voronoi cells via half-plane clipping",
+      "task_ids": [
+        "MAT-GEO-1201"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1205"
+      ]
+    },
+    {
+      "id": "X-125",
+      "title": "Certified parametric curve topology for rational polynomial segments",
+      "task_ids": [
+        "MAT-VIS-1201"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1205"
+      ]
+    },
+    {
+      "id": "X-126",
+      "title": "Strict mathematical token-box candidate parser without OCR guessing",
+      "task_ids": [
+        "MAT-IO-1201"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1205"
+      ]
+    },
+    {
+      "id": "X-127",
+      "title": "Verified straight-line mathematical evaluation IR and safe code export",
+      "task_ids": [
+        "MAT-IO-1202"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1205"
+      ]
+    },
+    {
+      "id": "X-128",
+      "title": "Checked row-operation teaching traces for linear systems and determinants",
+      "task_ids": [
+        "MAT-EDU-1201"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1205"
+      ]
+    },
+    {
+      "id": "X-129",
+      "title": "Verified derivative, limit and integration method comparison traces",
+      "task_ids": [
+        "MAT-EDU-1202"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1205"
+      ]
+    },
+    {
+      "id": "X-130",
+      "title": "Reproducible curriculum practice templates with exact answer and misconception checks",
+      "task_ids": [
+        "MAT-EDU-1203"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "Independent review and implementation; no wider domain implied.",
+      "public_parity_task_ids": [
+        "MAT-API-1205"
+      ]
     }
   ]
 }

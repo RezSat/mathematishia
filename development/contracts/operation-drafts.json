@@ -6530,6 +6530,728 @@
         321
       ],
       "status": "proposed_not_advertised"
+    },
+    {
+      "id": "arithmetic.rational_checked",
+      "kernel": [
+        "MAT-ARI-1201"
+      ],
+      "domain": "Q",
+      "args": "left:Q,right:Q,operation:add|subtract|multiply|divide",
+      "result": "canonical:Q,checked_resource_status",
+      "key": "(2/3)+(5/6)=3/2; (large M/3)*(3/M)=1 even when uncancelled product would exceed intermediate cap (M coprime3). 1/6+1/15=7/30; 1/2−1/2=0/1. Reject zero denominator, false predicted resource success.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1201",
+      "requirement_indices": [
+        1,
+        2,
+        21,
+        22,
+        23,
+        24,
+        26,
+        27
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "polynomial.multipoint",
+      "kernel": [
+        "MAT-ALG-1201"
+      ],
+      "domain": "Q",
+      "args": "nodes:Vec,polynomial:Poly optional,values:Vec optional,mode:evaluate|interpolate",
+      "result": "values_or_polynomial,product_tree_certificate",
+      "key": "nodes−1,0,2, P=t²+1 ->2,1,5; interpolation yields P. Single node returns constant; duplicate nodes conflicting invalid; reject root product missing factor.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1201",
+      "requirement_indices": [
+        43,
+        46,
+        264
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "polynomial.gcd_modular",
+      "kernel": [
+        "MAT-ALG-1202"
+      ],
+      "domain": "Q",
+      "args": "left:Poly,right:Poly",
+      "result": "gcd,division_and_modular_degree_certificate",
+      "key": "A=(x−1)(x+2),B=(x−1)(x+4): g=x−1; bad p2 makes cofactors equal mod2 but p3 separates. A=x²−1,B=x²+1 mod2 gcd degree2, mod3 degree0 -> gcd1. Reject prime dividing leading coefficient or CRT mixes degrees.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1201",
+      "requirement_indices": [
+        43,
+        45,
+        48
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "expression.rational_power",
+      "kernel": [
+        "MAT-SEM-1201"
+      ],
+      "domain": "R",
+      "args": "base:Q_or_E,exponent:Q,assumptions optional",
+      "result": "exact_or_conditional_value,domain_and_root_certificate",
+      "key": "(-8)^(1/3)=−2 real; (-8)^(2/3)=4; (-8)^(1/2) undefined R; (x²)^(1/2)=|x|. (−1)^2 then ^(1/2)=1 versus (−1)^1=−1; reject general power composition.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1201",
+      "requirement_indices": [
+        3,
+        4,
+        6,
+        11,
+        31,
+        42,
+        49,
+        51,
+        52
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "expression.simplify_verified",
+      "kernel": [
+        "MAT-SEM-1202"
+      ],
+      "domain": "R|Q",
+      "args": "source:E,strategy:S,assumptions optional,max_states:N",
+      "result": "expression,conditions,checked_rewrite_path,search_status",
+      "key": "(x²−1)/(x−1) simplifies x+1 with x≠1; sin²x+cos²x ->1 if verified; sqrt(x²) not x without x≥0. Cyclic inverse rules terminate by visited set. Reject dropped guard, arbitrary complexity-based equality.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1201",
+      "requirement_indices": [
+        11,
+        12,
+        13,
+        39,
+        42,
+        49,
+        52
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "sets.semialgebraic_affine_last",
+      "kernel": [
+        "MAT-SOL-1201"
+      ],
+      "domain": "R",
+      "args": "variables:[S,S,S],formula:BooleanAst,quantifiers:[Quantifier]",
+      "result": "parameter_set,sign_case_and_projection_certificate",
+      "key": "∃y∃z: y>x,z>y,z<0 ->x<0; ∃z:xz=1 ->x≠0 (y unused); ∃y∃z: y²=x,z>0,z≤y ->x>0. Reject multiplication by unknown coefficient sign or dropped a=0 case.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1201",
+      "requirement_indices": [
+        68,
+        69,
+        73,
+        76,
+        78
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "matrix.sparse_pcg",
+      "kernel": [
+        "MAT-LIN-1201"
+      ],
+      "domain": "Q",
+      "args": "matrix:SparseMat,rhs:Vec,initial:Vec,width:Q",
+      "result": "candidate,residual,error_bound_or_unknown,accuracy",
+      "key": "diag(2,100) preconditioner exact, b=(2,100) from0 yields(1,1) one step; A=[[4,1],[1,3]] solution(1/11,7/11) for b=(1,2). Reject nonpositive diag or residual computed only recursively.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1202",
+      "requirement_indices": [
+        186,
+        193,
+        196,
+        267,
+        269,
+        271
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "matrix.gmres_reference",
+      "kernel": [
+        "MAT-LIN-1202"
+      ],
+      "domain": "Q",
+      "args": "matrix:SparseMat,rhs:Vec,initial:Vec,subspace:N,width:Q",
+      "result": "candidate,minimal_residual_certificate,forward_error optional",
+      "key": "A=[[1,1],[0,2]],b=(1,2),x0=0 ->(0,1) in≤2 independent steps. Singular A diag(1,0),b=(1,1) residual cannot vanish; not proof no solution without rank witness. Reject fake orthogonality or small residual as exact.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1202",
+      "requirement_indices": [
+        186,
+        193,
+        196,
+        267,
+        269,
+        271
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "matrix.sparse_ritz",
+      "kernel": [
+        "MAT-LIN-1203"
+      ],
+      "domain": "R",
+      "args": "matrix:SparseMat,start:Vec,subspace:N,width:Q",
+      "result": "ritz_values,vector_residuals,outer_spectral_bounds,coverage_status",
+      "key": "A diagonal(1,3), start(1,1), k2 spans full, Ritz1,3. Start(1,0) only eigen1, no claim eigen3 absent. Reject vector residual0 used to count all eigenvalues.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1202",
+      "requirement_indices": [
+        189,
+        190,
+        193,
+        196,
+        267,
+        269
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "numeric.interval_linear_solve",
+      "kernel": [
+        "MAT-NUM-1201"
+      ],
+      "domain": "R",
+      "args": "matrix:[[Interval]],rhs:Box,inverse_candidate:Mat optional",
+      "result": "solution_box,nonsingularity_certificate_or_unknown",
+      "key": "A=[2,3],b=[4,4], R=2/5, x0=8/5, q1/5, solution set [4/3,2] contained. Exact A=2,b4 gives singleton2. A interval contains0 fails uniqueness. Reject using center determinant only.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1202",
+      "requirement_indices": [
+        186,
+        263,
+        267,
+        269
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "optimization.convex_box_min",
+      "kernel": [
+        "MAT-OPT-1201"
+      ],
+      "domain": "Q|R",
+      "args": "objective:MVPoly,box:Box,initial:Vec,tolerance:Q,strong_convexity_certificate",
+      "result": "candidate,lower_upper_gap,distance_bound",
+      "key": "f=(x−2)² on[0,1], optimum1, gradient−2 but projected point1, gap0; f=x² on[-1,1] optimum0. Reject applying unconstrained gradient norm as necessary boundary stop.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1202",
+      "requirement_indices": [
+        132,
+        133,
+        258,
+        268,
+        269
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "optimization.nonlinear_least_squares",
+      "kernel": [
+        "MAT-OPT-1202"
+      ],
+      "domain": "R",
+      "args": "residuals:[MVPoly],initial:Vec,box:Box,tolerance:Q",
+      "result": "candidate,objective,local_optimality_certificate_or_unknown",
+      "key": "r=(x−1,2x−2) minimum1 exact; r=x²−1 has minima±1, starting near+1 cert only local, x0 stationary maximum not min. Reject interpreting zero gradient as global or omitted residual Hessian term.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1202",
+      "requirement_indices": [
+        132,
+        133,
+        228,
+        268,
+        269
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "ode.delay_linear_steps",
+      "kernel": [
+        "MAT-ODE-1201"
+      ],
+      "domain": "R",
+      "args": "a:Q,b:Q,delay:Q,history:Poly,forcing:Poly,segments:N",
+      "result": "piecewise_solution,history_and_join_certificate",
+      "key": "y'=y(t−1),φ=1 on[-1,0]: y=1+t on[0,1], next y=2+(t²−1)/2 on[1,2] (derivative t); at2=7/2. b0 ordinary ODE. Reject using current y in place delayed or missing history.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1203",
+      "requirement_indices": [
+        173,
+        175,
+        177,
+        269,
+        270
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "pde.poisson_fem_2d",
+      "kernel": [
+        "MAT-ODE-1202"
+      ],
+      "domain": "Q",
+      "args": "vertices:[Vec],triangles:[[N,N,N]],diffusivity:Vec,forcing:[MVPoly]",
+      "result": "nodal_solution,assembly_residual,energy,continuum_error optional",
+      "key": "Unit right triangle all boundary ->zero discrete field despite nonzero forcing; square with center interior and four triangles, k1,f1: center stiffness4, load1/3, center1/12. Reject inverted/overlapping mesh or zero algebraic residual called exact continuum.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1203",
+      "requirement_indices": [
+        174,
+        178,
+        267,
+        269,
+        271
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "control.state_space",
+      "kernel": [
+        "MAT-APP-1201"
+      ],
+      "domain": "Q|C",
+      "args": "A:Mat,B:Mat,C:Mat,D:Mat",
+      "result": "controllability_rank,observability_rank,transfer_matrix,internal_stability_status",
+      "key": "A=[−2],B=C=1,D0 ->1/(s+2), controllable/observable rank1, stable. A=diag(−1,1),B=(1,0),C=(1,0) transfer stable but internal unstable. Reject controllability from rankB alone.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1203",
+      "requirement_indices": [
+        175,
+        193,
+        197,
+        247,
+        260
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "signal.rational_filter",
+      "kernel": [
+        "MAT-APP-1202"
+      ],
+      "domain": "Q",
+      "args": "denominator:Vec,numerator:Vec,input:Vec,prehistory optional",
+      "result": "output:Vec,transfer_function,causal_stability_status",
+      "key": "y[n]=x[n]+(1/2)y[n−1], impulse1,1/2,1/4 stable pole1/2; y[n]=x[n]+y[n−1] unstable pole1; FIR moving average (x[n]+x[n−1])/2 stable. Reject circular convolution treated linear or canceled internal mode stability.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1203",
+      "requirement_indices": [
+        146,
+        157,
+        247,
+        260
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "transform.convolve_exp_poly",
+      "kernel": [
+        "MAT-TRN-1201"
+      ],
+      "domain": "R",
+      "args": "left:{poly:Poly,rate:Q},right:same",
+      "result": "causal_expression,transform_identity,ROC",
+      "key": "e^{at}*e^{at}=t e^{at}H(t); e^{at}*e^{bt}=(e^{at}−e^{bt})/(a−b)H(t) a≠b; 1* t=t²/2. Reject missing support or a=b division0.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1203",
+      "requirement_indices": [
+        153,
+        154,
+        155,
+        156
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "complex.contour_rational",
+      "kernel": [
+        "MAT-TRN-1202"
+      ],
+      "domain": "C",
+      "args": "numerator:ComplexPoly,denominator:ComplexPoly,rectangle:Box,orientation:S",
+      "result": "exact_symbolic_integral,residue_and_root_count_certificate",
+      "key": "∮1/z CCW square around0 =2πi; ∮1/z²=0; ∮(z+1)/z²=2πi; rectangle excluding0 integral0; pole on edge undefined. Reject multiplying count by residue for repeated pole or wrong orientation.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1203",
+      "requirement_indices": [
+        244,
+        245,
+        246
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "special.orthogonal_polynomial",
+      "kernel": [
+        "MAT-TRN-1203"
+      ],
+      "domain": "Q",
+      "args": "family:legendre|chebyshev_t|hermite_phys|laguerre,degree:N",
+      "result": "polynomial,recurrence_and_orthogonality_certificate",
+      "key": "T3=4x³−3x; H2=4x²−2; L2=1−2x+x²/2. Legendre P2=(3x²−1)/2, norm²2/5. Reject probabilists Hermite convention mixed with physicists.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1203",
+      "requirement_indices": [
+        150,
+        160,
+        163,
+        266
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "number_theory.prime_certificate",
+      "kernel": [
+        "MAT-NTH-1201"
+      ],
+      "domain": "Z",
+      "args": "n:Z,certificate optional",
+      "result": "prime_or_composite_or_unresolved,verified_witness",
+      "key": "n13,n−1=12,F=4>sqrt13,q2,a2:2^12=1,2^6=12≠1 gcd11,13=1; n15 no certificate, divisor3. Reject F≤sqrt n, unproved q, cyclic cert.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1204",
+      "requirement_indices": [
+        34,
+        35,
+        36,
+        234,
+        247
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "number_theory.quadratic_ideal",
+      "kernel": [
+        "MAT-NTH-1202"
+      ],
+      "domain": "structured",
+      "args": "radicand:Z,basis:[[Z]],operation:validate|norm|membership,element:[Z,Z] optional",
+      "result": "ideal_status,index,membership_certificate",
+      "key": "d5 ω²=ω+1, normω=−1 unit; d−1 Gaussian, principal(1+i) index2. Lattice span(2,0),(0,1) in Z[i] not ideal since i*i=−1 not member. Reject nonsquarefree d.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1204",
+      "requirement_indices": [
+        234,
+        237,
+        240,
+        247
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "tensor.indexed_contract",
+      "kernel": [
+        "MAT-ADV-1201"
+      ],
+      "domain": "Q",
+      "args": "tensors:[IndexedTensor],free_indices:[S],metric:Mat optional",
+      "result": "tensor,contraction_and_symmetry_certificate",
+      "key": "δ^i_j v^j=v^i; antisymmetric A_ii=0, A_12=−A_21; metric diag(2,3), lower vector(1,1)->(2,3). Reject repeated index three times or wrong variance.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1204",
+      "requirement_indices": [
+        179,
+        181,
+        188,
+        198,
+        247
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "graph.spanning_tree_count",
+      "kernel": [
+        "MAT-DIS-1201"
+      ],
+      "domain": "Z|Q",
+      "args": "vertex_count:N,edges:[{from:N,to:N,weight:Q}]",
+      "result": "count_or_weighted_sum,laplacian_determinant_certificate",
+      "key": "K3 count3; path4 count1; K4 count16; disconnected0. Two vertices with3 parallel edges count3. Reject loop counted degree/tree or weighted result called count.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1204",
+      "requirement_indices": [
+        241,
+        242,
+        247
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "logic.sat_certified",
+      "kernel": [
+        "MAT-DIS-1202"
+      ],
+      "domain": "finite",
+      "args": "formula:BooleanAst,query:sat|tautology",
+      "result": "truth_status,assignment_or_unsat_certificate",
+      "key": "(p∨q)∧¬p∧¬q unsat; p∨¬p sat all assignments but SAT not tautology proof (tautology check unsat negation). Reject missing branch or forged unit reason.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1204",
+      "requirement_indices": [
+        10,
+        16,
+        243,
+        247
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "distribution.multivariate_normal",
+      "kernel": [
+        "MAT-STA-1201"
+      ],
+      "domain": "R",
+      "args": "mean:Vec,covariance:Mat,query:affine|conditional|density,parameters:TypedObject,width:Q",
+      "result": "moments_or_density_enclosure,model_and_rank_certificate",
+      "key": "μ0,Σ=[[1,1/2],[1/2,1]], X1|X2=2 ->mean1,var3/4. Independent diagonal unchanged. Σ all ones rank1 no full density. Reject nonPSD or conditioning inverse singular.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1204",
+      "requirement_indices": [
+        219,
+        220,
+        221,
+        227,
+        230
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "statistics.poisson_regression",
+      "kernel": [
+        "MAT-STA-1202"
+      ],
+      "domain": "R",
+      "args": "design:Mat,counts:[Z],penalty:Q,width:Q",
+      "result": "candidate,gradient_and_global_error_certificate",
+      "key": "Intercept-only y=(1,1),λ1 optimumβ0 exactly (gradient0). y=(0,0) optimum negative finite with penalty; unpenalized may no finite MLE. Reject negative counts or λ0, gradient enclosure not achieved.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1204",
+      "requirement_indices": [
+        228,
+        230,
+        232
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "statistics.ks_two_sample",
+      "kernel": [
+        "MAT-STA-1203"
+      ],
+      "domain": "Q",
+      "args": "left:Vec,right:Vec,method:permutation|no_ties_dp,model:S",
+      "result": "statistic,p_value_or_unresolved,enumeration_certificate",
+      "key": "samples[0,1],[2,3] D1, two-sided exact p2/6=1/3; identical samples D0,p1; tied samples evaluate pooled jumps. Reject no-ties DP used with ties or <= threshold wrong tail.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1204",
+      "requirement_indices": [
+        224,
+        225,
+        226,
+        230,
+        232
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "statistics.adjust_pvalues",
+      "kernel": [
+        "MAT-STA-1204"
+      ],
+      "domain": "Q|R",
+      "args": "p_values:[Q_or_Interval],method:bonferroni|holm|bh,alpha:Q,model:S",
+      "result": "adjusted_values,decisions,assumptions",
+      "key": "p=(.01,.04,.03), Holm adjusted(.03,.06,.06), BH(.03,.04,.04); Bonferroni(.03,.12,.09). Ties stable same adjustment. Reject invalid p or exact decision on straddling interval.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1204",
+      "requirement_indices": [
+        224,
+        225,
+        226,
+        230,
+        232
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "geometry.voronoi_clipped",
+      "kernel": [
+        "MAT-GEO-1201"
+      ],
+      "domain": "Q",
+      "args": "sites:[Vec],clip_polygon:[Vec]",
+      "result": "cells,shared_boundaries,halfplane_certificate",
+      "key": "sites(0,0),(2,0), B=[0,2]×[0,1]: split x=1, areas1 each. One site all B. Reject lost tie boundary or distance comparison via float.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1205",
+      "requirement_indices": [
+        199,
+        206,
+        208,
+        211,
+        213
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "visualization.parametric_certified",
+      "kernel": [
+        "MAT-VIS-1201"
+      ],
+      "domain": "R",
+      "args": "coordinates:[Poly,Poly],interval:Interval,tolerance:Q",
+      "result": "segments,deviation_bounds,intersection_status",
+      "key": "γ(t)=(t²,t³),[-1,1], stationary0 cusp, injective each side, y strictly increasing except0. γ(t)=(t²,0) retraces, overlapping cells cannot claim simple. Reject chord error from sample only.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1205",
+      "requirement_indices": [
+        312,
+        314,
+        320,
+        321
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "notation.token_box_candidates",
+      "kernel": [
+        "MAT-IO-1201"
+      ],
+      "domain": "structured",
+      "args": "page:{width:N,height:N},tokens:[TokenBox],domain:S",
+      "result": "candidate_requests,span_provenance,ambiguity_status",
+      "key": "x followed by high-right 2 candidates x² vs x*2 if uncertain, expose both; stacked 1/bar/2 ->1/2; ambiguous minus vs fraction, require choice. Reject out-of-page box, malformed alternatives, silently dropping symbol.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1205",
+      "requirement_indices": [
+        291,
+        295,
+        296,
+        298,
+        299,
+        304
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "expression.export_ir",
+      "kernel": [
+        "MAT-IO-1202"
+      ],
+      "domain": "structured",
+      "args": "source:E,variables:[S],target:ir|rust|python,domain:S",
+      "result": "typed_ir_or_code,guard_and_equivalence_certificate",
+      "key": "(x+1)^2+(x+1) shares x+1, result5 at x1? (2)^2+2=6; verify6. x/x guard x≠0 preserved despite CSE. Reject identifier code injection and generated f64 labeled exact.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1205",
+      "requirement_indices": [
+        291,
+        300,
+        304,
+        322,
+        324,
+        334
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "education.matrix_steps",
+      "kernel": [
+        "MAT-EDU-1201"
+      ],
+      "domain": "Q",
+      "args": "matrix:Mat,rhs:Vec optional,method:rref|determinant,proposed_step optional",
+      "result": "checked_steps,solution_or_det,trace_status",
+      "key": "[[1,2|3],[2,4|6]] R2−2R1 ->zero row, affine x=3−2t,y=t. Swapping two rows flips det. Scale by0 invalid. Reject row ops on coefficient part only without rhs.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1205",
+      "requirement_indices": [
+        183,
+        184,
+        185,
+        186,
+        187,
+        274,
+        275,
+        278,
+        279,
+        283
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "education.calculus_methods",
+      "kernel": [
+        "MAT-EDU-1202"
+      ],
+      "domain": "R",
+      "args": "problem:E,kind:derivative|limit|integral,methods:[S] optional,max_steps:N",
+      "result": "verified_result,methods_and_checked_steps,trace_status",
+      "key": "∫2x cos(x²) dx=sin(x²), substitution u=x²; ∫x e^x via parts=(x−1)e^x; derivative x² sin x product; sin x/x limit1 not value at0. Reject missing du factor or global equality of primitives across pole.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1205",
+      "requirement_indices": [
+        92,
+        95,
+        97,
+        106,
+        108,
+        110,
+        114,
+        274,
+        275,
+        278,
+        279,
+        283,
+        284
+      ],
+      "status": "proposed_not_advertised"
+    },
+    {
+      "id": "education.curriculum_practice",
+      "kernel": [
+        "MAT-EDU-1203"
+      ],
+      "domain": "structured",
+      "args": "template:S,seed:Z,count:N,difficulty_constraints:TypedObject",
+      "result": "questions,separate_answer_key,verified_generation_status",
+      "key": "chosen roots2,3 ->x²−5x+6, both expected; x² primitive x³/3+C, distractor x³ wrong; linear system singular draw rejected for unique template. Same seed/version exact replay.",
+      "bad": "Negative fixtures in kernel specification; malformed schema, wrong domain, forged certificate, resource cap",
+      "parity_task": "MAT-API-1205",
+      "requirement_indices": [
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290
+      ],
+      "status": "proposed_not_advertised"
     }
   ]
 }

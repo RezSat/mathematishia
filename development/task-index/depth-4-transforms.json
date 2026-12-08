@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "baseline": "35a70963130ca49beca2fb3de0117ff974a65898",
+  "tasks": [
+    {
+      "id": "MAT-TRN-0801",
+      "title": "Certified Riemann zeta and real polylogarithm power series",
+      "subsystem": "transforms",
+      "type": "implementation",
+      "priority": 75,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-SER-0303",
+        "MAT-NUM-0501"
+      ],
+      "research_ids": [
+        "ALG-021",
+        "ALG-064",
+        "ALG-065",
+        "ALG-060"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/transforms/MAT-TRN-0801.md",
+      "owns": [
+        "crates/kernel/src/zeta_polylog.rs",
+        "crates/kernel/tests/zeta_polylog_mat_trn_0801.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical review, source/API reconciliation, verified prerequisites and resource limits."
+      ]
+    },
+    {
+      "id": "MAT-TRN-0802",
+      "title": "Certified Bessel J of nonnegative integer order",
+      "subsystem": "transforms",
+      "type": "implementation",
+      "priority": 75,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-NUM-0501",
+        "MAT-STA-0101"
+      ],
+      "research_ids": [
+        "ALG-023",
+        "ALG-064",
+        "ALG-065",
+        "ALG-060"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/transforms/MAT-TRN-0802.md",
+      "owns": [
+        "crates/kernel/src/bessel_j.rs",
+        "crates/kernel/tests/bessel_j_mat_trn_0802.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical review, source/API reconciliation, verified prerequisites and resource limits."
+      ]
+    },
+    {
+      "id": "MAT-TRN-0803",
+      "title": "Certified real Airy Ai and Bi via convergent ordinary-point series",
+      "subsystem": "transforms",
+      "type": "implementation",
+      "priority": 75,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-TRN-0601",
+        "MAT-NUM-0501"
+      ],
+      "research_ids": [
+        "ALG-023",
+        "ALG-064",
+        "ALG-065",
+        "ALG-073"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/transforms/MAT-TRN-0803.md",
+      "owns": [
+        "crates/kernel/src/airy_functions.rs",
+        "crates/kernel/tests/airy_functions_mat_trn_0803.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical review, source/API reconciliation, verified prerequisites and resource limits."
+      ]
+    },
+    {
+      "id": "MAT-TRN-0804",
+      "title": "Certified real complete elliptic integrals K and E by power series",
+      "subsystem": "transforms",
+      "type": "implementation",
+      "priority": 75,
+      "complexity": "large",
+      "capability": [
+        "rust",
+        "local-shell"
+      ],
+      "status": "specification_drafted",
+      "spec_version": 1,
+      "issue": 185,
+      "depends_on": [
+        "MAT-AUD-0001",
+        "MAT-SEM-0001",
+        "MAT-ALG-0001",
+        "MAT-VER-0001",
+        "MAT-STA-0101",
+        "MAT-NUM-0201",
+        "MAT-NUM-0501"
+      ],
+      "research_ids": [
+        "ALG-023",
+        "ALG-064",
+        "ALG-065",
+        "ALG-060"
+      ],
+      "contracts": [
+        "development/standards/ENGINEERING.md",
+        "development/contracts/domain-result.md",
+        "development/contracts/representations.md",
+        "development/contracts/acceptance.md",
+        "development/contracts/task-library-owner-scope.md"
+      ],
+      "spec": "development/tasks/transforms/MAT-TRN-0804.md",
+      "owns": [
+        "crates/kernel/src/elliptic_complete.rs",
+        "crates/kernel/tests/elliptic_complete_mat_trn_0804.rs",
+        "crates/kernel/src/lib.rs"
+      ],
+      "risk": "high",
+      "blockers": [
+        "Independent mathematical review, source/API reconciliation, verified prerequisites and resource limits."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "baseline": "35a70963130ca49beca2fb3de0117ff974a65898",
+  "warning": "Additional concrete capabilities selected to broaden mathematical-engine scope. These are bounded drafts, not verified competitor parity or exhaustive additions.",
+  "items": [
+    {
+      "id": "X-001",
+      "title": "Certified complete bounded multivariate factorization by Kronecker embedding",
+      "task_ids": [
+        "MAT-ALG-0801"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+    },
+    {
+      "id": "X-002",
+      "title": "Polynomial arithmetic and root isolation over selected number fields",
+      "task_ids": [
+        "MAT-ALG-0802",
+        "MAT-ALG-0803"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+    },
+    {
+      "id": "X-003",
+      "title": "Bivariate quantified semialgebraic sets with projection normalization",
+      "task_ids": [
+        "MAT-SOL-0801",
+        "MAT-SOL-0802"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+    },
+    {
+      "id": "X-004",
+      "title": "Complex exponential/trigonometric polynomial equation families",
+      "task_ids": [
+        "MAT-SOL-0803"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+    },
+    {
+      "id": "X-005",
+      "title": "Multivariate rational partial-function arithmetic",
+      "task_ids": [
+        "MAT-CAL-0801"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+    },
+    {
+      "id": "X-006",
+      "title": "Elementary logarithmic/exponential/trigonometric extension integration",
+      "task_ids": [
+        "MAT-CAL-0802",
+        "MAT-CAL-0803",
+        "MAT-CAL-0804"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+    },
+    {
+      "id": "X-007",
+      "title": "Analytic radius and remainder for rational generating functions",
+      "task_ids": [
+        "MAT-SER-0801"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+    },
+    {
+      "id": "X-008",
+      "title": "Zeta and polylogarithm real series",
+      "task_ids": [
+        "MAT-TRN-0801"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+    },
+    {
+      "id": "X-009",
+      "title": "Bessel J certified series",
+      "task_ids": [
+        "MAT-TRN-0802"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+    },
+    {
+      "id": "X-010",
+      "title": "Airy function certified series",
+      "task_ids": [
+        "MAT-TRN-0803"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+    },
+    {
+      "id": "X-011",
+      "title": "Complete elliptic integral certified series",
+      "task_ids": [
+        "MAT-TRN-0804"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+    },
+    {
+      "id": "X-012",
+      "title": "Lambert W real branches",
+      "task_ids": [
+        "MAT-NUM-0801"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+    },
+    {
+      "id": "X-013",
+      "title": "Validated multivariate nonlinear root boxes",
+      "task_ids": [
+        "MAT-NUM-0802"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+    },
+    {
+      "id": "X-014",
+      "title": "Symmetric spectral counts and vector/subspace residuals",
+      "task_ids": [
+        "MAT-LIN-0801",
+        "MAT-LIN-0802"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+    },
+    {
+      "id": "X-015",
+      "title": "Certified matrix exponential",
+      "task_ids": [
+        "MAT-LIN-0803"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+    },
+    {
+      "id": "X-016",
+      "title": "Regular-singular differential equations and Frobenius jets",
+      "task_ids": [
+        "MAT-ODE-0801",
+        "MAT-ODE-0802"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+    },
+    {
+      "id": "X-017",
+      "title": "Exact cubic splines",
+      "task_ids": [
+        "MAT-NUM-0803"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+    },
+    {
+      "id": "X-018",
+      "title": "Gaussian quadrature",
+      "task_ids": [
+        "MAT-NUM-0804"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+    },
+    {
+      "id": "X-019",
+      "title": "Rank statistics and exact permutation tests",
+      "task_ids": [
+        "MAT-STA-0801"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+    },
+    {
+      "id": "X-020",
+      "title": "Conjugate Bayesian inference",
+      "task_ids": [
+        "MAT-STA-0802"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+    },
+    {
+      "id": "X-021",
+      "title": "Nonparametric survival estimation",
+      "task_ids": [
+        "MAT-STA-0803"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+    },
+    {
+      "id": "X-022",
+      "title": "Autocovariance and AR forecasting",
+      "task_ids": [
+        "MAT-STA-0804"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+    },
+    {
+      "id": "X-023",
+      "title": "Complex analytic polynomial checks",
+      "task_ids": [
+        "MAT-ADV-0801"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+    },
+    {
+      "id": "X-024",
+      "title": "Finite field linear algebra and coding reference",
+      "task_ids": [
+        "MAT-ADV-0802"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+    },
+    {
+      "id": "X-025",
+      "title": "Strongly convex multivariate minimization",
+      "task_ids": [
+        "MAT-OPT-0801"
+      ],
+      "status": "bounded_specification_drafted",
+      "remaining": "source reconciliation, independent theorem/fixture review, integration and operation-specific public parity; wider domains not implied"
+    }
+  ]
+}

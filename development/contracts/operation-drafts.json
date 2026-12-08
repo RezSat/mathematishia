@@ -5542,7 +5542,7 @@
       "result": "triangles,boundary_and_area_certificate",
       "key": "unit square two triangles area1/2",
       "bad": "self intersection, overlapping triangles",
-      "parity_task": "MAT-API-0811",
+      "parity_task": "MAT-API-2173",
       "requirement_indices": [
         175,
         177,
@@ -5559,7 +5559,8 @@
         320,
         321
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0811"
     },
     {
       "id": "geometry.polyhedron_measures",
@@ -5571,7 +5572,7 @@
       "result": "volume:Q,area:ExprResult,orientation_certificate",
       "key": "tetra0,e1,e2,e3 volume1/6",
       "bad": "missing face, inward orientation",
-      "parity_task": "MAT-API-0811",
+      "parity_task": "MAT-API-2174",
       "requirement_indices": [
         175,
         177,
@@ -5588,7 +5589,8 @@
         320,
         321
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0811"
     },
     {
       "id": "visualization.streamline_data",
@@ -5600,7 +5602,7 @@
       "result": "tube_segments,endpoints,uncertainty_status",
       "key": "zero field stationary seed",
       "bad": "join across unresolved gap",
-      "parity_task": "MAT-API-0811",
+      "parity_task": "MAT-API-2175",
       "requirement_indices": [
         175,
         177,
@@ -5617,7 +5619,8 @@
         320,
         321
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0811"
     },
     {
       "id": "optimization.strong_convex_min",
@@ -5629,7 +5632,7 @@
       "result": "candidate,global_gap_and_distance_certificate",
       "key": "(x−2)²+(y+1)² optimum(2,−1)",
       "bad": "sampled Hessian not proof",
-      "parity_task": "MAT-API-0812",
+      "parity_task": "MAT-API-2178",
       "requirement_indices": [
         22,
         24,
@@ -5659,7 +5662,8 @@
         284,
         285
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0812"
     },
     {
       "id": "finance.fixed_income",
@@ -5671,7 +5675,7 @@
       "result": "present_value,duration,modified_duration optional,convexity optional",
       "key": "100 at t2,i.1 PV10000/121,Dmac2",
       "bad": "term-structure shift assumed",
-      "parity_task": "MAT-API-0812",
+      "parity_task": "MAT-API-2177",
       "requirement_indices": [
         22,
         24,
@@ -5701,7 +5705,8 @@
         284,
         285
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0812"
     },
     {
       "id": "education.applied_checked_steps",
@@ -5713,7 +5718,7 @@
       "result": "checked_steps,source_data_links,verification_status",
       "key": "1/2+1/3=5/6; 20% of80=16",
       "bad": "unsupported step fabricated",
-      "parity_task": "MAT-API-0812",
+      "parity_task": "MAT-API-2176",
       "requirement_indices": [
         22,
         24,
@@ -5743,7 +5748,8 @@
         284,
         285
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-0812"
     },
     {
       "id": "matrix.householder_qr",
@@ -5755,7 +5761,7 @@
       "result": "Q,R,residual_bound,orthogonality_bound,rank_status",
       "key": "[3;4] yields norm5 and exact QR; I exact. [[1,1],[0,0]] rank1. Reject deleted subdiagonal without residual, m<n outside slice, zero reflector division.",
       "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
-      "parity_task": "MAT-API-1001",
+      "parity_task": "MAT-API-2179",
       "requirement_indices": [
         179,
         193,
@@ -5765,7 +5771,8 @@
         269,
         271
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-1001"
     },
     {
       "id": "matrix.least_squares_certified",
@@ -5777,7 +5784,7 @@
       "result": "candidate,gradient_residual,error_bound,rank_status",
       "key": "A=[[1,0],[1,1],[1,2]],b=(1,2,2) ->(7/6,1/2), residual²1/6. A=[1;1],b=(0,2) ->x1, g0 although residual nonzero. Reject unproved s>0.",
       "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
-      "parity_task": "MAT-API-1001",
+      "parity_task": "MAT-API-2180",
       "requirement_indices": [
         186,
         195,
@@ -5787,7 +5794,8 @@
         269,
         271
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-1001"
     },
     {
       "id": "matrix.svd_certified",
@@ -5799,7 +5807,7 @@
       "result": "singular_intervals,U,V,reconstruction_and_orthogonality_bounds,rank_status",
       "key": "diag(3,4) singular4,3; all-ones 2×2 singular2,0; repeated values nonunique. Reject forged V or individual residual asserted full spectrum.",
       "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
-      "parity_task": "MAT-API-1001",
+      "parity_task": "MAT-API-2182",
       "requirement_indices": [
         189,
         190,
@@ -5809,7 +5817,8 @@
         267,
         269
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-1001"
     },
     {
       "id": "matrix.minimal_polynomial",
@@ -5821,7 +5830,7 @@
       "result": "monic_polynomial,annihilation_and_minimality_certificate,power optional",
       "key": "diag(2,2,3) m=(t−2)(t−3); Jordan [[2,1],[0,2]] m=(t−2)²; zero m=t; I m=t−1. Reject annihilation alone as minimality.",
       "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
-      "parity_task": "MAT-API-1001",
+      "parity_task": "MAT-API-2181",
       "requirement_indices": [
         179,
         181,
@@ -5830,7 +5839,8 @@
         192,
         197
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-1001"
     },
     {
       "id": "sets.affine_project",
@@ -5842,7 +5852,7 @@
       "result": "projected_constraints,projection_certificate,witness optional",
       "key": "∃y y>x ∧ y≤2 ->x<2; y≥x ∧ y≤x all x; y>x ∧ y≤x empty. Reject negative row scaling and open endpoint witness.",
       "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
-      "parity_task": "MAT-API-1002",
+      "parity_task": "MAT-API-2187",
       "requirement_indices": [
         10,
         16,
@@ -5854,7 +5864,8 @@
         78,
         243
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-1002"
     },
     {
       "id": "sets.affine_quantifier_eliminate",
@@ -5866,7 +5877,7 @@
       "result": "quantifier_free_formula_or_set,logic_and_projection_certificate",
       "key": "∀y∃z z>y true; ∃y∀z z≤y false; ∃y:(y<x and y>0) or y=2 all x. Reject swapped quantifiers, lost strictness.",
       "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
-      "parity_task": "MAT-API-1002",
+      "parity_task": "MAT-API-2188",
       "requirement_indices": [
         10,
         16,
@@ -5877,7 +5888,8 @@
         78,
         243
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-1002"
     },
     {
       "id": "finite_field.factor_extension",
@@ -5889,14 +5901,15 @@
       "result": "unit,factors,multiplicities,irreducibility_certificates,unresolved_cofactor optional",
       "key": "F4 α²=α+1, x²+x+1=(x+α)(x+α²); F2 x⁴+x²+1=(x²+x+1)². Reject incomplete product, wrong Frobenius, missing multiplicity.",
       "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
-      "parity_task": "MAT-API-1002",
+      "parity_task": "MAT-API-2183",
       "requirement_indices": [
         45,
         48,
         239,
         247
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-1002"
     },
     {
       "id": "number_theory.modular_sqrt",
@@ -5908,7 +5921,7 @@
       "result": "roots,completeness_or_unresolved,local_and_CRT_certificates",
       "key": "a10,p13 roots6,7; a3,p7 none; a1,M15 roots1,4,11,14. Reject composite as prime and repeated factors.",
       "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
-      "parity_task": "MAT-API-1002",
+      "parity_task": "MAT-API-2186",
       "requirement_indices": [
         28,
         38,
@@ -5916,7 +5929,8 @@
         234,
         247
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-1002"
     },
     {
       "id": "number_theory.gaussian_gcd",
@@ -5928,7 +5942,7 @@
       "result": "gcd,bezout_left,bezout_right,division_trace",
       "key": "gcd(2,1+i)=1+i; gcd(3,2+i)=1; (3+4i)/(1+i) rounded quotient4, remainder−1. Reject zero divisor and wrong unit scaling.",
       "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
-      "parity_task": "MAT-API-1002",
+      "parity_task": "MAT-API-2185",
       "requirement_indices": [
         3,
         34,
@@ -5938,7 +5952,8 @@
         237,
         240
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-1002"
     },
     {
       "id": "graph.chromatic_number",
@@ -5950,7 +5965,7 @@
       "result": "coloring,lower_bound,upper_bound,optimality_certificate optional",
       "key": "K3=3,path3=2,C5=3; zero vertices convention0, nonempty edgeless1. Reject omitted branch, self-loop accepted, heuristic lower called proof.",
       "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
-      "parity_task": "MAT-API-1002",
+      "parity_task": "MAT-API-2184",
       "requirement_indices": [
         241,
         242,
@@ -5958,7 +5973,8 @@
         258,
         259
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-1002"
     },
     {
       "id": "special.gamma_real_continuation",
@@ -5970,14 +5986,15 @@
       "result": "enclosure_or_pole,recurrence_certificate",
       "key": "Γ(−1/2)=−2√π; Γ(−3/2)=4√π/3; Γ0 pole, reciprocalΓ(−2)=0. Reject near-integer rounding or wrong sign.",
       "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
-      "parity_task": "MAT-API-1003",
+      "parity_task": "MAT-API-2191",
       "requirement_indices": [
         160,
         161,
         163,
         263
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-1003"
     },
     {
       "id": "special.exponential_integral_real",
@@ -5989,14 +6006,15 @@
       "result": "enclosure,series_and_constant_error_bounds,branch_status",
       "key": "Ei(−1)∈(−1,0) by −∫1∞e^-t/t; Ei1>γ. γ∈[H_n−ln n−1/n,H_n−ln n]. Reject missing constant uncertainty, x0.",
       "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
-      "parity_task": "MAT-API-1003",
+      "parity_task": "MAT-API-2190",
       "requirement_indices": [
         160,
         163,
         263,
         269
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-1003"
     },
     {
       "id": "special.zeta_positive_real",
@@ -6008,7 +6026,7 @@
       "result": "enclosure_or_pole,continuation_and_tail_certificate",
       "key": "ζ(1/2)<0 by η positive and negative denominator; ζ2>1; η1=ln2 but ζ1 pole. Crosscheck integer series. Reject omitted tail and pole division.",
       "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
-      "parity_task": "MAT-API-1003",
+      "parity_task": "MAT-API-2192",
       "requirement_indices": [
         148,
         149,
@@ -6016,7 +6034,8 @@
         163,
         263
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-1003"
     },
     {
       "id": "multivariate.integrate_polygon",
@@ -6028,7 +6047,7 @@
       "result": "value,triangulation_and_moment_certificate",
       "key": "Right unit triangle ∫1=1/2,∫x=1/6,∫xy=1/24; unit square ∫(x²+y²)=2/3. Reject overlapping triangles and signed determinant used unsigned.",
       "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
-      "parity_task": "MAT-API-1003",
+      "parity_task": "MAT-API-2189",
       "requirement_indices": [
         121,
         134,
@@ -6036,7 +6055,8 @@
         208,
         209
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-1003"
     },
     {
       "id": "vector_field.polynomial_potential",
@@ -6048,7 +6068,7 @@
       "result": "potential_or_counterexample,line_integral optional,gradient_certificate",
       "key": "F=(2xy,x²) φ=x²y, from(0,0) to(1,2) integral2; F=(-y,x) not conservative. Reject punctured-plane curl-free generalization.",
       "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
-      "parity_task": "MAT-API-1003",
+      "parity_task": "MAT-API-2193",
       "requirement_indices": [
         126,
         137,
@@ -6056,7 +6076,8 @@
         142,
         143
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-1003"
     },
     {
       "id": "pde.poisson_fem_1d",
@@ -6068,7 +6089,7 @@
       "result": "nodal_solution,discrete_residual,energy,continuum_error optional",
       "key": "−u''=2 on[0,1], nodes0,1/2,1 ->middle1/4, stiffness4,load1; continuum x(1−x), energy error²1/12. Reject nonpositive k and zero residual called exact continuum.",
       "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
-      "parity_task": "MAT-API-1004",
+      "parity_task": "MAT-API-2195",
       "requirement_indices": [
         174,
         178,
@@ -6077,7 +6098,8 @@
         269,
         271
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-1004"
     },
     {
       "id": "statistics.binomial_confidence",
@@ -6089,7 +6111,7 @@
       "result": "endpoint_enclosures,conservative_interval,coverage_certificate",
       "key": "n1,k0,α1/20 ->[0,39/40]; k1 ->[1/40,1]; n2,k1 L=1−sqrt(39/40),U=sqrt(39/40). Reject swapped tails and invalid k.",
       "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
-      "parity_task": "MAT-API-1004",
+      "parity_task": "MAT-API-2196",
       "requirement_indices": [
         218,
         224,
@@ -6098,7 +6120,8 @@
         231,
         232
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-1004"
     },
     {
       "id": "notation.mathml_content",
@@ -6110,7 +6133,7 @@
       "result": "expression_or_xml,guards,diagnostics",
       "key": "apply divide ci x ci x preserves x≠0; integer2 + rational1/3 ->7/3. Reject csymbol, DTD/entity, mfrac heuristic, oversized tree.",
       "bad": "Negative cases in kernel specification plus malformed schema, wrong domain, excess resource and forged certificate",
-      "parity_task": "MAT-API-1004",
+      "parity_task": "MAT-API-2194",
       "requirement_indices": [
         291,
         294,
@@ -6122,7 +6145,8 @@
         334,
         336
       ],
-      "status": "proposed_not_advertised"
+      "status": "proposed_not_advertised",
+      "family_integration_task": "MAT-API-1004"
     },
     {
       "id": "polynomial.ideal_saturate",

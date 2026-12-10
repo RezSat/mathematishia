@@ -15,6 +15,10 @@
 | Verified bounded polynomial and affine analytic integration dispatch | `crates/kernel/src/integration_dispatch.rs` |
 | Exact finite-point polynomial/rational-function limits with checked factor and sign evidence | `crates/kernel/src/limits.rs` |
 | Exact real polynomial/rational inequalities with degree-two factors and canonical interval unions | `crates/kernel/src/inequalities.rs` |
+| Checked integer Euclidean division, Bézout witnesses, modular inverses and signed powers (Rust) | `crates/kernel/src/integer_congruence.rs` |
+| Bounded signed integer factorization with checked prime powers and unresolved cofactors (Rust, magnitude ≤10^12) | `crates/kernel/src/integer_factorization.rs` |
+| Exact typed radix conversion and checked recurring-digit expansions (Rust, 2–36 and 256 digits) | `crates/kernel/src/radix_conversion.rs` |
+| Exact percentage, ratio and guarded quotient proportion (Rust) | `crates/kernel/src/elementary_arithmetic.rs` |
 | Extended polynomial GCD, Bézout verification, modular inverses | `crates/kernel/src/extended_gcd.rs` |
 | Polynomial quotient rings and canonical residue arithmetic | `crates/kernel/src/polynomial_residue.rs` |
 | Exact rational matrices, RREF, determinant, inverse and affine linear systems | `crates/kernel/src/exact_matrix.rs` |

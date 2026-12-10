@@ -19,6 +19,7 @@ mod context;
 mod derivation_render;
 mod differentiate_expr;
 mod domain_operations;
+mod elementary_arithmetic;
 mod elementary_integration;
 mod exact_matrix;
 mod expand_polynomial;
@@ -31,6 +32,7 @@ mod guarded_rewrite;
 mod hensel_lift;
 mod inequalities;
 mod integer_congruence;
+mod integer_factorization;
 mod integration;
 mod integration_dispatch;
 mod limits;
@@ -52,6 +54,7 @@ mod proof_graph;
 mod quadratic;
 mod quadratic_field;
 mod quartic_factor;
+mod radix_conversion;
 mod rational_equation;
 mod rational_expression;
 mod rational_factorization;
@@ -160,6 +163,9 @@ pub use domain_operations::{
     DomainOperationError, DomainRewrite, DomainRewriteOutcome, rewrite_domain_once,
     substitute_domain,
 };
+pub use elementary_arithmetic::{
+    ElementaryError, ElementaryOperation, ElementaryResult, evaluate_elementary, verify_elementary,
+};
 pub use elementary_integration::{
     ElementaryAntiderivative, ElementaryIntegrationError, ElementaryPrimitiveRule,
     PolynomialExponentialPrimitive,
@@ -203,6 +209,10 @@ pub use integer_congruence::{
     IntegerBezout, IntegerCongruenceError, IntegerDivision, ModularInverse, ModularPower,
     ModularPowerStep, integer_extended_gcd, integer_modular_inverse, integer_modular_power,
     verify_integer_bezout, verify_integer_modular_inverse, verify_integer_modular_power,
+};
+pub use integer_factorization::{
+    IntegerFactorization, IntegerFactorizationError, IntegerPrimePower, factor_integer,
+    verify_integer_factorization,
 };
 pub use integration::{DefinitePolynomialIntegral, IntegrationError, PolynomialPrimitive};
 pub use integration_dispatch::{
@@ -263,6 +273,10 @@ pub use quadratic::{
 };
 pub use quadratic_field::{
     QuadraticElement, QuadraticField, QuadraticFieldError, verify_quadratic_minimal_polynomial,
+};
+pub use radix_conversion::{
+    RadixDigits, RadixError, RadixExpansion, expand_radix, parse_radix, verify_radix_expansion,
+    verify_radix_value,
 };
 pub use rational_equation::{
     RationalEquationError, RationalEquationResult, RationalEquationSolution,

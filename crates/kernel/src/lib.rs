@@ -35,6 +35,9 @@ mod hensel_lift;
 mod inequalities;
 mod integer_congruence;
 mod integer_factorization;
+mod integer_factor_search;
+mod prime_certificates;
+mod arithmetic_functions;
 mod integration;
 mod integration_dispatch;
 mod limits;
@@ -223,6 +226,9 @@ pub use integer_congruence::{
     solve_linear_diophantine, verify_integer_bezout, verify_integer_crt,
     verify_integer_modular_inverse, verify_integer_modular_power, verify_linear_diophantine,
 };
+pub use prime_certificates::{PrimeCertificate, PrimeError, PrimeOutcome, PrimePowerProof, classify_prime, verify_prime_outcome};
+pub use integer_factor_search::{SearchFactorization, search_integer_factors, verify_search_factorization};
+pub use arithmetic_functions::{ArithmeticFunctionError, ArithmeticFunctions, arithmetic_functions, verify_arithmetic_functions, prime_sieve, verify_prime_sieve};
 pub use integer_factorization::{
     IntegerFactorization, IntegerFactorizationError, IntegerPrimePower, factor_integer,
     verify_integer_factorization,

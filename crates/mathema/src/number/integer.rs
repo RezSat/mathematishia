@@ -7,8 +7,8 @@ use num_integer::Integer as _;
 
 /// An exact, arbitrary-precision integer.
 ///
-/// Arithmetic accepts two owned values or two borrowed values. Integer division
-/// is intentionally absent until its semantics are defined.
+/// Arithmetic accepts two owned values or two borrowed values. Implicit integer division
+/// is intentionally absent; explicitly named division methods define their semantics.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Integer(pub(super) BigInt);
 

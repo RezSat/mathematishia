@@ -30,9 +30,9 @@ mod groebner;
 mod guarded_rewrite;
 mod hensel_lift;
 mod inequalities;
+mod integer_congruence;
 mod integration;
 mod integration_dispatch;
-mod integer_congruence;
 mod limits;
 mod linear_system_expr;
 mod modular_irreducibility;
@@ -147,10 +147,6 @@ pub use conditional_rewrite::{
     verify_composite_inverse_step,
 };
 pub use context::{EvaluationContext, EvaluationError, ResourceLimitKind, ResourceLimits};
-pub use integer_congruence::{
-    IntegerBezout, IntegerCongruenceError, IntegerDivision, integer_extended_gcd,
-    verify_integer_bezout,
-};
 pub use derivation_render::{
     DerivationRenderError, RenderedClaim, RenderedConclusion, RenderedCondition,
     RenderedDerivation, RenderedLine, RenderedStatement, RenderedStep, render_linear_solution,
@@ -202,6 +198,11 @@ pub use hensel_lift::{
 pub use inequalities::{
     ComparisonOperator, InequalityCriticalPoint, InequalityError, InequalityResult, RealBound,
     RealInterval, solve_rational_inequality, verify_inequality_result,
+};
+pub use integer_congruence::{
+    IntegerBezout, IntegerCongruenceError, IntegerDivision, ModularInverse, ModularPower,
+    ModularPowerStep, integer_extended_gcd, integer_modular_inverse, integer_modular_power,
+    verify_integer_bezout, verify_integer_modular_inverse, verify_integer_modular_power,
 };
 pub use integration::{DefinitePolynomialIntegral, IntegrationError, PolynomialPrimitive};
 pub use integration_dispatch::{

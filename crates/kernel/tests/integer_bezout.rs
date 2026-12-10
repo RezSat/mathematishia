@@ -25,7 +25,13 @@ fn signed_euclidean_division() {
 #[test]
 fn exact_gcd_and_bezout_cases() {
     let ctx = EvaluationContext::default();
-    for (a, b, g) in [(240, 46, 2), (-12, 18, 6), (0, -7, 7), (0, 0, 0), (391, 299, 23)] {
+    for (a, b, g) in [
+        (240, 46, 2),
+        (-12, 18, 6),
+        (0, -7, 7),
+        (0, 0, 0),
+        (391, 299, 23),
+    ] {
         let (a, b) = (Integer::from(a), Integer::from(b));
         let result = integer_extended_gcd(&ctx, &a, &b).unwrap();
         assert_eq!(result.gcd, Integer::from(g));
@@ -50,7 +56,7 @@ fn rejects_forged_witness_and_trace() {
     bad.divisions[0].remainder = Integer::from(46);
     assert!(verify_integer_bezout(&ctx, &a, &b, &bad).is_err());
     bad = good.clone();
-    bad.divisions.pop();
+    assert!(bad.divisions.pop().is_some());
     assert!(verify_integer_bezout(&ctx, &a, &b, &bad).is_err());
     assert!(verify_integer_bezout(&ctx, &b, &a, &good).is_err());
 }

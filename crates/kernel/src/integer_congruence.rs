@@ -83,7 +83,11 @@ impl Meter {
         Ok(a + b)
     }
 
-    pub(crate) fn divide(&mut self, a: &Integer, b: &Integer) -> Result<(Integer, Integer), EvaluationError> {
+    pub(crate) fn divide(
+        &mut self,
+        a: &Integer,
+        b: &Integer,
+    ) -> Result<(Integer, Integer), EvaluationError> {
         self.budget.charge(1)?;
         self.size(a.bit_len())?;
         self.size(b.bit_len())?;

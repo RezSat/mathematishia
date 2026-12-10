@@ -1,7 +1,7 @@
 use mathema::Integer;
 use mathematishia_kernel::{
-    EvaluationContext, IntegerFactorizationError, IntegerPrimePower, ResourceLimits, factor_integer,
-    verify_integer_factorization,
+    EvaluationContext, IntegerFactorizationError, IntegerPrimePower, ResourceLimits,
+    factor_integer, verify_integer_factorization,
 };
 
 #[test]

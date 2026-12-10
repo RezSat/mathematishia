@@ -7,12 +7,30 @@ use crate::{EvaluationContext, EvaluationError, ResourceLimitKind};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum ElementaryOperation {
-    PercentOf { percent: Rational, base: Rational },
-    PercentChange { old: Rational, new: Rational },
-    ApplyChange { base: Rational, percent: Rational },
-    ReverseChange { changed: Rational, percent: Rational },
-    PercentPointDifference { from: Rational, to: Rational },
-    Ratio { first: Rational, second: Rational },
+    PercentOf {
+        percent: Rational,
+        base: Rational,
+    },
+    PercentChange {
+        old: Rational,
+        new: Rational,
+    },
+    ApplyChange {
+        base: Rational,
+        percent: Rational,
+    },
+    ReverseChange {
+        changed: Rational,
+        percent: Rational,
+    },
+    PercentPointDifference {
+        from: Rational,
+        to: Rational,
+    },
+    Ratio {
+        first: Rational,
+        second: Rational,
+    },
     /// a:b = c:d, exactly one absent entry; both denominators must be nonzero.
     Proportion([Option<Rational>; 4]),
 }
@@ -120,18 +138,10 @@ fn linear_proportion(
     entries: &[Option<Rational>; 4],
 ) -> Result<(Rational, Rational, bool), ElementaryError> {
     match entries {
-        [None, Some(b), Some(c), Some(d)] => {
-            Ok((d.clone(), meter.multiply_scalar(b, c)?, false))
-        }
-        [Some(a), None, Some(c), Some(d)] => {
-            Ok((c.clone(), meter.multiply_scalar(a, d)?, true))
-        }
-        [Some(a), Some(b), None, Some(d)] => {
-            Ok((b.clone(), meter.multiply_scalar(a, d)?, false))
-        }
-        [Some(a), Some(b), Some(c), None] => {
-            Ok((a.clone(), meter.multiply_scalar(b, c)?, true))
-        }
+        [None, Some(b), Some(c), Some(d)] => Ok((d.clone(), meter.multiply_scalar(b, c)?, false)),
+        [Some(a), None, Some(c), Some(d)] => Ok((c.clone(), meter.multiply_scalar(a, d)?, true)),
+        [Some(a), Some(b), None, Some(d)] => Ok((b.clone(), meter.multiply_scalar(a, d)?, false)),
+        [Some(a), Some(b), Some(c), None] => Ok((a.clone(), meter.multiply_scalar(b, c)?, true)),
         _ => Err(ElementaryError::InvalidInput),
     }
 }

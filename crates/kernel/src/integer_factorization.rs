@@ -42,10 +42,7 @@ impl IntegerFactorization {
     }
 }
 
-fn admit(
-    ctx: &EvaluationContext,
-    input: &Integer,
-) -> Result<(i8, u64), IntegerFactorizationError> {
+fn admit(ctx: &EvaluationContext, input: &Integer) -> Result<(i8, u64), IntegerFactorizationError> {
     if input.bit_len() > ctx.limits().max_scalar_bits {
         return Err(EvaluationError::Limit(ResourceLimitKind::ScalarBits).into());
     }
@@ -160,7 +157,12 @@ pub fn verify_integer_factorization(
     evidence: &IntegerFactorization,
 ) -> Result<(), IntegerFactorizationError> {
     let (sign, magnitude) = admit(ctx, input)?;
-    verify_with_budget(sign, magnitude, evidence, &mut WorkBudget::new(ctx.limits()))
+    verify_with_budget(
+        sign,
+        magnitude,
+        evidence,
+        &mut WorkBudget::new(ctx.limits()),
+    )
 }
 
 fn verify_with_budget(

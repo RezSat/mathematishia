@@ -8,7 +8,13 @@ fn q(n: i64, d: i64) -> Rational {
     Rational::new(Integer::from(n), Integer::from(d)).unwrap()
 }
 
-fn digits(radix: u8, negative: bool, integer: &str, prefix: &str, repeat: Option<&str>) -> RadixDigits {
+fn digits(
+    radix: u8,
+    negative: bool,
+    integer: &str,
+    prefix: &str,
+    repeat: Option<&str>,
+) -> RadixDigits {
     RadixDigits {
         radix,
         negative,

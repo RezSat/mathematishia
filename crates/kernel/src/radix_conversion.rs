@@ -109,10 +109,7 @@ fn power(meter: &mut Meter, base: &Integer, n: usize) -> Result<Integer, Evaluat
     Ok(result)
 }
 
-fn components(
-    meter: &mut Meter,
-    digits: &RadixDigits,
-) -> Result<(Integer, Integer), RadixError> {
+fn components(meter: &mut Meter, digits: &RadixDigits) -> Result<(Integer, Integer), RadixError> {
     validate(digits)?;
     let b = Integer::from(digits.radix);
     let integer = fold_digits(meter, &digits.integer, &b, Integer::zero())?;
@@ -146,10 +143,7 @@ fn check_value(
     Ok(())
 }
 
-pub fn parse_radix(
-    ctx: &EvaluationContext,
-    digits: &RadixDigits,
-) -> Result<Rational, RadixError> {
+pub fn parse_radix(ctx: &EvaluationContext, digits: &RadixDigits) -> Result<Rational, RadixError> {
     let mut meter = Meter::new(ctx);
     let (numerator, denominator) = components(&mut meter, digits)?;
     meter.charge(1)?;
@@ -187,11 +181,7 @@ fn magnitude(n: &Integer) -> Integer {
     if n < &Integer::zero() { -n } else { n.clone() }
 }
 
-fn integer_text(
-    meter: &mut Meter,
-    mut n: Integer,
-    b: &Integer,
-) -> Result<String, RadixError> {
+fn integer_text(meter: &mut Meter, mut n: Integer, b: &Integer) -> Result<String, RadixError> {
     if n.is_zero() {
         return Ok("0".to_owned());
     }

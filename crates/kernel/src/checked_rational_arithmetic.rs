@@ -37,22 +37,19 @@ fn exact_divide(
     Ok(quotient)
 }
 
-fn normalized(
-    meter: &mut Meter,
-    n: Integer,
-    d: Integer,
-) -> Result<Rational, CheckedRationalError> {
+fn normalized(meter: &mut Meter, n: Integer, d: Integer) -> Result<Rational, CheckedRationalError> {
     meter.charge(1)?;
     Rational::new(n, d).map_err(|_| EvaluationError::DivisionByZero.into())
 }
 
-fn check_operands(
-    meter: &mut Meter,
-    a: &Rational,
-    b: &Rational,
-) -> Result<(), EvaluationError> {
+fn check_operands(meter: &mut Meter, a: &Rational, b: &Rational) -> Result<(), EvaluationError> {
     meter.charge(1)?;
-    for n in [a.numerator(), a.denominator(), b.numerator(), b.denominator()] {
+    for n in [
+        a.numerator(),
+        a.denominator(),
+        b.numerator(),
+        b.denominator(),
+    ] {
         meter.size(n.bit_len())?;
     }
     Ok(())

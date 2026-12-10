@@ -103,11 +103,7 @@ fn power_cmp(
     Ok(product.cmp(n))
 }
 
-fn generate(
-    meter: &mut Meter,
-    n: &Integer,
-    k: u32,
-) -> Result<IntegerNthRoot, ExactRootError> {
+fn generate(meter: &mut Meter, n: &Integer, k: u32) -> Result<IntegerNthRoot, ExactRootError> {
     let abs = magnitude(n);
     let mut low = Integer::zero();
     let mut high = Integer::one();
@@ -125,7 +121,11 @@ fn generate(
         }
     }
     let exact_value = if power_cmp(meter, &low, k, &abs)? == Ordering::Equal {
-        Some(if n < &Integer::zero() { -&low } else { low.clone() })
+        Some(if n < &Integer::zero() {
+            -&low
+        } else {
+            low.clone()
+        })
     } else {
         None
     };
@@ -156,7 +156,11 @@ fn verify_integer_with_meter(
     match (&evidence.exact_value, comparison) {
         (Some(value), Ordering::Equal) => {
             meter.size(value.bit_len())?;
-            let expected = if n < &Integer::zero() { -floor } else { floor.clone() };
+            let expected = if n < &Integer::zero() {
+                -floor
+            } else {
+                floor.clone()
+            };
             if *value != expected {
                 return Err(invalid);
             }
@@ -202,7 +206,10 @@ pub fn rational_nth_root(
     let value = match (&numerator_root.exact_value, &denominator_root.exact_value) {
         (Some(p), Some(q)) => {
             meter.charge(1)?;
-            Some(Rational::new(p.clone(), q.clone()).map_err(|_| ExactRootError::InvalidCertificate)?)
+            Some(
+                Rational::new(p.clone(), q.clone())
+                    .map_err(|_| ExactRootError::InvalidCertificate)?,
+            )
         }
         _ => None,
     };
@@ -245,7 +252,9 @@ fn verify_rational_with_meter(
         &evidence.denominator_root.exact_value,
         &evidence.value,
     ) {
-        (Some(p), Some(q), Some(value)) if value.numerator() == p && value.denominator() == q => Ok(()),
+        (Some(p), Some(q), Some(value)) if value.numerator() == p && value.denominator() == q => {
+            Ok(())
+        }
         (None, _, None) | (_, None, None) => Ok(()),
         _ => Err(ExactRootError::InvalidCertificate),
     }

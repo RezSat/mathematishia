@@ -23,13 +23,17 @@ fn exact_arithmetic_and_inverse_checks() {
         let result = checked_rational_arithmetic(&ctx, &a, &b, op).unwrap();
         assert_eq!(result, expected);
         verify_checked_rational_arithmetic(&ctx, &a, &b, op, &result).unwrap();
-        assert!(verify_checked_rational_arithmetic(&ctx, &a, &b, op, &(&result + &q(1, 1))).is_err());
+        assert!(
+            verify_checked_rational_arithmetic(&ctx, &a, &b, op, &(&result + &q(1, 1))).is_err()
+        );
     }
 }
 
 #[test]
 fn cancellation_precedes_large_products() {
-    let big = "340282366920938463463374607431768211457".parse::<Integer>().unwrap();
+    let big = "340282366920938463463374607431768211457"
+        .parse::<Integer>()
+        .unwrap();
     let a = Rational::new(big.clone(), Integer::from(3)).unwrap();
     let b = Rational::new(Integer::from(3), big.clone()).unwrap();
     let ctx = EvaluationContext::new(ResourceLimits {
@@ -47,6 +51,9 @@ fn cancellation_precedes_large_products() {
     );
     assert!(checked_rational_arithmetic(&ctx, &a, &a, CheckedRationalOp::Multiply).is_err());
     assert!(checked_rational_arithmetic(&ctx, &a, &q(0, 1), CheckedRationalOp::Divide).is_err());
-    let tiny = EvaluationContext::new(ResourceLimits { max_work_units: 1, ..ResourceLimits::default() });
+    let tiny = EvaluationContext::new(ResourceLimits {
+        max_work_units: 1,
+        ..ResourceLimits::default()
+    });
     assert!(checked_rational_arithmetic(&tiny, &a, &b, CheckedRationalOp::Multiply).is_err());
 }

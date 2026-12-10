@@ -29,8 +29,14 @@ fn integer_roots_and_signed_exactness() {
         assert_eq!(result.exact_value, exact.map(i));
         verify_integer_nth_root(&ctx, &i(n), k, &result).unwrap();
     }
-    assert_eq!(integer_nth_root(&ctx, &i(-4), 2), Err(ExactRootError::UndefinedEvenRoot));
-    assert_eq!(integer_nth_root(&ctx, &i(4), 1), Err(ExactRootError::InvalidDegree));
+    assert_eq!(
+        integer_nth_root(&ctx, &i(-4), 2),
+        Err(ExactRootError::UndefinedEvenRoot)
+    );
+    assert_eq!(
+        integer_nth_root(&ctx, &i(4), 1),
+        Err(ExactRootError::InvalidDegree)
+    );
 }
 
 #[test]
@@ -56,7 +62,9 @@ fn rational_roots_and_checked_division() {
 #[test]
 fn forged_roots_and_resource_refusal() {
     let ctx = EvaluationContext::default();
-    let n = "340282366920938463463374607431768211456".parse::<Integer>().unwrap();
+    let n = "340282366920938463463374607431768211456"
+        .parse::<Integer>()
+        .unwrap();
     let result = integer_nth_root(&ctx, &n, 64).unwrap();
     assert_eq!(result.exact_value, Some(i(4)));
     let mut bad = integer_nth_root(&ctx, &i(15), 2).unwrap();
@@ -65,6 +73,9 @@ fn forged_roots_and_resource_refusal() {
     let mut bad = rational_nth_root(&ctx, &q(16, 81), 4).unwrap();
     bad.value = None;
     assert!(verify_rational_nth_root(&ctx, &q(16, 81), 4, &bad).is_err());
-    let tiny = EvaluationContext::new(ResourceLimits { max_work_units: 1, ..ResourceLimits::default() });
+    let tiny = EvaluationContext::new(ResourceLimits {
+        max_work_units: 1,
+        ..ResourceLimits::default()
+    });
     assert!(integer_nth_root(&tiny, &i(15), 2).is_err());
 }

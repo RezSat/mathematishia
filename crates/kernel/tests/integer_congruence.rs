@@ -26,7 +26,10 @@ fn generalized_crt_and_modulus_one() {
         assert_eq!(result.solution, expected);
         verify_integer_crt(&ctx, &input, &result).unwrap();
         let reversed: Vec<_> = input.iter().cloned().rev().collect();
-        assert_eq!(solve_integer_crt(&ctx, &reversed).unwrap().solution, expected);
+        assert_eq!(
+            solve_integer_crt(&ctx, &reversed).unwrap().solution,
+            expected
+        );
     }
 }
 

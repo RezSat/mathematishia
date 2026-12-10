@@ -14,7 +14,13 @@ fn primitive_families_and_degenerate_cases() {
     for (a, b, c, dx, dy) in [(6, 9, 3, 3, -2), (0, 4, 8, 1, 0), (-6, 9, 3, 3, 2)] {
         let (a, b, c) = (i(a), i(b), i(c));
         let result = solve_linear_diophantine(&ctx, &a, &b, &c).unwrap();
-        let IntegerLinearSolutions::Family { base_x, base_y, step_x, step_y } = &result.solutions else {
+        let IntegerLinearSolutions::Family {
+            base_x,
+            base_y,
+            step_x,
+            step_y,
+        } = &result.solutions
+        else {
             panic!("expected family");
         };
         assert_eq!((step_x, step_y), (&i(dx), &i(dy)));
@@ -55,6 +61,9 @@ fn rejects_nonprimitive_direction_wrong_base_and_missing_case() {
     bad = good;
     bad.solutions = IntegerLinearSolutions::Empty;
     assert!(verify_linear_diophantine(&ctx, &a, &b, &c, &bad).is_err());
-    let tiny = EvaluationContext::new(ResourceLimits { max_work_units: 0, ..ResourceLimits::default() });
+    let tiny = EvaluationContext::new(ResourceLimits {
+        max_work_units: 0,
+        ..ResourceLimits::default()
+    });
     assert!(solve_linear_diophantine(&tiny, &a, &b, &c).is_err());
 }

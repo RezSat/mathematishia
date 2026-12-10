@@ -779,8 +779,7 @@ fn verify_diophantine_with_meter(
                 evidence.solutions == IntegerLinearSolutions::AllPairs
             } else {
                 evidence.solutions == IntegerLinearSolutions::Empty
-            }
-        {
+            } {
             Ok(())
         } else {
             Err(invalid)
@@ -808,9 +807,7 @@ fn verify_diophantine_with_meter(
     admit(ctx, base_x, base_y)?;
     admit(ctx, step_x, step_y)?;
     // The canonical direction is primitive because a/g and b/g are coprime.
-    if *step_x != meter.divide(b, &bezout.gcd)?.0
-        || *step_y != -meter.divide(a, &bezout.gcd)?.0
-    {
+    if *step_x != meter.divide(b, &bezout.gcd)?.0 || *step_y != -meter.divide(a, &bezout.gcd)?.0 {
         return Err(invalid);
     }
     let ax = meter.mul(a, base_x)?;

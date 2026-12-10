@@ -17,6 +17,8 @@
 | Exact real polynomial/rational inequalities with degree-two factors and canonical interval unions | `crates/kernel/src/inequalities.rs` |
 | Generalized integer CRT and complete two-variable linear Diophantine families (Rust) | `crates/kernel/src/integer_congruence.rs` |
 | Exact integer/rational nth-root certificates (Rust, degrees 2–64) | `crates/kernel/src/exact_scalar.rs` |
+| Certified finite rational interval arithmetic, dyadic square-root enclosures, small-argument exp (Rust) | `crates/kernel/src/certified_interval.rs` |
+| Certified pi via Machin identity and real log on [1/2,2] (Rust) | `crates/kernel/src/certified_constants.rs` |
 | Cross-cancelled checked rational scalar operations (Rust) | `crates/kernel/src/checked_rational_arithmetic.rs` |
 | Checked integer Euclidean division, Bézout witnesses, modular inverses and signed powers (Rust) | `crates/kernel/src/integer_congruence.rs` |
 | Bounded signed integer factorization with checked prime powers and unresolved cofactors (Rust, magnitude ≤10^12) | `crates/kernel/src/integer_factorization.rs` |

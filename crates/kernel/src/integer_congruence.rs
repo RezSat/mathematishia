@@ -33,13 +33,13 @@ pub struct IntegerBezout {
     pub divisions: Vec<IntegerDivision>,
 }
 
-struct Meter {
+pub(crate) struct Meter {
     budget: WorkBudget,
     bits: u64,
 }
 
 impl Meter {
-    fn new(ctx: &EvaluationContext) -> Self {
+    pub(crate) fn new(ctx: &EvaluationContext) -> Self {
         let limits = ctx.limits();
         Self {
             budget: WorkBudget::new(limits),
@@ -47,7 +47,11 @@ impl Meter {
         }
     }
 
-    fn size(&self, bits: u64) -> Result<(), EvaluationError> {
+    pub(crate) fn charge(&mut self, units: u64) -> Result<(), EvaluationError> {
+        self.budget.charge(units)
+    }
+
+    pub(crate) fn size(&self, bits: u64) -> Result<(), EvaluationError> {
         if bits > self.bits {
             return Err(EvaluationError::Limit(
                 ResourceLimitKind::IntermediateScalarBits,
@@ -56,7 +60,7 @@ impl Meter {
         Ok(())
     }
 
-    fn mul(&mut self, a: &Integer, b: &Integer) -> Result<Integer, EvaluationError> {
+    pub(crate) fn mul(&mut self, a: &Integer, b: &Integer) -> Result<Integer, EvaluationError> {
         self.budget.charge(1)?;
         self.size(a.bit_len())?;
         self.size(b.bit_len())?;
@@ -67,19 +71,19 @@ impl Meter {
         Ok(a * b)
     }
 
-    fn sub(&mut self, a: &Integer, b: &Integer) -> Result<Integer, EvaluationError> {
+    pub(crate) fn sub(&mut self, a: &Integer, b: &Integer) -> Result<Integer, EvaluationError> {
         self.budget.charge(1)?;
         self.size(a.bit_len().max(b.bit_len()).saturating_add(1))?;
         Ok(a - b)
     }
 
-    fn add(&mut self, a: &Integer, b: &Integer) -> Result<Integer, EvaluationError> {
+    pub(crate) fn add(&mut self, a: &Integer, b: &Integer) -> Result<Integer, EvaluationError> {
         self.budget.charge(1)?;
         self.size(a.bit_len().max(b.bit_len()).saturating_add(1))?;
         Ok(a + b)
     }
 
-    fn divide(&mut self, a: &Integer, b: &Integer) -> Result<(Integer, Integer), EvaluationError> {
+    pub(crate) fn divide(&mut self, a: &Integer, b: &Integer) -> Result<(Integer, Integer), EvaluationError> {
         self.budget.charge(1)?;
         self.size(a.bit_len())?;
         self.size(b.bit_len())?;

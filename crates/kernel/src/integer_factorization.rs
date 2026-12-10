@@ -52,6 +52,9 @@ fn admit(ctx: &EvaluationContext, input: &Integer) -> Result<(i8, u64), IntegerF
     if input.is_zero() {
         return Err(IntegerFactorizationError::ZeroInput);
     }
+    if input.bit_len() > 40 {
+        return Err(IntegerFactorizationError::UnsupportedMagnitude);
+    }
     let n = input
         .try_i64()
         .ok_or(IntegerFactorizationError::UnsupportedMagnitude)?;
@@ -66,6 +69,9 @@ fn admit(ctx: &EvaluationContext, input: &Integer) -> Result<(i8, u64), IntegerF
 // overflow and uses no floating square root. All products are bounded by
 // the original magnitude before multiplication.
 fn bounded_positive(n: &Integer, maximum: u64) -> Result<u64, IntegerFactorizationError> {
+    if n.bit_len() > 40 {
+        return Err(IntegerFactorizationError::InvalidCertificate);
+    }
     let value = n
         .try_i64()
         .and_then(|v| u64::try_from(v).ok())
@@ -88,7 +94,7 @@ fn is_prime(n: u64, budget: &mut WorkBudget) -> Result<bool, EvaluationError> {
     let mut d = 2;
     while d <= n / d {
         budget.charge(1)?;
-        if n % d == 0 {
+        if n.is_multiple_of(d) {
             return Ok(false);
         }
         d = next_divisor(d);
@@ -121,7 +127,7 @@ pub fn factor_integer(
             }
             budget.charge(1)?;
             search -= 1;
-            if n % d != 0 {
+            if !n.is_multiple_of(d) {
                 break;
             }
             n /= d;
@@ -188,7 +194,7 @@ fn verify_with_budget(
     for factor in &evidence.factors {
         budget.charge(1)?;
         let p = bounded_positive(&factor.prime, magnitude)?;
-        if p <= previous || factor.exponent == 0 || factor.exponent > 40 || residual % p == 0 {
+        if p <= previous || factor.exponent == 0 || factor.exponent > 40 || residual.is_multiple_of(p) {
             return Err(invalid);
         }
         if !is_prime(p, budget)? {

@@ -7,7 +7,8 @@ use mathematishia_kernel::{
 #[test]
 fn signed_complete_factorizations() {
     let ctx = EvaluationContext::default();
-    let cases: &[(i64, i8, &[(u64, u32)])] = &[
+    type Case = (i64, i8, &'static [(u64, u32)]);
+    let cases: &[Case] = &[
         (-360, -1, &[(2, 3), (3, 2), (5, 1)]),
         (1, 1, &[]),
         (-1, -1, &[]),

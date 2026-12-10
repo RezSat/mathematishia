@@ -124,6 +124,14 @@ pub fn pi_enclosure(
                 interval,
             };
             admit_interval(ctx, &result.interval)?;
+            for value in [
+                &result.atan_one_fifth.partial_sum,
+                &result.atan_one_fifth.next_term,
+                &result.atan_one_over_239.partial_sum,
+                &result.atan_one_over_239.next_term,
+            ] {
+                ctx.check_rational(value)?;
+            }
             verify_pi_with_meter(&mut meter, width, &result)?;
             return Ok(result);
         }
@@ -197,10 +205,13 @@ fn admit_log(ctx: &EvaluationContext, x: &Rational, width: &Rational) -> Result<
     if x.numerator() <= &mathema::Integer::zero() {
         return Err(IntervalError::Undefined);
     }
-    let mut meter = Meter::new(ctx);
-    let half = fraction(&mut meter, 2)?;
-    if compare(&mut meter, x, &half)? == Ordering::Less
-        || compare(&mut meter, x, &integer(2))? == Ordering::Greater
+    Ok(())
+}
+
+fn check_log_domain(meter: &mut Meter, x: &Rational) -> Result<(), IntervalError> {
+    let half = fraction(meter, 2)?;
+    if compare(meter, x, &half)? == Ordering::Less
+        || compare(meter, x, &integer(2))? == Ordering::Greater
     {
         return Err(IntervalError::UnsupportedDomain);
     }
@@ -258,6 +269,7 @@ pub fn log_near_one_enclosure(
 ) -> Result<LogEnclosure, IntervalError> {
     admit_log(ctx, x, width)?;
     let mut meter = Meter::new(ctx);
+    check_log_domain(&mut meter, x)?;
     let z = log_ratio(&mut meter, x)?;
     let square = rop(&mut meter, &z, &z, CheckedRationalOp::Multiply)?;
     let mut power = z.clone();
@@ -274,9 +286,14 @@ pub fn log_near_one_enclosure(
                     interval,
                 };
                 admit_interval(ctx, &result.interval)?;
+                ctx.check_rational(&result.partial_sum)?;
+                ctx.check_rational(&result.tail_bound)?;
                 verify_log_with_meter(&mut meter, x, width, &result)?;
                 return Ok(result);
             }
+        }
+        if terms == 256 {
+            break;
         }
         let term = log_term(&mut meter, &power, terms)?;
         sum = rop(&mut meter, &sum, &term, CheckedRationalOp::Add)?;
@@ -325,5 +342,7 @@ pub fn verify_log_near_one_enclosure(
     admit_interval(ctx, &evidence.interval)?;
     ctx.check_rational(&evidence.partial_sum)?;
     ctx.check_rational(&evidence.tail_bound)?;
-    verify_log_with_meter(&mut Meter::new(ctx), x, width, evidence)
+    let mut meter = Meter::new(ctx);
+    check_log_domain(&mut meter, x)?;
+    verify_log_with_meter(&mut meter, x, width, evidence)
 }

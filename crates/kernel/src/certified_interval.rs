@@ -455,8 +455,13 @@ pub fn exp_small_enclosure(
                 interval,
             };
             admit_interval(ctx, &result.interval)?;
+            ctx.check_rational(&result.partial_sum)?;
+            ctx.check_rational(&result.tail_bound)?;
             verify_exp_with_meter(&mut meter, x, width, &result)?;
             return Ok(result);
+        }
+        if degree == 256 {
+            break;
         }
         sum = rop(&mut meter, &sum, &next, CheckedRationalOp::Add)?;
         term = next;

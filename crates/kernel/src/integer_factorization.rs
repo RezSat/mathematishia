@@ -194,7 +194,11 @@ fn verify_with_budget(
     for factor in &evidence.factors {
         budget.charge(1)?;
         let p = bounded_positive(&factor.prime, magnitude)?;
-        if p <= previous || factor.exponent == 0 || factor.exponent > 40 || residual.is_multiple_of(p) {
+        if p <= previous
+            || factor.exponent == 0
+            || factor.exponent > 40
+            || residual.is_multiple_of(p)
+        {
             return Err(invalid);
         }
         if !is_prime(p, budget)? {

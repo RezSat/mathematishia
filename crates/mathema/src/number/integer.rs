@@ -53,6 +53,26 @@ impl Integer {
         (remainder.sign() == Sign::NoSign).then_some(Self(quotient))
     }
 
+    /// Euclidean quotient and remainder: a = d*q + r, 0 <= r < |d|.
+    /// Returns None for a zero divisor. Unlike truncating division, the
+    /// remainder is nonnegative even when either operand is negative.
+    pub fn div_rem_euclidean(&self, divisor: &Self) -> Option<(Self, Self)> {
+        if divisor.is_zero() {
+            return None;
+        }
+        let (mut quotient, mut remainder) = self.0.div_rem(&divisor.0);
+        if remainder.sign() == Sign::Minus {
+            if divisor.0.sign() == Sign::Minus {
+                quotient += 1u8;
+                remainder -= &divisor.0;
+            } else {
+                quotient -= 1u8;
+                remainder += &divisor.0;
+            }
+        }
+        Some((Self(quotient), Self(remainder)))
+    }
+
     /// Canonical residue modulo a positive arbitrary-precision integer.
     pub fn modulo_positive(&self, modulus: &Self) -> Option<Self> {
         if modulus <= &Self::zero() {

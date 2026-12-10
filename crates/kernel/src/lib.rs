@@ -32,6 +32,7 @@ mod hensel_lift;
 mod inequalities;
 mod integration;
 mod integration_dispatch;
+mod integer_congruence;
 mod limits;
 mod linear_system_expr;
 mod modular_irreducibility;
@@ -146,6 +147,10 @@ pub use conditional_rewrite::{
     verify_composite_inverse_step,
 };
 pub use context::{EvaluationContext, EvaluationError, ResourceLimitKind, ResourceLimits};
+pub use integer_congruence::{
+    IntegerBezout, IntegerCongruenceError, IntegerDivision, integer_extended_gcd,
+    verify_integer_bezout,
+};
 pub use derivation_render::{
     DerivationRenderError, RenderedClaim, RenderedConclusion, RenderedCondition,
     RenderedDerivation, RenderedLine, RenderedStatement, RenderedStep, render_linear_solution,

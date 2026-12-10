@@ -10,6 +10,7 @@ pub enum IntegerCongruenceError {
     Evaluation(EvaluationError),
     InvalidCertificate,
     InvalidModulus,
+    InvalidInput,
 }
 
 impl From<EvaluationError> for IntegerCongruenceError {
@@ -49,6 +50,13 @@ impl Meter {
 
     pub(crate) fn charge(&mut self, units: u64) -> Result<(), EvaluationError> {
         self.budget.charge(units)
+    }
+
+    pub(crate) fn gcd(&mut self, a: &Integer, b: &Integer) -> Result<Integer, EvaluationError> {
+        self.charge(1)?;
+        self.size(a.bit_len())?;
+        self.size(b.bit_len())?;
+        Ok(a.gcd(b))
     }
 
     pub(crate) fn size(&self, bits: u64) -> Result<(), EvaluationError> {
@@ -521,6 +529,290 @@ fn verify_power(
     let value = evidence.value.as_ref().ok_or(invalid)?;
     meter.size(value.bit_len())?;
     if !n.is_zero() || value != &r {
+        return Err(invalid);
+    }
+    Ok(())
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct IntegerCongruence {
+    pub residue: Integer,
+    pub modulus: Integer,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct CrtStep {
+    pub bezout: IntegerBezout,
+    /// None proves inconsistency at this intersection.
+    pub combined: Option<IntegerCongruence>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct IntegerCrt {
+    /// The unique canonical coset modulo the LCM, or an empty intersection.
+    pub solution: Option<IntegerCongruence>,
+    pub steps: Vec<CrtStep>,
+}
+
+fn admit_crt(
+    ctx: &EvaluationContext,
+    inputs: &[IntegerCongruence],
+) -> Result<(), IntegerCongruenceError> {
+    if !(2..=16).contains(&inputs.len()) {
+        return Err(IntegerCongruenceError::InvalidInput);
+    }
+    for input in inputs {
+        if input.modulus <= Integer::zero() {
+            return Err(IntegerCongruenceError::InvalidModulus);
+        }
+        admit(ctx, &input.residue, &input.modulus)?;
+    }
+    Ok(())
+}
+
+fn normalize_congruence(
+    meter: &mut Meter,
+    input: &IntegerCongruence,
+) -> Result<IntegerCongruence, EvaluationError> {
+    Ok(IntegerCongruence {
+        residue: meter.divide(&input.residue, &input.modulus)?.1,
+        modulus: input.modulus.clone(),
+    })
+}
+
+/// Intersect two to sixteen exact integer congruences, including noncoprime
+/// moduli and modulus one. Each intersection carries a checked gcd witness.
+pub fn solve_integer_crt(
+    ctx: &EvaluationContext,
+    inputs: &[IntegerCongruence],
+) -> Result<IntegerCrt, IntegerCongruenceError> {
+    admit_crt(ctx, inputs)?;
+    let mut meter = Meter::new(ctx);
+    let mut current = normalize_congruence(&mut meter, &inputs[0])?;
+    let mut steps = Vec::new();
+    let mut inconsistent = false;
+    for input in &inputs[1..] {
+        let next = normalize_congruence(&mut meter, input)?;
+        let cap = admit(ctx, &current.modulus, &next.modulus)?;
+        let bezout = generate_bezout(&current.modulus, &next.modulus, cap, &mut meter)?;
+        let delta = meter.sub(&next.residue, &current.residue)?;
+        let (delta_g, remainder) = meter.divide(&delta, &bezout.gcd)?;
+        if !remainder.is_zero() {
+            steps.push(CrtStep {
+                bezout,
+                combined: None,
+            });
+            inconsistent = true;
+            break;
+        }
+        let reduced_n = meter.divide(&next.modulus, &bezout.gcd)?.0;
+        let period = meter.mul(&current.modulus, &reduced_n)?;
+        let multiplier = meter.mul(&delta_g, &bezout.u)?;
+        let t = meter.divide(&multiplier, &reduced_n)?.1;
+        let offset = meter.mul(&current.modulus, &t)?;
+        let representative = meter.add(&current.residue, &offset)?;
+        current = IntegerCongruence {
+            residue: meter.divide(&representative, &period)?.1,
+            modulus: period,
+        };
+        admit(ctx, &current.residue, &current.modulus)?;
+        steps.push(CrtStep {
+            bezout,
+            combined: Some(current.clone()),
+        });
+    }
+    let result = IntegerCrt {
+        solution: if inconsistent { None } else { Some(current) },
+        steps,
+    };
+    verify_crt_with_meter(ctx, inputs, &result, &mut meter)?;
+    Ok(result)
+}
+
+pub fn verify_integer_crt(
+    ctx: &EvaluationContext,
+    inputs: &[IntegerCongruence],
+    evidence: &IntegerCrt,
+) -> Result<(), IntegerCongruenceError> {
+    admit_crt(ctx, inputs)?;
+    verify_crt_with_meter(ctx, inputs, evidence, &mut Meter::new(ctx))
+}
+
+fn verify_crt_with_meter(
+    ctx: &EvaluationContext,
+    inputs: &[IntegerCongruence],
+    evidence: &IntegerCrt,
+    meter: &mut Meter,
+) -> Result<(), IntegerCongruenceError> {
+    let invalid = IntegerCongruenceError::InvalidCertificate;
+    meter.charge(1)?;
+    if evidence.steps.is_empty() || evidence.steps.len() >= inputs.len() {
+        return Err(invalid);
+    }
+    let mut current = normalize_congruence(meter, &inputs[0])?;
+    for (index, (input, step)) in inputs[1..].iter().zip(&evidence.steps).enumerate() {
+        let next = normalize_congruence(meter, input)?;
+        let cap = admit(ctx, &current.modulus, &next.modulus)?;
+        verify_with_meter(&current.modulus, &next.modulus, &step.bezout, cap, meter)?;
+        let delta = meter.sub(&next.residue, &current.residue)?;
+        let (_, remainder) = meter.divide(&delta, &step.bezout.gcd)?;
+        if !remainder.is_zero() {
+            return if step.combined.is_none()
+                && evidence.solution.is_none()
+                && index + 1 == evidence.steps.len()
+            {
+                Ok(())
+            } else {
+                Err(invalid)
+            };
+        }
+        let combined = step.combined.as_ref().ok_or(invalid)?;
+        admit(ctx, &combined.residue, &combined.modulus)?;
+        let reduced_n = meter.divide(&next.modulus, &step.bezout.gcd)?.0;
+        let period = meter.mul(&current.modulus, &reduced_n)?;
+        if combined.modulus != period
+            || combined.residue < Integer::zero()
+            || combined.residue >= period
+            || meter.divide(&combined.residue, &current.modulus)?.1 != current.residue
+            || meter.divide(&combined.residue, &next.modulus)?.1 != next.residue
+        {
+            return Err(invalid);
+        }
+        current = combined.clone();
+    }
+    if evidence.steps.len() + 1 != inputs.len() || evidence.solution.as_ref() != Some(&current) {
+        return Err(invalid);
+    }
+    Ok(())
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum IntegerLinearSolutions {
+    Empty,
+    AllPairs,
+    /// (x,y)=(base_x,base_y)+t*(step_x,step_y), t in Z.
+    Family {
+        base_x: Integer,
+        base_y: Integer,
+        step_x: Integer,
+        step_y: Integer,
+    },
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct LinearDiophantine {
+    pub solutions: IntegerLinearSolutions,
+    pub bezout: Option<IntegerBezout>,
+}
+
+/// Complete two-variable linear integer equation ax+by=c.
+pub fn solve_linear_diophantine(
+    ctx: &EvaluationContext,
+    a: &Integer,
+    b: &Integer,
+    c: &Integer,
+) -> Result<LinearDiophantine, IntegerCongruenceError> {
+    let cap = admit(ctx, a, b)?;
+    admit(ctx, c, c)?;
+    let mut meter = Meter::new(ctx);
+    let result = if a.is_zero() && b.is_zero() {
+        LinearDiophantine {
+            solutions: if c.is_zero() {
+                IntegerLinearSolutions::AllPairs
+            } else {
+                IntegerLinearSolutions::Empty
+            },
+            bezout: None,
+        }
+    } else {
+        let bezout = generate_bezout(a, b, cap, &mut meter)?;
+        let (scale, remainder) = meter.divide(c, &bezout.gcd)?;
+        let solutions = if remainder.is_zero() {
+            let base_x = meter.mul(&bezout.u, &scale)?;
+            let base_y = meter.mul(&bezout.v, &scale)?;
+            let step_x = meter.divide(b, &bezout.gcd)?.0;
+            let step_y = -meter.divide(a, &bezout.gcd)?.0;
+            IntegerLinearSolutions::Family {
+                base_x,
+                base_y,
+                step_x,
+                step_y,
+            }
+        } else {
+            IntegerLinearSolutions::Empty
+        };
+        LinearDiophantine {
+            solutions,
+            bezout: Some(bezout),
+        }
+    };
+    verify_diophantine_with_meter(ctx, a, b, c, &result, cap, &mut meter)?;
+    Ok(result)
+}
+
+pub fn verify_linear_diophantine(
+    ctx: &EvaluationContext,
+    a: &Integer,
+    b: &Integer,
+    c: &Integer,
+    evidence: &LinearDiophantine,
+) -> Result<(), IntegerCongruenceError> {
+    let cap = admit(ctx, a, b)?;
+    admit(ctx, c, c)?;
+    verify_diophantine_with_meter(ctx, a, b, c, evidence, cap, &mut Meter::new(ctx))
+}
+
+fn verify_diophantine_with_meter(
+    ctx: &EvaluationContext,
+    a: &Integer,
+    b: &Integer,
+    c: &Integer,
+    evidence: &LinearDiophantine,
+    cap: u64,
+    meter: &mut Meter,
+) -> Result<(), IntegerCongruenceError> {
+    let invalid = IntegerCongruenceError::InvalidCertificate;
+    meter.charge(1)?;
+    if a.is_zero() && b.is_zero() {
+        return if evidence.bezout.is_none()
+            && if c.is_zero() {
+                evidence.solutions == IntegerLinearSolutions::AllPairs
+            } else {
+                evidence.solutions == IntegerLinearSolutions::Empty
+            } {
+            Ok(())
+        } else {
+            Err(invalid)
+        };
+    }
+    let bezout = evidence.bezout.as_ref().ok_or(invalid)?;
+    verify_with_meter(a, b, bezout, cap, meter)?;
+    let (_, remainder) = meter.divide(c, &bezout.gcd)?;
+    if !remainder.is_zero() {
+        return if evidence.solutions == IntegerLinearSolutions::Empty {
+            Ok(())
+        } else {
+            Err(invalid)
+        };
+    }
+    let IntegerLinearSolutions::Family {
+        base_x,
+        base_y,
+        step_x,
+        step_y,
+    } = &evidence.solutions
+    else {
+        return Err(invalid);
+    };
+    admit(ctx, base_x, base_y)?;
+    admit(ctx, step_x, step_y)?;
+    // The canonical direction is primitive because a/g and b/g are coprime.
+    if *step_x != meter.divide(b, &bezout.gcd)?.0 || *step_y != -meter.divide(a, &bezout.gcd)?.0 {
+        return Err(invalid);
+    }
+    let ax = meter.mul(a, base_x)?;
+    let by = meter.mul(b, base_y)?;
+    if &meter.add(&ax, &by)? != c {
         return Err(invalid);
     }
     Ok(())

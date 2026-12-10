@@ -30,6 +30,7 @@ mod groebner;
 mod guarded_rewrite;
 mod hensel_lift;
 mod inequalities;
+mod integer_congruence;
 mod integration;
 mod integration_dispatch;
 mod limits;
@@ -197,6 +198,11 @@ pub use hensel_lift::{
 pub use inequalities::{
     ComparisonOperator, InequalityCriticalPoint, InequalityError, InequalityResult, RealBound,
     RealInterval, solve_rational_inequality, verify_inequality_result,
+};
+pub use integer_congruence::{
+    IntegerBezout, IntegerCongruenceError, IntegerDivision, ModularInverse, ModularPower,
+    ModularPowerStep, integer_extended_gcd, integer_modular_inverse, integer_modular_power,
+    verify_integer_bezout, verify_integer_modular_inverse, verify_integer_modular_power,
 };
 pub use integration::{DefinitePolynomialIntegral, IntegrationError, PolynomialPrimitive};
 pub use integration_dispatch::{

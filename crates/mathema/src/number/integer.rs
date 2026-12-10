@@ -7,8 +7,8 @@ use num_integer::Integer as _;
 
 /// An exact, arbitrary-precision integer.
 ///
-/// Arithmetic accepts two owned values or two borrowed values. Integer division
-/// is intentionally absent until its semantics are defined.
+/// Arithmetic accepts two owned values or two borrowed values. Implicit integer division
+/// is intentionally absent; explicitly named division methods define their semantics.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Integer(pub(super) BigInt);
 
@@ -51,6 +51,26 @@ impl Integer {
         }
         let (quotient, remainder) = self.0.div_rem(&divisor.0);
         (remainder.sign() == Sign::NoSign).then_some(Self(quotient))
+    }
+
+    /// Euclidean quotient and remainder: a = d*q + r, 0 <= r < |d|.
+    /// Returns None for a zero divisor. Unlike truncating division, the
+    /// remainder is nonnegative even when either operand is negative.
+    pub fn div_rem_euclidean(&self, divisor: &Self) -> Option<(Self, Self)> {
+        if divisor.is_zero() {
+            return None;
+        }
+        let (mut quotient, mut remainder) = self.0.div_rem(&divisor.0);
+        if remainder.sign() == Sign::Minus {
+            if divisor.0.sign() == Sign::Minus {
+                quotient += 1u8;
+                remainder -= &divisor.0;
+            } else {
+                quotient -= 1u8;
+                remainder += &divisor.0;
+            }
+        }
+        Some((Self(quotient), Self(remainder)))
     }
 
     /// Canonical residue modulo a positive arbitrary-precision integer.

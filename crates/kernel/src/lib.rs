@@ -14,6 +14,7 @@ mod analytic_semantics;
 mod assumptions;
 mod budget;
 mod calculus_rule_checks;
+mod checked_rational_arithmetic;
 mod conditional_rewrite;
 mod context;
 mod derivation_render;
@@ -22,6 +23,7 @@ mod domain_operations;
 mod elementary_arithmetic;
 mod elementary_integration;
 mod exact_matrix;
+mod exact_scalar;
 mod expand_polynomial;
 mod extended_gcd;
 mod extension_minimal;
@@ -144,6 +146,10 @@ pub use calculus_rule_checks::{
     RationalCalculusCertificate, RationalCalculusError, RationalCalculusRelation,
     certify_rational_calculus, verify_rational_calculus,
 };
+pub use checked_rational_arithmetic::{
+    CheckedRationalError, CheckedRationalOp, checked_rational_arithmetic,
+    verify_checked_rational_arithmetic,
+};
 pub use conditional_rewrite::{
     ConditionEvidence, ConditionalRewriteOutcome, ConditionalRewriteStep,
     ConditionalRewriteVerificationError, ConditionalRuleId, cancel_composite_inverse_once,
@@ -173,6 +179,11 @@ pub use elementary_integration::{
 pub use exact_matrix::{
     ExactMatrix, ExactVector, LinearSystemSolution, MatrixError, ReducedMatrix, VectorError,
     verify_linear_system_vector, verify_matrix_inverse,
+};
+pub use exact_scalar::{
+    ExactRootError, IntegerNthRoot, RationalNthRoot, checked_rational_division, integer_nth_root,
+    rational_nth_root, verify_checked_rational_division, verify_integer_nth_root,
+    verify_rational_nth_root,
 };
 pub use expand_polynomial::{
     PolynomialExpansion, PolynomialExpansionError, PolynomialExpansionOutcome, expand_polynomial,
@@ -206,9 +217,11 @@ pub use inequalities::{
     RealInterval, solve_rational_inequality, verify_inequality_result,
 };
 pub use integer_congruence::{
-    IntegerBezout, IntegerCongruenceError, IntegerDivision, ModularInverse, ModularPower,
-    ModularPowerStep, integer_extended_gcd, integer_modular_inverse, integer_modular_power,
-    verify_integer_bezout, verify_integer_modular_inverse, verify_integer_modular_power,
+    CrtStep, IntegerBezout, IntegerCongruence, IntegerCongruenceError, IntegerCrt, IntegerDivision,
+    IntegerLinearSolutions, LinearDiophantine, ModularInverse, ModularPower, ModularPowerStep,
+    integer_extended_gcd, integer_modular_inverse, integer_modular_power, solve_integer_crt,
+    solve_linear_diophantine, verify_integer_bezout, verify_integer_crt,
+    verify_integer_modular_inverse, verify_integer_modular_power, verify_linear_diophantine,
 };
 pub use integer_factorization::{
     IntegerFactorization, IntegerFactorizationError, IntegerPrimePower, factor_integer,

@@ -467,7 +467,9 @@ fn verify_power(
         _ => return Err(invalid),
     };
     let Some(base) = effective else {
-        return if evidence.value.is_none() && evidence.initial.is_none() && evidence.steps.is_empty()
+        return if evidence.value.is_none()
+            && evidence.initial.is_none()
+            && evidence.steps.is_empty()
         {
             Ok(())
         } else {

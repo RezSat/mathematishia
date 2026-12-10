@@ -86,3 +86,20 @@ fn cumulative_work_and_input_limits() {
         )))
     );
 }
+
+#[test]
+fn arbitrary_precision_and_forged_coefficient() {
+    let ctx = EvaluationContext::default();
+    let a = "340282366920938463463374607431768211456"
+        .parse::<Integer>()
+        .unwrap();
+    let b = Integer::from(3);
+    let good = integer_extended_gcd(&ctx, &a, &b).unwrap();
+    assert_eq!(good.gcd, Integer::one());
+    let mut bad = good.clone();
+    bad.v = &bad.v + &Integer::one();
+    assert!(verify_integer_bezout(&ctx, &a, &b, &bad).is_err());
+    bad = good;
+    bad.divisions[0].quotient = Integer::zero();
+    assert!(verify_integer_bezout(&ctx, &a, &b, &bad).is_err());
+}

@@ -105,7 +105,7 @@ fn add(
     normalized(meter, numerator, denominator)
 }
 
-fn compute(
+pub(crate) fn compute(
     meter: &mut Meter,
     a: &Rational,
     b: &Rational,

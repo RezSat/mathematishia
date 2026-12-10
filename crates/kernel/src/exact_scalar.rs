@@ -103,7 +103,7 @@ fn power_cmp(
     Ok(product.cmp(n))
 }
 
-fn generate(meter: &mut Meter, n: &Integer, k: u32) -> Result<IntegerNthRoot, ExactRootError> {
+pub(crate) fn generate(meter: &mut Meter, n: &Integer, k: u32) -> Result<IntegerNthRoot, ExactRootError> {
     let abs = magnitude(n);
     let mut low = Integer::zero();
     let mut high = Integer::one();

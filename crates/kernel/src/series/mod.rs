@@ -34,7 +34,12 @@ fn admit(ctx: &EvaluationContext, b: &mut WorkBudget, x: &Rational) -> Result<()
     Ok(())
 }
 
-fn polynomial(ctx: &EvaluationContext, b: &mut WorkBudget, p: &Poly, cap: usize) -> Result<(), Error> {
+fn polynomial(
+    ctx: &EvaluationContext,
+    b: &mut WorkBudget,
+    p: &Poly,
+    cap: usize,
+) -> Result<(), Error> {
     if p.degree().is_some_and(|d| d > cap) {
         return Err(Error::UnsupportedSize);
     }
@@ -83,7 +88,13 @@ pub fn taylor(
     let remainder = b.subtract(&shifted, &prefix)?;
     let full = b.add(&prefix, &remainder)?;
     require(translate(&mut b, &full, &(-center))? == *p)?;
-    require(remainder.coefficients().iter().take(order + 1).all(|x| *x == q(0)))?;
+    require(
+        remainder
+            .coefficients()
+            .iter()
+            .take(order + 1)
+            .all(|x| *x == q(0)),
+    )?;
     Ok(Taylor {
         coefficients,
         remainder,
@@ -106,7 +117,12 @@ pub fn finite_sum(
     let mut b = WorkBudget::new(ctx.limits());
     polynomial(ctx, &mut b, p, 16)?;
     for x in [low, high] {
-        if x.bit_len() > ctx.limits().max_scalar_bits.min(ctx.limits().max_intermediate_scalar_bits) {
+        if x.bit_len()
+            > ctx
+                .limits()
+                .max_scalar_bits
+                .min(ctx.limits().max_intermediate_scalar_bits)
+        {
             return Err(Error::UnsupportedSize);
         }
     }
@@ -160,7 +176,10 @@ pub fn geometric(
     admit(ctx, &mut b, a)?;
     admit(ctx, &mut b, ratio)?;
     if *a == q(0) {
-        return Ok(Geometric::Converges { sum: q(0), tail: q(0) });
+        return Ok(Geometric::Converges {
+            sum: q(0),
+            tail: q(0),
+        });
     }
     if ratio.numerator() >= ratio.denominator() || *ratio.numerator() <= -ratio.denominator() {
         return Ok(Geometric::Divergent);
@@ -244,7 +263,13 @@ fn finite_identities() {
     let sum = finite_sum(&c, &cube, &(-2).into(), &3.into()).unwrap();
     assert_eq!(sum.inclusive, q(27));
     assert_eq!(gamma(&c, 5), Ok(24.into()));
-    assert_eq!(beta(&c, 2, 3).unwrap(), Rational::new(1.into(), 12.into()).unwrap());
+    assert_eq!(
+        beta(&c, 2, 3).unwrap(),
+        Rational::new(1.into(), 12.into()).unwrap()
+    );
     assert_eq!(geometric(&c, &q(1), &(-q(1)), 0), Ok(Geometric::Divergent));
-    assert!(matches!(geometric(&c, &q(0), &q(2), 8), Ok(Geometric::Converges { .. })));
+    assert!(matches!(
+        geometric(&c, &q(0), &q(2), 8),
+        Ok(Geometric::Converges { .. })
+    ));
 }

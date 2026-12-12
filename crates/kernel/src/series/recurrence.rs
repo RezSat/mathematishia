@@ -83,7 +83,14 @@ impl Recurrence {
             if i < d {
                 require(values[i] == self.initial[i])?;
             }
-            require(*x == g.numerator.coefficients().get(i).cloned().unwrap_or_else(|| q(0)))?;
+            require(
+                *x == g
+                    .numerator
+                    .coefficients()
+                    .get(i)
+                    .cloned()
+                    .unwrap_or_else(|| q(0)),
+            )?;
         }
         Ok(())
     }

@@ -131,19 +131,35 @@ impl Complex {
     pub fn power(&self, ctx: &EvaluationContext, exponent: &Integer) -> Result<Self, Error> {
         let mut b = self.prepare(ctx)?;
         let bits = exponent.bit_len();
-        if bits > 256 || bits > ctx.limits().max_scalar_bits.min(ctx.limits().max_intermediate_scalar_bits) {
+        if bits > 256
+            || bits
+                > ctx
+                    .limits()
+                    .max_scalar_bits
+                    .min(ctx.limits().max_intermediate_scalar_bits)
+        {
             return Err(Error::UnsupportedSize);
         }
         if *self == z(0, 0) && exponent <= &Integer::zero() {
             return Err(Error::Undefined);
         }
         let negative = exponent < &Integer::zero();
-        let mut x = if negative { self.reciprocal(&mut b)? } else { self.clone() };
-        let mut n = if negative { -exponent } else { exponent.clone() };
+        let mut x = if negative {
+            self.reciprocal(&mut b)?
+        } else {
+            self.clone()
+        };
+        let mut n = if negative {
+            -exponent
+        } else {
+            exponent.clone()
+        };
         let mut result = z(1, 0);
         while !n.is_zero() {
             b.charge(1)?;
-            let (next, bit) = n.div_rem_euclidean(&Integer::from(2)).ok_or(Error::InvalidInput)?;
+            let (next, bit) = n
+                .div_rem_euclidean(&Integer::from(2))
+                .ok_or(Error::InvalidInput)?;
             if bit.is_one() {
                 result = result.product(&mut b, &x)?;
             }

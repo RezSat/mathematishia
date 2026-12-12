@@ -123,7 +123,10 @@ fn position(
 ) -> Result<std::cmp::Ordering, Error> {
     let left = b.subtract_scalar(x, lo)?;
     let right = b.subtract_scalar(hi, x)?;
-    Ok(left.numerator().min(right.numerator()).cmp(&Integer::zero()))
+    Ok(left
+        .numerator()
+        .min(right.numerator())
+        .cmp(&Integer::zero()))
 }
 
 /// Counterclockwise axis-aligned rectangle. Provide every distinct

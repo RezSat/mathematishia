@@ -50,7 +50,10 @@ fn field(m: &Table, zero: usize, unit: Option<usize>) -> Result<Vec<Option<usize
             }
         }
         if i != zero {
-            let j = row.iter().position(|&x| x == one).ok_or(FieldFailure::NonUnit(i))?;
+            let j = row
+                .iter()
+                .position(|&x| x == one)
+                .ok_or(FieldFailure::NonUnit(i))?;
             inverses[i] = Some(j);
         }
     }

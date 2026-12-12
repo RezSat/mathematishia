@@ -44,6 +44,7 @@ mod integration;
 mod integration_dispatch;
 mod limits;
 mod linear_system_expr;
+pub mod logic;
 mod modular_irreducibility;
 mod modular_reconstruction;
 mod multivariate_derivation;

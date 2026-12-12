@@ -136,3 +136,21 @@ but GitHub reported required Windows PR check still running at merge attempt.
 work/discrete-optimization-185 MAT-DIS-1301/1302 builds on #197. Bounded
 Held-Karp with independent suffix minimization, 0/1 exact weight bound and
 subset residual checks. Pending CI and broader MAT-OPT prerequisites.
+
+### Graph enumeration — #185
+#197 merged bfba42b597ba6a781e1e4b6b0a6688ed28a3bc3a after 49014017045.
+MAT-DIS-1001/1201 work/graph-enumeration-185 follows #198 c0f5b6fe.
+DSATUR, bounded symmetry-reduced coloring refutations, Kirchhoff weighted
+sums by exact LDL factor or zero cut. Native only, matrix audit and
+acceptance pending. Follow #185 for exact heads and CI.
+
+### Integration — #185
+#198 c0f5b6feecdadb5a61934cac59f1856d98b08800 passed CI 49014395707,
+merged d8faf5cc2b9af92712bffc847e60c8e9a49e87d9. #200 work/propositional-185
+aa1d7a23ab2fd9164b1d9728fdde8ec909d20390 merged 07deadfa642b83b6a9d120b114c929cc221b24f1.
+Correction: #200 included only the unexported coloring file due to wrong
+worktree selection. Its CI 49014766665 does not validate logic or coloring.
+#199 actually exports coloring and includes MAT-ADV-0401/MAT-DIS-1202
+logic and scalar admission regressions. No local
+cargo, no post-merge CI confirmation or formal acceptance. Issue #185
+records exact candidate heads and outstanding work.

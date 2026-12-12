@@ -128,3 +128,11 @@ MAT-DIS-0301/0901/0902 on work/graph-certificates-185, based on #196
 Kruskal forests, topological order/cycle, signed paths, SCC and unit
 residual matching. Requires foundation integration and exact candidate CI.
 Refuse over-budget results. See #185 for PR heads and acceptance state.
+
+### Dynamic programming — #185
+#196 merged a7f6133f40a659da58873a4607574da1076ae396 after 49013695321.
+#197 at 085c393ce2a8f08e98382277faadc2d0f60546b2 passed 49014017045
+but GitHub reported required Windows PR check still running at merge attempt.
+work/discrete-optimization-185 MAT-DIS-1301/1302 builds on #197. Bounded
+Held-Karp with independent suffix minimization, 0/1 exact weight bound and
+subset residual checks. Pending CI and broader MAT-OPT prerequisites.

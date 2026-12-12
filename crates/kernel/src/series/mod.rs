@@ -5,14 +5,15 @@ use mathema::{Integer, Rational};
 
 pub mod bounds;
 pub mod formal;
-pub mod recurrence;
 pub mod reconstruction;
+pub mod recurrence;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Error {
     InvalidInput,
     InvalidCertificate,
     UnsupportedSize,
+    UnsupportedAnsatz,
     Evaluation(EvaluationError),
 }
 

@@ -201,12 +201,15 @@ pub fn search(
     let mut rows = Vec::new();
     let mut target = Vec::new();
     for i in 0..len {
-        let row = columns.iter().map(|p| coefficient(p.coefficients(), i)).collect();
+        let row = columns
+            .iter()
+            .map(|p| coefficient(p.coefficients(), i))
+            .collect();
         rows.push(row);
         target.push(coefficient(rhs.coefficients(), i));
     }
     let proof = system(&mut b, &rows, &target)?;
-    let x = particular(&proof).ok_or(Error::UnsupportedSize)?;
+    let x = particular(&proof).ok_or(Error::UnsupportedAnsatz)?;
     let primitive = Fraction {
         numerator: Poly::new(x.to_vec()),
         denominator: denominator.clone(),
@@ -235,4 +238,27 @@ fn formal_and_finite() {
     assert_eq!(answer, Rational::new(3.into(), 4.into()).unwrap());
     assert!(telescope(&c, &f, &g, 0, 3).is_err());
     assert_eq!(telescope(&c, &f, &g, 2, 1), Ok(q(0)));
+}
+
+#[test]
+fn original_exclusions_survive_cancellation() {
+    let c = EvaluationContext::default();
+    let one = Poly::new(vec![q(1)]);
+    let x = Poly::new(vec![q(0), q(1)]);
+    let f = Fraction {
+        numerator: x.clone(),
+        denominator: x.clone(),
+    };
+    let g = Fraction {
+        numerator: x.clone(),
+        denominator: one.clone(),
+    };
+    assert_eq!(telescope(&c, &f, &g, 0, 1), Err(Error::InvalidInput));
+    assert_eq!(telescope(&c, &f, &g, 1, 2), Ok(q(2)));
+    let pole = Fraction {
+        numerator: Poly::new(vec![q(0), q(0), q(1)]),
+        denominator: x,
+    };
+    assert_eq!(telescope(&c, &f, &pole, -2, -1), Err(Error::InvalidInput));
+    assert_eq!(pade(&c, &[], usize::MAX, 1), Err(Error::UnsupportedSize));
 }

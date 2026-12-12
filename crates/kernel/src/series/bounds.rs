@@ -95,7 +95,9 @@ pub fn p_series(
 }
 
 fn nonnegative(p: &Poly) -> bool {
-    p.coefficients().iter().all(|x| x.numerator() >= &Integer::zero())
+    p.coefficients()
+        .iter()
+        .all(|x| x.numerator() >= &Integer::zero())
 }
 
 /// Given a_N and the exact recurrence a_(k+1)=P(k)/Q(k) a_k,
@@ -138,7 +140,11 @@ pub fn ratio_bound(
 }
 
 fn abs(x: &Rational) -> Rational {
-    if x.numerator() < &Integer::zero() { -x } else { x.clone() }
+    if x.numerator() < &Integer::zero() {
+        -x
+    } else {
+        x.clone()
+    }
 }
 
 fn integrate(b: &mut WorkBudget, p: &Poly) -> Result<Poly, Error> {
@@ -260,15 +266,37 @@ fn bounds_and_endpoints() {
     let s = euler_maclaurin(&c, &p, 1, 3, 2).unwrap();
     assert_eq!((s.lower, s.upper), (q(14), q(14)));
     let b = bernoulli(&c, 4).unwrap();
-    assert_eq!(b.coefficients()[0], Rational::new((-1).into(), 30.into()).unwrap());
+    assert_eq!(
+        b.coefficients()[0],
+        Rational::new((-1).into(), 30.into()).unwrap()
+    );
     let Convergence::Convergent { tail, .. } = p_series(&c, 2, 10, false).unwrap() else {
         panic!("expected p-series convergence");
     };
     assert_eq!(tail.lower, Rational::new(1.into(), 11.into()).unwrap());
     assert_eq!(tail.upper, Rational::new(1.into(), 10.into()).unwrap());
-    assert_eq!(p_series(&c, 1, 1, false), Ok(Convergence::HarmonicDivergence));
+    assert_eq!(
+        p_series(&c, 1, 1, false),
+        Ok(Convergence::HarmonicDivergence)
+    );
     let d = Poly::new(vec![q(2), q(2)]);
     let n = Poly::new(vec![q(1), q(1)]);
     let half = Rational::new(1.into(), 2.into()).unwrap();
     assert_eq!(ratio_bound(&c, &q(1), &n, &d, 0, &half), Ok(Some(q(2))));
+}
+
+#[test]
+fn reject_unproven_ratio_and_check_tail_sign() {
+    let c = EvaluationContext::default();
+    let d = Poly::new(vec![q(1), -q(1)]);
+    let p = Poly::zero();
+    assert_eq!(ratio_bound(&c, &q(1), &p, &d, 0, &q(0)), Ok(None));
+    assert_eq!(ratio_bound(&c, &q(1), &p, &d, 1, &q(0)), Ok(None));
+    let result = p_series(&c, 1, 3, true).unwrap();
+    let Convergence::Convergent { absolute, tail, .. } = result else {
+        panic!("expected conditional convergence");
+    };
+    assert!(!absolute);
+    assert_eq!(tail.upper, q(0));
+    assert_eq!(tail.lower, Rational::new((-1).into(), 4.into()).unwrap());
 }

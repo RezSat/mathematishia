@@ -182,3 +182,12 @@ work/distribution-tests-185 6d0a85aa452d3dc2af500005bf378c172e4afeb6
 after rustfmt fixes precedes work/planar-geometry-185 MAT-GEO-0102/0103,
 0301/0303/0304/0501. Native geometry and transform witnesses only.
 No automatic public interface or status changes. Integration tracked on #185.
+
+### Geometry extensions — #185
+#203 6d0a85aa452d3dc2af500005bf378c172e4afeb6 passed 49016170474 and
+validation, merged 0cfe9216d7e6afc5a84e281580bf816a2a93f14c. #204
+work/planar-geometry-185 9542a54d8c829f768423e8a1dd43a237f2650eeb
+after enum-size fix. work/geometry-extensions-185 MAT-GEO-0302/0401,
+0701/0702/0901 adds circle/plane incidence, hull, point location,
+convex clipping and replayable ears. Simple polygon validation retains
+128-vertex cap. #185 tracks actual checks and any integration dependencies.

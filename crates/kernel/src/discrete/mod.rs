@@ -5,8 +5,10 @@ use crate::{EvaluationContext, EvaluationError};
 use mathema::{Integer, Rational};
 
 pub mod flow;
+pub mod forest;
 pub mod group;
 pub mod paths;
+pub mod structure;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Error {

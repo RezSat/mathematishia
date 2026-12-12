@@ -1,9 +1,11 @@
 //! Multiplicative integer functions from complete certified prime powers.
-use mathema::Integer;
 use crate::integer_congruence::Meter;
 use crate::integer_factor_search::verify_search;
 use crate::prime_certificates::admit;
-use crate::{EvaluationContext, EvaluationError, PrimeError, ResourceLimitKind, SearchFactorization};
+use crate::{
+    EvaluationContext, EvaluationError, PrimeError, ResourceLimitKind, SearchFactorization,
+};
+use mathema::Integer;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ArithmeticFunctions {
@@ -22,10 +24,14 @@ pub enum ArithmeticFunctionError {
     Evaluation(EvaluationError),
 }
 impl From<PrimeError> for ArithmeticFunctionError {
-    fn from(value: PrimeError) -> Self { Self::Prime(value) }
+    fn from(value: PrimeError) -> Self {
+        Self::Prime(value)
+    }
 }
 impl From<EvaluationError> for ArithmeticFunctionError {
-    fn from(value: EvaluationError) -> Self { Self::Evaluation(value) }
+    fn from(value: EvaluationError) -> Self {
+        Self::Evaluation(value)
+    }
 }
 fn check_scalar(ctx: &EvaluationContext, x: &Integer) -> Result<(), ArithmeticFunctionError> {
     if x.bit_len() > ctx.limits().max_scalar_bits {
@@ -33,15 +39,26 @@ fn check_scalar(ctx: &EvaluationContext, x: &Integer) -> Result<(), ArithmeticFu
     }
     Ok(())
 }
-fn compute(ctx: &EvaluationContext, n: &Integer, k: u32, evidence: &SearchFactorization) -> Result<ArithmeticFunctions, ArithmeticFunctionError> {
-    if n <= &Integer::zero() || k > 8 { return Err(ArithmeticFunctionError::InvalidInput); }
+fn compute(
+    ctx: &EvaluationContext,
+    n: &Integer,
+    k: u32,
+    evidence: &SearchFactorization,
+) -> Result<ArithmeticFunctions, ArithmeticFunctionError> {
+    if n <= &Integer::zero() || k > 8 {
+        return Err(ArithmeticFunctionError::InvalidInput);
+    }
     admit(ctx, n, 1)?;
-    if !evidence.is_complete() { return Err(ArithmeticFunctionError::IncompleteFactorization); }
+    if !evidence.is_complete() {
+        return Err(ArithmeticFunctionError::IncompleteFactorization);
+    }
     let mut meter = Meter::new(ctx);
     verify_search(&mut meter, n, evidence)?;
     let mut count = 1_usize;
     for factor in &evidence.factors {
-        count = count.checked_mul(factor.exponent as usize + 1).filter(|&v| v <= 4096)
+        count = count
+            .checked_mul(factor.exponent as usize + 1)
+            .filter(|&v| v <= 4096)
             .ok_or(EvaluationError::Limit(ResourceLimitKind::WorkUnits))?;
     }
     let mut sum = Integer::one();
@@ -51,7 +68,9 @@ fn compute(ctx: &EvaluationContext, n: &Integer, k: u32, evidence: &SearchFactor
     for factor in &evidence.factors {
         let p = factor.prime.value();
         let mut pk = Integer::one();
-        for _ in 0..k { pk = meter.mul(&pk, &p)?; }
+        for _ in 0..k {
+            pk = meter.mul(&pk, &p)?;
+        }
         let mut term = Integer::one();
         let mut series = Integer::one();
         let mut power = Integer::one();
@@ -75,20 +94,51 @@ fn compute(ctx: &EvaluationContext, n: &Integer, k: u32, evidence: &SearchFactor
     meter.charge((count as u64) * 16)?;
     divisors.sort();
     let divisor_count = Integer::from(count as u64);
-    for x in [&sum, &phi, &divisor_count] { check_scalar(ctx, x)?; }
-    Ok(ArithmeticFunctions { divisor_count, divisor_sum: sum, totient: phi, mobius: mu, divisors })
+    for x in [&sum, &phi, &divisor_count] {
+        check_scalar(ctx, x)?;
+    }
+    Ok(ArithmeticFunctions {
+        divisor_count,
+        divisor_sum: sum,
+        totient: phi,
+        mobius: mu,
+        divisors,
+    })
 }
-pub fn arithmetic_functions(ctx: &EvaluationContext, n: &Integer, k: u32, evidence: &SearchFactorization) -> Result<ArithmeticFunctions, ArithmeticFunctionError> {
+pub fn arithmetic_functions(
+    ctx: &EvaluationContext,
+    n: &Integer,
+    k: u32,
+    evidence: &SearchFactorization,
+) -> Result<ArithmeticFunctions, ArithmeticFunctionError> {
     compute(ctx, n, k, evidence)
 }
-pub fn verify_arithmetic_functions(ctx: &EvaluationContext, n: &Integer, k: u32, factors: &SearchFactorization, evidence: &ArithmeticFunctions) -> Result<(), ArithmeticFunctionError> {
-    if evidence.divisors.len() > 4096 { return Err(ArithmeticFunctionError::InvalidCertificate); }
-    for x in evidence.divisors.iter().chain([&evidence.divisor_count, &evidence.divisor_sum, &evidence.totient]) { check_scalar(ctx, x)?; }
-    if compute(ctx, n, k, factors)? != *evidence { return Err(ArithmeticFunctionError::InvalidCertificate); }
+pub fn verify_arithmetic_functions(
+    ctx: &EvaluationContext,
+    n: &Integer,
+    k: u32,
+    factors: &SearchFactorization,
+    evidence: &ArithmeticFunctions,
+) -> Result<(), ArithmeticFunctionError> {
+    if evidence.divisors.len() > 4096 {
+        return Err(ArithmeticFunctionError::InvalidCertificate);
+    }
+    for x in evidence.divisors.iter().chain([
+        &evidence.divisor_count,
+        &evidence.divisor_sum,
+        &evidence.totient,
+    ]) {
+        check_scalar(ctx, x)?;
+    }
+    if compute(ctx, n, k, factors)? != *evidence {
+        return Err(ArithmeticFunctionError::InvalidCertificate);
+    }
     Ok(())
 }
 pub fn prime_sieve(ctx: &EvaluationContext, n: u32) -> Result<Vec<u32>, ArithmeticFunctionError> {
-    if n > 1_000_000 { return Err(ArithmeticFunctionError::InvalidInput); }
+    if n > 1_000_000 {
+        return Err(ArithmeticFunctionError::InvalidInput);
+    }
     check_scalar(ctx, &Integer::from(n))?;
     let mut meter = Meter::new(ctx);
     meter.charge(u64::from(n) + 1)?;
@@ -107,7 +157,13 @@ pub fn prime_sieve(ctx: &EvaluationContext, n: u32) -> Result<Vec<u32>, Arithmet
     }
     Ok((2..=n).filter(|&j| !marked[j]).map(|j| j as u32).collect())
 }
-pub fn verify_prime_sieve(ctx: &EvaluationContext, n: u32, evidence: &[u32]) -> Result<(), ArithmeticFunctionError> {
-    if evidence.len() > n as usize || prime_sieve(ctx, n)? != evidence { return Err(ArithmeticFunctionError::InvalidCertificate); }
+pub fn verify_prime_sieve(
+    ctx: &EvaluationContext,
+    n: u32,
+    evidence: &[u32],
+) -> Result<(), ArithmeticFunctionError> {
+    if evidence.len() > n as usize || prime_sieve(ctx, n)? != evidence {
+        return Err(ArithmeticFunctionError::InvalidCertificate);
+    }
     Ok(())
 }

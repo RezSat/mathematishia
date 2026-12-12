@@ -118,7 +118,10 @@ fn tables() {
     assert!(verify(&ctx, &t, &Witness::Group(0, vec![1, 0])).is_err());
     assert_eq!(check(&ctx, &[]), Err(Error::InvalidInput));
     assert_eq!(check(&ctx, &[vec![2]]), Ok(Witness::NotClosed(0, 0)));
-    assert_eq!(check(&ctx, &[vec![0, 0], vec![0, 0]]), Ok(Witness::NoIdentity));
+    assert_eq!(
+        check(&ctx, &[vec![0, 0], vec![0, 0]]),
+        Ok(Witness::NoIdentity)
+    );
     assert!(check(&ctx, &[vec![]]).is_err());
     let t = [vec![0, 1, 2], vec![1, 0, 0], vec![2, 0, 0]];
     assert!(matches!(check(&ctx, &t), Ok(Witness::NonAssociative(..))));

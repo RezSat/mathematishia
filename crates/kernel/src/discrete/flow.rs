@@ -38,7 +38,10 @@ impl Network<'_> {
         let mut seen = BTreeSet::new();
         for e in self.arcs {
             m.size(e.capacity.bit_len())?;
-            if e.from >= n || e.to >= n || e.capacity < Integer::zero() || !seen.insert((e.from, e.to))
+            if e.from >= n
+                || e.to >= n
+                || e.capacity < Integer::zero()
+                || !seen.insert((e.from, e.to))
             {
                 return Err(Error::InvalidInput);
             }
@@ -91,7 +94,11 @@ impl Network<'_> {
                 path.push((i, forward, room));
                 v = u;
             }
-            let delta = path.iter().map(|x| &x.2).min().ok_or(Error::InvalidCertificate)?;
+            let delta = path
+                .iter()
+                .map(|x| &x.2)
+                .min()
+                .ok_or(Error::InvalidCertificate)?;
             f.value = m.add(&f.value, delta)?;
             for &(i, forward, _) in &path {
                 f.amounts[i] = if forward {
@@ -153,5 +160,8 @@ fn cut_and_conservation() {
     assert!(g.verify(&ctx, &f).is_err());
     let mut limits = ctx.limits();
     limits.max_work_units = 0;
-    assert!(matches!(g.solve(&EvaluationContext::new(limits)), Err(Error::Evaluation(_))));
+    assert!(matches!(
+        g.solve(&EvaluationContext::new(limits)),
+        Err(Error::Evaluation(_))
+    ));
 }

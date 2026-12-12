@@ -191,3 +191,12 @@ after enum-size fix. work/geometry-extensions-185 MAT-GEO-0302/0401,
 0701/0702/0901 adds circle/plane incidence, hull, point location,
 convex clipping and replayable ears. Simple polygon validation retains
 128-vertex cap. #185 tracks actual checks and any integration dependencies.
+
+### Finite and complex algebra — #185
+#204 9542a54d8c829f768423e8a1dd43a237f2650eeb CI 49016602318 merged
+a5ddfb239a7222bd63550e5bcc92ab70c95c9d05. #205 283797bba23e5be02f41f347fcee1ac0fe5419ec
+CI 49016860143 merged 8ced28b4a8562f403693dfc2830b743065afc827.
+Both development validations passed. MAT-ADV-0301..0304 on
+work/finite-algebra-185: Q(i), ring and field, subgroup/quotient and map
+checks, repeated residues and counterclockwise rectangle integrals.
+Exact heads recorded on #185. Native candidates, no formal status change.

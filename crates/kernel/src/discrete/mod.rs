@@ -5,6 +5,7 @@ use crate::{EvaluationContext, EvaluationError};
 use mathema::{Integer, Rational};
 
 pub mod coloring;
+pub mod finite;
 pub mod flow;
 pub mod forest;
 pub mod group;

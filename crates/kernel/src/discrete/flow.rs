@@ -37,6 +37,9 @@ impl Network<'_> {
         m.charge((n + self.arcs.len()) as u64)?;
         let mut seen = BTreeSet::new();
         for e in self.arcs {
+            if e.capacity.bit_len() > ctx.limits().max_scalar_bits {
+                return Err(EvaluationError::Limit(crate::ResourceLimitKind::ScalarBits).into());
+            }
             m.size(e.capacity.bit_len())?;
             if e.from >= n
                 || e.to >= n

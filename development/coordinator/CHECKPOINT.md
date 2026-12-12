@@ -147,8 +147,10 @@ acceptance pending. Follow #185 for exact heads and CI.
 ### Integration — #185
 #198 c0f5b6feecdadb5a61934cac59f1856d98b08800 passed CI 49014395707,
 merged d8faf5cc2b9af92712bffc847e60c8e9a49e87d9. #200 work/propositional-185
-MAT-ADV-0401/MAT-DIS-1202 aa1d7a23ab2fd9164b1d9728fdde8ec909d20390
-passed 49014766665, merged 07deadfa642b83b6a9d120b114c929cc221b24f1.
-#199 integrates #200 and adds scalar admission regressions. No local
+aa1d7a23ab2fd9164b1d9728fdde8ec909d20390 merged 07deadfa642b83b6a9d120b114c929cc221b24f1.
+Correction: #200 included only the unexported coloring file due to wrong
+worktree selection. Its CI 49014766665 does not validate logic or coloring.
+#199 actually exports coloring and includes MAT-ADV-0401/MAT-DIS-1202
+logic and scalar admission regressions. No local
 cargo, no post-merge CI confirmation or formal acceptance. Issue #185
 records exact candidate heads and outstanding work.

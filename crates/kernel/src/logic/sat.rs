@@ -257,7 +257,11 @@ fn truth_table_differential() {
             let rows = f.truth_table(&ctx).unwrap().values[0];
             for q in [Satisfiable, Tautology] {
                 let e = solve(&ctx, &f, q).unwrap();
-                let expected = if q == Satisfiable { rows != 0 } else { rows != 15 };
+                let expected = if q == Satisfiable {
+                    rows != 0
+                } else {
+                    rows != 15
+                };
                 assert_eq!(matches!(e, Evidence::Model(_)), expected);
                 verify(&ctx, &f, q, &e).unwrap();
             }

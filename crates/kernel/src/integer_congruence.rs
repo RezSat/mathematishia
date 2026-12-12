@@ -146,7 +146,7 @@ pub fn integer_extended_gcd(
     Ok(result)
 }
 
-fn generate_bezout(
+pub(crate) fn generate_bezout(
     a: &Integer,
     b: &Integer,
     cap: u64,

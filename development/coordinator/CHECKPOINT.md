@@ -209,3 +209,12 @@ MAT-NTH-0701 on work/smith-systems-185. Additive integer and rational
 certificates; pre-existing matrix solve and determinant unchanged.
 MAT-LIN-0301 and broader foundational audits remain independent gates.
 See #185 for exact commits, CI and pending integration. No local cargo.
+
+### Rational linear certificates — #185
+#207 work/smith-systems-185 64dcbf849a0015c201e1217d50c84082876d9e44
+after formatting. work/linear-certificates-185 MAT-LIN-0301/0303 and
+MAT-STA-0402. Existing ExactMatrix admission and LinearSystemSolution
+retained. Augmented reduction additionally tracks row combinations and
+minor IDs for inconsistency and rank. Pivoted LU, exact Gram projection
+and regression use one checked work budget. No numeric-model claims.
+See #185 for latest head, CI, integration and outstanding acceptance.

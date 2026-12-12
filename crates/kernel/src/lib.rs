@@ -47,6 +47,7 @@ mod integer_factorization;
 mod integration;
 mod integration_dispatch;
 mod limits;
+pub mod linear_certificates;
 mod linear_system_expr;
 pub mod logic;
 mod modular_irreducibility;

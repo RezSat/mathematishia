@@ -12,7 +12,7 @@ pub enum Witness {
 
 type Table = [Vec<usize>];
 
-fn prepare(ctx: &EvaluationContext, t: &Table) -> Result<WorkBudget, Error> {
+fn shape(t: &Table) -> Result<(), Error> {
     let n = t.len();
     if n > 32 {
         return Err(Error::UnsupportedSize);
@@ -20,7 +20,7 @@ fn prepare(ctx: &EvaluationContext, t: &Table) -> Result<WorkBudget, Error> {
     if n == 0 || t.iter().any(|row| row.len() != n) {
         return Err(Error::InvalidInput);
     }
-    Ok(WorkBudget::new(ctx.limits()))
+    Ok(())
 }
 
 fn identity(t: &Table, e: usize) -> bool {
@@ -69,7 +69,12 @@ fn cost(n: usize) -> u64 {
 }
 
 pub fn check(ctx: &EvaluationContext, t: &Table) -> Result<Witness, Error> {
-    let mut budget = prepare(ctx, t)?;
+    let mut budget = WorkBudget::new(ctx.limits());
+    checked(&mut budget, t)
+}
+
+pub(super) fn checked(budget: &mut WorkBudget, t: &Table) -> Result<Witness, Error> {
+    shape(t)?;
     budget.charge(2 * cost(t.len()))?;
     let w = classify(t);
     validate(t, &w)?;
@@ -77,7 +82,8 @@ pub fn check(ctx: &EvaluationContext, t: &Table) -> Result<Witness, Error> {
 }
 
 pub fn verify(ctx: &EvaluationContext, t: &Table, w: &Witness) -> Result<(), Error> {
-    prepare(ctx, t)?.charge(cost(t.len()))?;
+    shape(t)?;
+    WorkBudget::new(ctx.limits()).charge(cost(t.len()))?;
     validate(t, w)
 }
 

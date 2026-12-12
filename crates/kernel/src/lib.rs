@@ -15,6 +15,8 @@ mod arithmetic_functions;
 mod assumptions;
 mod budget;
 mod calculus_rule_checks;
+mod certified_constants;
+mod certified_interval;
 mod checked_rational_arithmetic;
 mod conditional_rewrite;
 mod context;
@@ -105,6 +107,10 @@ pub use polynomial_equation_dispatch::{
     PatternExclusion, PolynomialLift, PolynomialLiftEvidence, PolynomialPatternResult,
     SchoolFactorResult, SchoolFactorRule, SchoolPolynomialResult,
 };
+pub use prime_certificates::{
+    PrimeCertificate, PrimeError, PrimeOutcome, PrimePowerProof, classify_prime,
+    verify_prime_outcome,
+};
 pub use problem_result::methods::{
     AlternativeError, AlternativeStatus, MethodEnvelope, MethodId, VerifiedAlternative,
 };
@@ -152,6 +158,15 @@ pub use assumptions::{AssumptionError, Assumptions, ConditionStatus};
 pub use calculus_rule_checks::{
     RationalCalculusCertificate, RationalCalculusError, RationalCalculusRelation,
     certify_rational_calculus, verify_rational_calculus,
+};
+pub use certified_constants::{
+    ArctanSeriesCertificate, LogEnclosure, PiEnclosure, log_near_one_enclosure, pi_enclosure,
+    verify_log_near_one_enclosure, verify_pi_enclosure,
+};
+pub use certified_interval::{
+    ExpEnclosure, IntervalError, IntervalOp, RationalInterval, SqrtEnclosure, exp_small_enclosure,
+    interval_arithmetic, interval_reciprocal, sqrt_enclosure, verify_exp_small_enclosure,
+    verify_interval_arithmetic, verify_interval_reciprocal, verify_sqrt_enclosure,
 };
 pub use checked_rational_arithmetic::{
     CheckedRationalError, CheckedRationalOp, checked_rational_arithmetic,
@@ -280,10 +295,6 @@ pub use polynomial_solution_set::{
     PartialPolynomialRootError, PartialPolynomialRootResult, PolynomialFactorRootEvidence,
     PolynomialRootMultiplicity, PolynomialZeroSet, solve_partial_polynomial_roots,
     verify_partial_polynomial_roots,
-};
-pub use prime_certificates::{
-    PrimeCertificate, PrimeError, PrimeOutcome, PrimePowerProof, classify_prime,
-    verify_prime_outcome,
 };
 pub use problem_result::{
     CheckedBy, ExactAnswer, ProblemError, ProblemEvidence, ProblemOperation, ProblemOutcome,

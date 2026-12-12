@@ -17,8 +17,12 @@
 | Exact real polynomial/rational inequalities with degree-two factors and canonical interval unions | `crates/kernel/src/inequalities.rs` |
 | Generalized integer CRT and complete two-variable linear Diophantine families (Rust) | `crates/kernel/src/integer_congruence.rs` |
 | Exact integer/rational nth-root certificates (Rust, degrees 2–64) | `crates/kernel/src/exact_scalar.rs` |
+| Certified finite rational interval arithmetic, dyadic square-root enclosures, small-argument exp (Rust) | `crates/kernel/src/certified_interval.rs` |
+| Certified pi via Machin identity and real log on [1/2,2] (Rust) | `crates/kernel/src/certified_constants.rs` |
 | Cross-cancelled checked rational scalar operations (Rust) | `crates/kernel/src/checked_rational_arithmetic.rs` |
 | Checked integer Euclidean division, Bézout witnesses, modular inverses and signed powers (Rust) | `crates/kernel/src/integer_congruence.rs` |
+| Recursive Lucas primality certificates and bounded deterministic Pollard rho factor search (Rust, ≤128-bit input) | `crates/kernel/src/prime_certificates.rs`, `crates/kernel/src/integer_factor_search.rs` |
+| Certified divisor enumeration, multiplicative arithmetic functions and bounded prime sieve (Rust) | `crates/kernel/src/arithmetic_functions.rs` |
 | Bounded signed integer factorization with checked prime powers and unresolved cofactors (Rust, magnitude ≤10^12) | `crates/kernel/src/integer_factorization.rs` |
 | Exact typed radix conversion and checked recurring-digit expansions (Rust, 2–36 and 256 digits) | `crates/kernel/src/radix_conversion.rs` |
 | Exact percentage, ratio and guarded quotient proportion (Rust) | `crates/kernel/src/elementary_arithmetic.rs` |

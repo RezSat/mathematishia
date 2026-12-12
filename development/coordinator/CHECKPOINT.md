@@ -254,3 +254,11 @@ work/series-certificates-185 builds on #211 for MAT-SER-0303/0401/1102/1103.
 Integral and ratio bounds, prescribed-denominator telescoping, polynomial
 Euler–Maclaurin and rational Padé only. See #185 for final head, CI and
 merge evidence. General symbolic domains and formal acceptance remain open.
+
+### Analytic series — #185
+#212 work/series-certificates-185 c74d42478d3d08d32b0bafaac0796be76948bfda
+CI 49019473556 and validation 49019473970 precede work/analytic-series-185
+MAT-SER-0801. Exact radius power for binomials, entire polynomial case,
+conservative disk for other denominators, exact point residuals. Original
+holes retained. Full complex isolation, public wire parity, held-out review
+and formal acceptance outstanding. Final integration evidence on #185.

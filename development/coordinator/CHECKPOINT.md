@@ -228,3 +228,11 @@ on work/structured-matrices-185. Exact orthogonal and LDL factors,
 sparse arithmetic, rational CG with spectral bounds and tensor operations.
 Native only, no optional numerical backend, no formal acceptance.
 Latest CI and integration links on #185.
+
+### Polynomial matrices — #185
+#209 work/structured-matrices-185 5b24cfa67606a6b4cc87697f4bbe5fc20291a841
+after formatting. MAT-LIN-0305/0403/0101/0302 work/polynomial-matrices-185
+extends linear certificates. Bareiss with independent minor expansions,
+original determinant guards, trace recurrence with interpolation checks,
+bounded rational roots and explicit unresolved residual factor.
+No formal acceptance. See #185 for latest checks and integration.

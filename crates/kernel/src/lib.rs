@@ -11,6 +11,7 @@ mod algebraic;
 mod algebraic_extension;
 mod analytic_constants;
 mod analytic_semantics;
+mod arithmetic_functions;
 mod assumptions;
 mod budget;
 mod calculus_rule_checks;
@@ -36,6 +37,7 @@ mod guarded_rewrite;
 mod hensel_lift;
 mod inequalities;
 mod integer_congruence;
+mod integer_factor_search;
 mod integer_factorization;
 mod integration;
 mod integration_dispatch;
@@ -53,6 +55,7 @@ mod polynomial;
 mod polynomial_equation_dispatch;
 mod polynomial_residue;
 mod polynomial_solution_set;
+mod prime_certificates;
 mod problem_result;
 mod proof_graph;
 mod quadratic;
@@ -104,6 +107,10 @@ pub use polynomial_equation_dispatch::{
     PatternExclusion, PolynomialLift, PolynomialLiftEvidence, PolynomialPatternResult,
     SchoolFactorResult, SchoolFactorRule, SchoolPolynomialResult,
 };
+pub use prime_certificates::{
+    PrimeCertificate, PrimeError, PrimeOutcome, PrimePowerProof, classify_prime,
+    verify_prime_outcome,
+};
 pub use problem_result::methods::{
     AlternativeError, AlternativeStatus, MethodEnvelope, MethodId, VerifiedAlternative,
 };
@@ -142,6 +149,10 @@ pub use analytic_constants::{
 pub use analytic_semantics::{
     DomainPreconditionError, DomainPreconditionReport, DomainPreconditionStatus,
     check_domain_preconditions,
+};
+pub use arithmetic_functions::{
+    ArithmeticFunctionError, ArithmeticFunctions, arithmetic_functions, prime_sieve,
+    verify_arithmetic_functions, verify_prime_sieve,
 };
 pub use assumptions::{AssumptionError, Assumptions, ConditionStatus};
 pub use calculus_rule_checks::{
@@ -233,6 +244,9 @@ pub use integer_congruence::{
     integer_extended_gcd, integer_modular_inverse, integer_modular_power, solve_integer_crt,
     solve_linear_diophantine, verify_integer_bezout, verify_integer_crt,
     verify_integer_modular_inverse, verify_integer_modular_power, verify_linear_diophantine,
+};
+pub use integer_factor_search::{
+    SearchFactorization, search_integer_factors, verify_search_factorization,
 };
 pub use integer_factorization::{
     IntegerFactorization, IntegerFactorizationError, IntegerPrimePower, factor_integer,

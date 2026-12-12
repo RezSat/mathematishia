@@ -163,7 +163,11 @@ pub struct System {
     pub obstruction: Option<Vec<Rational>>,
 }
 
-fn solve_rows(b: &mut WorkBudget, a: &[Vec<Rational>], rhs: &[Rational]) -> Result<System, Error> {
+pub(crate) fn solve_rows(
+    b: &mut WorkBudget,
+    a: &[Vec<Rational>],
+    rhs: &[Rational],
+) -> Result<System, Error> {
     let (m, n) = (a.len(), a[0].len());
     let mut ids: Vec<_> = (0..m).collect();
     let mut aug = a.to_vec();

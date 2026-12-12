@@ -121,7 +121,11 @@ pub(super) fn triple(b: &mut WorkBudget, rows: &[Spatial; 3]) -> Result<Rational
 pub fn tetrahedron(ctx: &EvaluationContext, vertices: &[Spatial; 4]) -> Result<Rational, Error> {
     let mut b = WorkBudget::new(ctx.limits());
     let signed = volume(ctx, &mut b, vertices)?;
-    Ok(if sign(&signed).is_lt() { -signed } else { signed })
+    Ok(if sign(&signed).is_lt() {
+        -signed
+    } else {
+        signed
+    })
 }
 
 pub(super) fn volume(
@@ -158,5 +162,8 @@ fn measures() {
     square.swap(1, 2);
     assert!(signed_area(&c, &square).is_err());
     let t = [[0; 3], [1, 0, 0], [0, 1, 0], [0, 0, 1]].map(|v| v.map(q));
-    assert_eq!(tetrahedron(&c, &t).unwrap(), Rational::new(1.into(), 6.into()).unwrap());
+    assert_eq!(
+        tetrahedron(&c, &t).unwrap(),
+        Rational::new(1.into(), 6.into()).unwrap()
+    );
 }

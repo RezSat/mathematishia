@@ -213,7 +213,11 @@ fn segments_checked(
                 [] => Ok(Segments::Empty),
                 [x] => Ok(Segments::Point((*x).clone())),
                 [x, y] => {
-                    let (a, d) = if cmp(b, x, y)?.is_gt() { (y, x) } else { (x, y) };
+                    let (a, d) = if cmp(b, x, y)?.is_gt() {
+                        (y, x)
+                    } else {
+                        (x, y)
+                    };
                     Ok(Segments::Overlap((*a).clone(), (*d).clone()))
                 }
                 _ => Err(Error::InvalidCertificate),
@@ -248,7 +252,10 @@ fn intersections() {
     let d = p(2, 2);
     let meet = |x: Point, y: Point| segments(&c, &a, &d, &x, &y);
     assert_eq!(meet(p(0, 2), p(2, 0)), Ok(Segments::Point(p(1, 1))));
-    assert_eq!(meet(p(3, 3), p(1, 1)), Ok(Segments::Overlap(p(1, 1), d.clone())));
+    assert_eq!(
+        meet(p(3, 3), p(1, 1)),
+        Ok(Segments::Overlap(p(1, 1), d.clone()))
+    );
     assert_eq!(meet(p(3, 3), p(3, 3)), Ok(Segments::Empty));
     assert_eq!(meet(p(2, 2), p(2, 2)), Ok(Segments::Point(d.clone())));
     assert_eq!(lines(&c, &a, &d, &p(1, 0), &d), Ok(Lines::Parallel));

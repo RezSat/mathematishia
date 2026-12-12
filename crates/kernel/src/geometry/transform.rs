@@ -109,7 +109,11 @@ impl Affine<3> {
             *v = self.map(&mut b, v)?;
         }
         require(measures::volume(ctx, &mut b, &image)? == scaled)?;
-        Ok(if sign(&scaled).is_lt() { -scaled } else { scaled })
+        Ok(if sign(&scaled).is_lt() {
+            -scaled
+        } else {
+            scaled
+        })
     }
 }
 

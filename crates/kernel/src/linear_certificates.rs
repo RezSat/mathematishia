@@ -5,6 +5,10 @@ use crate::budget::WorkBudget;
 use crate::{EvaluationContext, EvaluationError, ExactMatrix, LinearSystemSolution};
 use mathema::{Integer, Rational};
 
+pub mod factors;
+pub mod sparse;
+pub mod tensor;
+
 type Rows = Vec<Vec<Rational>>;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -12,6 +16,7 @@ pub enum Error {
     InvalidInput,
     InvalidCertificate,
     Singular,
+    NotPositiveDefinite,
     UnsupportedSize,
     Evaluation(EvaluationError),
 }

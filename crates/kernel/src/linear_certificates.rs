@@ -6,7 +6,9 @@ use crate::{EvaluationContext, EvaluationError, ExactMatrix, LinearSystemSolutio
 use mathema::{Integer, Rational};
 
 pub mod factors;
+pub mod polynomial;
 pub mod sparse;
+pub mod spectrum;
 pub mod tensor;
 
 type Rows = Vec<Vec<Rational>>;

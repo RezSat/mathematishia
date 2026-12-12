@@ -174,3 +174,11 @@ c5a5ea7fb0d5ff47549bdee93e606d3e6d743fbb precedes work/distribution-tests-185
 MAT-STA-0301/0403/0502/0503/0504. Native exact conditional probabilities,
 testing, failure counts, contingency tables, quantiles and weights.
 No inferred asymptotic significance. See #185 for integration and gates.
+
+### Planar geometry — #185
+#202 c5a5ea7fb0d5ff47549bdee93e606d3e6d743fbb passed 49015816894 plus
+validation, merged 0984ef0d191a6a0a11cce90e42d3b3a917a89ed1. #203
+work/distribution-tests-185 6d0a85aa452d3dc2af500005bf378c172e4afeb6
+after rustfmt fixes precedes work/planar-geometry-185 MAT-GEO-0102/0103,
+0301/0303/0304/0501. Native geometry and transform witnesses only.
+No automatic public interface or status changes. Integration tracked on #185.

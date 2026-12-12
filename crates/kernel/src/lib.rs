@@ -34,6 +34,7 @@ mod extension_minimal;
 mod finite_field;
 mod finite_field_factorization;
 pub mod gaussian;
+pub mod geometry;
 mod groebner;
 mod guarded_rewrite;
 mod hensel_lift;

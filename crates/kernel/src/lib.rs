@@ -78,6 +78,7 @@ mod rational_function;
 mod rational_quadratic;
 mod real_root_isolation;
 mod root_isolation;
+pub mod series;
 pub mod smith;
 mod solution_certificates;
 mod solve_linear;

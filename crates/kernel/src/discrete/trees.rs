@@ -176,3 +176,19 @@ fn kirchhoff() {
     assert_eq!(sum.total, edge(0, 0, 3).weight);
     assert!(spanning_sum(&ctx, 2, &[edge(0, 0, 1)]).is_err());
 }
+
+#[test]
+fn fractional_products_and_zero_cut() {
+    let ctx = EvaluationContext::default();
+    let half = Rational::new(Integer::from(1), Integer::from(2)).unwrap();
+    let mut e = [edge(0, 1, 0), edge(1, 2, 3), edge(0, 2, 0)];
+    e[0].weight = half;
+    let r = spanning_sum(&ctx, 3, &e).unwrap();
+    let expected = Rational::new(Integer::from(3), Integer::from(2)).unwrap();
+    assert_eq!(r.total, expected);
+    e[0].weight = zero();
+    let mut r = spanning_sum(&ctx, 3, &e).unwrap();
+    assert_eq!(r.total, zero());
+    r.proof = Proof::Disconnected(vec![false, true, false]);
+    assert!(verify(&ctx, 3, &e, &r).is_err());
+}

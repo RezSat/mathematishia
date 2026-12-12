@@ -121,3 +121,10 @@ Main 1a4f3bd integrates #195. Claim 7657890709, work/discrete-foundation-185,
 MAT-DIS-0101/0102/0103. Native candidate witnesses for shortest paths,
 flow/cut and finite groups. No local Rust. See #185 for exact commits,
 CI and integration. Broader audit, interfaces and formal acceptance pending.
+
+### Graph certificates — #185
+MAT-DIS-0301/0901/0902 on work/graph-certificates-185, based on #196
+39ddaa1218353b53b82a3dcaa118349b44fa92c6 (initial fmt failure fixed).
+Kruskal forests, topological order/cycle, signed paths, SCC and unit
+residual matching. Requires foundation integration and exact candidate CI.
+Refuse over-budget results. See #185 for PR heads and acceptance state.

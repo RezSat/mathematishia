@@ -115,3 +115,9 @@ PR #193 candidate d1b4b6280738f8f981a931b8840b772720f4bb27 passed all seven push
 
 ## 2026-12-12 — resumed integration
 PR #193 post-merge CI 48600500777 passed. PR #194 merged at b52ffc0a7b9f1add756ac7e232baea25305d24e8, all seven PR checks 48963906124 and development validation 48963906172 passed; owner-authorized self-review #194 comment 7650054851. Fourteen bounded native task kernels integrated, not formal task completion. Prime candidate MAT-NTH-0301/0501/0902 on work/prime-factor-functions-185: original 48601398659 failed rustfmt; 54 exact CI hunks applied, then direct rho test above trial bound, composite 1031*1033=1065023, sigma_8(12)=431733666, unit/partial/budget tests added. Candidate b78557609afa7955e9d7c4c59323ee1cb20366be Ubuntu fmt/check/clippy/test passed (48964023976). Reconcile with merged numerical main, preserve both feature sets, then exact-head CI before merge. No local Rust toolchain, no new dependencies or CLI/Python changes, no formal registry promotion.
+
+## Discrete foundation — #185, 2026-12-13 Colombo
+Main 1a4f3bd integrates #195. Claim 7657890709, work/discrete-foundation-185,
+MAT-DIS-0101/0102/0103. Native candidate witnesses for shortest paths,
+flow/cut and finite groups. No local Rust. See #185 for exact commits,
+CI and integration. Broader audit, interfaces and formal acceptance pending.

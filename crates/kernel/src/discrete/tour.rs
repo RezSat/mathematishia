@@ -229,3 +229,25 @@ fn sparse_and_signed() {
     };
     assert_eq!(sparse.solve(&ctx), Ok(None));
 }
+
+#[test]
+fn singleton_and_return_arc() {
+    let ctx = EvaluationContext::default();
+    let edges = [edge(0, 0, -7), edge(0, 1, 3), edge(1, 0, -1)];
+    let p = Problem {
+        vertices: 1,
+        edges: &edges[..1],
+        start: 0,
+    };
+    assert_eq!(p.solve(&ctx).unwrap().unwrap().cost, zero());
+    let pair = Problem {
+        vertices: 2,
+        edges: &edges,
+        start: 0,
+    };
+    let t = pair.solve(&ctx).unwrap().unwrap();
+    assert_eq!(t.cost, edge(0, 0, 2).weight);
+    let mut limits = ctx.limits();
+    limits.max_work_units = 4;
+    assert!(pair.solve(&EvaluationContext::new(limits)).is_err());
+}

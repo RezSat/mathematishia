@@ -101,6 +101,7 @@ pub(crate) fn verify_search(
     n: &Integer,
     evidence: &SearchFactorization,
 ) -> Result<(), PrimeError> {
+    meter.charge(1)?;
     let invalid = PrimeError::InvalidCertificate;
     if evidence.factors.len() > 128 {
         return Err(invalid);
@@ -159,4 +160,18 @@ pub fn verify_search_factorization(
 ) -> Result<(), PrimeError> {
     admit(ctx, n, 1)?;
     verify_search(&mut Meter::new(ctx), n, evidence)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn rho_finds_divisor_beyond_trial_bound() {
+        let mut meter = Meter::new(&EvaluationContext::default());
+        let n = Integer::from(1_065_023);
+        let divisor = rho(&mut meter, &n).unwrap().unwrap();
+        assert!(divisor == Integer::from(1031) || divisor == Integer::from(1033));
+        assert!(meter.divide(&n, &divisor).unwrap().1.is_zero());
+    }
 }

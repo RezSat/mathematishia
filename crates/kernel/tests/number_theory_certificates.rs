@@ -52,6 +52,7 @@ fn factorization_and_mutation() {
     for (n, keys) in [
         (91, vec![(7, 1), (13, 1)]),
         (8051, vec![(83, 1), (97, 1)]),
+        (1_065_023, vec![(1031, 1), (1033, 1)]),
         (101, vec![(101, 1)]),
         (1, vec![]),
         (27, vec![(3, 3)]),
@@ -99,4 +100,34 @@ fn multiplicative_functions_and_sieve() {
     assert_eq!(prime_sieve(&ctx, 10).unwrap(), vec![2, 3, 5, 7]);
     verify_prime_sieve(&ctx, 10, &[2, 3, 5, 7]).unwrap();
     assert!(verify_prime_sieve(&ctx, 10, &[2, 3, 7]).is_err());
+}
+
+#[test]
+fn unit_and_partial_factorization() {
+    let ctx = EvaluationContext::default();
+    let unit = Integer::one();
+    let factors = search_integer_factors(&ctx, &unit).unwrap();
+    let result = arithmetic_functions(&ctx, &unit, 8, &factors).unwrap();
+    assert_eq!(result.divisor_count, unit);
+    assert_eq!(result.divisor_sum, unit);
+    assert_eq!(result.totient, unit);
+    assert_eq!(result.mobius, 1);
+    assert_eq!(result.divisors, vec![unit.clone()]);
+    let n = Integer::from(12);
+    let factors = search_integer_factors(&ctx, &n).unwrap();
+    let result = arithmetic_functions(&ctx, &n, 8, &factors).unwrap();
+    assert_eq!(result.divisor_sum, Integer::from(431_733_666));
+    let partial = mathematishia_kernel::SearchFactorization {
+        factors: Vec::new(),
+        unresolved_cofactor: Some(n.clone()),
+    };
+    verify_search_factorization(&ctx, &n, &partial).unwrap();
+    assert!(arithmetic_functions(&ctx, &n, 1, &partial).is_err());
+    assert_eq!(prime_sieve(&ctx, 0).unwrap(), Vec::<u32>::new());
+    assert_eq!(prime_sieve(&ctx, 1).unwrap(), Vec::<u32>::new());
+    let tiny = EvaluationContext::new(ResourceLimits {
+        max_work_units: 0,
+        ..ResourceLimits::default()
+    });
+    assert!(search_integer_factors(&tiny, &unit).is_err());
 }

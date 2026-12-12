@@ -245,3 +245,12 @@ precedes work/exact-series-185 MAT-SER-0101..0104/0301/0302/0304/0501.
 Formal truncation, rational recurrences, finite Taylor, polynomial sums,
 geometric tails and integer beta/gamma. Existing sequence contracts
 unchanged. #185 records head and integration; no formal acceptance.
+
+### Series error bounds and reconstruction — #185
+#210 passed 49018697358 and merged 80007d5c9335a79af4c2fd20d07c23ac458c3046.
+#211 e3991cba42d11cca5325f430f6362d1aa80e0d19 passed 49018944079
+and merged 28f9db63b49227e712a9135ce94b668e331b8683.
+work/series-certificates-185 builds on #211 for MAT-SER-0303/0401/1102/1103.
+Integral and ratio bounds, prescribed-denominator telescoping, polynomial
+Euler–Maclaurin and rational Padé only. See #185 for final head, CI and
+merge evidence. General symbolic domains and formal acceptance remain open.

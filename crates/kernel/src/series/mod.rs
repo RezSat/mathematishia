@@ -3,8 +3,10 @@ use crate::budget::WorkBudget;
 use crate::{EvaluationContext, EvaluationError, RationalPolynomial as Poly};
 use mathema::{Integer, Rational};
 
+pub mod bounds;
 pub mod formal;
 pub mod recurrence;
+pub mod reconstruction;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Error {

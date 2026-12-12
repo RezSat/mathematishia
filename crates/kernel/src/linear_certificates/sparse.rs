@@ -269,7 +269,10 @@ fn canonical_sparse() {
 pub enum Accuracy {
     Exact,
     /// Squared Euclidean error <= ||r||² / lower², using Gershgorin.
-    Bounded { lower: Rational, squared: Rational },
+    Bounded {
+        lower: Rational,
+        squared: Rational,
+    },
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]

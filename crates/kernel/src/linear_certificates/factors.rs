@@ -168,11 +168,7 @@ pub(super) fn ldl(b: &mut WorkBudget, a: &[Vec<Rational>]) -> Result<Definitenes
     Ok(result)
 }
 
-fn check_ldl(
-    b: &mut WorkBudget,
-    a: &[Vec<Rational>],
-    result: &Definiteness,
-) -> Result<(), Error> {
+fn check_ldl(b: &mut WorkBudget, a: &[Vec<Rational>], result: &Definiteness) -> Result<(), Error> {
     let (r, failed) = match result {
         Definiteness::Positive(r) => (r, None),
         Definiteness::NonPositive { block, determinant } => (block, Some(determinant)),
@@ -236,7 +232,11 @@ pub fn positive_solve(
         *v = b.quotient(v, d)?;
     }
     for i in (0..x.len()).rev() {
-        let t = dot(&mut b, &x[i + 1..], r.lower[i + 1..].iter().map(|row| &row[i]))?;
+        let t = dot(
+            &mut b,
+            &x[i + 1..],
+            r.lower[i + 1..].iter().map(|row| &row[i]),
+        )?;
         x[i] = b.subtract_scalar(&x[i], &t)?;
     }
     require(apply(&mut b, a.rows(), &x)? == rhs)?;

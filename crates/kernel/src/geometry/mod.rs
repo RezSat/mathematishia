@@ -76,7 +76,7 @@ pub enum Lines {
     Parallel,
     Coincident,
     Unique {
-        point: Point,
+        point: Box<Point>,
         first: Rational,
         second: Rational,
     },
@@ -124,7 +124,7 @@ fn intersect(
     let point = at(b, p, u, &first)?;
     require(point == at(b, r, v, &second)?)?;
     Ok(Lines::Unique {
-        point,
+        point: Box::new(point),
         first,
         second,
     })
@@ -195,7 +195,7 @@ fn segments_checked(
             let inside = unit(&first) && unit(&second);
             require(inside == (on(b, &point, p, end)? && on(b, &point, r, last)?))?;
             Ok(if inside {
-                Segments::Point(point)
+                Segments::Point(*point)
             } else {
                 Segments::Empty
             })

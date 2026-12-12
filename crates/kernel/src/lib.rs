@@ -22,6 +22,7 @@ mod conditional_rewrite;
 mod context;
 mod derivation_render;
 mod differentiate_expr;
+pub mod discrete;
 mod domain_operations;
 mod elementary_arithmetic;
 mod elementary_integration;

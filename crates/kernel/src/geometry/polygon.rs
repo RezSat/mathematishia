@@ -117,11 +117,7 @@ pub enum Location {
     Inside,
 }
 
-pub fn locate(
-    ctx: &EvaluationContext,
-    vertices: &[Point],
-    p: &Point,
-) -> Result<Location, Error> {
+pub fn locate(ctx: &EvaluationContext, vertices: &[Point], p: &Point) -> Result<Location, Error> {
     let mut b = WorkBudget::new(ctx.limits());
     check(ctx, &mut b, p)?;
     measures::area(ctx, &mut b, vertices)?;
@@ -138,7 +134,11 @@ pub fn locate(
             inside = !inside;
         }
     }
-    Ok(if inside { Location::Inside } else { Location::Outside })
+    Ok(if inside {
+        Location::Inside
+    } else {
+        Location::Outside
+    })
 }
 
 fn convex(ctx: &EvaluationContext, b: &mut WorkBudget, points: &[Point]) -> Result<(), Error> {
@@ -303,12 +303,7 @@ fn preprocess(
     Ok((ids, area))
 }
 
-fn ear(
-    b: &mut WorkBudget,
-    v: &[Point],
-    ids: &[usize],
-    tri: [usize; 3],
-) -> Result<bool, Error> {
+fn ear(b: &mut WorkBudget, v: &[Point], ids: &[usize], tri: [usize; 3]) -> Result<bool, Error> {
     let [a, x, d] = tri;
     if !sign(&turn(b, &v[a], &v[x], &v[d])?).is_gt() {
         return Ok(false);
@@ -377,7 +372,10 @@ fn replay(
     // into disjoint interiors, so induction certifies coverage.
     for &tri in &result.triangles {
         let [a, x, d] = tri;
-        let i = ids.iter().position(|&u| u == x).ok_or(Error::InvalidCertificate)?;
+        let i = ids
+            .iter()
+            .position(|&u| u == x)
+            .ok_or(Error::InvalidCertificate)?;
         require(neighbors(&ids, i) == tri && ear(b, v, &ids, tri)?)?;
         for (j, &u) in ids.iter().enumerate() {
             let w = ids[(j + 1) % ids.len()];

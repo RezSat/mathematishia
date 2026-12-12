@@ -79,12 +79,7 @@ impl Circle {
         Ok(result)
     }
 
-    pub fn line(
-        &self,
-        ctx: &EvaluationContext,
-        p: &Point,
-        u: &Point,
-    ) -> Result<Circular, Error> {
+    pub fn line(&self, ctx: &EvaluationContext, p: &Point, u: &Point) -> Result<Circular, Error> {
         let mut b = WorkBudget::new(ctx.limits());
         self.prepare(ctx, &mut b)?;
         check(ctx, &mut b, p)?;
@@ -198,7 +193,11 @@ impl Plane {
         Ok(())
     }
 
-    pub fn squared_distance(&self, ctx: &EvaluationContext, x: &Spatial) -> Result<Rational, Error> {
+    pub fn squared_distance(
+        &self,
+        ctx: &EvaluationContext,
+        x: &Spatial,
+    ) -> Result<Rational, Error> {
         let mut b = WorkBudget::new(ctx.limits());
         self.prepare(ctx, &mut b)?;
         check(ctx, &mut b, x)?;
@@ -306,5 +305,8 @@ fn planes() {
     let y = [q(0), q(1), q(0)];
     assert_eq!(a.line(&ctx, &x, &y), Ok(Incidence::Contained));
     assert_eq!(a.squared_distance(&ctx, &y), Ok(q(4)));
-    assert_eq!(a.plane(&ctx, &d), Ok(Planes::Line(Box::new(x), Box::new(y))));
+    assert_eq!(
+        a.plane(&ctx, &d),
+        Ok(Planes::Line(Box::new(x), Box::new(y)))
+    );
 }

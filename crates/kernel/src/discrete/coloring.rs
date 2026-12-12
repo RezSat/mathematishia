@@ -99,12 +99,7 @@ impl Graph {
 
     // Vertex order is fixed. An unused color can always be renamed to
     // the next fresh color without changing any previous assignment.
-    fn search(
-        &self,
-        s: &mut Search,
-        colors: &mut Vec<usize>,
-        used: usize,
-    ) -> Result<bool, Error> {
+    fn search(&self, s: &mut Search, colors: &mut Vec<usize>, used: usize) -> Result<bool, Error> {
         if colors.len() == self.adj.len() {
             return Ok(true);
         }

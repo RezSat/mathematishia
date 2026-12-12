@@ -159,7 +159,11 @@ pub struct Adjusted {
 
 fn scale(b: &mut WorkBudget, p: &Rational, n: usize) -> Result<Rational, Error> {
     let x = b.multiply_scalar(p, &q(n))?;
-    Ok(if x.numerator() > x.denominator() { q(1) } else { x })
+    Ok(if x.numerator() > x.denominator() {
+        q(1)
+    } else {
+        x
+    })
 }
 
 pub fn adjust(ctx: &EvaluationContext, values: &[Rational]) -> Result<Adjusted, Error> {
@@ -198,7 +202,11 @@ fn exact_ties() {
     let t = binomial_test(&ctx, 2, &frac(1, 2), 0, &a).unwrap();
     assert_eq!(t.two_sided, frac(1, 2));
     assert_eq!(t.upper, q(1));
-    assert!(binomial_test(&ctx, 2, &q(0), 1, &a).unwrap().reject_two_sided);
+    assert!(
+        binomial_test(&ctx, 2, &q(0), 1, &a)
+            .unwrap()
+            .reject_two_sided
+    );
     let f = fisher(&ctx, [[2, 0], [0, 2]], &a).unwrap();
     assert_eq!(f.two_sided, frac(1, 3));
     assert_eq!(f.upper, frac(1, 6));

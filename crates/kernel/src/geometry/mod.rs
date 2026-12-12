@@ -6,7 +6,9 @@ use mathema::{Integer, Rational};
 use std::cmp::Ordering;
 
 pub mod conic;
+pub mod incidence;
 pub mod measures;
+pub mod polygon;
 pub mod transform;
 
 pub type Point = [Rational; 2];

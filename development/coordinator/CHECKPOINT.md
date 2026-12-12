@@ -236,3 +236,12 @@ extends linear certificates. Bareiss with independent minor expansions,
 original determinant guards, trace recurrence with interpolation checks,
 bounded rational roots and explicit unresolved residual factor.
 No formal acceptance. See #185 for latest checks and integration.
+
+### Series foundation — #185
+#209 5b24cfa67606a6b4cc87697f4bbe5fc20291a841 passed 49018383610 plus
+validation and merged c3d283eefa083457a4987f2460fe743cfc3d8a05. #210
+work/polynomial-matrices-185 ef494120bf5f82808bab3882e97e69b1c9569556
+precedes work/exact-series-185 MAT-SER-0101..0104/0301/0302/0304/0501.
+Formal truncation, rational recurrences, finite Taylor, polynomial sums,
+geometric tails and integer beta/gamma. Existing sequence contracts
+unchanged. #185 records head and integration; no formal acceptance.

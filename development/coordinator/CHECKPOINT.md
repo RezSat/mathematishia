@@ -218,3 +218,13 @@ retained. Augmented reduction additionally tracks row combinations and
 minor IDs for inconsistency and rank. Pivoted LU, exact Gram projection
 and regression use one checked work budget. No numeric-model claims.
 See #185 for latest head, CI, integration and outstanding acceptance.
+
+### Structured matrices — #185
+#207 64dcbf849a0015c201e1217d50c84082876d9e44 passed 49017674345 and
+merged df700dcd30e61c348c36bd8541444daa3f224b3e. #208 a3403244610870db8f2878e2959c85bfe8cf0bfd
+passed 49017950836 and merged 4430a48104860c695ac99001a956f69fcbe0ad53.
+Both development validations passed. MAT-LIN-0501/0502/0701/0702/0705
+on work/structured-matrices-185. Exact orthogonal and LDL factors,
+sparse arithmetic, rational CG with spectral bounds and tensor operations.
+Native only, no optional numerical backend, no formal acceptance.
+Latest CI and integration links on #185.

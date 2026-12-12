@@ -159,11 +159,7 @@ pub fn determinant(ctx: &EvaluationContext, a: &ExactMatrix) -> Result<Determina
     Ok(result)
 }
 
-pub fn verify(
-    ctx: &EvaluationContext,
-    a: &ExactMatrix,
-    answer: &Determinant,
-) -> Result<(), Error> {
+pub fn verify(ctx: &EvaluationContext, a: &ExactMatrix, answer: &Determinant) -> Result<(), Error> {
     let mut m = Meter::new(ctx);
     let input = clear(ctx, &mut m, a)?;
     check(&mut m, input, answer)

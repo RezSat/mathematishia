@@ -328,7 +328,11 @@ pub fn solve(
         } else {
             zero.clone()
         };
-        let d = smith.diagonal.get(i).and_then(|r| r.get(i)).unwrap_or(&zero);
+        let d = smith
+            .diagonal
+            .get(i)
+            .and_then(|r| r.get(i))
+            .unwrap_or(&zero);
         let divisor = match modulus {
             Some(n) => m.gcd(d, n)?,
             None => d.clone(),
@@ -426,7 +430,8 @@ mod tests {
             particular,
             parameters,
             count,
-        } = yes.solutions else {
+        } = yes.solutions
+        else {
             panic!("expected an affine family");
         };
         assert_eq!(count, None);
@@ -457,7 +462,11 @@ mod tests {
                     let mut expected = 0;
                     for x in 0..n {
                         for y in 0..n {
-                            if rows.iter().zip(rhs).all(|(r, v)| (r[0] * x + r[1] * y - v) % n == 0) {
+                            if rows
+                                .iter()
+                                .zip(rhs)
+                                .all(|(r, v)| (r[0] * x + r[1] * y - v) % n == 0)
+                            {
                                 expected += 1;
                             }
                         }

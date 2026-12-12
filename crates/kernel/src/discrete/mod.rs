@@ -59,6 +59,7 @@ fn weighted(
         if e.from >= n || e.to >= n || (!signed && e.weight.numerator() < &Integer::zero()) {
             return Err(Error::InvalidInput);
         }
+        ctx.check_rational(&e.weight)?;
         budget.add_scalar(&zero(), &e.weight)?;
     }
     Ok(budget)
@@ -76,4 +77,14 @@ fn edge(from: usize, to: usize, w: i32) -> Edge {
         to,
         weight: Rational::from(Integer::from(w)),
     }
+}
+
+#[test]
+fn input_bit_limit_precedes_arithmetic() {
+    let mut limits = EvaluationContext::default().limits();
+    limits.max_scalar_bits = 2;
+    let ctx = EvaluationContext::new(limits);
+    let e = [edge(0, 1, 4)];
+    let err = EvaluationError::Limit(crate::ResourceLimitKind::ScalarBits);
+    assert_eq!(paths::dijkstra(&ctx, 2, &e, 0), Err(Error::Evaluation(err)));
 }

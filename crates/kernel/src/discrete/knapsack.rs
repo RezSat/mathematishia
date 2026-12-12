@@ -26,6 +26,7 @@ fn prepare(ctx: &EvaluationContext, n: usize, cap: usize) -> Result<WorkBudget, 
 fn input(ctx: &EvaluationContext, items: &[Item], cap: usize) -> Result<WorkBudget, Error> {
     let mut b = prepare(ctx, items.len(), cap)?;
     for item in items {
+        ctx.check_rational(&item.value)?;
         b.add_scalar(&zero(), &item.value)?;
     }
     Ok(b)

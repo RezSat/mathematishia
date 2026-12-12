@@ -4,6 +4,7 @@ use crate::budget::WorkBudget;
 use crate::{EvaluationContext, EvaluationError};
 use mathema::{Integer, Rational};
 
+pub mod coloring;
 pub mod flow;
 pub mod forest;
 pub mod group;
@@ -11,6 +12,7 @@ pub mod knapsack;
 pub mod paths;
 pub mod structure;
 pub mod tour;
+pub mod trees;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Error {

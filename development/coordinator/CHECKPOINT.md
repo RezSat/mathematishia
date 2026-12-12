@@ -136,3 +136,10 @@ but GitHub reported required Windows PR check still running at merge attempt.
 work/discrete-optimization-185 MAT-DIS-1301/1302 builds on #197. Bounded
 Held-Karp with independent suffix minimization, 0/1 exact weight bound and
 subset residual checks. Pending CI and broader MAT-OPT prerequisites.
+
+### Graph enumeration — #185
+#197 merged bfba42b597ba6a781e1e4b6b0a6688ed28a3bc3a after 49014017045.
+MAT-DIS-1001/1201 work/graph-enumeration-185 follows #198 c0f5b6fe.
+DSATUR, bounded symmetry-reduced coloring refutations, Kirchhoff weighted
+sums by exact LDL factor or zero cut. Native only, matrix audit and
+acceptance pending. Follow #185 for exact heads and CI.

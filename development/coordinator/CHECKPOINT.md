@@ -154,3 +154,15 @@ worktree selection. Its CI 49014766665 does not validate logic or coloring.
 logic and scalar admission regressions. No local
 cargo, no post-merge CI confirmation or formal acceptance. Issue #185
 records exact candidate heads and outstanding work.
+
+### Exact statistics and quadratic arithmetic — #185
+#199 d9519578194fcbfdd7bffaa0a60e75fb9700b991 passed 49015285803 and
+validation, merged 9820df961b4fed966fcdddc7bc80a816b5fd20a7. This is the
+tested integration for MAT-DIS-1001/1201, MAT-ADV-0401/MAT-DIS-1202.
+#201 work/quadratic-arithmetic-185 MAT-NTH-0901/1001/1002 at
+4055e76f127a2ee3e7c5075f9f291c3bdc97991c supersedes the incorrect first
+publication. Fetched tree matched source; diff against #199 only Gaussian,
+Pell, modular roots and lib exports. work/exact-statistics-185 builds on
+#201: MAT-STA-0101..0104, 0302/0305 counts, binomial, descriptive statistics,
+regression, urn laws, covariance and ANOVA. Native scoped candidates;
+review and integration details tracked on #185, no registry promotion.

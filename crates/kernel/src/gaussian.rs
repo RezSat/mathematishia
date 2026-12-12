@@ -148,7 +148,11 @@ pub fn verify_division(
     let residual = r.mul(&mut m, &conjugate(y))?;
     for (a, c) in [(&residual.re, &q.re), (&residual.im, &q.im)] {
         let twice = m.add(a, a)?;
-        let abs = if twice < Integer::zero() { -twice } else { twice };
+        let abs = if twice < Integer::zero() {
+            -twice
+        } else {
+            twice
+        };
         require(abs < d || (abs == d && c.modulo_u32(2) == Some(0)))?;
     }
     Ok(())

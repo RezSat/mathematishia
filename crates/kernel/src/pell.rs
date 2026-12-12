@@ -65,7 +65,11 @@ fn step(m: &mut Meter, a: &Integer, x: &Integer, y: &Integer) -> Result<Integer,
 }
 
 fn digit(a: u32, period: &[u32], i: usize) -> Integer {
-    Integer::from(if i == 0 { a } else { period[(i - 1) % period.len()] })
+    Integer::from(if i == 0 {
+        a
+    } else {
+        period[(i - 1) % period.len()]
+    })
 }
 
 pub fn solve(ctx: &EvaluationContext, d: u32) -> Result<Pell, Error> {
@@ -140,7 +144,11 @@ fn check(m: &mut Meter, d: u32, floor: u32, p: &Pell) -> Result<(), Error> {
         let Some(u) = unit else { continue };
         m.size(u.x.bit_len())?;
         m.size(u.y.bit_len())?;
-        let terms = if sign == 1 && p.negative.is_some() { 2 * l } else { l };
+        let terms = if sign == 1 && p.negative.is_some() {
+            2 * l
+        } else {
+            l
+        };
         let (mut x, mut y) = (Integer::one(), Integer::zero());
         for i in (0..terms).rev() {
             let a = digit(floor, &p.period, i);

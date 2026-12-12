@@ -216,7 +216,10 @@ fn local_and_composite() {
         _ => panic!("expected prime"),
     };
     let roots = |a: i32, n: i32, f: &[PrimeCertificate]| solve(&c, &a.into(), &n.into(), f);
-    assert_eq!(roots(10, 13, &[prime(13)]).unwrap(), [6, 7].map(Integer::from));
+    assert_eq!(
+        roots(10, 13, &[prime(13)]).unwrap(),
+        [6, 7].map(Integer::from)
+    );
     assert!(roots(3, 7, &[prime(7)]).unwrap().is_empty());
     let f = [prime(3), prime(5)];
     let r = roots(1, 15, &f).unwrap();

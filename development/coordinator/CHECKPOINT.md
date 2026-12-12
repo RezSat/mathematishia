@@ -166,3 +166,11 @@ Pell, modular roots and lib exports. work/exact-statistics-185 builds on
 #201: MAT-STA-0101..0104, 0302/0305 counts, binomial, descriptive statistics,
 regression, urn laws, covariance and ANOVA. Native scoped candidates;
 review and integration details tracked on #185, no registry promotion.
+
+### Distribution tests — #185
+#201 4055e76f127a2ee3e7c5075f9f291c3bdc97991c passed 49015543980,
+merged c0ef2275c8538765c80c460c333d61d9908e14ad. #202 candidate
+c5a5ea7fb0d5ff47549bdee93e606d3e6d743fbb precedes work/distribution-tests-185
+MAT-STA-0301/0403/0502/0503/0504. Native exact conditional probabilities,
+testing, failure counts, contingency tables, quantiles and weights.
+No inferred asymptotic significance. See #185 for integration and gates.

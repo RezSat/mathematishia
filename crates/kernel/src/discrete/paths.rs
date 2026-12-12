@@ -323,7 +323,10 @@ fn separate_negative_regions() {
     ];
     let mut p = bellman_ford(&ctx, 8, &edges, 0).unwrap();
     assert_eq!(p.paths.distance[2], Some(edge(0, 0, -1).weight));
-    assert_eq!(p.unbounded, [false, false, false, true, true, true, false, true]);
+    assert_eq!(
+        p.unbounded,
+        [false, false, false, true, true, true, false, true]
+    );
     assert_eq!(p.cycles.len(), 2);
     p.cycles[0] = vec![7];
     assert!(verify_signed(&ctx, 8, &edges, 0, &p).is_err());

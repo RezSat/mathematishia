@@ -98,12 +98,7 @@ pub fn kruskal(ctx: &EvaluationContext, n: usize, edges: &[Edge]) -> Result<Fore
     Ok(f)
 }
 
-pub fn verify(
-    ctx: &EvaluationContext,
-    n: usize,
-    edges: &[Edge],
-    f: &Forest,
-) -> Result<(), Error> {
+pub fn verify(ctx: &EvaluationContext, n: usize, edges: &[Edge], f: &Forest) -> Result<(), Error> {
     let mut b = weighted(ctx, n, edges, (256, 4096), true)?;
     check(&mut b, n, edges, f)
 }

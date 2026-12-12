@@ -320,7 +320,11 @@ fn check_matching(
         used[v] = true;
     }
     require(result.cover.iter().filter(|&&x| x).count() == result.pairs.len())?;
-    require(edges.iter().all(|&(u, v)| result.cover[u] || result.cover[v]))
+    require(
+        edges
+            .iter()
+            .all(|&(u, v)| result.cover[u] || result.cover[v]),
+    )
 }
 
 #[test]

@@ -200,3 +200,12 @@ Both development validations passed. MAT-ADV-0301..0304 on
 work/finite-algebra-185: Q(i), ring and field, subgroup/quotient and map
 checks, repeated residues and counterclockwise rectangle integrals.
 Exact heads recorded on #185. Native candidates, no formal status change.
+
+### Smith systems — #185
+#206 work/finite-algebra-185 c370068d88a347e804096d4ca08575e7a862b794
+passed 49017223363 + validation, merged 4d6d4923e1dd4732ad566f54e1fbc29571fee781.
+MAT-LIN-0401 (Bareiss, optional modular route excluded), MAT-ADV-0701 and
+MAT-NTH-0701 on work/smith-systems-185. Additive integer and rational
+certificates; pre-existing matrix solve and determinant unchanged.
+MAT-LIN-0301 and broader foundational audits remain independent gates.
+See #185 for exact commits, CI and pending integration. No local cargo.

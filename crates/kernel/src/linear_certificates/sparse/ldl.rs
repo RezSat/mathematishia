@@ -28,11 +28,19 @@ fn admit_matrix(ctx: &EvaluationContext, b: &mut WorkBudget, a: &Sparse) -> Resu
     Ok(())
 }
 
-fn check(ctx: &EvaluationContext, b: &mut WorkBudget, a: &Sparse, out: &Outcome) -> Result<(), Error> {
+fn check(
+    ctx: &EvaluationContext,
+    b: &mut WorkBudget,
+    a: &Sparse,
+    out: &Outcome,
+) -> Result<(), Error> {
     let n = a.rows;
     match out {
         Outcome::Positive(f) => check_factor(ctx, b, a, f),
-        Outcome::NotPositive { direction, quadratic } => {
+        Outcome::NotPositive {
+            direction,
+            quadratic,
+        } => {
             require(direction.len() == n && direction.iter().any(|x| *x != q(0)))?;
             admit(ctx, b, direction)?;
             admit(ctx, b, std::slice::from_ref(quadratic))?;
@@ -43,7 +51,12 @@ fn check(ctx: &EvaluationContext, b: &mut WorkBudget, a: &Sparse, out: &Outcome)
     }
 }
 
-fn check_factor(ctx: &EvaluationContext, b: &mut WorkBudget, a: &Sparse, f: &Factor) -> Result<(), Error> {
+fn check_factor(
+    ctx: &EvaluationContext,
+    b: &mut WorkBudget,
+    a: &Sparse,
+    f: &Factor,
+) -> Result<(), Error> {
     let n = a.rows;
     require(f.lower.rows == n && f.lower.cols == n && f.diagonal.len() == n)?;
     f.lower.validate(ctx, b)?;
@@ -69,7 +82,12 @@ pub fn verify(ctx: &EvaluationContext, a: &Sparse, out: &Outcome) -> Result<(), 
     check(ctx, &mut b, a, out)
 }
 
-fn nonpositive(b: &mut WorkBudget, a: &Sparse, rows: &[BTreeMap<usize, Rational>], k: usize) -> Result<Outcome, Error> {
+fn nonpositive(
+    b: &mut WorkBudget,
+    a: &Sparse,
+    rows: &[BTreeMap<usize, Rational>],
+    k: usize,
+) -> Result<Outcome, Error> {
     // Choose x_k=1 and solve the preceding equations of Lᵀx=0.
     let mut x = vec![q(0); a.rows];
     x[k] = q(1);
@@ -86,7 +104,10 @@ fn nonpositive(b: &mut WorkBudget, a: &Sparse, rows: &[BTreeMap<usize, Rational>
     }
     let image = a.apply(b, &x)?;
     let quadratic = dot(b, &x, image.iter())?;
-    Ok(Outcome::NotPositive { direction: x, quadratic })
+    Ok(Outcome::NotPositive {
+        direction: x,
+        quadratic,
+    })
 }
 
 /// Fill is limited by the existing canonical CSR capacity. No pivot
@@ -170,7 +191,12 @@ pub fn factor(ctx: &EvaluationContext, a: &Sparse) -> Result<Outcome, Error> {
 
 /// Checked triangular solve, with the original equation as a final
 /// exact residual certificate.
-pub fn solve(ctx: &EvaluationContext, a: &Sparse, f: &Factor, rhs: &[Rational]) -> Result<Vec<Rational>, Error> {
+pub fn solve(
+    ctx: &EvaluationContext,
+    a: &Sparse,
+    f: &Factor,
+    rhs: &[Rational],
+) -> Result<Vec<Rational>, Error> {
     let mut b = WorkBudget::new(ctx.limits());
     admit_matrix(ctx, &mut b, a)?;
     if rhs.len() != a.rows {
@@ -208,10 +234,21 @@ pub fn solve(ctx: &EvaluationContext, a: &Sparse, f: &Factor, rhs: &[Rational]) 
 #[test]
 fn exact_fill_and_solve() {
     let c = EvaluationContext::default();
-    let a = Sparse::from_triplets(&c, 3, 3, &[
-        (0, 0, q(4)), (1, 1, q(3)), (2, 2, q(3)),
-        (0, 1, q(2)), (1, 0, q(2)), (0, 2, q(2)), (2, 0, q(2)),
-    ]).unwrap();
+    let a = Sparse::from_triplets(
+        &c,
+        3,
+        3,
+        &[
+            (0, 0, q(4)),
+            (1, 1, q(3)),
+            (2, 2, q(3)),
+            (0, 1, q(2)),
+            (1, 0, q(2)),
+            (0, 2, q(2)),
+            (2, 0, q(2)),
+        ],
+    )
+    .unwrap();
     let out = factor(&c, &a).unwrap();
     let Outcome::Positive(mut f) = out else {
         panic!("positive factor");
@@ -219,8 +256,14 @@ fn exact_fill_and_solve() {
     assert_eq!(f.lower.values.len(), 6);
     assert_eq!(f.diagonal[0], q(4));
     assert_eq!(f.diagonal[1], q(2));
-    assert_eq!(f.diagonal[2], Rational::new(Integer::from(3), Integer::from(2)).unwrap());
-    assert_eq!(solve(&c, &a, &f, &[q(8), q(5), q(5)]).unwrap(), vec![q(1); 3]);
+    assert_eq!(
+        f.diagonal[2],
+        Rational::new(Integer::from(3), Integer::from(2)).unwrap()
+    );
+    assert_eq!(
+        solve(&c, &a, &f, &[q(8), q(5), q(5)]).unwrap(),
+        vec![q(1); 3]
+    );
     f.diagonal[2] = q(1);
     assert!(verify(&c, &a, &Outcome::Positive(f)).is_err());
 }
@@ -229,12 +272,26 @@ fn exact_fill_and_solve() {
 fn nonpositive_witness() {
     let c = EvaluationContext::default();
     for off in [q(1), q(2)] {
-        let a = Sparse::from_triplets(&c, 2, 2, &[
-            (0, 0, q(1)), (1, 1, q(1)), (0, 1, off.clone()), (1, 0, off),
-        ]).unwrap();
+        let a = Sparse::from_triplets(
+            &c,
+            2,
+            2,
+            &[(0, 0, q(1)), (1, 1, q(1)), (0, 1, off.clone()), (1, 0, off)],
+        )
+        .unwrap();
         let out = factor(&c, &a).unwrap();
         assert!(matches!(out, Outcome::NotPositive { .. }));
         verify(&c, &a, &out).unwrap();
-        assert!(verify(&c, &a, &Outcome::NotPositive { direction: vec![q(0); 2], quadratic: q(0) }).is_err());
+        assert!(
+            verify(
+                &c,
+                &a,
+                &Outcome::NotPositive {
+                    direction: vec![q(0); 2],
+                    quadratic: q(0)
+                }
+            )
+            .is_err()
+        );
     }
 }

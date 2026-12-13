@@ -28,7 +28,13 @@ pub struct Ritz {
     pub complete_projected: bool,
 }
 
-fn project(ctx: &EvaluationContext, b: &mut WorkBudget, a: &Sparse, start: &[Rational], limit: usize) -> Result<Projection, Error> {
+fn project(
+    ctx: &EvaluationContext,
+    b: &mut WorkBudget,
+    a: &Sparse,
+    start: &[Rational],
+    limit: usize,
+) -> Result<Projection, Error> {
     if a.rows > 512 || limit > 8 || limit > ctx.limits().max_polynomial_degree {
         return Err(Error::UnsupportedSize);
     }
@@ -68,7 +74,10 @@ fn project(ctx: &EvaluationContext, b: &mut WorkBudget, a: &Sparse, start: &[Rat
     }
     let mut projected = Vec::new();
     for u in &basis {
-        let row = images.iter().map(|v| dot(b, u, v.iter())).collect::<Result<Vec<_>, _>>()?;
+        let row = images
+            .iter()
+            .map(|v| dot(b, u, v.iter()))
+            .collect::<Result<Vec<_>, _>>()?;
         projected.push(row);
     }
     for (i, row) in projected.iter().enumerate() {
@@ -76,10 +85,19 @@ fn project(ctx: &EvaluationContext, b: &mut WorkBudget, a: &Sparse, start: &[Rat
             require(*x == projected[j][i])?;
         }
     }
-    Ok(Projection { basis, gram_diagonal, projected, invariant_space })
+    Ok(Projection {
+        basis,
+        gram_diagonal,
+        projected,
+        invariant_space,
+    })
 }
 
-fn normalized_operator(ctx: &EvaluationContext, b: &mut WorkBudget, p: &Projection) -> Result<ExactMatrix, Error> {
+fn normalized_operator(
+    ctx: &EvaluationContext,
+    b: &mut WorkBudget,
+    p: &Projection,
+) -> Result<ExactMatrix, Error> {
     let mut operator = p.projected.clone();
     for (row, norm) in operator.iter_mut().zip(&p.gram_diagonal) {
         for x in row {
@@ -89,7 +107,13 @@ fn normalized_operator(ctx: &EvaluationContext, b: &mut WorkBudget, p: &Projecti
     ExactMatrix::new(ctx, operator).map_err(|_| Error::InvalidInput)
 }
 
-fn lift(b: &mut WorkBudget, a: &Sparse, p: &Projection, value: &Rational, coordinates: &[Rational]) -> Result<Pair, Error> {
+fn lift(
+    b: &mut WorkBudget,
+    a: &Sparse,
+    p: &Projection,
+    value: &Rational,
+    coordinates: &[Rational],
+) -> Result<Pair, Error> {
     let mut vector = vec![q(0); a.rows];
     for (u, c) in p.basis.iter().zip(coordinates) {
         factors::scaled_add(b, &mut vector, c, u)?;
@@ -103,31 +127,60 @@ fn lift(b: &mut WorkBudget, a: &Sparse, p: &Projection, value: &Rational, coordi
     }
     let rr = dot(b, &residual, residual.iter())?;
     let bound = b.quotient(&rr, &norm)?;
-    Ok(Pair { value: value.clone(), vector, residual_bound_squared: bound })
+    Ok(Pair {
+        value: value.clone(),
+        vector,
+        residual_bound_squared: bound,
+    })
 }
 
-pub fn ritz(ctx: &EvaluationContext, a: &Sparse, start: &[Rational], limit: usize) -> Result<Ritz, Error> {
+pub fn ritz(
+    ctx: &EvaluationContext,
+    a: &Sparse,
+    start: &[Rational],
+    limit: usize,
+) -> Result<Ritz, Error> {
     let mut b = WorkBudget::new(ctx.limits());
     compute(ctx, &mut b, a, start, limit)
 }
 
-fn compute(ctx: &EvaluationContext, b: &mut WorkBudget, a: &Sparse, start: &[Rational], limit: usize) -> Result<Ritz, Error> {
+fn compute(
+    ctx: &EvaluationContext,
+    b: &mut WorkBudget,
+    a: &Sparse,
+    start: &[Rational],
+    limit: usize,
+) -> Result<Ritz, Error> {
     let projection = project(ctx, b, a, start, limit)?;
     let operator = normalized_operator(ctx, b, &projection)?;
     let s = spectrum::rational_spectrum_checked(b, &operator)?;
-    let complete_projected = matches!(s.diagonalization, spectrum::Diagonalization::Complete { .. });
+    let complete_projected = matches!(
+        s.diagonalization,
+        spectrum::Diagonalization::Complete { .. }
+    );
     let mut pairs = Vec::new();
     for space in s.spaces {
         for v in space.rank.kernel {
             pairs.push(lift(b, a, &projection, &space.eigenvalue, &v)?);
         }
     }
-    Ok(Ritz { projection, characteristic: s.characteristic, pairs, complete_projected })
+    Ok(Ritz {
+        projection,
+        characteristic: s.characteristic,
+        pairs,
+        complete_projected,
+    })
 }
 
 /// Reconstruct the admitted Krylov space and verify the projected spectral
 /// certificate and exact lifted residuals using one cumulative work meter.
-pub fn verify(ctx: &EvaluationContext, a: &Sparse, start: &[Rational], limit: usize, proof: &Ritz) -> Result<(), Error> {
+pub fn verify(
+    ctx: &EvaluationContext,
+    a: &Sparse,
+    start: &[Rational],
+    limit: usize,
+    proof: &Ritz,
+) -> Result<(), Error> {
     require(proof.projection.basis.len() <= 8 && proof.pairs.len() <= 8)?;
     let mut b = WorkBudget::new(ctx.limits());
     require(compute(ctx, &mut b, a, start, limit)? == *proof)

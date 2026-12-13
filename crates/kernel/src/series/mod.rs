@@ -3,6 +3,7 @@ use crate::budget::WorkBudget;
 use crate::{EvaluationContext, EvaluationError, RationalPolynomial as Poly};
 use mathema::{Integer, Rational};
 
+pub mod analytic;
 pub mod bounds;
 pub mod formal;
 pub mod reconstruction;

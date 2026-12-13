@@ -81,11 +81,7 @@ fn gram(b: &mut WorkBudget, d: &Design) -> Result<(Rows, Vec<Rational>), Error> 
     Ok((g, rhs))
 }
 
-fn metrics(
-    b: &mut WorkBudget,
-    d: &Design,
-    coefficients: System,
-) -> Result<Fit, Error> {
+fn metrics(b: &mut WorkBudget, d: &Design, coefficients: System) -> Result<Fit, Error> {
     let beta = representative(&coefficients)?;
     let fitted = apply(b, &d.rows, beta)?;
     let mut residual = Vec::new();
@@ -106,7 +102,12 @@ fn metrics(
     let mut sst = q(0);
     let mut explained = q(0);
     let mut weighted_residual = Vec::new();
-    for ((y, pred), (w, r)) in d.response.iter().zip(&fitted).zip(d.weights.iter().zip(&residual)) {
+    for ((y, pred), (w, r)) in d
+        .response
+        .iter()
+        .zip(&fitted)
+        .zip(d.weights.iter().zip(&residual))
+    {
         let dy = b.subtract_scalar(y, &mean)?;
         let dp = b.subtract_scalar(pred, &mean)?;
         let yy = b.multiply_scalar(&dy, &dy)?;
@@ -186,7 +187,10 @@ fn exact_line_and_zero_weight() {
     let y = [q(1), q(3), q(5), q(999)];
     let w = [q(1), q(2), q(1), q(0)];
     let mut f = polynomial_fit(&c, &x, &y, &w, 1).unwrap();
-    assert_eq!(f.coefficients.solution, LinearSystemSolution::Unique(vec![q(1), q(2)]));
+    assert_eq!(
+        f.coefficients.solution,
+        LinearSystemSolution::Unique(vec![q(1), q(2)])
+    );
     assert_eq!(f.positive_rows, [0, 1, 2]);
     assert_eq!(f.weighted_sse, q(0));
     assert_eq!(f.r_squared, Some(q(1)));
@@ -194,6 +198,12 @@ fn exact_line_and_zero_weight() {
     f.fitted[0] = q(9);
     assert!(verify_fit(&c, &x, &y, &w, 1, &f).is_err());
     let v = [q(1), q(1), q(1)];
-    assert!(matches!(polynomial_fit(&c, &v, &v, &v, 2).unwrap().coefficients.solution, LinearSystemSolution::Infinite { .. }));
+    assert!(matches!(
+        polynomial_fit(&c, &v, &v, &v, 2)
+            .unwrap()
+            .coefficients
+            .solution,
+        LinearSystemSolution::Infinite { .. }
+    ));
     assert!(polynomial_fit(&c, &v, &v, &[q(0), q(0), q(0)], 1).is_err());
 }

@@ -455,16 +455,24 @@ pub fn exp_small_enclosure(
     x: &Rational,
     width: &Rational,
 ) -> Result<ExpEnclosure, IntervalError> {
+    exp_small_with_meter(ctx, x, width, &mut Meter::new(ctx))
+}
+
+pub(crate) fn exp_small_with_meter(
+    ctx: &EvaluationContext,
+    x: &Rational,
+    width: &Rational,
+    meter: &mut Meter,
+) -> Result<ExpEnclosure, IntervalError> {
     admit_exp(ctx, x, width)?;
-    let mut meter = Meter::new(ctx);
     let mut sum = integer(1);
     let mut term = integer(1);
     let abs_x = rational_abs(x);
     for degree in 0..=256 {
-        let next = next_exp_term(&mut meter, &term, x, degree)?;
-        let bound = exp_tail(&mut meter, &next, &abs_x, degree)?;
-        let interval = symmetric_interval(&mut meter, &sum, &bound)?;
-        if width_at_most(&mut meter, &interval, width)? {
+        let next = next_exp_term(meter, &term, x, degree)?;
+        let bound = exp_tail(meter, &next, &abs_x, degree)?;
+        let interval = symmetric_interval(meter, &sum, &bound)?;
+        if width_at_most(meter, &interval, width)? {
             let result = ExpEnclosure {
                 degree,
                 partial_sum: sum,
@@ -474,13 +482,13 @@ pub fn exp_small_enclosure(
             admit_interval(ctx, &result.interval)?;
             ctx.check_rational(&result.partial_sum)?;
             ctx.check_rational(&result.tail_bound)?;
-            verify_exp_with_meter(&mut meter, x, width, &result)?;
+            verify_exp_with_meter(meter, x, width, &result)?;
             return Ok(result);
         }
         if degree == 256 {
             break;
         }
-        sum = rop(&mut meter, &sum, &next, CheckedRationalOp::Add)?;
+        sum = rop(meter, &sum, &next, CheckedRationalOp::Add)?;
         term = next;
     }
     Err(IntervalError::TermLimit)
@@ -492,11 +500,21 @@ pub fn verify_exp_small_enclosure(
     width: &Rational,
     evidence: &ExpEnclosure,
 ) -> Result<(), IntervalError> {
+    verify_exp_small_with_meter(ctx, x, width, evidence, &mut Meter::new(ctx))
+}
+
+pub(crate) fn verify_exp_small_with_meter(
+    ctx: &EvaluationContext,
+    x: &Rational,
+    width: &Rational,
+    evidence: &ExpEnclosure,
+    meter: &mut Meter,
+) -> Result<(), IntervalError> {
     admit_exp(ctx, x, width)?;
     admit_interval(ctx, &evidence.interval)?;
     ctx.check_rational(&evidence.partial_sum)?;
     ctx.check_rational(&evidence.tail_bound)?;
-    verify_exp_with_meter(&mut Meter::new(ctx), x, width, evidence)
+    verify_exp_with_meter(meter, x, width, evidence)
 }
 
 fn verify_exp_with_meter(

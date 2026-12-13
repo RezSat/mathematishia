@@ -274,18 +274,26 @@ pub fn log_near_one_enclosure(
     x: &Rational,
     width: &Rational,
 ) -> Result<LogEnclosure, IntervalError> {
+    log_near_one_with_meter(ctx, x, width, &mut Meter::new(ctx))
+}
+
+pub(crate) fn log_near_one_with_meter(
+    ctx: &EvaluationContext,
+    x: &Rational,
+    width: &Rational,
+    meter: &mut Meter,
+) -> Result<LogEnclosure, IntervalError> {
     admit_log(ctx, x, width)?;
-    let mut meter = Meter::new(ctx);
-    check_log_domain(&mut meter, x)?;
-    let z = log_ratio(&mut meter, x)?;
-    let square = rop(&mut meter, &z, &z, CheckedRationalOp::Multiply)?;
+    check_log_domain(meter, x)?;
+    let z = log_ratio(meter, x)?;
+    let square = rop(meter, &z, &z, CheckedRationalOp::Multiply)?;
     let mut power = z.clone();
     let mut sum = integer(0);
     for terms in 0..=256 {
         if terms > 0 || z.numerator().is_zero() {
-            let bound = log_tail(&mut meter, &power, &square, terms)?;
-            let interval = log_interval(&mut meter, &sum, &bound, &z)?;
-            if width_at_most(&mut meter, &interval, width)? {
+            let bound = log_tail(meter, &power, &square, terms)?;
+            let interval = log_interval(meter, &sum, &bound, &z)?;
+            if width_at_most(meter, &interval, width)? {
                 let result = LogEnclosure {
                     terms,
                     partial_sum: sum,
@@ -295,16 +303,16 @@ pub fn log_near_one_enclosure(
                 admit_interval(ctx, &result.interval)?;
                 ctx.check_rational(&result.partial_sum)?;
                 ctx.check_rational(&result.tail_bound)?;
-                verify_log_with_meter(&mut meter, x, width, &result)?;
+                verify_log_with_meter(meter, x, width, &result)?;
                 return Ok(result);
             }
         }
         if terms == 256 {
             break;
         }
-        let term = log_term(&mut meter, &power, terms)?;
-        sum = rop(&mut meter, &sum, &term, CheckedRationalOp::Add)?;
-        power = rop(&mut meter, &power, &square, CheckedRationalOp::Multiply)?;
+        let term = log_term(meter, &power, terms)?;
+        sum = rop(meter, &sum, &term, CheckedRationalOp::Add)?;
+        power = rop(meter, &power, &square, CheckedRationalOp::Multiply)?;
     }
     Err(IntervalError::TermLimit)
 }
@@ -345,11 +353,20 @@ pub fn verify_log_near_one_enclosure(
     width: &Rational,
     evidence: &LogEnclosure,
 ) -> Result<(), IntervalError> {
+    verify_log_near_one_with_meter(ctx, x, width, evidence, &mut Meter::new(ctx))
+}
+
+pub(crate) fn verify_log_near_one_with_meter(
+    ctx: &EvaluationContext,
+    x: &Rational,
+    width: &Rational,
+    evidence: &LogEnclosure,
+    meter: &mut Meter,
+) -> Result<(), IntervalError> {
     admit_log(ctx, x, width)?;
     admit_interval(ctx, &evidence.interval)?;
     ctx.check_rational(&evidence.partial_sum)?;
     ctx.check_rational(&evidence.tail_bound)?;
-    let mut meter = Meter::new(ctx);
-    check_log_domain(&mut meter, x)?;
-    verify_log_with_meter(&mut meter, x, width, evidence)
+    check_log_domain(meter, x)?;
+    verify_log_with_meter(meter, x, width, evidence)
 }

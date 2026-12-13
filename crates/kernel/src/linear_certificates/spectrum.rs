@@ -4,6 +4,7 @@ use super::*;
 use crate::RationalPolynomial as Poly;
 
 pub mod krylov;
+pub mod pca;
 
 fn prepare(ctx: &EvaluationContext, a: &ExactMatrix) -> Result<WorkBudget, Error> {
     if a.row_count() != a.column_count() {
@@ -170,15 +171,18 @@ fn root(b: &mut WorkBudget, p: &Poly) -> Result<Option<Rational>, Error> {
 }
 
 pub fn rational_spectrum(ctx: &EvaluationContext, a: &ExactMatrix) -> Result<Spectrum, Error> {
-    let mut b = prepare(ctx, a)?;
-    let characteristic = characteristic_checked(&mut b, a)?;
+    rational_spectrum_checked(&mut prepare(ctx, a)?, a)
+}
+
+fn rational_spectrum_checked(b: &mut WorkBudget, a: &ExactMatrix) -> Result<Spectrum, Error> {
+    let characteristic = characteristic_checked(b, a)?;
     let n = a.row_count();
     let mut remaining = characteristic.clone();
     let mut spaces = Vec::new();
     let mut vectors = vec![Vec::new(); n];
     let mut diagonal = Vec::new();
     while remaining.degree().is_some_and(|d| d > 0) {
-        let Some(lambda) = root(&mut b, &remaining)? else {
+        let Some(lambda) = root(b, &remaining)? else {
             break;
         };
         let divisor = Poly::new(vec![-&lambda, q(1)]);
@@ -191,10 +195,10 @@ pub fn rational_spectrum(ctx: &EvaluationContext, a: &ExactMatrix) -> Result<Spe
         for (i, row) in shifted.iter_mut().enumerate() {
             row[i] = b.subtract_scalar(&row[i], &lambda)?;
         }
-        let rank = solve_rows(&mut b, &shifted, &vec![q(0); n])?.rank;
+        let rank = solve_rows(b, &shifted, &vec![q(0); n])?.rank;
         require(!rank.kernel.is_empty() && rank.kernel.len() <= multiplicity)?;
         for vector in &rank.kernel {
-            let image = apply(&mut b, a.rows(), vector)?;
+            let image = apply(b, a.rows(), vector)?;
             for (i, x) in vector.iter().enumerate() {
                 require(b.multiply_scalar(x, &lambda)? == image[i])?;
                 vectors[i].push(x.clone());
@@ -213,7 +217,7 @@ pub fn rational_spectrum(ctx: &EvaluationContext, a: &ExactMatrix) -> Result<Spe
         Diagonalization::Defective
     } else {
         require(diagonal.len() == n)?;
-        factor(&mut b, &vectors)?;
+        factor(b, &vectors)?;
         Diagonalization::Complete { vectors, diagonal }
     };
     Ok(Spectrum {

@@ -6,6 +6,8 @@
 use std::error::Error;
 use std::fmt;
 
+pub mod extension;
+
 const MAX_PRIME: u32 = 251;
 const MAX_DEGREE: usize = 32;
 const MAX_INTERMEDIATE_DEGREE: usize = 2 * MAX_DEGREE;

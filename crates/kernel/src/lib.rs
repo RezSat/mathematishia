@@ -29,6 +29,7 @@ mod domain_operations;
 pub mod dynamics;
 mod elementary_arithmetic;
 mod elementary_integration;
+pub mod elliptic;
 mod exact_matrix;
 mod exact_scalar;
 mod expand_polynomial;

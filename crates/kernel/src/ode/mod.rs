@@ -5,6 +5,7 @@ use crate::{EvaluationContext, EvaluationError, RationalPolynomial as Poly};
 use mathema::{Integer, Rational};
 
 pub mod boundary;
+pub mod stepping;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Error {

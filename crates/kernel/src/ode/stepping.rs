@@ -43,7 +43,14 @@ pub fn decay(
         require(b.multiply_scalar(&divisor, &next)? == values[i])?;
         let carried = b.multiply_scalar(&amplification, &absolute_error_bounds[i])?;
         let bound = b.add_scalar(&carried, &defect)?;
-        absolute_error_bounds.push(bound.min(magnitude(&next)));
+        let direct = magnitude(&next);
+        let difference = b.subtract_scalar(&bound, &direct)?;
+        let smaller = if difference.numerator() > &Integer::zero() {
+            direct
+        } else {
+            bound
+        };
+        absolute_error_bounds.push(smaller);
         values.push(next);
     }
     Ok(Decay {
@@ -68,8 +75,15 @@ pub struct Heat {
     pub maximum_norms: Vec<Rational>,
 }
 
-fn norm(grid: &[Rational]) -> Rational {
-    grid.iter().map(magnitude).max().unwrap_or_else(|| q(0))
+fn norm(b: &mut WorkBudget, grid: &[Rational]) -> Result<Rational, Error> {
+    let mut maximum = q(0);
+    for value in grid {
+        let size = magnitude(value);
+        if b.subtract_scalar(&size, &maximum)?.numerator() > &Integer::zero() {
+            maximum = size;
+        }
+    }
+    Ok(maximum)
 }
 
 /// Explicit one-dimensional heat update with zero Dirichlet endpoints.
@@ -107,7 +121,7 @@ pub fn heat(
     }
     let mut current = grid.to_vec();
     let mut next = vec![q(0); grid.len()];
-    let mut maximum_norms = vec![norm(grid)];
+    let mut maximum_norms = vec![norm(&mut b, grid)?];
     for k in 0..steps {
         b.charge(grid.len() as u64)?;
         for (i, triple) in current.windows(3).enumerate() {
@@ -116,8 +130,9 @@ pub fn heat(
             let middle = b.multiply_scalar(&center, &triple[1])?;
             next[i + 1] = b.add_scalar(&middle, &neighbors)?;
         }
-        let maximum = norm(&next);
-        require(maximum <= maximum_norms[k])?;
+        let maximum = norm(&mut b, &next)?;
+        let increase = b.subtract_scalar(&maximum, &maximum_norms[k])?;
+        require(increase.numerator() <= &Integer::zero())?;
         maximum_norms.push(maximum);
         std::mem::swap(&mut current, &mut next);
     }

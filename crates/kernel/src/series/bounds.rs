@@ -1,6 +1,7 @@
 //! Rational bounds for p-series and polynomial Euler-Maclaurin summation.
 use super::*;
 
+pub mod classical;
 pub mod special;
 
 #[derive(Clone, Debug, PartialEq, Eq)]

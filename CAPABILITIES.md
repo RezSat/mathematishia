@@ -209,3 +209,29 @@ derivative claims; they do not confer proof status. Restricted equations,
 unsupported strategies and incomplete evidence are not promoted to complete
 teaching traces. Legacy v1 encoding and independently checked alternative
 methods retain their existing contracts.
+
+## Additional bounded Rust kernels
+
+These operations use typed Rust inputs. Model assumptions and limits are
+part of the API. A successful workflow does not imply independent
+mathematical acceptance or an equivalent CLI or Python operation.
+
+| Module | Supported scope | Important boundaries |
+|---|---|---|
+| statistics | Tied ranks, indexed permutation tails, Kaplan–Meier steps, weighted kappa, multinomial and conjugate models, fixed-margin enumeration, adjusted p-value intervals | Exchangeability or sign symmetry is explicit. No automatic asymptotic calibration or confidence bands. |
+| applied | Equal-period cash flows, loan schedules, flat and dated bond moments, life tables, term premiums, multi-state reserves, positive-growth Sturm isolation | No currency rounding or regulatory assumptions. IRR supports at most 17 dated flows including time zero. |
+| dynamics | Causal lag filters, Schur stability, supplied AR forecasts, sample autocovariances | Zero prehistory for filtering. Internal and reduced transfer stability can differ. |
+| linear_certificates | Boxed LP and integer search, positive definite QP, Gaussian conditioning, regression contrasts, state-space transfer and rank | A node limit can leave a partial result. No claim of infeasibility from missing KKT witnesses. Gaussian conditioning requires nonsingular covariance. |
+| geometry | Clipped grouped Voronoi cells, convex oriented triangular meshes, metric and inverse-transpose maps | Bounded convex windows and supporting facets only. Collapsed maps have no inverse. |
+| series | Real special-function series, half-integer gamma values, four classical polynomial families, characteristic modes and formal differential series | Fixed truncation and resource limits apply. Elliptic results retain a symbolic pi/2 factor. Formal residuals alone give no analytic error estimate. |
+| transforms and gaussian_rational | Unilateral polynomial-exponential pairs, causal convolution, oscillatory transforms, periodic moments and Gaussian-rational discrete transforms | Inversion needs a supplied verified real pole factorization. Exact radix-two sizes are 1, 2 and 4. |
+| pocklington, elliptic and smith | Partial predecessor primality proofs, rational curve arithmetic, small-field point counting and full-rank quadratic ideals | Search failure leaves primality unresolved. Point counting uses primes 5 through 251. |
+| ode | Exact discrete Dirichlet, P1, rectangular Poisson and heat grids, implicit scalar decay with error bounds | Grid accuracy relative to a continuum problem requires additional evidence. |
+| discrete | Generator closure for finite permutation groups and binary linear coding | Explicit enumeration caps apply. Correction assumes at most one flipped bit. |
+| linear_certificates | Minimal polynomials, Moore–Penrose inverses, preconditioned CG and minimum-residual Krylov solves | Exact small systems only. Iteration limits can leave a residual. |
+| series | Subproduct trees, rational interpolation and implicit formal branches | Interpolation needs distinct nodes. Implicit lifting requires an invertible linear term. |
+| bareiss::modular | Rational reconstruction and modular rational linear solves | Modulus at most 2^63−1 and denominator bound at most 4096. Systems use up to eight unknowns, seven primes and a denominator cap of 256. An unresolved solve gives no singularity proof. |
+| bareiss::modular polynomial operations | Signed radix-two convolution with full reference check and degree-certified modular GCD | Up to 32 signed 16-bit entries per factor or rational polynomials of degree at most 32 for GCD. Exact fallback shares the work budget. |
+
+The [coordinator checkpoint](development/coordinator/CHECKPOINT.md) maps these
+bounded implementations to source paths, draft tasks and merge evidence.

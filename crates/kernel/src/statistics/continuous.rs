@@ -1,10 +1,10 @@
 //! Bounded exact rational enclosures for exp(-x) and log(x).
 use crate::certified_constants::{
-    log_near_one_with_meter, verify_log_near_one_with_meter, LogEnclosure,
+    LogEnclosure, log_near_one_with_meter, verify_log_near_one_with_meter,
 };
 use crate::certified_interval::{
-    admit_interval, admit_width, compare, exp_small_with_meter, integer, interval, rop,
-    verify_exp_small_with_meter, width_at_most, ExpEnclosure, IntervalError, RationalInterval,
+    ExpEnclosure, IntervalError, RationalInterval, admit_interval, admit_width, compare,
+    exp_small_with_meter, integer, interval, rop, verify_exp_small_with_meter, width_at_most,
 };
 use crate::integer_congruence::Meter;
 use crate::{CheckedRationalOp::*, EvaluationContext};
@@ -35,13 +35,20 @@ fn complement(m: &mut Meter, x: &RationalInterval) -> Result<RationalInterval, I
     interval(m, lower, upper)
 }
 
-fn scale_positive(m: &mut Meter, x: &RationalInterval, k: &Rational) -> Result<RationalInterval, IntervalError> {
+fn scale_positive(
+    m: &mut Meter,
+    x: &RationalInterval,
+    k: &Rational,
+) -> Result<RationalInterval, IntervalError> {
     let lower = rop(m, x.lower(), k, Multiply)?;
     let upper = rop(m, x.upper(), k, Multiply)?;
     interval(m, lower, upper)
 }
 
-fn clip_probability(m: &mut Meter, x: &RationalInterval) -> Result<RationalInterval, IntervalError> {
+fn clip_probability(
+    m: &mut Meter,
+    x: &RationalInterval,
+) -> Result<RationalInterval, IntervalError> {
     let lower = if x.lower().numerator() < &Integer::zero() {
         integer(0)
     } else {
@@ -68,7 +75,12 @@ struct DecayPlan {
     scale: Integer,
 }
 
-fn decay_plan(ctx: &EvaluationContext, m: &mut Meter, x: &Rational, width: &Rational) -> Result<DecayPlan, IntervalError> {
+fn decay_plan(
+    ctx: &EvaluationContext,
+    m: &mut Meter,
+    x: &Rational,
+    width: &Rational,
+) -> Result<DecayPlan, IntervalError> {
     ctx.check_rational(x)?;
     admit_width(ctx, width)?;
     if x.numerator() < &Integer::zero() {
@@ -90,7 +102,12 @@ fn decay_plan(ctx: &EvaluationContext, m: &mut Meter, x: &Rational, width: &Rati
     let mut step = integer(1);
     for _ in 0..=512 {
         if compare(m, &step, &width)? != Ordering::Greater {
-            return Ok(DecayPlan { reduced: -reduced, squarings, width, scale });
+            return Ok(DecayPlan {
+                reduced: -reduced,
+                squarings,
+                width,
+                scale,
+            });
         }
         scale = m.mul(&scale, &Integer::from(2))?;
         step = rop(m, &step, &integer(2), Divide)?;
@@ -98,7 +115,12 @@ fn decay_plan(ctx: &EvaluationContext, m: &mut Meter, x: &Rational, width: &Rati
     Err(IntervalError::InvalidPrecision)
 }
 
-fn round_endpoint(m: &mut Meter, x: &Rational, scale: &Integer, ceiling: bool) -> Result<Rational, IntervalError> {
+fn round_endpoint(
+    m: &mut Meter,
+    x: &Rational,
+    scale: &Integer,
+    ceiling: bool,
+) -> Result<Rational, IntervalError> {
     require(x.numerator() >= &Integer::zero())?;
     let num = m.mul(x.numerator(), scale)?;
     let (floor, remainder) = m.divide(&num, x.denominator())?;
@@ -111,13 +133,21 @@ fn round_endpoint(m: &mut Meter, x: &Rational, scale: &Integer, ceiling: bool) -
     Rational::new(n, scale.clone()).map_err(|_| IntervalError::InvalidCertificate)
 }
 
-fn rounded(m: &mut Meter, x: &RationalInterval, scale: &Integer) -> Result<RationalInterval, IntervalError> {
+fn rounded(
+    m: &mut Meter,
+    x: &RationalInterval,
+    scale: &Integer,
+) -> Result<RationalInterval, IntervalError> {
     let lo = round_endpoint(m, x.lower(), scale, false)?;
     let hi = round_endpoint(m, x.upper(), scale, true)?;
     interval(m, lo, hi)
 }
 
-fn square_back(m: &mut Meter, plan: &DecayPlan, small: &ExpEnclosure) -> Result<RationalInterval, IntervalError> {
+fn square_back(
+    m: &mut Meter,
+    plan: &DecayPlan,
+    small: &ExpEnclosure,
+) -> Result<RationalInterval, IntervalError> {
     let clipped = clip_probability(m, &small.interval)?;
     let mut result = rounded(m, &clipped, &plan.scale)?;
     for _ in 0..plan.squarings {
@@ -129,7 +159,12 @@ fn square_back(m: &mut Meter, plan: &DecayPlan, small: &ExpEnclosure) -> Result<
     Ok(result)
 }
 
-fn decay_with_meter(ctx: &EvaluationContext, m: &mut Meter, x: &Rational, width: &Rational) -> Result<Decay, IntervalError> {
+fn decay_with_meter(
+    ctx: &EvaluationContext,
+    m: &mut Meter,
+    x: &Rational,
+    width: &Rational,
+) -> Result<Decay, IntervalError> {
     let plan = decay_plan(ctx, m, x, width)?;
     let small = exp_small_with_meter(ctx, &plan.reduced, &plan.width, m)?;
     let interval = square_back(m, &plan, &small)?;
@@ -138,7 +173,13 @@ fn decay_with_meter(ctx: &EvaluationContext, m: &mut Meter, x: &Rational, width:
     Ok(Decay { small, interval })
 }
 
-fn check_decay(ctx: &EvaluationContext, m: &mut Meter, x: &Rational, width: &Rational, proof: &Decay) -> Result<(), IntervalError> {
+fn check_decay(
+    ctx: &EvaluationContext,
+    m: &mut Meter,
+    x: &Rational,
+    width: &Rational,
+    proof: &Decay,
+) -> Result<(), IntervalError> {
     let plan = decay_plan(ctx, m, x, width)?;
     verify_exp_small_with_meter(ctx, &plan.reduced, &plan.width, &proof.small, m)?;
     admit_interval(ctx, &proof.interval)?;
@@ -148,12 +189,21 @@ fn check_decay(ctx: &EvaluationContext, m: &mut Meter, x: &Rational, width: &Rat
 
 /// Absolute enclosure on 0 <= x <= 128; very small positive values
 /// can have lower bound zero but are never identified as exactly zero.
-pub fn decay(ctx: &EvaluationContext, x: &Rational, width: &Rational) -> Result<Decay, IntervalError> {
+pub fn decay(
+    ctx: &EvaluationContext,
+    x: &Rational,
+    width: &Rational,
+) -> Result<Decay, IntervalError> {
     let mut m = Meter::new(ctx);
     decay_with_meter(ctx, &mut m, x, width)
 }
 
-pub fn verify_decay(ctx: &EvaluationContext, x: &Rational, width: &Rational, proof: &Decay) -> Result<(), IntervalError> {
+pub fn verify_decay(
+    ctx: &EvaluationContext,
+    x: &Rational,
+    width: &Rational,
+    proof: &Decay,
+) -> Result<(), IntervalError> {
     check_decay(ctx, &mut Meter::new(ctx), x, width, proof)
 }
 
@@ -164,7 +214,12 @@ pub struct RangeLog {
     pub interval: RationalInterval,
 }
 
-fn log_plan(ctx: &EvaluationContext, m: &mut Meter, x: &Rational, width: &Rational) -> Result<(Rational, i64, Rational), IntervalError> {
+fn log_plan(
+    ctx: &EvaluationContext,
+    m: &mut Meter,
+    x: &Rational,
+    width: &Rational,
+) -> Result<(Rational, i64, Rational), IntervalError> {
     ctx.check_rational(x)?;
     admit_width(ctx, width)?;
     if x.numerator() <= &Integer::zero() {
@@ -190,7 +245,12 @@ fn log_plan(ctx: &EvaluationContext, m: &mut Meter, x: &Rational, width: &Ration
     Ok((y, shift, target))
 }
 
-fn log_back(m: &mut Meter, shift: i64, reduced: &LogEnclosure, log_two: Option<&LogEnclosure>) -> Result<RationalInterval, IntervalError> {
+fn log_back(
+    m: &mut Meter,
+    shift: i64,
+    reduced: &LogEnclosure,
+    log_two: Option<&LogEnclosure>,
+) -> Result<RationalInterval, IntervalError> {
     if shift == 0 {
         require(log_two.is_none())?;
         return Ok(reduced.interval.clone());
@@ -208,7 +268,12 @@ fn log_back(m: &mut Meter, shift: i64, reduced: &LogEnclosure, log_two: Option<&
     interval(m, low, high)
 }
 
-fn log_with_meter(ctx: &EvaluationContext, m: &mut Meter, x: &Rational, width: &Rational) -> Result<RangeLog, IntervalError> {
+fn log_with_meter(
+    ctx: &EvaluationContext,
+    m: &mut Meter,
+    x: &Rational,
+    width: &Rational,
+) -> Result<RangeLog, IntervalError> {
     let (y, shift, target) = log_plan(ctx, m, x, width)?;
     let reduced = log_near_one_with_meter(ctx, &y, &target, m)?;
     let log_two = if shift == 0 {
@@ -219,25 +284,53 @@ fn log_with_meter(ctx: &EvaluationContext, m: &mut Meter, x: &Rational, width: &
     let interval = log_back(m, shift, &reduced, log_two.as_ref())?;
     admit_interval(ctx, &interval)?;
     require(width_at_most(m, &interval, width)?)?;
-    Ok(RangeLog { reduced, log_two, interval })
+    Ok(RangeLog {
+        reduced,
+        log_two,
+        interval,
+    })
 }
 
-fn check_log(ctx: &EvaluationContext, m: &mut Meter, x: &Rational, width: &Rational, proof: &RangeLog) -> Result<(), IntervalError> {
+fn check_log(
+    ctx: &EvaluationContext,
+    m: &mut Meter,
+    x: &Rational,
+    width: &Rational,
+    proof: &RangeLog,
+) -> Result<(), IntervalError> {
     let (y, shift, target) = log_plan(ctx, m, x, width)?;
     verify_log_near_one_with_meter(ctx, &y, &target, &proof.reduced, m)?;
     if shift != 0 {
-        verify_log_near_one_with_meter(ctx, &integer(2), &target, proof.log_two.as_ref().ok_or(IntervalError::InvalidCertificate)?, m)?;
+        verify_log_near_one_with_meter(
+            ctx,
+            &integer(2),
+            &target,
+            proof
+                .log_two
+                .as_ref()
+                .ok_or(IntervalError::InvalidCertificate)?,
+            m,
+        )?;
     }
     admit_interval(ctx, &proof.interval)?;
     require(log_back(m, shift, &proof.reduced, proof.log_two.as_ref())? == proof.interval)?;
     require(width_at_most(m, &proof.interval, width)?)
 }
 
-pub fn range_log(ctx: &EvaluationContext, x: &Rational, width: &Rational) -> Result<RangeLog, IntervalError> {
+pub fn range_log(
+    ctx: &EvaluationContext,
+    x: &Rational,
+    width: &Rational,
+) -> Result<RangeLog, IntervalError> {
     log_with_meter(ctx, &mut Meter::new(ctx), x, width)
 }
 
-pub fn verify_range_log(ctx: &EvaluationContext, x: &Rational, width: &Rational, proof: &RangeLog) -> Result<(), IntervalError> {
+pub fn verify_range_log(
+    ctx: &EvaluationContext,
+    x: &Rational,
+    width: &Rational,
+    proof: &RangeLog,
+) -> Result<(), IntervalError> {
     check_log(ctx, &mut Meter::new(ctx), x, width, proof)
 }
 
@@ -251,7 +344,13 @@ pub struct Uniform {
 }
 
 /// Closed support density convention, including both endpoints.
-pub fn uniform(ctx: &EvaluationContext, a: &Rational, b: &Rational, x: &Rational, p: &Rational) -> Result<Uniform, IntervalError> {
+pub fn uniform(
+    ctx: &EvaluationContext,
+    a: &Rational,
+    b: &Rational,
+    x: &Rational,
+    p: &Rational,
+) -> Result<Uniform, IntervalError> {
     let mut m = Meter::new(ctx);
     for v in [a, b, x] {
         ctx.check_rational(v)?;
@@ -282,7 +381,13 @@ pub fn uniform(ctx: &EvaluationContext, a: &Rational, b: &Rational, x: &Rational
     let variance = rop(&mut m, &square, &integer(12), Divide)?;
     let shift = rop(&mut m, p, &length, Multiply)?;
     let quantile = rop(&mut m, a, &shift, Add)?;
-    Ok(Uniform { density, cdf, mean, variance, quantile })
+    Ok(Uniform {
+        density,
+        cdf,
+        mean,
+        variance,
+        quantile,
+    })
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -295,7 +400,11 @@ pub struct Exponential {
     pub variance: Rational,
 }
 
-fn exponential_input(ctx: &EvaluationContext, lambda: &Rational, width: &Rational) -> Result<(), IntervalError> {
+fn exponential_input(
+    ctx: &EvaluationContext,
+    lambda: &Rational,
+    width: &Rational,
+) -> Result<(), IntervalError> {
     ctx.check_rational(lambda)?;
     admit_width(ctx, width)?;
     if lambda.numerator() <= &Integer::zero() {
@@ -304,7 +413,14 @@ fn exponential_input(ctx: &EvaluationContext, lambda: &Rational, width: &Rationa
     Ok(())
 }
 
-fn exponential_point(ctx: &EvaluationContext, m: &mut Meter, lambda: &Rational, x: &Rational, width: &Rational, witness: Option<&Exponential>) -> Result<Exponential, IntervalError> {
+fn exponential_point(
+    ctx: &EvaluationContext,
+    m: &mut Meter,
+    lambda: &Rational,
+    x: &Rational,
+    width: &Rational,
+    witness: Option<&Exponential>,
+) -> Result<Exponential, IntervalError> {
     exponential_input(ctx, lambda, width)?;
     ctx.check_rational(x)?;
     let mean = rop(m, &integer(1), lambda, Divide)?;
@@ -331,24 +447,52 @@ fn exponential_point(ctx: &EvaluationContext, m: &mut Meter, lambda: &Rational, 
         admit_interval(ctx, value)?;
         require(width_at_most(m, value, width)?)?;
     }
-    Ok(Exponential { decay, density, cdf, survival, mean, variance })
+    Ok(Exponential {
+        decay,
+        density,
+        cdf,
+        survival,
+        mean,
+        variance,
+    })
 }
 
-pub fn exponential(ctx: &EvaluationContext, lambda: &Rational, x: &Rational, width: &Rational) -> Result<Exponential, IntervalError> {
+pub fn exponential(
+    ctx: &EvaluationContext,
+    lambda: &Rational,
+    x: &Rational,
+    width: &Rational,
+) -> Result<Exponential, IntervalError> {
     exponential_point(ctx, &mut Meter::new(ctx), lambda, x, width, None)
 }
 
-pub fn verify_exponential(ctx: &EvaluationContext, lambda: &Rational, x: &Rational, width: &Rational, proof: &Exponential) -> Result<(), IntervalError> {
+pub fn verify_exponential(
+    ctx: &EvaluationContext,
+    lambda: &Rational,
+    x: &Rational,
+    width: &Rational,
+    proof: &Exponential,
+) -> Result<(), IntervalError> {
     require(exponential_point(ctx, &mut Meter::new(ctx), lambda, x, width, Some(proof))? == *proof)
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum ExponentialQuantile {
-    Finite { log: Box<RangeLog>, interval: RationalInterval },
+    Finite {
+        log: Box<RangeLog>,
+        interval: RationalInterval,
+    },
     Infinite,
 }
 
-fn exponential_inverse(ctx: &EvaluationContext, m: &mut Meter, lambda: &Rational, p: &Rational, width: &Rational, witness: Option<&ExponentialQuantile>) -> Result<ExponentialQuantile, IntervalError> {
+fn exponential_inverse(
+    ctx: &EvaluationContext,
+    m: &mut Meter,
+    lambda: &Rational,
+    p: &Rational,
+    width: &Rational,
+    witness: Option<&ExponentialQuantile>,
+) -> Result<ExponentialQuantile, IntervalError> {
     exponential_input(ctx, lambda, width)?;
     probability(ctx, p)?;
     if *p == integer(1) {
@@ -373,12 +517,25 @@ fn exponential_inverse(ctx: &EvaluationContext, m: &mut Meter, lambda: &Rational
     Ok(ExponentialQuantile::Finite { log, interval })
 }
 
-pub fn exponential_quantile(ctx: &EvaluationContext, lambda: &Rational, p: &Rational, width: &Rational) -> Result<ExponentialQuantile, IntervalError> {
+pub fn exponential_quantile(
+    ctx: &EvaluationContext,
+    lambda: &Rational,
+    p: &Rational,
+    width: &Rational,
+) -> Result<ExponentialQuantile, IntervalError> {
     exponential_inverse(ctx, &mut Meter::new(ctx), lambda, p, width, None)
 }
 
-pub fn verify_exponential_quantile(ctx: &EvaluationContext, lambda: &Rational, p: &Rational, width: &Rational, proof: &ExponentialQuantile) -> Result<(), IntervalError> {
-    require(exponential_inverse(ctx, &mut Meter::new(ctx), lambda, p, width, Some(proof))? == *proof)
+pub fn verify_exponential_quantile(
+    ctx: &EvaluationContext,
+    lambda: &Rational,
+    p: &Rational,
+    width: &Rational,
+    proof: &ExponentialQuantile,
+) -> Result<(), IntervalError> {
+    require(
+        exponential_inverse(ctx, &mut Meter::new(ctx), lambda, p, width, Some(proof))? == *proof,
+    )
 }
 
 #[test]
@@ -393,14 +550,21 @@ fn uniform_and_exponential_boundaries() {
     let e = exponential(&c, &integer(2), &integer(0), &width).unwrap();
     assert_eq!(e.survival.lower(), &integer(1));
     assert_eq!(e.density.upper(), &integer(2));
-    assert_eq!(exponential_quantile(&c, &integer(2), &integer(1), &width).unwrap(), ExponentialQuantile::Infinite);
+    assert_eq!(
+        exponential_quantile(&c, &integer(2), &integer(1), &width).unwrap(),
+        ExponentialQuantile::Infinite
+    );
     let mut d = decay(&c, &integer(5), &width).unwrap();
     verify_decay(&c, &integer(5), &width, &d).unwrap();
-    assert!(compare(&mut Meter::new(&c), d.interval.lower(), &f(6, 1000)).unwrap() != Ordering::Less);
+    assert!(
+        compare(&mut Meter::new(&c), d.interval.lower(), &f(6, 1000)).unwrap() != Ordering::Less
+    );
     d.small.degree += 1;
     assert!(verify_decay(&c, &integer(5), &width, &d).is_err());
     let l = range_log(&c, &f(1, 8), &width).unwrap();
     verify_range_log(&c, &f(1, 8), &width, &l).unwrap();
-    assert!(compare(&mut Meter::new(&c), l.interval.upper(), &integer(-2)).unwrap() == Ordering::Less);
+    assert!(
+        compare(&mut Meter::new(&c), l.interval.upper(), &integer(-2)).unwrap() == Ordering::Less
+    );
     assert!(exponential(&c, &integer(0), &integer(1), &width).is_err());
 }

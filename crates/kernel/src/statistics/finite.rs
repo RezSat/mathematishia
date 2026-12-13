@@ -3,6 +3,8 @@
 //! unique membership, including outcomes with zero probability.
 use super::*;
 
+pub mod empirical;
+
 fn prepare(ctx: &EvaluationContext, masses: &[Rational]) -> Result<WorkBudget, Error> {
     if masses.is_empty() {
         return Err(Error::InvalidInput);

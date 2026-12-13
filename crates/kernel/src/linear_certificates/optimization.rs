@@ -1,6 +1,8 @@
 //! Exact finite active sets and independently checkable optimality conditions.
 use super::*;
 
+pub mod integer;
+
 fn negative(x: &Rational) -> bool {
     x.numerator() < &Integer::zero()
 }

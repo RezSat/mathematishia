@@ -1,6 +1,8 @@
 //! Rational witnesses for QR and positive-definite Cholesky factors.
 use super::*;
 
+pub mod models;
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Orthogonal {
     /// Nonzero orthogonal columns u_i, normalized symbolically by sqrt(norms[i]).
@@ -223,23 +225,29 @@ pub fn positive_solve(
     let Definiteness::Positive(r) = ldl(&mut b, a.rows())? else {
         return Err(Error::NotPositiveDefinite);
     };
+    solve_factored(&mut b, a.rows(), &r, rhs)
+}
+
+fn solve_factored(
+    b: &mut WorkBudget,
+    a: &[Vec<Rational>],
+    r: &Ldl,
+    rhs: &[Rational],
+) -> Result<Vec<Rational>, Error> {
     let mut x = rhs.to_vec();
     for i in 0..x.len() {
-        let t = dot(&mut b, &r.lower[i][..i], x[..i].iter())?;
+        let t = dot(b, &r.lower[i][..i], x[..i].iter())?;
         x[i] = b.subtract_scalar(&x[i], &t)?;
     }
     for (v, d) in x.iter_mut().zip(&r.diagonal) {
         *v = b.quotient(v, d)?;
     }
     for i in (0..x.len()).rev() {
-        let t = dot(
-            &mut b,
-            &x[i + 1..],
-            r.lower[i + 1..].iter().map(|row| &row[i]),
-        )?;
+        let column = r.lower[i + 1..].iter().map(|row| &row[i]);
+        let t = dot(b, &x[i + 1..], column)?;
         x[i] = b.subtract_scalar(&x[i], &t)?;
     }
-    require(apply(&mut b, a.rows(), &x)? == rhs)?;
+    require(apply(b, a, &x)? == rhs)?;
     Ok(x)
 }
 

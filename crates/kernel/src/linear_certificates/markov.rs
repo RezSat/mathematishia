@@ -1,7 +1,12 @@
 //! Exact finite row-stochastic Markov chains. Stationarity is not convergence.
 use super::*;
 
-fn distribution(ctx: &EvaluationContext, b: &mut WorkBudget, v: &[Rational], n: usize) -> Result<(), Error> {
+fn distribution(
+    ctx: &EvaluationContext,
+    b: &mut WorkBudget,
+    v: &[Rational],
+    n: usize,
+) -> Result<(), Error> {
     if v.len() != n {
         return Err(Error::InvalidInput);
     }
@@ -62,7 +67,14 @@ fn bits(steps: u64) -> Result<usize, Error> {
     Ok((u64::BITS - steps.leading_zeros()) as usize)
 }
 
-fn check_transition(ctx: &EvaluationContext, b: &mut WorkBudget, p: &Rows, initial: &[Rational], steps: u64, proof: &Transition) -> Result<(), Error> {
+fn check_transition(
+    ctx: &EvaluationContext,
+    b: &mut WorkBudget,
+    p: &Rows,
+    initial: &[Rational],
+    steps: u64,
+    proof: &Transition,
+) -> Result<(), Error> {
     let count = bits(steps)?;
     require(proof.powers.len() == count)?;
     distribution(ctx, b, &proof.distribution, p.len())?;
@@ -83,7 +95,12 @@ fn check_transition(ctx: &EvaluationContext, b: &mut WorkBudget, p: &Rows, initi
     require(current == proof.distribution)
 }
 
-pub fn transition(ctx: &EvaluationContext, p: &Rows, initial: &[Rational], steps: u64) -> Result<Transition, Error> {
+pub fn transition(
+    ctx: &EvaluationContext,
+    p: &Rows,
+    initial: &[Rational],
+    steps: u64,
+) -> Result<Transition, Error> {
     let count = bits(steps)?;
     let mut b = WorkBudget::new(ctx.limits());
     chain(ctx, &mut b, p)?;
@@ -101,12 +118,21 @@ pub fn transition(ctx: &EvaluationContext, p: &Rows, initial: &[Rational], steps
         }
         powers.push(next);
     }
-    let proof = Transition { distribution: current, powers };
+    let proof = Transition {
+        distribution: current,
+        powers,
+    };
     check_transition(ctx, &mut b, p, initial, steps, &proof)?;
     Ok(proof)
 }
 
-pub fn verify_transition(ctx: &EvaluationContext, p: &Rows, initial: &[Rational], steps: u64, proof: &Transition) -> Result<(), Error> {
+pub fn verify_transition(
+    ctx: &EvaluationContext,
+    p: &Rows,
+    initial: &[Rational],
+    steps: u64,
+    proof: &Transition,
+) -> Result<(), Error> {
     let mut b = WorkBudget::new(ctx.limits());
     chain(ctx, &mut b, p)?;
     distribution(ctx, &mut b, initial, p.len())?;
@@ -140,7 +166,12 @@ pub fn stationary(ctx: &EvaluationContext, p: &Rows) -> Result<System, Error> {
     Ok(proof)
 }
 
-fn check_stationary_solution(ctx: &EvaluationContext, b: &mut WorkBudget, n: usize, proof: &System) -> Result<(), Error> {
+fn check_stationary_solution(
+    ctx: &EvaluationContext,
+    b: &mut WorkBudget,
+    n: usize,
+    proof: &System,
+) -> Result<(), Error> {
     match &proof.solution {
         LinearSystemSolution::Unique(x) => distribution(ctx, b, x, n),
         LinearSystemSolution::Infinite { .. } => Ok(()),
@@ -204,13 +235,27 @@ fn partition(b: &mut WorkBudget, p: &Rows) -> Result<Partition, Error> {
         }
     }
     let r = select(p, &transient, &absorbing);
-    Ok(Partition { transient, absorbing, a, r })
+    Ok(Partition {
+        transient,
+        absorbing,
+        a,
+        r,
+    })
 }
 
-fn check_absorption(ctx: &EvaluationContext, b: &mut WorkBudget, part: &Partition, proof: &Absorption) -> Result<(), Error> {
+fn check_absorption(
+    ctx: &EvaluationContext,
+    b: &mut WorkBudget,
+    part: &Partition,
+    proof: &Absorption,
+) -> Result<(), Error> {
     require(proof.transient == part.transient && proof.absorbing == part.absorbing)?;
     let n = part.transient.len();
-    require(proof.fundamental.len() == n && proof.probabilities.len() == n && proof.expected_steps.len() == n)?;
+    require(
+        proof.fundamental.len() == n
+            && proof.probabilities.len() == n
+            && proof.expected_steps.len() == n,
+    )?;
     if n == 0 {
         return Ok(());
     }
@@ -262,7 +307,11 @@ pub fn absorption(ctx: &EvaluationContext, p: &Rows) -> Result<Absorption, Error
     Ok(proof)
 }
 
-pub fn verify_absorption(ctx: &EvaluationContext, p: &Rows, proof: &Absorption) -> Result<(), Error> {
+pub fn verify_absorption(
+    ctx: &EvaluationContext,
+    p: &Rows,
+    proof: &Absorption,
+) -> Result<(), Error> {
     let mut b = WorkBudget::new(ctx.limits());
     chain(ctx, &mut b, p)?;
     let part = partition(&mut b, p)?;
@@ -279,7 +328,10 @@ fn exact_transition_stationary_and_absorption() {
     let initial = [q(1), q(0)];
     let mut t = transition(&c, &p, &initial, 2).unwrap();
     assert_eq!(t.distribution, [quarter, three_quarters]);
-    assert_eq!(transition(&c, &p, &initial, 0).unwrap().distribution, initial);
+    assert_eq!(
+        transition(&c, &p, &initial, 0).unwrap().distribution,
+        initial
+    );
     t.powers[1][0].reverse();
     assert!(verify_transition(&c, &p, &initial, 2, &t).is_err());
     let s = stationary(&c, &p).unwrap();
@@ -296,11 +348,23 @@ fn exact_transition_stationary_and_absorption() {
 fn periodic_reducible_and_invalid() {
     let c = EvaluationContext::default();
     let p = vec![vec![q(0), q(1)], vec![q(1), q(0)]];
-    assert_eq!(transition(&c, &p, &[q(1), q(0)], 999_999).unwrap().distribution, [q(0), q(1)]);
+    assert_eq!(
+        transition(&c, &p, &[q(1), q(0)], 999_999)
+            .unwrap()
+            .distribution,
+        [q(0), q(1)]
+    );
     assert!(absorption(&c, &p).is_err());
-    assert!(matches!(stationary(&c, &identity(2)).unwrap().solution, LinearSystemSolution::Infinite { .. }));
+    assert!(matches!(
+        stationary(&c, &identity(2)).unwrap().solution,
+        LinearSystemSolution::Infinite { .. }
+    ));
     assert!(absorption(&c, &identity(2)).unwrap().transient.is_empty());
-    let closed = vec![vec![q(0), q(1), q(0)], vec![q(1), q(0), q(0)], vec![q(0), q(0), q(1)]];
+    let closed = vec![
+        vec![q(0), q(1), q(0)],
+        vec![q(1), q(0), q(0)],
+        vec![q(0), q(0), q(1)],
+    ];
     assert!(absorption(&c, &closed).is_err());
     assert!(stationary(&c, &vec![vec![q(2)]]).is_err());
     assert!(transition(&c, &p, &[q(1), q(0)], 1_000_001).is_err());

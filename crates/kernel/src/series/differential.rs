@@ -5,6 +5,8 @@ use crate::LinearSystemSolution;
 use crate::linear_certificates::{self, solve_rows};
 use crate::transforms::Signal;
 
+pub mod local;
+
 fn constant(x: Rational) -> Poly {
     Poly::new(vec![x])
 }

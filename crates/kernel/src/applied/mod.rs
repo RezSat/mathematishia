@@ -5,6 +5,7 @@ use crate::{EvaluationContext, EvaluationError};
 use mathema::{Integer, Rational};
 
 pub mod cash;
+pub mod life;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Error {

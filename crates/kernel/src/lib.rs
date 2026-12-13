@@ -233,6 +233,7 @@ pub use extended_gcd::{
     EuclideanStep, ExtendedGcdResult, ExtendedGcdVerificationError, verify_extended_gcd,
 };
 pub use extension_minimal::verify_extension_minimal_polynomial;
+pub use finite_field::extension as finite_extension;
 pub use finite_field::{FiniteFieldError, FiniteFieldPolynomial, is_small_prime};
 pub use finite_field_factorization::{
     FiniteFieldFactor, FiniteFieldFactorization, factor_finite_field,

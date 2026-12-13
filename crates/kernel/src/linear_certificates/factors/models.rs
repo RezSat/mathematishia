@@ -2,6 +2,8 @@
 //! significance decision or confidence interval is inferred.
 use super::*;
 
+pub mod weighted;
+
 fn positive(b: &mut WorkBudget, matrix: &[Vec<Rational>]) -> Result<Ldl, Error> {
     match ldl(b, matrix)? {
         Definiteness::Positive(factor) => Ok(factor),

@@ -105,19 +105,26 @@ pub fn pi_enclosure(
     ctx: &EvaluationContext,
     width: &Rational,
 ) -> Result<PiEnclosure, IntervalError> {
+    pi_with_meter(ctx, width, &mut Meter::new(ctx))
+}
+
+pub(crate) fn pi_with_meter(
+    ctx: &EvaluationContext,
+    width: &Rational,
+    meter: &mut Meter,
+) -> Result<PiEnclosure, IntervalError> {
     admit_width(ctx, width)?;
-    let mut meter = Meter::new(ctx);
-    let a = fraction(&mut meter, 5)?;
-    let b = fraction(&mut meter, 239)?;
-    let a_square = rop(&mut meter, &a, &a, CheckedRationalOp::Multiply)?;
-    let b_square = rop(&mut meter, &b, &b, CheckedRationalOp::Multiply)?;
+    let a = fraction(meter, 5)?;
+    let b = fraction(meter, 239)?;
+    let a_square = rop(meter, &a, &a, CheckedRationalOp::Multiply)?;
+    let b_square = rop(meter, &b, &b, CheckedRationalOp::Multiply)?;
     let mut a_state = atan_start(a);
     let mut b_state = atan_start(b);
     for _ in 0..128 {
-        atan_advance(&mut meter, &mut a_state, &a_square)?;
-        atan_advance(&mut meter, &mut b_state, &b_square)?;
-        let interval = machin_interval(&mut meter, &a_state, &b_state)?;
-        if width_at_most(&mut meter, &interval, width)? {
+        atan_advance(meter, &mut a_state, &a_square)?;
+        atan_advance(meter, &mut b_state, &b_square)?;
+        let interval = machin_interval(meter, &a_state, &b_state)?;
+        if width_at_most(meter, &interval, width)? {
             let result = PiEnclosure {
                 atan_one_fifth: a_state,
                 atan_one_over_239: b_state,
@@ -132,7 +139,7 @@ pub fn pi_enclosure(
             ] {
                 ctx.check_rational(value)?;
             }
-            verify_pi_with_meter(&mut meter, width, &result)?;
+            verify_pi_with_meter(meter, width, &result)?;
             return Ok(result);
         }
     }
@@ -159,7 +166,7 @@ fn verify_atan(
     Ok(())
 }
 
-fn verify_pi_with_meter(
+pub(crate) fn verify_pi_with_meter(
     meter: &mut Meter,
     width: &Rational,
     evidence: &PiEnclosure,

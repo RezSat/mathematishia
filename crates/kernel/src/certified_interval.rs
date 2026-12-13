@@ -335,12 +335,20 @@ pub fn sqrt_enclosure(
     q: &Rational,
     precision: u32,
 ) -> Result<SqrtEnclosure, IntervalError> {
+    sqrt_with_meter(ctx, q, precision, &mut Meter::new(ctx))
+}
+
+pub(crate) fn sqrt_with_meter(
+    ctx: &EvaluationContext,
+    q: &Rational,
+    precision: u32,
+    meter: &mut Meter,
+) -> Result<SqrtEnclosure, IntervalError> {
     admit_sqrt(ctx, q, precision)?;
-    let mut meter = Meter::new(ctx);
-    let (scale, numerator) = scaled_radicand(&mut meter, q, precision)?;
+    let (scale, numerator) = scaled_radicand(meter, q, precision)?;
     let floor = meter.divide(&numerator, q.denominator())?.0;
-    let root = generate(&mut meter, &floor, 2)?.magnitude_floor;
-    let interval = check_scaled_floor(&mut meter, q, &scale, &numerator, &root)?;
+    let root = generate(meter, &floor, 2)?.magnitude_floor;
+    let interval = check_scaled_floor(meter, q, &scale, &numerator, &root)?;
     admit_interval(ctx, &interval)?;
     Ok(SqrtEnclosure {
         precision,
@@ -355,14 +363,23 @@ pub fn verify_sqrt_enclosure(
     precision: u32,
     evidence: &SqrtEnclosure,
 ) -> Result<(), IntervalError> {
+    verify_sqrt_with_meter(ctx, q, precision, evidence, &mut Meter::new(ctx))
+}
+
+pub(crate) fn verify_sqrt_with_meter(
+    ctx: &EvaluationContext,
+    q: &Rational,
+    precision: u32,
+    evidence: &SqrtEnclosure,
+    meter: &mut Meter,
+) -> Result<(), IntervalError> {
     admit_sqrt(ctx, q, precision)?;
     admit_interval(ctx, &evidence.interval)?;
     if evidence.precision != precision {
         return Err(IntervalError::InvalidCertificate);
     }
-    let mut meter = Meter::new(ctx);
-    let (scale, numerator) = scaled_radicand(&mut meter, q, precision)?;
-    let expected = check_scaled_floor(&mut meter, q, &scale, &numerator, &evidence.scaled_floor)?;
+    let (scale, numerator) = scaled_radicand(meter, q, precision)?;
+    let expected = check_scaled_floor(meter, q, &scale, &numerator, &evidence.scaled_floor)?;
     if expected != evidence.interval {
         return Err(IntervalError::InvalidCertificate);
     }

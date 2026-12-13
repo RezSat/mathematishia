@@ -4,12 +4,15 @@ use crate::budget::WorkBudget;
 use crate::{EvaluationContext, EvaluationError};
 use mathema::{Integer, Rational};
 
+pub mod agreement;
 pub mod conjugate;
 pub mod counts;
 pub mod finite;
 pub mod inference;
 pub mod moments;
 pub mod negative_binomial;
+pub mod ranks;
+pub mod survival;
 pub mod weighted;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

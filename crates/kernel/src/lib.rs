@@ -11,6 +11,7 @@ mod algebraic;
 mod algebraic_extension;
 mod analytic_constants;
 mod analytic_semantics;
+pub mod applied;
 mod arithmetic_functions;
 mod assumptions;
 pub mod bareiss;

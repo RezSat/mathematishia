@@ -150,7 +150,7 @@ fn abs(x: &Rational) -> Rational {
     }
 }
 
-fn integrate(b: &mut WorkBudget, p: &Poly) -> Result<Poly, Error> {
+pub(super) fn integrate(b: &mut WorkBudget, p: &Poly) -> Result<Poly, Error> {
     let mut coefficients = vec![q(0)];
     for (i, c) in p.coefficients().iter().enumerate() {
         coefficients.push(b.quotient(c, &q(i + 1))?);

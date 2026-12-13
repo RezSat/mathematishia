@@ -59,6 +59,7 @@ mod multivariate_derivation;
 mod multivariate_division;
 mod multivariate_expr;
 mod multivariate_polynomial;
+pub mod ode;
 pub mod pell;
 mod poly_convert;
 mod poly_division;

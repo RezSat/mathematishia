@@ -1,6 +1,7 @@
 //! Exact discrete tests. Probability ordering includes all ties.
 use super::*;
 
+pub mod confidence;
 pub mod fixed_margins;
 pub mod multiple;
 use counts::{Urn, binomial_masses};

@@ -4,6 +4,7 @@ use crate::budget::WorkBudget;
 use crate::{EvaluationContext, EvaluationError};
 use mathema::{Integer, Rational};
 
+pub mod fourier;
 pub mod residues;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

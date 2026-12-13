@@ -165,7 +165,12 @@ fn closed_orientation_and_flat_facets() {
         let u = 1 << ((i + 1) % 3);
         let v = 1 << ((i + 2) % 3);
         let w = 1 << i;
-        faces.extend([[0, v, u], [u, v, u + v], [w, w + u, w + v], [w + u, 7, w + v]]);
+        faces.extend([
+            [0, v, u],
+            [u, v, u + v],
+            [w, w + u, w + v],
+            [w + u, 7, w + v],
+        ]);
     }
     let cube = measure(&ctx, &points, &faces, &center).unwrap();
     assert_eq!(cube.volume, q(1));

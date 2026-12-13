@@ -5,6 +5,7 @@ use mathema::{Integer, Rational};
 
 pub mod analytic;
 pub mod bounds;
+pub mod differential;
 pub mod formal;
 pub mod reconstruction;
 pub mod recurrence;

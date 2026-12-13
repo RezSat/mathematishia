@@ -4,6 +4,8 @@ use crate::integer_congruence::{Meter, generate_bezout};
 use crate::{EvaluationContext, EvaluationError, IntegerCongruenceError, ResourceLimitKind};
 use mathema::Integer;
 
+pub mod ideals;
+
 pub type Matrix = Vec<Vec<Integer>>;
 
 #[derive(Clone, Debug, PartialEq, Eq)]

@@ -3,6 +3,8 @@
 use super::*;
 use crate::RationalPolynomial as Poly;
 
+pub mod krylov;
+
 fn prepare(ctx: &EvaluationContext, a: &ExactMatrix) -> Result<WorkBudget, Error> {
     if a.row_count() != a.column_count() {
         return Err(Error::InvalidInput);

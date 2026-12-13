@@ -2,6 +2,8 @@
 use super::*;
 use std::collections::BTreeMap;
 
+pub mod minimum;
+
 const NNZ: usize = 8192;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -340,7 +342,31 @@ impl Sparse {
         initial: &[Rational],
         limit: usize,
     ) -> Result<Iterate, Error> {
-        if self.rows > 64 || limit > 64 {
+        self.iterate(ctx, rhs, initial, limit, false)
+    }
+
+    /// Jacobi preconditioning. The same independently checked residual
+    /// and spectral lower bound as ordinary CG govern the accuracy claim.
+    pub fn preconditioned_cg(
+        &self,
+        ctx: &EvaluationContext,
+        rhs: &[Rational],
+        initial: &[Rational],
+        limit: usize,
+    ) -> Result<Iterate, Error> {
+        self.iterate(ctx, rhs, initial, limit, true)
+    }
+
+    fn iterate(
+        &self,
+        ctx: &EvaluationContext,
+        rhs: &[Rational],
+        initial: &[Rational],
+        limit: usize,
+        jacobi: bool,
+    ) -> Result<Iterate, Error> {
+        let cap = if jacobi { 512 } else { 64 };
+        if self.rows > cap || limit > cap {
             return Err(Error::UnsupportedSize);
         }
         if self.rows != self.cols || rhs.len() != self.rows || initial.len() != self.rows {
@@ -354,8 +380,24 @@ impl Sparse {
         let mut x = initial.to_vec();
         let ax = self.apply(&mut b, &x)?;
         let mut residual = difference(&mut b, rhs, &ax)?;
-        let mut p = residual.clone();
-        let mut rr = dot(&mut b, &residual, residual.iter())?;
+        let mut diagonal = Vec::new();
+        if jacobi {
+            for i in 0..self.rows {
+                let index = self.range(i).find(|&j| self.indices[j] == i);
+                let value = &self.values[index.ok_or(Error::NotPositiveDefinite)?];
+                require(value.numerator() > &Integer::zero())?;
+                diagonal.push(value);
+            }
+        }
+        let scale = |b: &mut WorkBudget, r: &[Rational]| -> Result<Vec<Rational>, Error> {
+            let mut z = r.to_vec();
+            for (v, d) in z.iter_mut().zip(&diagonal) {
+                *v = b.quotient(v, d)?;
+            }
+            Ok(z)
+        };
+        let mut p = scale(&mut b, &residual)?;
+        let mut rr = dot(&mut b, &residual, p.iter())?;
         let mut steps = 0;
         while rr != q(0) && steps < limit.min(self.rows) {
             let ap = self.apply(&mut b, &p)?;
@@ -368,10 +410,10 @@ impl Sparse {
             let ax = self.apply(&mut b, &x)?;
             require(difference(&mut b, rhs, &ax)? == residual)?;
             require(dot(&mut b, &p, residual.iter())? == q(0))?;
-            let next = dot(&mut b, &residual, residual.iter())?;
+            let mut direction = scale(&mut b, &residual)?;
+            let next = dot(&mut b, &residual, direction.iter())?;
             if next != q(0) {
                 let beta = b.quotient(&next, &rr)?;
-                let mut direction = residual.clone();
                 factors::scaled_add(&mut b, &mut direction, &beta, &p)?;
                 require(dot(&mut b, &direction, ap.iter())? == q(0))?;
                 p = direction;
@@ -384,7 +426,12 @@ impl Sparse {
             require(steps < self.rows)?;
             let lower = margin.ok_or(Error::UnsupportedSize)?;
             let square = b.multiply_scalar(&lower, &lower)?;
-            let squared = b.quotient(&rr, &square)?;
+            let norm = if jacobi {
+                dot(&mut b, &residual, residual.iter())?
+            } else {
+                rr
+            };
+            let squared = b.quotient(&norm, &square)?;
             Accuracy::Bounded { lower, squared }
         };
         Ok(Iterate {

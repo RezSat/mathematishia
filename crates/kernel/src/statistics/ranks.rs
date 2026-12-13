@@ -103,7 +103,7 @@ pub fn exchangeable_samples(
         ks_tail += usize::from(z >= d);
         seen += 1;
         // Next bit set of the same cardinality (Gosper's successor).
-        let low = mask & mask.wrapping_neg();
+        let low = mask.isolate_lowest_one();
         let next = mask + low;
         mask = next | (((next ^ mask) >> 2) / low);
     }

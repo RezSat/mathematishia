@@ -1,5 +1,8 @@
 //! Exact discrete tests. Probability ordering includes all ties.
 use super::*;
+
+pub mod fixed_margins;
+pub mod multiple;
 use counts::{Urn, binomial_masses};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -175,22 +178,31 @@ pub fn adjust(ctx: &EvaluationContext, values: &[Rational]) -> Result<Adjusted, 
         return Err(Error::UnsupportedSize);
     }
     let mut b = WorkBudget::new(ctx.limits());
+    adjust_with_budget(ctx, &mut b, values)
+}
+
+fn adjust_with_budget(
+    ctx: &EvaluationContext,
+    b: &mut WorkBudget,
+    values: &[Rational],
+) -> Result<Adjusted, Error> {
+    let n = values.len();
     for p in values {
-        probability(ctx, &mut b, p)?;
+        probability(ctx, b, p)?;
     }
-    let order = sorted(&mut b, values)?;
+    let order = sorted(b, values)?;
     let mut bonferroni = vec![q(0); n];
     let mut holm = vec![q(0); n];
     let mut prior = q(0);
     for (rank, i) in order.into_iter().enumerate() {
-        bonferroni[i] = scale(&mut b, &values[i], n)?;
-        let candidate = scale(&mut b, &values[i], n - rank)?;
-        if le(&mut b, &prior, &candidate)? {
+        bonferroni[i] = scale(b, &values[i], n)?;
+        let candidate = scale(b, &values[i], n - rank)?;
+        if le(b, &prior, &candidate)? {
             prior = candidate;
         }
         holm[i] = prior.clone();
-        require(le(&mut b, &values[i], &holm[i])?)?;
-        require(le(&mut b, &holm[i], &bonferroni[i])?)?;
+        require(le(b, &values[i], &holm[i])?)?;
+        require(le(b, &holm[i], &bonferroni[i])?)?;
     }
     Ok(Adjusted { bonferroni, holm })
 }

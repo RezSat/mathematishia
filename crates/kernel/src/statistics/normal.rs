@@ -112,10 +112,7 @@ fn check_normalization(
     verify_sqrt_with_meter(ctx, &b, p, &evidence.upper_sqrt, m)
 }
 
-fn reflected(
-    m: &mut Meter,
-    value: &RationalInterval,
-) -> Result<RationalInterval, IntervalError> {
+fn reflected(m: &mut Meter, value: &RationalInterval) -> Result<RationalInterval, IntervalError> {
     let lower = rop(m, &integer(1), value.upper(), Subtract)?;
     let upper = rop(m, &integer(1), value.lower(), Subtract)?;
     interval(m, lower, upper)
@@ -132,13 +129,12 @@ fn bounds(
     // Once k>=8, |t_(k+1)/t_k| <= 8/(k+1) < 1. Adjacent
     // partial sums enclose the integral. Also 0<= integral <= x.
     let adjacent = rop(m, sum, term, Add)?;
-    let (mut low, mut high) = if term.numerator().is_zero()
-        || compare(m, sum, &adjacent)? != Ordering::Greater
-    {
-        (sum.clone(), adjacent)
-    } else {
-        (adjacent, sum.clone())
-    };
+    let (mut low, mut high) =
+        if term.numerator().is_zero() || compare(m, sum, &adjacent)? != Ordering::Greater {
+            (sum.clone(), adjacent)
+        } else {
+            (adjacent, sum.clone())
+        };
     if compare(m, &low, &integer(0))? == Ordering::Less {
         low = integer(0);
     }

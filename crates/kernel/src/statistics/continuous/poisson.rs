@@ -1,7 +1,13 @@
 //! Poisson probabilities and conservative finite-search quantiles.
 use super::*;
 
-fn input(ctx: &EvaluationContext, m: &mut Meter, lambda: &Rational, k: usize, width: &Rational) -> Result<(), IntervalError> {
+fn input(
+    ctx: &EvaluationContext,
+    m: &mut Meter,
+    lambda: &Rational,
+    k: usize,
+    width: &Rational,
+) -> Result<(), IntervalError> {
     ctx.check_rational(lambda)?;
     admit_width(ctx, width)?;
     if lambda.numerator() < &Integer::zero() {
@@ -13,12 +19,21 @@ fn input(ctx: &EvaluationContext, m: &mut Meter, lambda: &Rational, k: usize, wi
     Ok(())
 }
 
-fn advance(m: &mut Meter, term: &Rational, lambda: &Rational, k: usize) -> Result<Rational, IntervalError> {
+fn advance(
+    m: &mut Meter,
+    term: &Rational,
+    lambda: &Rational,
+    k: usize,
+) -> Result<Rational, IntervalError> {
     let product = rop(m, term, lambda, Multiply)?;
     rop(m, &product, &integer(k as i64 + 1), Divide)
 }
 
-fn factors(m: &mut Meter, lambda: &Rational, k: usize) -> Result<(Rational, Rational), IntervalError> {
+fn factors(
+    m: &mut Meter,
+    lambda: &Rational,
+    k: usize,
+) -> Result<(Rational, Rational), IntervalError> {
     let mut term = integer(1);
     let mut sum = term.clone();
     for j in 0..k {
@@ -38,7 +53,14 @@ pub struct Poisson {
     pub geometric_tail: Option<Rational>,
 }
 
-fn calculate(ctx: &EvaluationContext, m: &mut Meter, lambda: &Rational, k: usize, width: &Rational, witness: Option<&Poisson>) -> Result<Poisson, IntervalError> {
+fn calculate(
+    ctx: &EvaluationContext,
+    m: &mut Meter,
+    lambda: &Rational,
+    k: usize,
+    width: &Rational,
+    witness: Option<&Poisson>,
+) -> Result<Poisson, IntervalError> {
     input(ctx, m, lambda, k, width)?;
     let (term, sum) = factors(m, lambda, k)?;
     let target = rop(m, width, &sum, Divide)?;
@@ -71,16 +93,33 @@ fn calculate(ctx: &EvaluationContext, m: &mut Meter, lambda: &Rational, k: usize
         admit_interval(ctx, value)?;
         require(width_at_most(m, value, width)?)?;
     }
-    Ok(Poisson { decay, mass, cdf, survival, geometric_tail })
+    Ok(Poisson {
+        decay,
+        mass,
+        cdf,
+        survival,
+        geometric_tail,
+    })
 }
 
 /// Mean and variance are both lambda. At lambda=0 the law is a point
 /// mass at zero. The direct tail bound is independent of CDF cancellation.
-pub fn probabilities(ctx: &EvaluationContext, lambda: &Rational, k: usize, width: &Rational) -> Result<Poisson, IntervalError> {
+pub fn probabilities(
+    ctx: &EvaluationContext,
+    lambda: &Rational,
+    k: usize,
+    width: &Rational,
+) -> Result<Poisson, IntervalError> {
     calculate(ctx, &mut Meter::new(ctx), lambda, k, width, None)
 }
 
-pub fn verify_probabilities(ctx: &EvaluationContext, lambda: &Rational, k: usize, width: &Rational, proof: &Poisson) -> Result<(), IntervalError> {
+pub fn verify_probabilities(
+    ctx: &EvaluationContext,
+    lambda: &Rational,
+    k: usize,
+    width: &Rational,
+    proof: &Poisson,
+) -> Result<(), IntervalError> {
     require(calculate(ctx, &mut Meter::new(ctx), lambda, k, width, Some(proof))? == *proof)
 }
 
@@ -99,17 +138,31 @@ pub struct Quantile {
     pub decay: Option<Decay>,
 }
 
-fn inverse(ctx: &EvaluationContext, m: &mut Meter, lambda: &Rational, p: &Rational, cap: usize, decay_width: &Rational, witness: Option<&Quantile>) -> Result<Quantile, IntervalError> {
+fn inverse(
+    ctx: &EvaluationContext,
+    m: &mut Meter,
+    lambda: &Rational,
+    p: &Rational,
+    cap: usize,
+    decay_width: &Rational,
+    witness: Option<&Quantile>,
+) -> Result<Quantile, IntervalError> {
     input(ctx, m, lambda, cap, decay_width)?;
     probability(ctx, p)?;
     if *p == integer(0) {
         return Err(IntervalError::Undefined);
     }
     if *lambda == integer(0) {
-        return Ok(Quantile { status: QuantileStatus::Finite(0), decay: None });
+        return Ok(Quantile {
+            status: QuantileStatus::Finite(0),
+            decay: None,
+        });
     }
     if *p == integer(1) {
-        return Ok(Quantile { status: QuantileStatus::Infinite, decay: None });
+        return Ok(Quantile {
+            status: QuantileStatus::Infinite,
+            decay: None,
+        });
     }
     let decay = if let Some(w) = witness {
         let proof = w.decay.as_ref().ok_or(IntervalError::InvalidCertificate)?;
@@ -137,17 +190,43 @@ fn inverse(ctx: &EvaluationContext, m: &mut Meter, lambda: &Rational, p: &Ration
             sum = rop(m, &sum, &term, Add)?;
         }
     }
-    Ok(Quantile { status, decay: Some(decay) })
+    Ok(Quantile {
+        status,
+        decay: Some(decay),
+    })
 }
 
 /// decay_width controls the enclosure of exp(-lambda), not the quantile.
 /// The caller can refine an unresolved overlap using a smaller width.
-pub fn quantile(ctx: &EvaluationContext, lambda: &Rational, p: &Rational, cap: usize, decay_width: &Rational) -> Result<Quantile, IntervalError> {
+pub fn quantile(
+    ctx: &EvaluationContext,
+    lambda: &Rational,
+    p: &Rational,
+    cap: usize,
+    decay_width: &Rational,
+) -> Result<Quantile, IntervalError> {
     inverse(ctx, &mut Meter::new(ctx), lambda, p, cap, decay_width, None)
 }
 
-pub fn verify_quantile(ctx: &EvaluationContext, lambda: &Rational, p: &Rational, cap: usize, decay_width: &Rational, proof: &Quantile) -> Result<(), IntervalError> {
-    require(inverse(ctx, &mut Meter::new(ctx), lambda, p, cap, decay_width, Some(proof))? == *proof)
+pub fn verify_quantile(
+    ctx: &EvaluationContext,
+    lambda: &Rational,
+    p: &Rational,
+    cap: usize,
+    decay_width: &Rational,
+    proof: &Quantile,
+) -> Result<(), IntervalError> {
+    require(
+        inverse(
+            ctx,
+            &mut Meter::new(ctx),
+            lambda,
+            p,
+            cap,
+            decay_width,
+            Some(proof),
+        )? == *proof,
+    )
 }
 
 #[test]
@@ -159,7 +238,9 @@ fn exact_degenerate_and_quantile() {
     assert_eq!(zero.mass.upper(), &integer(0));
     assert_eq!(zero.cdf.lower(), &integer(1));
     let a = probabilities(&c, &integer(1), 0, &width).unwrap();
-    assert!(compare(&mut Meter::new(&c), a.mass.lower(), &f(36, 100)).unwrap() == Ordering::Greater);
+    assert!(
+        compare(&mut Meter::new(&c), a.mass.lower(), &f(36, 100)).unwrap() == Ordering::Greater
+    );
     let mut b = probabilities(&c, &integer(1), 1, &width).unwrap();
     verify_probabilities(&c, &integer(1), 1, &width, &b).unwrap();
     b.geometric_tail = Some(integer(0));
@@ -168,6 +249,14 @@ fn exact_degenerate_and_quantile() {
     let q = quantile(&c, &integer(1), &p, 10, &width).unwrap();
     assert_eq!(q.status, QuantileStatus::Finite(1));
     verify_quantile(&c, &integer(1), &p, 10, &width, &q).unwrap();
-    assert_eq!(quantile(&c, &integer(1), &integer(1), 0, &width).unwrap().status, QuantileStatus::Infinite);
-    assert_eq!(quantile(&c, &integer(1), &p, 0, &width).unwrap().status, QuantileStatus::BeyondCap);
+    assert_eq!(
+        quantile(&c, &integer(1), &integer(1), 0, &width)
+            .unwrap()
+            .status,
+        QuantileStatus::Infinite
+    );
+    assert_eq!(
+        quantile(&c, &integer(1), &p, 0, &width).unwrap().status,
+        QuantileStatus::BeyondCap
+    );
 }

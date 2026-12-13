@@ -26,6 +26,7 @@ mod derivation_render;
 mod differentiate_expr;
 pub mod discrete;
 mod domain_operations;
+pub mod dynamics;
 mod elementary_arithmetic;
 mod elementary_integration;
 mod exact_matrix;

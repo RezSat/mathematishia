@@ -6,6 +6,7 @@ use mathema::{Integer, Rational};
 
 pub mod agreement;
 pub mod conjugate;
+pub mod continuous;
 pub mod counts;
 pub mod finite;
 pub mod inference;

@@ -34,13 +34,27 @@ fn admit(ctx: &EvaluationContext, p: &Rational, width: &Rational) -> Result<(), 
     Ok(())
 }
 
-fn evaluate(ctx: &EvaluationContext, m: &mut Meter, x: Rational, w: Rational) -> Result<Endpoint, IntervalError> {
+fn evaluate(
+    ctx: &EvaluationContext,
+    m: &mut Meter,
+    x: Rational,
+    w: Rational,
+) -> Result<Endpoint, IntervalError> {
     let enclosure = normal_with_meter(ctx, &x, &w, m)?;
-    Ok(Endpoint { argument: x, evaluation_width: w, enclosure })
+    Ok(Endpoint {
+        argument: x,
+        evaluation_width: w,
+        enclosure,
+    })
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
-enum Side { Below, Above, Equal, Overlap }
+enum Side {
+    Below,
+    Above,
+    Equal,
+    Overlap,
+}
 
 fn side(m: &mut Meter, p: &Rational, e: &Endpoint) -> Result<Side, IntervalError> {
     let lo = compare(m, e.enclosure.cdf.lower(), p)?;
@@ -56,7 +70,13 @@ fn side(m: &mut Meter, p: &Rational, e: &Endpoint) -> Result<Side, IntervalError
     }
 }
 
-fn refined(ctx: &EvaluationContext, m: &mut Meter, x: &Rational, p: &Rational, start: &Rational) -> Result<(Endpoint, Side), IntervalError> {
+fn refined(
+    ctx: &EvaluationContext,
+    m: &mut Meter,
+    x: &Rational,
+    p: &Rational,
+    start: &Rational,
+) -> Result<(Endpoint, Side), IntervalError> {
     let mut width = start.clone();
     for i in 0..=16 {
         let e = evaluate(ctx, m, x.clone(), width.clone())?;
@@ -69,21 +89,34 @@ fn refined(ctx: &EvaluationContext, m: &mut Meter, x: &Rational, p: &Rational, s
     Err(IntervalError::TermLimit)
 }
 
-fn width_met(m: &mut Meter, lo: &Endpoint, hi: &Endpoint, width: &Rational) -> Result<bool, IntervalError> {
+fn width_met(
+    m: &mut Meter,
+    lo: &Endpoint,
+    hi: &Endpoint,
+    width: &Rational,
+) -> Result<bool, IntervalError> {
     let difference = rop(m, &hi.argument, &lo.argument, Subtract)?;
     require(difference.numerator() >= &Integer::zero())?;
     Ok(compare(m, &difference, width)? != Ordering::Greater)
 }
 
 fn finite(lower: Endpoint, upper: Endpoint, resolved: bool) -> Quantile {
-    Quantile::Finite(Box::new(Bracket { lower, upper, resolved }))
+    Quantile::Finite(Box::new(Bracket {
+        lower,
+        upper,
+        resolved,
+    }))
 }
 
 /// The normal CDF is continuous and strictly increasing since its density
 /// is everywhere positive. Thus certified endpoint inequalities suffice
 /// for existence and uniqueness in a bracket. The admitted domain is
 /// [-4,4]; outside this range we refuse rather than guess a tail quantile.
-pub fn normal_quantile(ctx: &EvaluationContext, p: &Rational, width: &Rational) -> Result<Quantile, IntervalError> {
+pub fn normal_quantile(
+    ctx: &EvaluationContext,
+    p: &Rational,
+    width: &Rational,
+) -> Result<Quantile, IntervalError> {
     admit(ctx, p, width)?;
     if *p == integer(0) {
         return Ok(Quantile::NegativeInfinity);
@@ -138,7 +171,12 @@ pub fn normal_quantile(ctx: &EvaluationContext, p: &Rational, width: &Rational) 
 
 /// Check only the final mathematical bracket, not the search history.
 /// An unresolved bracket is valid but makes no optimality claim.
-pub fn verify_quantile(ctx: &EvaluationContext, p: &Rational, width: &Rational, proof: &Quantile) -> Result<(), IntervalError> {
+pub fn verify_quantile(
+    ctx: &EvaluationContext,
+    p: &Rational,
+    width: &Rational,
+    proof: &Quantile,
+) -> Result<(), IntervalError> {
     admit(ctx, p, width)?;
     match proof {
         Quantile::NegativeInfinity => require(*p == integer(0)),
@@ -148,10 +186,23 @@ pub fn verify_quantile(ctx: &EvaluationContext, p: &Rational, width: &Rational, 
             let mut m = Meter::new(ctx);
             for e in [&b.lower, &b.upper] {
                 let x = setup(ctx, &mut m, &e.argument, &e.evaluation_width)?;
-                check(ctx, &mut m, &e.argument, &x, &e.evaluation_width, &e.enclosure)?;
+                check(
+                    ctx,
+                    &mut m,
+                    &e.argument,
+                    &x,
+                    &e.evaluation_width,
+                    &e.enclosure,
+                )?;
             }
-            require(matches!(side(&mut m, p, &b.lower)?, Side::Below | Side::Equal))?;
-            require(matches!(side(&mut m, p, &b.upper)?, Side::Above | Side::Equal))?;
+            require(matches!(
+                side(&mut m, p, &b.lower)?,
+                Side::Below | Side::Equal
+            ))?;
+            require(matches!(
+                side(&mut m, p, &b.upper)?,
+                Side::Above | Side::Equal
+            ))?;
             require(width_met(&mut m, &b.lower, &b.upper, width)? == b.resolved)
         }
     }
@@ -181,6 +232,9 @@ fn median_and_checked_nontrivial_bracket() {
     assert!(compare(&mut m, &b.upper.argument, &f(6, 10)).unwrap() == Ordering::Greater);
     b.upper.argument = integer(0);
     assert!(verify_quantile(&c, &p, &width, &result).is_err());
-    assert_eq!(normal_quantile(&c, &integer(1), &width).unwrap(), Quantile::PositiveInfinity);
+    assert_eq!(
+        normal_quantile(&c, &integer(1), &width).unwrap(),
+        Quantile::PositiveInfinity
+    );
     assert!(normal_quantile(&c, &integer(2), &width).is_err());
 }

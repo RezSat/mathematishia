@@ -97,11 +97,7 @@ impl Binary {
 
     /// A zero column makes even a zero syndrome ambiguous under the
     /// single-error model. No assumption is made that a flip occurred.
-    pub fn decode(
-        &self,
-        ctx: &EvaluationContext,
-        received: u32,
-    ) -> Result<(u32, Decoding), Error> {
+    pub fn decode(&self, ctx: &EvaluationContext, received: u32) -> Result<(u32, Decoding), Error> {
         if received > mask(self.n) {
             return Err(Error::InvalidInput);
         }

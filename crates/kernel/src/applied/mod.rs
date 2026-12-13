@@ -6,6 +6,7 @@ use mathema::{Integer, Rational};
 
 pub mod cash;
 pub mod life;
+pub mod states;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Error {

@@ -6,6 +6,7 @@ use mathema::{Integer, Rational};
 
 pub mod cash;
 pub mod life;
+pub mod rates;
 pub mod states;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

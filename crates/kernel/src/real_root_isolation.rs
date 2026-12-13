@@ -120,7 +120,7 @@ fn input(
 
 // Cauchy's bound: every complex root has modulus <= 1 + max |a_i/a_n|.
 // A strictly larger power of two gives non-root dyadic endpoints.
-fn enclosing_bound(
+pub(crate) fn enclosing_bound(
     work: &mut WorkBudget,
     polynomial: &RationalPolynomial,
 ) -> Result<Rational, EvaluationError> {
@@ -156,7 +156,7 @@ fn midpoint(
 
 // Only call with a verified Sturm chain. None means the endpoint is a root
 // of the original polynomial; zeros in later chain members are skipped.
-fn variations(
+pub(crate) fn variations(
     work: &mut WorkBudget,
     chain: &[RationalPolynomial],
     at: &Rational,

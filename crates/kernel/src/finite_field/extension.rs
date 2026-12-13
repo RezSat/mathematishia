@@ -491,7 +491,8 @@ impl<'a> Core<'a> {
         }
         let q = self.field.order;
         let prime = self.field.modulus.prime();
-        for index in q..=4096 {
+        let last = q.saturating_pow(n as u32).saturating_sub(1).min(4096);
+        for index in q..=last {
             self.work.charge(1)?;
             let a = self.candidate(index, n);
             if a.len() <= 1 {

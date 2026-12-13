@@ -7,6 +7,8 @@ pub mod analytic;
 pub mod bounds;
 pub mod differential;
 pub mod formal;
+pub mod implicit;
+pub mod interpolation;
 pub mod reconstruction;
 pub mod recurrence;
 

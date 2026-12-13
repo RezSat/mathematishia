@@ -6,6 +6,7 @@ use crate::{EvaluationContext, EvaluationError, ExactMatrix, LinearSystemSolutio
 use mathema::{Integer, Rational};
 
 pub mod factors;
+pub mod markov;
 pub mod optimization;
 pub mod polynomial;
 pub mod sparse;

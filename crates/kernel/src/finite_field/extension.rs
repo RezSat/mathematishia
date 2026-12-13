@@ -70,7 +70,10 @@ pub struct Polynomial {
 
 impl Polynomial {
     pub fn coefficients(&self) -> Vec<Element> {
-        self.terms.iter().map(|x| self.field.wrap(x.clone())).collect()
+        self.terms
+            .iter()
+            .map(|x| self.field.wrap(x.clone()))
+            .collect()
     }
 }
 
@@ -134,7 +137,8 @@ impl Field {
             return Err(ExtensionError::UnsupportedSize);
         }
         let mut c = Core::new(ctx, self)?;
-        c.work.charge((terms.len() * (self.degree + 1) + 16) as u64)?;
+        c.work
+            .charge((terms.len() * (self.degree + 1) + 16) as u64)?;
         let p = Fp::new(self.modulus.prime(), terms.to_vec())?;
         Ok(self.wrap(p.divide_with_remainder(&self.modulus)?.1))
     }
@@ -192,7 +196,10 @@ impl<'a> Core<'a> {
         let limits = ctx.limits();
         let bits = u64::from(u32::BITS - field.modulus.prime().leading_zeros());
         if field.degree > limits.max_polynomial_degree
-            || bits > limits.max_scalar_bits.min(limits.max_intermediate_scalar_bits)
+            || bits
+                > limits
+                    .max_scalar_bits
+                    .min(limits.max_intermediate_scalar_bits)
         {
             return Err(ExtensionError::UnsupportedSize);
         }
@@ -234,7 +241,8 @@ impl<'a> Core<'a> {
     }
 
     fn mul(&mut self, a: &Fp, b: &Fp) -> Result<Fp> {
-        self.work.charge((4 * self.field.degree.pow(2) + 8) as u64)?;
+        self.work
+            .charge((4 * self.field.degree.pow(2) + 8) as u64)?;
         Ok(a.multiply(b)?.divide_with_remainder(&self.field.modulus)?.1)
     }
 
@@ -245,7 +253,8 @@ impl<'a> Core<'a> {
         let (mut r, mut s) = (self.field.modulus.clone(), a.clone());
         let (mut u, mut v) = (self.zero(), self.one());
         while !s.is_zero() {
-            self.work.charge((16 * self.field.degree.pow(2) + 32) as u64)?;
+            self.work
+                .charge((16 * self.field.degree.pow(2) + 32) as u64)?;
             let (q, rem) = r.divide_with_remainder(&s)?;
             let next = u.subtract(&q.multiply(&v)?)?;
             (r, s) = (s, rem);
@@ -706,7 +715,13 @@ mod tests {
         let two = f.element(&c, &[2]).unwrap();
         let zero = f.element(&c, &[]).unwrap();
         let terms = [
-            one.clone(), zero.clone(), zero.clone(), two, zero.clone(), zero, one,
+            one.clone(),
+            zero.clone(),
+            zero.clone(),
+            two,
+            zero.clone(),
+            zero,
+            one,
         ];
         let p = f.polynomial(&c, &terms).unwrap();
         let proof = square_free(&c, &p).unwrap();

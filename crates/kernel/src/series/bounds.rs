@@ -1,6 +1,8 @@
 //! Rational bounds for p-series and polynomial Euler-Maclaurin summation.
 use super::*;
 
+pub mod special;
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Enclosure {
     pub lower: Rational,

@@ -1,10 +1,9 @@
 //! Certified regularized incomplete beta for positive half-integer
 //! shapes and central Student-t/F tails. Absolute, not relative, bounds.
-use crate::certified_constants::{pi_with_meter, verify_pi_with_meter, PiEnclosure};
+use crate::certified_constants::{PiEnclosure, pi_with_meter, verify_pi_with_meter};
 use crate::certified_interval::{
-    admit_interval, admit_width, compare, integer, interval, rational_abs, rop,
-    sqrt_with_meter, verify_sqrt_with_meter, width_at_most, IntervalError,
-    RationalInterval, SqrtEnclosure,
+    IntervalError, RationalInterval, SqrtEnclosure, admit_interval, admit_width, compare, integer,
+    interval, rational_abs, rop, sqrt_with_meter, verify_sqrt_with_meter, width_at_most,
 };
 use crate::integer_congruence::Meter;
 use crate::{CheckedRationalOp::*, EvaluationContext};
@@ -77,7 +76,14 @@ pub struct Series {
     pub tail: Rational,
 }
 
-fn next_term(m: &mut Meter, a: u32, b: u32, x: &Rational, n: u32, term: &Rational) -> Result<Rational, IntervalError> {
+fn next_term(
+    m: &mut Meter,
+    a: u32,
+    b: u32,
+    x: &Rational,
+    n: u32,
+    term: &Rational,
+) -> Result<Rational, IntervalError> {
     let i = i64::from(n);
     let v = rop(m, term, x, Multiply)?;
     let v = rop(m, &v, &integer(i64::from(a) + 2 * i), Multiply)?;
@@ -86,7 +92,14 @@ fn next_term(m: &mut Meter, a: u32, b: u32, x: &Rational, n: u32, term: &Rationa
     rop(m, &v, &integer(2 * i + 2), Divide)
 }
 
-fn sum_series(m: &mut Meter, a: u32, b: u32, x: &Rational, target: &Rational, last: Option<u32>) -> Result<Series, IntervalError> {
+fn sum_series(
+    m: &mut Meter,
+    a: u32,
+    b: u32,
+    x: &Rational,
+    target: &Rational,
+    last: Option<u32>,
+) -> Result<Series, IntervalError> {
     if last.is_some_and(|n| n > 512) {
         return Err(IntervalError::InvalidCertificate);
     }
@@ -107,7 +120,11 @@ fn sum_series(m: &mut Meter, a: u32, b: u32, x: &Rational, target: &Rational, la
         if let Some(bound) = tail {
             let narrow = compare(m, &bound, target)? != Ordering::Greater;
             if narrow && last.is_none_or(|k| k == n) {
-                return Ok(Series { last: n, sum, tail: bound });
+                return Ok(Series {
+                    last: n,
+                    sum,
+                    tail: bound,
+                });
             }
         }
         if last == Some(n) {
@@ -162,7 +179,15 @@ fn admit_pi(ctx: &EvaluationContext, proof: &PiEnclosure) -> Result<(), Interval
     Ok(())
 }
 
-fn direct(ctx: &EvaluationContext, m: &mut Meter, a: u32, b: u32, x: &Rational, width: &Rational, supplied: Option<&Witness>) -> Result<Direct, IntervalError> {
+fn direct(
+    ctx: &EvaluationContext,
+    m: &mut Meter,
+    a: u32,
+    b: u32,
+    x: &Rational,
+    width: &Rational,
+    supplied: Option<&Witness>,
+) -> Result<Direct, IntervalError> {
     let (denom, has_pi) = normalization(m, a, b)?;
     let scaled_width = rop(m, width, &denom, Multiply)?;
     let target = rop(m, &scaled_width, &integer(16), Divide)?;
@@ -174,7 +199,11 @@ fn direct(ctx: &EvaluationContext, m: &mut Meter, a: u32, b: u32, x: &Rational, 
     }
     let lower = rop(m, &series.sum, &series.tail, Subtract)?;
     let upper = rop(m, &series.sum, &series.tail, Add)?;
-    let lower = if lower.numerator() < &Integer::zero() { integer(0) } else { lower };
+    let lower = if lower.numerator() < &Integer::zero() {
+        integer(0)
+    } else {
+        lower
+    };
     require(upper.numerator() > &Integer::zero())?;
     let magnitude = rop(m, &upper, &integer(1), Add)?;
     let function_width = rop(m, &target, &magnitude, Divide)?;
@@ -196,7 +225,10 @@ fn direct(ctx: &EvaluationContext, m: &mut Meter, a: u32, b: u32, x: &Rational, 
         None
     };
     let (pl, pu) = if let Some(r) = &root {
-        (rop(m, &power, r.interval.lower(), Multiply)?, rop(m, &power, r.interval.upper(), Multiply)?)
+        (
+            rop(m, &power, r.interval.lower(), Multiply)?,
+            rop(m, &power, r.interval.upper(), Multiply)?,
+        )
     } else {
         (power.clone(), power)
     };
@@ -214,7 +246,10 @@ fn direct(ctx: &EvaluationContext, m: &mut Meter, a: u32, b: u32, x: &Rational, 
         None
     };
     let (dl, du) = if let Some(p) = &pi {
-        (rop(m, &denom, p.interval.lower(), Multiply)?, rop(m, &denom, p.interval.upper(), Multiply)?)
+        (
+            rop(m, &denom, p.interval.lower(), Multiply)?,
+            rop(m, &denom, p.interval.upper(), Multiply)?,
+        )
     } else {
         (denom.clone(), denom)
     };
@@ -223,46 +258,70 @@ fn direct(ctx: &EvaluationContext, m: &mut Meter, a: u32, b: u32, x: &Rational, 
     let hi = rop(m, &pu, &upper, Multiply)?;
     let lo = rop(m, &lo, &du, Divide)?;
     let hi = rop(m, &hi, &dl, Divide)?;
-    let hi = if hi.numerator() > hi.denominator() { integer(1) } else { hi };
+    let hi = if hi.numerator() > hi.denominator() {
+        integer(1)
+    } else {
+        hi
+    };
     let value = interval(m, lo, hi)?;
     admit_interval(ctx, &value)?;
     if !width_at_most(m, &value, width)? {
         return Err(IntervalError::InvalidPrecision);
     }
-    Ok(Direct { value, witness: Box::new(Witness { series, root, pi }) })
+    Ok(Direct {
+        value,
+        witness: Box::new(Witness { series, root, pi }),
+    })
 }
 
-fn beta_with_meter(ctx: &EvaluationContext, m: &mut Meter, a: u32, b: u32, x: &Rational, width: &Rational, proof: Option<&Beta>) -> Result<Beta, IntervalError> {
+fn beta_with_meter(
+    ctx: &EvaluationContext,
+    m: &mut Meter,
+    a: u32,
+    b: u32,
+    x: &Rational,
+    width: &Rational,
+    proof: Option<&Beta>,
+) -> Result<Beta, IntervalError> {
     shape(a)?;
     shape(b)?;
     probability(ctx, x)?;
     admit_width(ctx, width)?;
     let midpoint = half(m, 1)?;
-    let (cdf, survival, witness) = if *x == integer(0) || *x == integer(1) || (a == b && *x == midpoint) {
-        let cdf = exact(m, x.clone())?;
-        let survival = complement(m, &cdf)?;
-        (cdf, survival, None)
-    } else {
-        let reflected = compare(m, x, &midpoint)? == Ordering::Greater;
-        let (aa, bb, xx) = if reflected {
-            (b, a, rop(m, &integer(1), x, Subtract)?)
+    let (cdf, survival, witness) =
+        if *x == integer(0) || *x == integer(1) || (a == b && *x == midpoint) {
+            let cdf = exact(m, x.clone())?;
+            let survival = complement(m, &cdf)?;
+            (cdf, survival, None)
         } else {
-            (a, b, x.clone())
+            let reflected = compare(m, x, &midpoint)? == Ordering::Greater;
+            let (aa, bb, xx) = if reflected {
+                (b, a, rop(m, &integer(1), x, Subtract)?)
+            } else {
+                (a, b, x.clone())
+            };
+            let supplied = if let Some(p) = proof {
+                Some(
+                    p.witness
+                        .as_deref()
+                        .ok_or(IntervalError::InvalidCertificate)?,
+                )
+            } else {
+                None
+            };
+            let d = direct(ctx, m, aa, bb, &xx, width, supplied)?;
+            let other = complement(m, &d.value)?;
+            if reflected {
+                (other, d.value, Some(d.witness))
+            } else {
+                (d.value, other, Some(d.witness))
+            }
         };
-        let supplied = if let Some(p) = proof {
-            Some(p.witness.as_deref().ok_or(IntervalError::InvalidCertificate)?)
-        } else {
-            None
-        };
-        let d = direct(ctx, m, aa, bb, &xx, width, supplied)?;
-        let other = complement(m, &d.value)?;
-        if reflected {
-            (other, d.value, Some(d.witness))
-        } else {
-            (d.value, other, Some(d.witness))
-        }
+    let result = Beta {
+        cdf,
+        survival,
+        witness,
     };
-    let result = Beta { cdf, survival, witness };
     if let Some(p) = proof {
         admit_interval(ctx, &p.cdf)?;
         admit_interval(ctx, &p.survival)?;
@@ -272,12 +331,33 @@ fn beta_with_meter(ctx: &EvaluationContext, m: &mut Meter, a: u32, b: u32, x: &R
 }
 
 /// Shapes are encoded as twice the shape (1 means 1/2).
-pub fn regularized_beta(ctx: &EvaluationContext, twice_a: u32, twice_b: u32, x: &Rational, width: &Rational) -> Result<Beta, IntervalError> {
+pub fn regularized_beta(
+    ctx: &EvaluationContext,
+    twice_a: u32,
+    twice_b: u32,
+    x: &Rational,
+    width: &Rational,
+) -> Result<Beta, IntervalError> {
     beta_with_meter(ctx, &mut Meter::new(ctx), twice_a, twice_b, x, width, None)
 }
 
-pub fn verify_beta(ctx: &EvaluationContext, twice_a: u32, twice_b: u32, x: &Rational, width: &Rational, proof: &Beta) -> Result<(), IntervalError> {
-    beta_with_meter(ctx, &mut Meter::new(ctx), twice_a, twice_b, x, width, Some(proof))?;
+pub fn verify_beta(
+    ctx: &EvaluationContext,
+    twice_a: u32,
+    twice_b: u32,
+    x: &Rational,
+    width: &Rational,
+    proof: &Beta,
+) -> Result<(), IntervalError> {
+    beta_with_meter(
+        ctx,
+        &mut Meter::new(ctx),
+        twice_a,
+        twice_b,
+        x,
+        width,
+        Some(proof),
+    )?;
     Ok(())
 }
 
@@ -298,7 +378,15 @@ fn degrees(n: u32) -> Result<(), IntervalError> {
     Ok(())
 }
 
-fn student_with_meter(ctx: &EvaluationContext, m: &mut Meter, df: u32, negative: bool, square: &Rational, width: &Rational, proof: Option<&Student>) -> Result<Student, IntervalError> {
+fn student_with_meter(
+    ctx: &EvaluationContext,
+    m: &mut Meter,
+    df: u32,
+    negative: bool,
+    square: &Rational,
+    width: &Rational,
+    proof: Option<&Student>,
+) -> Result<Student, IntervalError> {
     degrees(df)?;
     ctx.check_rational(square)?;
     admit_width(ctx, width)?;
@@ -316,8 +404,16 @@ fn student_with_meter(ctx: &EvaluationContext, m: &mut Meter, df: u32, negative:
     let hi = rop(m, beta.cdf.upper(), &integer(2), Divide)?;
     let tail = interval(m, lo, hi)?;
     let other = complement(m, &tail)?;
-    let (cdf, survival) = if negative { (tail, other) } else { (other, tail) };
-    let result = Student { beta, cdf, survival };
+    let (cdf, survival) = if negative {
+        (tail, other)
+    } else {
+        (other, tail)
+    };
+    let result = Student {
+        beta,
+        cdf,
+        survival,
+    };
     if let Some(p) = proof {
         require(result == *p)?;
     }
@@ -325,16 +421,45 @@ fn student_with_meter(ctx: &EvaluationContext, m: &mut Meter, df: u32, negative:
 }
 
 /// A signed statistic specified by its exact square, including radicals.
-pub fn student_squared(ctx: &EvaluationContext, df: u32, negative: bool, square: &Rational, width: &Rational) -> Result<Student, IntervalError> {
+pub fn student_squared(
+    ctx: &EvaluationContext,
+    df: u32,
+    negative: bool,
+    square: &Rational,
+    width: &Rational,
+) -> Result<Student, IntervalError> {
     student_with_meter(ctx, &mut Meter::new(ctx), df, negative, square, width, None)
 }
 
-pub fn verify_student(ctx: &EvaluationContext, df: u32, negative: bool, square: &Rational, width: &Rational, proof: &Student) -> Result<(), IntervalError> {
-    student_with_meter(ctx, &mut Meter::new(ctx), df, negative, square, width, Some(proof))?;
+pub fn verify_student(
+    ctx: &EvaluationContext,
+    df: u32,
+    negative: bool,
+    square: &Rational,
+    width: &Rational,
+    proof: &Student,
+) -> Result<(), IntervalError> {
+    student_with_meter(
+        ctx,
+        &mut Meter::new(ctx),
+        df,
+        negative,
+        square,
+        width,
+        Some(proof),
+    )?;
     Ok(())
 }
 
-fn f_with_meter(ctx: &EvaluationContext, m: &mut Meter, d1: u32, d2: u32, x: &Rational, width: &Rational, proof: Option<&Beta>) -> Result<Beta, IntervalError> {
+fn f_with_meter(
+    ctx: &EvaluationContext,
+    m: &mut Meter,
+    d1: u32,
+    d2: u32,
+    x: &Rational,
+    width: &Rational,
+    proof: Option<&Beta>,
+) -> Result<Beta, IntervalError> {
     degrees(d1)?;
     degrees(d2)?;
     ctx.check_rational(x)?;
@@ -351,11 +476,24 @@ fn f_with_meter(ctx: &EvaluationContext, m: &mut Meter, d1: u32, d2: u32, x: &Ra
     beta_with_meter(ctx, m, d1, d2, &arg, width, proof)
 }
 
-pub fn fisher_f(ctx: &EvaluationContext, d1: u32, d2: u32, x: &Rational, width: &Rational) -> Result<Beta, IntervalError> {
+pub fn fisher_f(
+    ctx: &EvaluationContext,
+    d1: u32,
+    d2: u32,
+    x: &Rational,
+    width: &Rational,
+) -> Result<Beta, IntervalError> {
     f_with_meter(ctx, &mut Meter::new(ctx), d1, d2, x, width, None)
 }
 
-pub fn verify_fisher_f(ctx: &EvaluationContext, d1: u32, d2: u32, x: &Rational, width: &Rational, proof: &Beta) -> Result<(), IntervalError> {
+pub fn verify_fisher_f(
+    ctx: &EvaluationContext,
+    d1: u32,
+    d2: u32,
+    x: &Rational,
+    width: &Rational,
+    proof: &Beta,
+) -> Result<(), IntervalError> {
     f_with_meter(ctx, &mut Meter::new(ctx), d1, d2, x, width, Some(proof))?;
     Ok(())
 }

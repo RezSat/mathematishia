@@ -262,3 +262,49 @@ MAT-SER-0801. Exact radius power for binomials, entire polynomial case,
 conservative disk for other denominators, exact point residuals. Original
 holes retained. Full complex isolation, public wire parity, held-out review
 and formal acceptance outstanding. Final integration evidence on #185.
+
+## Native kernel continuation from 292b4b8, 2026-12-13
+
+Issue #185 records follow-ups. These 69 distinct task IDs have bounded
+Rust implementations on main. Each row links the post-merge push workflow
+for its merge. Prefix each group with MAT- and expand slash-separated
+numbers within that group. #226 extends two #218 IDs. Paths are relative
+to crates/kernel/src. This ledger records implementation evidence only.
+No draft registry state, independent review or wire parity was promoted.
+
+| PR | Merge | Push CI | Task IDs | Source |
+|---|---|---|---|---|
+| [#214](https://github.com/RezSat/mathematishia/pull/214) | [684a8db7a1](https://github.com/RezSat/mathematishia/commit/684a8db7a19da805cd10506a8e3942163ad57903) | [49099393797](https://github.com/RezSat/mathematishia/actions/runs/49099393797) | STA-0801/1203/1302 | `statistics/ranks` |
+| [#215](https://github.com/RezSat/mathematishia/pull/215) | [8c64ba5add](https://github.com/RezSat/mathematishia/commit/8c64ba5addb46a7d2b854f608f00165fe4c48387) | [49099666132](https://github.com/RezSat/mathematishia/actions/runs/49099666132) | STA-0803/1303 | `statistics/{survival,agreement}` |
+| [#216](https://github.com/RezSat/mathematishia/pull/216) | [a0318aaaa1](https://github.com/RezSat/mathematishia/commit/a0318aaaa1cf00aa1e752114b362d9fe868eb30b) | [49099897449](https://github.com/RezSat/mathematishia/actions/runs/49099897449) | STA-0802/0902 | `statistics/conjugate` |
+| [#217](https://github.com/RezSat/mathematishia/pull/217) | [fa16c49584](https://github.com/RezSat/mathematishia/commit/fa16c495844caab1a8e5da6b644b23256b83d933) | [49100105666](https://github.com/RezSat/mathematishia/actions/runs/49100105666) | STA-1101/1204 | `statistics/inference` |
+| [#218](https://github.com/RezSat/mathematishia/pull/218) | [3b09f9f84f](https://github.com/RezSat/mathematishia/commit/3b09f9f84f783c49dc2b288241230748760fd7c5) | [49100356827](https://github.com/RezSat/mathematishia/actions/runs/49100356827) | APP-0101/0301/0401/0901/0302/0501/1302 | `applied/{cash,life,states}` |
+| [#219](https://github.com/RezSat/mathematishia/pull/219) | [5a237ead14](https://github.com/RezSat/mathematishia/commit/5a237ead145d91e3f1b447f387a98f77aaf89e69) | [49101276392](https://github.com/RezSat/mathematishia/actions/runs/49101276392) | APP-1202, STA-0804 | `dynamics` |
+| [#220](https://github.com/RezSat/mathematishia/pull/220) | [7b1f54ee24](https://github.com/RezSat/mathematishia/commit/7b1f54ee24c7cc4dcf38dfa1c9c413f15bcae347) | [49100566283](https://github.com/RezSat/mathematishia/actions/runs/49100566283) | OPT-0101/0301/0501/0703 | `linear_certificates/optimization` |
+| [#221](https://github.com/RezSat/mathematishia/pull/221) | [7a76190962](https://github.com/RezSat/mathematishia/commit/7a76190962d0a39ae1674c5d08083b72ff287d32) | [49100800968](https://github.com/RezSat/mathematishia/actions/runs/49100800968) | STA-1102/1201 | `linear_certificates/factors/models` |
+| [#222](https://github.com/RezSat/mathematishia/pull/222) | [8d91de045f](https://github.com/RezSat/mathematishia/commit/8d91de045fe11cfdd59dcea9b2376eb5a4de3900) | [49101051211](https://github.com/RezSat/mathematishia/actions/runs/49101051211) | APP-1201 | `linear_certificates/polynomial/state` |
+| [#223](https://github.com/RezSat/mathematishia/pull/223) | [f4f533947e](https://github.com/RezSat/mathematishia/commit/f4f533947e488293f42b5fcf931b128724f11e69) | [49101527516](https://github.com/RezSat/mathematishia/actions/runs/49101527516) | GEO-1201/0902/1301 | `geometry/{polygon,incidence,transform}` |
+| [#224](https://github.com/RezSat/mathematishia/pull/224) | [f64d6eaf89](https://github.com/RezSat/mathematishia/commit/f64d6eaf8946205f0caef381528560d184da19ab) | [49101767084](https://github.com/RezSat/mathematishia/actions/runs/49101767084) | TRN-0801/0802/0804/1101/0402/1001/1203 | `series/bounds` |
+| [#225](https://github.com/RezSat/mathematishia/pull/225) | [efdb021c48](https://github.com/RezSat/mathematishia/commit/efdb021c48338e21a58307f0c47da1bc7bcf856d) | [49102057283](https://github.com/RezSat/mathematishia/actions/runs/49102057283) | TRN-0101/0302/0401/0502/1201/0301/0501, SER-0901 | `transforms,gaussian_rational/fourier` |
+| [#226](https://github.com/RezSat/mathematishia/pull/226) | [cbd48241dd](https://github.com/RezSat/mathematishia/commit/cbd48241dd5c298a9b0b132f6847d77b6d525fa3) | [49102314583](https://github.com/RezSat/mathematishia/actions/runs/49102314583) | APP-0401/0901 | `applied/rates` |
+| [#227](https://github.com/RezSat/mathematishia/pull/227) | [befc4baff2](https://github.com/RezSat/mathematishia/commit/befc4baff2eee69faedef5657ce4141407b53cc1) | [49102866667](https://github.com/RezSat/mathematishia/actions/runs/49102866667) | NTH-1101/1201 | `elliptic,pocklington` |
+| [#228](https://github.com/RezSat/mathematishia/pull/228) | [5531f85e8f](https://github.com/RezSat/mathematishia/commit/5531f85e8fa6a9b9b387570188f0dfff5f36bacd) | [49102601869](https://github.com/RezSat/mathematishia/actions/runs/49102601869) | NTH-1202 | `smith/ideals` |
+| [#229](https://github.com/RezSat/mathematishia/pull/229) | [bcdba73430](https://github.com/RezSat/mathematishia/commit/bcdba73430491120f668754b166c670ad9144a7d) | [49103140721](https://github.com/RezSat/mathematishia/actions/runs/49103140721) | ODE-0502/1001/0901/0703/0902 | `ode` |
+| [#230](https://github.com/RezSat/mathematishia/pull/230) | [a2657db10d](https://github.com/RezSat/mathematishia/commit/a2657db10da54f5fb641b431048b7d4028f2858c) | [49103415658](https://github.com/RezSat/mathematishia/actions/runs/49103415658) | ODE-0101/0304/0305/0307/0802/1201 | `series/differential` |
+| [#231](https://github.com/RezSat/mathematishia/pull/231) | [c0a03ae680](https://github.com/RezSat/mathematishia/commit/c0a03ae680c9c282a32ef339edb24bc17640add6) | [49104213435](https://github.com/RezSat/mathematishia/actions/runs/49104213435) | ADV-0802/1101 | `discrete/{codes,permutations}` |
+| [#232](https://github.com/RezSat/mathematishia/pull/232) | [286514f053](https://github.com/RezSat/mathematishia/commit/286514f053fea7db97279faa610c745714f8c7f7) | [49103660449](https://github.com/RezSat/mathematishia/actions/runs/49103660449) | LIN-1004/1101/1201/1202 | `linear_certificates/{spectrum,sparse}` |
+| [#233](https://github.com/RezSat/mathematishia/pull/233) | [ef00707086](https://github.com/RezSat/mathematishia/commit/ef00707086abd3c29da29d5a0434eb7b39311590) | [49103927094](https://github.com/RezSat/mathematishia/actions/runs/49103927094) | ALG-1201/1302 | `series/{implicit,interpolation}` |
+| [#234](https://github.com/RezSat/mathematishia/pull/234) | [48799d3122](https://github.com/RezSat/mathematishia/commit/48799d3122fe56630da9c07c50ea87841b39e387) | [49133193597](https://github.com/RezSat/mathematishia/actions/runs/49133193597) | ALG-0903/1104 | `bareiss/modular` |
+| [#235](https://github.com/RezSat/mathematishia/pull/235) | [b238f80313](https://github.com/RezSat/mathematishia/commit/b238f80313a038bd20f59281ed9c3c27276b41ec) | [49133591242](https://github.com/RezSat/mathematishia/actions/runs/49133591242) | ALG-0907/1202 | `bareiss/modular/{convolution,polynomial}` |
+
+Check #185 for the last CI results and live main before continuing.
+Next candidate MAT-ALG-1103 can reuse the integer meter in bareiss and
+checked polynomial division. The modular GCD has an exact Euclidean
+fallback but does not implement primitive pseudo-remainder sequences. Read the typed domains and
+tests in the listed modules before selecting work. Reuse the checked
+projection and LDL solvers, formal convolution and verified Sturm chain.
+The modular operations now supply native algorithms for MAT-API-2113,
+MAT-API-2117 and MAT-API-2198. Check the operation wire prerequisites
+before exposing them. See CAPABILITIES.md for exclusions. Mathematical review, held-out
+fixtures, dependency audits and per-operation CLI/Python coverage remain
+separate gates. No local Rust toolchain was available in this worker.

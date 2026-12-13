@@ -25,10 +25,7 @@ fn admit(ctx: &EvaluationContext, m: &mut Meter, p: &[Integer]) -> Result<(), Er
 }
 
 fn scale(m: &mut Meter, p: &[Integer], c: &Integer) -> Result<Poly, Error> {
-    let mut out = p
-        .iter()
-        .map(|x| m.mul(x, c))
-        .collect::<Result<Poly, _>>()?;
+    let mut out = p.iter().map(|x| m.mul(x, c)).collect::<Result<Poly, _>>()?;
     trim(&mut out);
     Ok(out)
 }
@@ -286,6 +283,11 @@ mod tests {
         assert_eq!(d.quotient, p(&[0, 0, 4]));
         assert!(d.remainder.is_empty());
         assert!(pseudo_divrem(&c, &a, &[]).is_err());
+        let d = pseudo_divrem(&c, &p(&[0, 0, 1, 2]), &b).unwrap();
+        assert_eq!(d.scale, 8.into());
+        assert_eq!(d.quotient, p(&[0, 0, 8]));
+        assert!(d.remainder.is_empty());
+        assert!(pseudo_divrem(&c, &p(&[1; 34]), &b).is_err());
     }
 
     #[test]

@@ -1,6 +1,8 @@
 //! Convex hulls, point location, half-plane clipping and simple polygon ears.
 use super::*;
 
+pub mod voronoi;
+
 fn turn(b: &mut WorkBudget, a: &Point, x: &Point, y: &Point) -> Result<Rational, Error> {
     let u = sub(b, x, a)?;
     let v = sub(b, y, a)?;

@@ -1,6 +1,8 @@
 //! Exact affine maps, reflections and rotations. Matrices are row-major.
 use super::*;
 
+pub mod metric;
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Affine<const N: usize> {
     pub matrix: [[Rational; N]; N],

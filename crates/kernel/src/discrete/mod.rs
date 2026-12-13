@@ -4,6 +4,7 @@ use crate::budget::WorkBudget;
 use crate::{EvaluationContext, EvaluationError};
 use mathema::{Integer, Rational};
 
+pub mod codes;
 pub mod coloring;
 pub mod finite;
 pub mod flow;
@@ -11,6 +12,7 @@ pub mod forest;
 pub mod group;
 pub mod knapsack;
 pub mod paths;
+pub mod permutations;
 pub mod structure;
 pub mod tour;
 pub mod trees;

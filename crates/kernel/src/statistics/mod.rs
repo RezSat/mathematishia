@@ -9,6 +9,7 @@ pub mod finite;
 pub mod inference;
 pub mod moments;
 pub mod negative_binomial;
+pub mod ranks;
 pub mod weighted;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

@@ -88,6 +88,7 @@ mod square_free;
 pub mod statistics;
 pub mod step_records;
 mod sturm_count;
+pub mod transforms;
 mod trigonometry;
 mod verification;
 

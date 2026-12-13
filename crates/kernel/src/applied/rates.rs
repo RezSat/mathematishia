@@ -75,7 +75,12 @@ pub fn isolate(
     let count = counter
         .count_real_roots_sturm(&simple, &q(0), &bound)
         .map_err(RateError::Sturm)?;
-    let start = (q(0), bound, count.lower_variations(), count.upper_variations());
+    let start = (
+        q(0),
+        bound,
+        count.lower_variations(),
+        count.upper_variations(),
+    );
     let mut pending = vec![start];
     let mut intervals = Vec::new();
     while let Some((left, right, lo, hi)) = pending.pop() {

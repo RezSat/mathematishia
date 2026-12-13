@@ -4,6 +4,8 @@ use crate::integer_congruence::Meter;
 use crate::{EvaluationContext, EvaluationError, ExactMatrix};
 use mathema::{Integer, Rational};
 
+pub mod modular;
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Error {
     InvalidInput,

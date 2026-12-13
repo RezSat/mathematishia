@@ -3,10 +3,18 @@
 use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Alternative { Less, Greater, TwoSided }
+pub enum Alternative {
+    Less,
+    Greater,
+    TwoSided,
+}
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Decision { Reject, DoNotReject, Unresolved }
+pub enum Decision {
+    Reject,
+    DoNotReject,
+    Unresolved,
+}
 
 #[derive(Clone, Copy, Debug)]
 pub enum Samples<'a> {
@@ -54,7 +62,11 @@ fn admit_sample(ctx: &EvaluationContext, data: &[Rational]) -> Result<(), Interv
     Ok(())
 }
 
-fn moments(ctx: &EvaluationContext, m: &mut Meter, data: &[Rational]) -> Result<(Rational, Rational), IntervalError> {
+fn moments(
+    ctx: &EvaluationContext,
+    m: &mut Meter,
+    data: &[Rational],
+) -> Result<(Rational, Rational), IntervalError> {
     admit_sample(ctx, data)?;
     let mut sum = integer(0);
     for x in data {
@@ -71,13 +83,23 @@ fn moments(ctx: &EvaluationContext, m: &mut Meter, data: &[Rational]) -> Result<
     Ok((mean, variance))
 }
 
-fn one(ctx: &EvaluationContext, m: &mut Meter, data: &[Rational]) -> Result<(Rational, Rational, Rational), IntervalError> {
+fn one(
+    ctx: &EvaluationContext,
+    m: &mut Meter,
+    data: &[Rational],
+) -> Result<(Rational, Rational, Rational), IntervalError> {
     let (mean, variance) = moments(ctx, m, data)?;
     let se = rop(m, &variance, &integer(data.len() as i64), Divide)?;
     Ok((mean, se, integer(data.len() as i64 - 1)))
 }
 
-fn two(ctx: &EvaluationContext, m: &mut Meter, left: &[Rational], right: &[Rational], welch: bool) -> Result<(Rational, Rational, Rational), IntervalError> {
+fn two(
+    ctx: &EvaluationContext,
+    m: &mut Meter,
+    left: &[Rational],
+    right: &[Rational],
+    welch: bool,
+) -> Result<(Rational, Rational, Rational), IntervalError> {
     let (ml, vl) = moments(ctx, m, left)?;
     let (mr, vr) = moments(ctx, m, right)?;
     let n = left.len() as i64;
@@ -110,7 +132,12 @@ fn two(ctx: &EvaluationContext, m: &mut Meter, left: &[Rational], right: &[Ratio
     Ok((estimate, se, df))
 }
 
-fn p_from_tail(m: &mut Meter, tail: &Student, alternative: Alternative, negative: bool) -> Result<RationalInterval, IntervalError> {
+fn p_from_tail(
+    m: &mut Meter,
+    tail: &Student,
+    alternative: Alternative,
+    negative: bool,
+) -> Result<RationalInterval, IntervalError> {
     match alternative {
         Alternative::Less => Ok(tail.cdf.clone()),
         Alternative::Greater => Ok(tail.survival.clone()),
@@ -123,7 +150,12 @@ fn p_from_tail(m: &mut Meter, tail: &Student, alternative: Alternative, negative
     }
 }
 
-fn calculate(ctx: &EvaluationContext, m: &mut Meter, request: Request<'_>, proof: Option<&Inference>) -> Result<Inference, IntervalError> {
+fn calculate(
+    ctx: &EvaluationContext,
+    m: &mut Meter,
+    request: Request<'_>,
+    proof: Option<&Inference>,
+) -> Result<Inference, IntervalError> {
     ctx.check_rational(request.null)?;
     probability(ctx, request.alpha)?;
     admit_width(ctx, request.width)?;
@@ -136,7 +168,11 @@ fn calculate(ctx: &EvaluationContext, m: &mut Meter, request: Request<'_>, proof
             if left.len() != right.len() {
                 return Err(IntervalError::Undefined);
             }
-            let differences = left.iter().zip(right).map(|(l, r)| rop(m, l, r, Subtract)).collect::<Result<Vec<_>, _>>()?;
+            let differences = left
+                .iter()
+                .zip(right)
+                .map(|(l, r)| rop(m, l, r, Subtract))
+                .collect::<Result<Vec<_>, _>>()?;
             one(ctx, m, &differences)?
         }
         Samples::Pooled(l, r) => two(ctx, m, l, r, false)?,
@@ -149,10 +185,22 @@ fn calculate(ctx: &EvaluationContext, m: &mut Meter, request: Request<'_>, proof
     let negative = numerator.numerator() < &Integer::zero();
     let square = rop(m, &numerator, &numerator, Multiply)?;
     let square = rop(m, &square, &se_squared, Divide)?;
-    let df = if degrees.denominator().is_one() { degrees.numerator().try_i64().filter(|n| (1..=16).contains(n)).map(|n| n as u32) } else { None };
+    let df = if degrees.denominator().is_one() {
+        degrees
+            .numerator()
+            .try_i64()
+            .filter(|n| (1..=16).contains(n))
+            .map(|n| n as u32)
+    } else {
+        None
+    };
     let supported_square = compare(m, &square, &integer(16384))? != Ordering::Greater;
     let (tail, p_value) = if numerator == integer(0) {
-        let p = if request.alternative == Alternative::TwoSided { integer(1) } else { half(m, 1)? };
+        let p = if request.alternative == Alternative::TwoSided {
+            integer(1)
+        } else {
+            half(m, 1)?
+        };
         (None, Some(exact(m, p)?))
     } else if let Some(df) = df.filter(|_| supported_square) {
         let width = if request.alternative == Alternative::TwoSided {
@@ -173,17 +221,27 @@ fn calculate(ctx: &EvaluationContext, m: &mut Meter, request: Request<'_>, proof
         (None, None)
     };
     let decision = if let Some(p) = &p_value {
-        Some(if compare(m, p.upper(), request.alpha)? != Ordering::Greater {
-            Decision::Reject
-        } else if compare(m, p.lower(), request.alpha)? == Ordering::Greater {
-            Decision::DoNotReject
-        } else {
-            Decision::Unresolved
-        })
+        Some(
+            if compare(m, p.upper(), request.alpha)? != Ordering::Greater {
+                Decision::Reject
+            } else if compare(m, p.lower(), request.alpha)? == Ordering::Greater {
+                Decision::DoNotReject
+            } else {
+                Decision::Unresolved
+            },
+        )
     } else {
         None
     };
-    let result = Inference { numerator, se_squared, degrees, approximate_reference, tail, p_value, decision };
+    let result = Inference {
+        numerator,
+        se_squared,
+        degrees,
+        approximate_reference,
+        tail,
+        p_value,
+        decision,
+    };
     if let Some(p) = proof {
         require(*p == result)?;
     }
@@ -194,7 +252,11 @@ pub fn infer(ctx: &EvaluationContext, request: Request<'_>) -> Result<Inference,
     calculate(ctx, &mut Meter::new(ctx), request, None)
 }
 
-pub fn verify_inference(ctx: &EvaluationContext, request: Request<'_>, proof: &Inference) -> Result<(), IntervalError> {
+pub fn verify_inference(
+    ctx: &EvaluationContext,
+    request: Request<'_>,
+    proof: &Inference,
+) -> Result<(), IntervalError> {
     calculate(ctx, &mut Meter::new(ctx), request, Some(proof))?;
     Ok(())
 }
@@ -208,7 +270,13 @@ fn paired_pooled_and_fractional_welch() {
     let zero = integer(0);
     let alpha = f(1, 20);
     let width = f(1, 1000);
-    let req = Request { samples: Samples::Paired(&left, &right), null: &zero, alternative: Alternative::TwoSided, alpha: &alpha, width: &width };
+    let req = Request {
+        samples: Samples::Paired(&left, &right),
+        null: &zero,
+        alternative: Alternative::TwoSided,
+        alpha: &alpha,
+        width: &width,
+    };
     let mut v = infer(&c, req).unwrap();
     assert_eq!(v.numerator, integer(2));
     assert_eq!(v.se_squared, f(1, 3));
@@ -218,12 +286,36 @@ fn paired_pooled_and_fractional_welch() {
     v.numerator = integer(3);
     assert!(verify_inference(&c, req, &v).is_err());
     let right = [integer(0), integer(2), integer(4)];
-    let v = infer(&c, Request { samples: Samples::Welch(&left, &right), ..req }).unwrap();
+    let v = infer(
+        &c,
+        Request {
+            samples: Samples::Welch(&left, &right),
+            ..req
+        },
+    )
+    .unwrap();
     assert_eq!(v.degrees, f(50, 17));
     assert!(v.approximate_reference);
     assert_eq!(v.p_value.unwrap().lower(), &integer(1));
     let nonzero = integer(1);
-    let v = infer(&c, Request { samples: Samples::Welch(&left, &right), null: &nonzero, ..req }).unwrap();
+    let v = infer(
+        &c,
+        Request {
+            samples: Samples::Welch(&left, &right),
+            null: &nonzero,
+            ..req
+        },
+    )
+    .unwrap();
     assert_eq!(v.p_value, None);
-    assert!(infer(&c, Request { samples: Samples::One(&[integer(1), integer(1)]), ..req }).is_err());
+    assert!(
+        infer(
+            &c,
+            Request {
+                samples: Samples::One(&[integer(1), integer(1)]),
+                ..req
+            }
+        )
+        .is_err()
+    );
 }

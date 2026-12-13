@@ -2,7 +2,9 @@
 //! No impulses or bilateral inverses. Rates and coefficients are exact.
 use crate::budget::WorkBudget;
 use crate::linear_certificates::{Error, solve_rows};
-use crate::{EvaluationContext, LinearSystemSolution, RationalFunction, RationalPolynomial as Poly};
+use crate::{
+    EvaluationContext, LinearSystemSolution, RationalFunction, RationalPolynomial as Poly,
+};
 use mathema::{Integer, Rational};
 
 fn q(n: usize) -> Rational {
@@ -64,10 +66,7 @@ pub fn laplace(ctx: &EvaluationContext, signal: &Signal) -> Result<Transform, Er
     let (num, den) = fraction(&mut b, signal)?;
     let function = b.rational_function(&num, &den)?;
     let abscissa = (!num.is_zero()).then(|| signal.rate.clone());
-    Ok(Transform {
-        function,
-        abscissa,
-    })
+    Ok(Transform { function, abscissa })
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

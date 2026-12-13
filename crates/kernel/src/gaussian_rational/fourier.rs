@@ -1,6 +1,9 @@
 //! Continuous Fourier convention exp(-i omega t), without a scaling factor.
 use super::*;
 
+pub mod discrete;
+pub mod periodic;
+
 /// Transform of t^n exp(-a t) for t >= 0 and zero otherwise.
 /// Strictly positive decay makes every integration-by-parts boundary
 /// term vanish at infinity. The value is n! / (a + i omega)^(n+1).

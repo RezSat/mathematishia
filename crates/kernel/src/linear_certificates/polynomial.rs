@@ -3,6 +3,8 @@
 use super::*;
 use crate::RationalPolynomial as Poly;
 
+pub mod state;
+
 pub type Matrix = Vec<Vec<Poly>>;
 
 fn one() -> Poly {
@@ -183,7 +185,12 @@ pub fn inverse(ctx: &EvaluationContext, a: &Matrix) -> Result<Inverse, Error> {
     if n > 4 {
         return Err(Error::UnsupportedSize);
     }
-    let determinant = determinant_checked(&mut b, a)?;
+    inverse_with_budget(&mut b, a)
+}
+
+fn inverse_with_budget(b: &mut WorkBudget, a: &Matrix) -> Result<Inverse, Error> {
+    let n = a.len();
+    let determinant = determinant_checked(b, a)?;
     if determinant.is_zero() {
         return Err(Error::Singular);
     }
@@ -197,7 +204,7 @@ pub fn inverse(ctx: &EvaluationContext, a: &Matrix) -> Result<Inverse, Error> {
             for r in &mut minor {
                 r.remove(i);
             }
-            let d = bareiss(&mut b, &minor)?;
+            let d = bareiss(b, &minor)?;
             *slot = if (i + j).is_multiple_of(2) {
                 d
             } else {
@@ -205,8 +212,8 @@ pub fn inverse(ctx: &EvaluationContext, a: &Matrix) -> Result<Inverse, Error> {
             };
         }
     }
-    require(product(&mut b, a, &adjugate)? == scaled)?;
-    require(product(&mut b, &adjugate, a)? == scaled)?;
+    require(product(b, a, &adjugate)? == scaled)?;
+    require(product(b, &adjugate, a)? == scaled)?;
     Ok(Inverse {
         adjugate,
         determinant,

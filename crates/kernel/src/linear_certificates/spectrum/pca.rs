@@ -57,9 +57,15 @@ fn center(
     for s in &mut mean {
         *s = b.quotient(s, &q(n))?;
     }
-    let rows: Rows = observations.iter().map(|row| {
-        row.iter().zip(&mean).map(|(x, m)| Ok(b.subtract_scalar(x, m)?)).collect::<Result<_, Error>>()
-    }).collect::<Result<_, Error>>()?;
+    let rows: Rows = observations
+        .iter()
+        .map(|row| {
+            row.iter()
+                .zip(&mean)
+                .map(|(x, m)| Ok(b.subtract_scalar(x, m)?))
+                .collect::<Result<_, Error>>()
+        })
+        .collect::<Result<_, Error>>()?;
     let mut covariance = vec![vec![q(0); p]; p];
     let mut trace = q(0);
     for (i, row) in covariance.iter_mut().enumerate() {
@@ -70,7 +76,12 @@ fn center(
         }
         trace = b.add_scalar(&trace, &row[i])?;
     }
-    Ok(Centered { mean, rows, covariance, trace })
+    Ok(Centered {
+        mean,
+        rows,
+        covariance,
+        trace,
+    })
 }
 
 fn component(
@@ -88,7 +99,10 @@ fn component(
             *x = b.subtract_scalar(x, &term)?;
         }
     }
-    if v.iter().find(|x| **x != q(0)).is_some_and(|x| x.numerator() < &Integer::zero()) {
+    if v.iter()
+        .find(|x| **x != q(0))
+        .is_some_and(|x| x.numerator() < &Integer::zero())
+    {
         for x in &mut v {
             *x = -&*x;
         }
@@ -101,7 +115,13 @@ fn component(
     } else {
         Some(b.quotient(&eigenvalue, &d.trace)?)
     };
-    Ok(Component { eigenvalue, direction: v, norm_squared, score_numerators, explained_ratio })
+    Ok(Component {
+        eigenvalue,
+        direction: v,
+        norm_squared,
+        score_numerators,
+        explained_ratio,
+    })
 }
 
 fn check(
@@ -124,7 +144,10 @@ fn check(
         admit(ctx, b, &c.direction)?;
         admit(ctx, b, &c.score_numerators)?;
         admit(ctx, b, &[c.eigenvalue.clone(), c.norm_squared.clone()])?;
-        require(c.eigenvalue.numerator() >= &Integer::zero() && c.norm_squared.numerator() > &Integer::zero())?;
+        require(
+            c.eigenvalue.numerator() >= &Integer::zero()
+                && c.norm_squared.numerator() > &Integer::zero(),
+        )?;
         if i > 0 {
             let difference = b.subtract_scalar(&components[i - 1].eigenvalue, &c.eigenvalue)?;
             require(difference.numerator() >= &Integer::zero())?;
@@ -141,7 +164,10 @@ fn check(
         if d.trace == q(0) {
             require(c.explained_ratio.is_none())?;
         } else {
-            let ratio = c.explained_ratio.as_ref().ok_or(Error::InvalidCertificate)?;
+            let ratio = c
+                .explained_ratio
+                .as_ref()
+                .ok_or(Error::InvalidCertificate)?;
             admit(ctx, b, std::slice::from_ref(ratio))?;
             require(b.multiply_scalar(ratio, &d.trace)? == c.eigenvalue)?;
         }
@@ -179,7 +205,12 @@ pub fn sample_pca(ctx: &EvaluationContext, observations: &Rows) -> Result<Pca, E
     } else {
         Components::Unresolved
     };
-    let proof = Pca { mean: d.mean.clone(), covariance: d.covariance.clone(), characteristic: spectrum.characteristic, components };
+    let proof = Pca {
+        mean: d.mean.clone(),
+        covariance: d.covariance.clone(),
+        characteristic: spectrum.characteristic,
+        components,
+    };
     check(ctx, &mut b, &d, &a, &proof)?;
     Ok(proof)
 }
@@ -193,7 +224,12 @@ pub fn verify_pca(ctx: &EvaluationContext, observations: &Rows, proof: &Pca) -> 
 
 /// Project onto the explicitly selected leading basis vectors, then add
 /// the mean. A cutoff inside a repeated eigenspace is basis-dependent.
-pub fn reconstruct(ctx: &EvaluationContext, observations: &Rows, proof: &Pca, count: usize) -> Result<Rows, Error> {
+pub fn reconstruct(
+    ctx: &EvaluationContext,
+    observations: &Rows,
+    proof: &Pca,
+    count: usize,
+) -> Result<Rows, Error> {
     let mut b = WorkBudget::new(ctx.limits());
     let d = center(ctx, &mut b, observations)?;
     let a = ExactMatrix::new(ctx, d.covariance.clone()).map_err(|_| Error::InvalidInput)?;
@@ -223,7 +259,10 @@ fn rank_one_pca_and_constant_data() {
     let observations = vec![vec![-q(1), -q(1)], vec![q(1), q(1)]];
     let mut proof = sample_pca(&c, &observations).unwrap();
     assert_eq!(proof.covariance, vec![vec![q(2), q(2)]; 2]);
-    assert_eq!(reconstruct(&c, &observations, &proof, 1).unwrap(), observations);
+    assert_eq!(
+        reconstruct(&c, &observations, &proof, 1).unwrap(),
+        observations
+    );
     let Components::Complete(ref mut components) = proof.components else {
         panic!("rational rank-one spectrum");
     };

@@ -1,6 +1,8 @@
 //! Exact incidence in two and three dimensions.
 use super::*;
 
+pub mod solid;
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Circle {
     pub center: Point,

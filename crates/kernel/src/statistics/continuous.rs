@@ -11,6 +11,7 @@ use crate::{CheckedRationalOp::*, EvaluationContext};
 use mathema::{Integer, Rational};
 use std::cmp::Ordering;
 
+pub mod gamma;
 pub mod poisson;
 
 fn require(ok: bool) -> Result<(), IntervalError> {

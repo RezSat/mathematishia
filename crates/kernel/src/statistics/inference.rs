@@ -4,6 +4,7 @@ use super::*;
 pub mod confidence;
 pub mod fixed_margins;
 pub mod multiple;
+pub mod student;
 use counts::{Urn, binomial_masses};
 
 #[derive(Clone, Debug, PartialEq, Eq)]

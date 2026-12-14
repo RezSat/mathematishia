@@ -13,6 +13,8 @@ use crate::{
 };
 use mathema::Rational;
 
+pub mod inverse;
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Normalization {
     pub pi: PiEnclosure,
@@ -223,31 +225,39 @@ pub fn normal_cdf(
     z: &Rational,
     width: &Rational,
 ) -> Result<NormalEnclosure, IntervalError> {
-    let mut m = Meter::new(ctx);
-    let x = setup(ctx, &mut m, z, width)?;
+    normal_with_meter(ctx, z, width, &mut Meter::new(ctx))
+}
+
+fn normal_with_meter(
+    ctx: &EvaluationContext,
+    z: &Rational,
+    width: &Rational,
+    m: &mut Meter,
+) -> Result<NormalEnclosure, IntervalError> {
+    let x = setup(ctx, m, z, width)?;
     if x.numerator().is_zero() {
-        let result = at_zero(&mut m)?;
-        check(ctx, &mut m, z, &x, width, &result)?;
+        let result = at_zero(m)?;
+        check(ctx, m, z, &x, width, &result)?;
         return Ok(result);
     }
-    let target = rop(&mut m, width, &integer(16), Divide)?;
-    let norm = normalization(ctx, &mut m, &target)?;
-    let square = rop(&mut m, &x, &x, Multiply)?;
+    let target = rop(m, width, &integer(16), Divide)?;
+    let norm = normalization(ctx, m, &target)?;
+    let square = rop(m, &x, &x, Multiply)?;
     let mut sum = integer(0);
     let mut term = x.clone();
     for k in 0..256 {
-        sum = rop(&mut m, &sum, &term, Add)?;
-        term = next(&mut m, &term, &square, k)?;
-        if k >= 7 && compare(&mut m, &rational_abs(&term), &target)? != Ordering::Greater {
+        sum = rop(m, &sum, &term, Add)?;
+        term = next(m, &term, &square, k)?;
+        if k >= 7 && compare(m, &rational_abs(&term), &target)? != Ordering::Greater {
             let (cdf, survival) = bounds(
-                &mut m,
+                m,
                 &x,
                 z.numerator() < &mathema::Integer::zero(),
                 &sum,
                 &term,
                 &norm,
             )?;
-            if width_at_most(&mut m, &cdf, width)? {
+            if width_at_most(m, &cdf, width)? {
                 let result = NormalEnclosure {
                     terms: k + 1,
                     partial_sum: sum,
@@ -256,7 +266,7 @@ pub fn normal_cdf(
                     cdf,
                     survival,
                 };
-                check(ctx, &mut m, z, &x, width, &result)?;
+                check(ctx, m, z, &x, width, &result)?;
                 return Ok(result);
             }
         }

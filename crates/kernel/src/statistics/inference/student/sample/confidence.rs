@@ -52,7 +52,11 @@ fn calculate_confidence(
     let (estimate, se_squared, degrees) = sample_summary(ctx, m, req.samples)?;
     let approximate_reference = matches!(req.samples, Samples::Welch(..));
     let df = if degrees.denominator().is_one() {
-        degrees.numerator().try_i64().filter(|n| (1..=16).contains(n)).map(|n| n as u32)
+        degrees
+            .numerator()
+            .try_i64()
+            .filter(|n| (1..=16).contains(n))
+            .map(|n| n as u32)
     } else {
         None
     };
@@ -61,7 +65,11 @@ fn calculate_confidence(
         let p = rop(m, &integer(1), &half_alpha, Subtract)?;
         let law = Law::Student { df };
         let old = if let Some(s) = supplied {
-            Some(s.bounds.as_deref().ok_or(IntervalError::InvalidCertificate)?)
+            Some(
+                s.bounds
+                    .as_deref()
+                    .ok_or(IntervalError::InvalidCertificate)?,
+            )
         } else {
             None
         };
@@ -87,7 +95,12 @@ fn calculate_confidence(
         };
         require(b.upper.argument.numerator() > &Integer::zero())?;
         let margin_lo = rop(m, lo, standard_error.interval.lower(), Multiply)?;
-        let margin_hi = rop(m, &b.upper.argument, standard_error.interval.upper(), Multiply)?;
+        let margin_hi = rop(
+            m,
+            &b.upper.argument,
+            standard_error.interval.upper(),
+            Multiply,
+        )?;
         let lower_lo = rop(m, &estimate, &margin_hi, Subtract)?;
         let lower_hi = rop(m, &estimate, &margin_lo, Subtract)?;
         let upper_lo = rop(m, &estimate, &margin_lo, Add)?;
@@ -96,11 +109,22 @@ fn calculate_confidence(
         let upper_endpoint = interval(m, upper_lo, upper_hi)?;
         admit_interval(ctx, &lower_endpoint)?;
         admit_interval(ctx, &upper_endpoint)?;
-        Some(Box::new(Bounds { critical, standard_error, lower_endpoint, upper_endpoint }))
+        Some(Box::new(Bounds {
+            critical,
+            standard_error,
+            lower_endpoint,
+            upper_endpoint,
+        }))
     } else {
         None
     };
-    let result = Confidence { estimate, se_squared, degrees, approximate_reference, bounds };
+    let result = Confidence {
+        estimate,
+        se_squared,
+        degrees,
+        approximate_reference,
+        bounds,
+    };
     if let Some(s) = supplied {
         ctx.check_rational(&s.estimate)?;
         ctx.check_rational(&s.se_squared)?;
@@ -140,7 +164,12 @@ fn exact_cauchy_critical_and_fractional_welch() {
     let data = [integer(0), integer(2)];
     let alpha = f(1, 2);
     let w = f(1, 8);
-    let req = ConfidenceRequest { samples: Samples::One(&data), alpha: &alpha, critical_width: &w, root_precision: 8 };
+    let req = ConfidenceRequest {
+        samples: Samples::One(&data),
+        alpha: &alpha,
+        critical_width: &w,
+        root_precision: 8,
+    };
     let mut result = confidence_interval(&c, req).unwrap();
     assert_eq!(result.estimate, integer(1));
     assert_eq!(result.se_squared, integer(1));
@@ -151,7 +180,14 @@ fn exact_cauchy_critical_and_fractional_welch() {
     assert!(verify_confidence(&c, req, &result).is_err());
     let l = [integer(1), integer(2), integer(3)];
     let r = [integer(0), integer(2), integer(4)];
-    let v = confidence_interval(&c, ConfidenceRequest { samples: Samples::Welch(&l, &r), ..req }).unwrap();
+    let v = confidence_interval(
+        &c,
+        ConfidenceRequest {
+            samples: Samples::Welch(&l, &r),
+            ..req
+        },
+    )
+    .unwrap();
     assert_eq!(v.degrees, f(50, 17));
     assert!(v.bounds.is_none());
 }

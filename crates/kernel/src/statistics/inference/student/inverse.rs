@@ -107,7 +107,15 @@ fn evaluate(
                 None => None,
             };
             let square = rop(m, x, x, Multiply)?;
-            let p = student_with_meter(ctx, m, df, x.numerator() < &Integer::zero(), &square, w, proof)?;
+            let p = student_with_meter(
+                ctx,
+                m,
+                df,
+                x.numerator() < &Integer::zero(),
+                &square,
+                w,
+                proof,
+            )?;
             Tail::Student(Box::new(p))
         }
         other => {
@@ -117,7 +125,9 @@ fn evaluate(
                 None => None,
             };
             let p = match other {
-                Law::Beta { twice_a, twice_b } => beta_with_meter(ctx, m, twice_a, twice_b, x, w, proof)?,
+                Law::Beta { twice_a, twice_b } => {
+                    beta_with_meter(ctx, m, twice_a, twice_b, x, w, proof)?
+                }
                 Law::Fisher { d1, d2 } => f_with_meter(ctx, m, d1, d2, x, w, proof)?,
                 Law::Student { .. } => return Err(IntervalError::InvalidCertificate),
             };
@@ -161,7 +171,14 @@ fn probe(
         let tail = evaluate(ctx, m, law, x, &w, None)?;
         let s = side(m, q, &tail)?;
         if s != Side::Overlap || i == 16 {
-            return Ok((Endpoint { argument: x.clone(), evaluation_width: w, tail }, s));
+            return Ok((
+                Endpoint {
+                    argument: x.clone(),
+                    evaluation_width: w,
+                    tail,
+                },
+                s,
+            ));
         }
         w = rop(m, &w, &integer(2), Divide)?;
     }
@@ -175,7 +192,11 @@ fn met(m: &mut Meter, a: &Endpoint, b: &Endpoint, w: &Rational) -> Result<bool, 
 }
 
 fn finite(a: Endpoint, b: Endpoint, resolved: bool) -> Quantile {
-    Quantile::Finite(Box::new(Bracket { lower: a, upper: b, resolved }))
+    Quantile::Finite(Box::new(Bracket {
+        lower: a,
+        upper: b,
+        resolved,
+    }))
 }
 
 fn exact_root(e: Endpoint) -> Quantile {
@@ -207,7 +228,11 @@ pub(super) fn quantile_with_meter(
     require(!negative || matches!(law, Law::Student { .. }))?;
     let mut near = zero;
     let mut bracket = None;
-    let steps = if matches!(law, Law::Beta { .. }) { 0 } else { 7 };
+    let steps = if matches!(law, Law::Beta { .. }) {
+        0
+    } else {
+        7
+    };
     for k in 0..=steps {
         let step = 1_i64 << k;
         let x = integer(if negative { -step } else { step });
@@ -286,8 +311,14 @@ pub(super) fn check_quantile(
     for e in [&b.lower, &b.upper] {
         evaluate(ctx, m, law, &e.argument, &e.evaluation_width, Some(&e.tail))?;
     }
-    require(matches!(side(m, p, &b.lower.tail)?, Side::Below | Side::Equal))?;
-    require(matches!(side(m, p, &b.upper.tail)?, Side::Above | Side::Equal))?;
+    require(matches!(
+        side(m, p, &b.lower.tail)?,
+        Side::Below | Side::Equal
+    ))?;
+    require(matches!(
+        side(m, p, &b.upper.tail)?,
+        Side::Above | Side::Equal
+    ))?;
     require(met(m, &b.lower, &b.upper, width)? == b.resolved)
 }
 
@@ -310,7 +341,13 @@ fn exact_quantiles_and_boundary() {
     for (law, expected) in [
         (Law::Student { df: 1 }, integer(1)),
         (Law::Fisher { d1: 2, d2: 2 }, integer(3)),
-        (Law::Beta { twice_a: 2, twice_b: 2 }, p.clone()),
+        (
+            Law::Beta {
+                twice_a: 2,
+                twice_b: 2,
+            },
+            p.clone(),
+        ),
     ] {
         let mut result = quantile(&c, law, &p, &w).unwrap();
         verify_quantile(&c, law, &p, &w, &result).unwrap();
@@ -324,6 +361,9 @@ fn exact_quantiles_and_boundary() {
         b.upper.argument = integer(0);
         assert!(verify_quantile(&c, law, &p, &w, &result).is_err());
     }
-    assert_eq!(quantile(&c, Law::Student { df: 1 }, &integer(0), &w).unwrap(), Quantile::NegativeInfinity);
+    assert_eq!(
+        quantile(&c, Law::Student { df: 1 }, &integer(0), &w).unwrap(),
+        Quantile::NegativeInfinity
+    );
     assert!(quantile(&c, Law::Student { df: 0 }, &p, &w).is_err());
 }

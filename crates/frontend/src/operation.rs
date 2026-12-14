@@ -2,13 +2,13 @@
 //! source expression is accepted as a polynomial or an exact scalar.
 mod json;
 
-use std::collections::BTreeMap;
+use json::Value;
 use mathema::{Integer, Rational};
-use mathematishia_kernel::{EvaluationContext, RationalPolynomial, ResourceLimits};
 use mathematishia_kernel::operation_registry::{
     self as kernel, CheckedOperationResult, Operation, Payload, Request, Sign, Status,
 };
-use json::Value;
+use mathematishia_kernel::{EvaluationContext, RationalPolynomial, ResourceLimits};
+use std::collections::BTreeMap;
 
 pub const MAX_INPUT_BYTES: usize = json::INPUT_BYTES;
 const SCHEMA: &str = "mathematishia.operation/1";
@@ -63,7 +63,11 @@ fn take(fields: &mut Fields, key: &str) -> Result<Value, Error> {
 }
 
 fn exhausted(fields: &Fields) -> Result<(), Error> {
-    if fields.is_empty() { Ok(()) } else { Err(Error::Invalid) }
+    if fields.is_empty() {
+        Ok(())
+    } else {
+        Err(Error::Invalid)
+    }
 }
 
 fn strv(s: impl Into<String>) -> Value {
@@ -81,8 +85,10 @@ fn array(values: impl IntoIterator<Item = Value>) -> Value {
 fn z(ctx: &EvaluationContext, value: Value) -> Result<Integer, Error> {
     let text = value.string()?;
     let digits = text.strip_prefix('-').unwrap_or(&text);
-    if digits.is_empty() || !digits.bytes().all(|b| b.is_ascii_digit())
-        || (digits.len() > 1 && digits.starts_with('0')) || text == "-0"
+    if digits.is_empty()
+        || !digits.bytes().all(|b| b.is_ascii_digit())
+        || (digits.len() > 1 && digits.starts_with('0'))
+        || text == "-0"
     {
         return Err(Error::Invalid);
     }
@@ -139,9 +145,14 @@ fn coefficients(ctx: &EvaluationContext, value: Value) -> Result<Vec<i16>, Error
     if a.len() > 32 {
         return Err(Error::Resource);
     }
-    a.into_iter().map(|v| {
-        z(ctx, v)?.try_i64().and_then(|n| i16::try_from(n).ok()).ok_or(Error::Resource)
-    }).collect()
+    a.into_iter()
+        .map(|v| {
+            z(ctx, v)?
+                .try_i64()
+                .and_then(|n| i16::try_from(n).ok())
+                .ok_or(Error::Resource)
+        })
+        .collect()
 }
 
 fn lower<T: TryFrom<u64> + Ord + Copy>(slot: &mut T, n: u64) -> Result<(), Error> {
@@ -175,7 +186,11 @@ fn limits(ctx: &EvaluationContext, o: Option<Value>) -> Result<EvaluationContext
     Ok(EvaluationContext::new(l))
 }
 
-fn typed(ctx: &EvaluationContext, operation: Operation, mut args: Fields) -> Result<Request, Error> {
+fn typed(
+    ctx: &EvaluationContext,
+    operation: Operation,
+    mut args: Fields,
+) -> Result<Request, Error> {
     let request = match operation {
         Operation::Evaluate => {
             let mut p = take(&mut args, "polynomial")?.object()?;
@@ -186,26 +201,40 @@ fn typed(ctx: &EvaluationContext, operation: Operation, mut args: Fields) -> Res
             // Existing lexical variable admission; no source expression is
             // substituted for the coefficient data.
             let variable = crate::problem::variable(ctx, &name).map_err(|e| match e {
-                crate::problem::RequestError::Evaluation(mathematishia_kernel::EvaluationError::Limit(_)) => Error::Resource,
+                crate::problem::RequestError::Evaluation(
+                    mathematishia_kernel::EvaluationError::Limit(_),
+                ) => Error::Resource,
                 _ => Error::Invalid,
             })?;
             if variable.name() != name {
                 return Err(Error::Invalid);
             }
-            let values = vector(ctx, take(&mut p, "coefficients")?, ctx.limits().max_polynomial_degree.min(32) + 1)?;
+            let values = vector(
+                ctx,
+                take(&mut p, "coefficients")?,
+                ctx.limits().max_polynomial_degree.min(32) + 1,
+            )?;
             exhausted(&p)?;
-            if values.is_empty() || (values.len() > 1 && values.last().is_some_and(|v| v.numerator().is_zero())) {
+            if values.is_empty()
+                || (values.len() > 1 && values.last().is_some_and(|v| v.numerator().is_zero()))
+            {
                 return Err(Error::Invalid);
             }
             let polynomial = RationalPolynomial::new(values);
             let at = q(ctx, take(&mut args, "at")?)?;
-            Request::Evaluate { variable, polynomial, at }
+            Request::Evaluate {
+                variable,
+                polynomial,
+                at,
+            }
         }
         Operation::Reconstruct => Request::Reconstruct {
             modulus: positive_z(ctx, take(&mut args, "modulus")?)?,
             residue: positive_z(ctx, take(&mut args, "residue")?)?,
             numerator_bound: positive_z(ctx, take(&mut args, "numerator_bound")?)?,
-            denominator_bound: positive_z(ctx, take(&mut args, "denominator_bound")?)?.try_into().map_err(|_| Error::Resource)?,
+            denominator_bound: positive_z(ctx, take(&mut args, "denominator_bound")?)?
+                .try_into()
+                .map_err(|_| Error::Resource)?,
         },
         Operation::Convolve => Request::Convolve {
             left: coefficients(ctx, take(&mut args, "left")?)?,
@@ -232,12 +261,17 @@ fn typed(ctx: &EvaluationContext, operation: Operation, mut args: Fields) -> Res
             if values.len() != rows {
                 return Err(Error::Invalid);
             }
-            let matrix = values.into_iter().map(|v| vector(ctx, v, rows)).collect::<Result<Vec<_>, _>>()?;
+            let matrix = values
+                .into_iter()
+                .map(|v| vector(ctx, v, rows))
+                .collect::<Result<Vec<_>, _>>()?;
             let rhs = vector(ctx, take(&mut args, "rhs")?, rows)?;
             Request::ModularSolve { matrix, rhs }
         }
         Operation::Pell => {
-            let radicand = positive_z(ctx, take(&mut args, "D")?)?.try_into().map_err(|_| Error::Resource)?;
+            let radicand = positive_z(ctx, take(&mut args, "D")?)?
+                .try_into()
+                .map_err(|_| Error::Resource)?;
             let sign = match take(&mut args, "sign")?.string()?.as_str() {
                 "plus" => Sign::Plus,
                 "minus" => Sign::Minus,
@@ -258,7 +292,10 @@ fn zv(n: impl ToString) -> Value {
 }
 
 fn qv(q: &Rational) -> Value {
-    obj([("numerator", zv(q.numerator())), ("denominator", zv(q.denominator()))])
+    obj([
+        ("numerator", zv(q.numerator())),
+        ("denominator", zv(q.denominator())),
+    ])
 }
 
 fn nullable<T>(value: Option<T>, f: impl FnOnce(T) -> Value) -> Value {
@@ -272,12 +309,20 @@ fn payload(result: &CheckedOperationResult) -> (Value, &'static str, Value) {
             "checked_power_sum",
             obj([("normalized_polynomial", Value::Bool(true))]),
         ),
-        Payload::Reconstruction { value, modulus, residue, numerator_bound, denominator_bound } => (
+        Payload::Reconstruction {
+            value,
+            modulus,
+            residue,
+            numerator_bound,
+            denominator_bound,
+        } => (
             obj([("value", nullable(value.as_ref(), qv))]),
             "bounded_exhaustive_denominator_search",
             obj([
-                ("modulus", zv(modulus)), ("residue", zv(residue)),
-                ("numerator_bound", zv(numerator_bound)), ("denominator_bound", zv(denominator_bound)),
+                ("modulus", zv(modulus)),
+                ("residue", zv(residue)),
+                ("numerator_bound", zv(numerator_bound)),
+                ("denominator_bound", zv(denominator_bound)),
             ]),
         ),
         Payload::Convolution(product) => (
@@ -285,7 +330,11 @@ fn payload(result: &CheckedOperationResult) -> (Value, &'static str, Value) {
                 ("coefficients", array(product.coefficients.iter().map(zv))),
                 ("lifting_modulus", nullable(product.lifting_modulus, zv)),
             ]),
-            if product.lifting_modulus.is_some() { "checked_modular_convolution" } else { "checked_reference_convolution" },
+            if product.lifting_modulus.is_some() {
+                "checked_modular_convolution"
+            } else {
+                "checked_reference_convolution"
+            },
             obj([("lifting_modulus", nullable(product.lifting_modulus, zv))]),
         ),
         Payload::ModularSolution(solution) => match solution {
@@ -300,15 +349,33 @@ fn payload(result: &CheckedOperationResult) -> (Value, &'static str, Value) {
             ),
             None => (obj([("solution", Value::Null)]), "unresolved", Value::Null),
         },
-        Payload::Pell { radicand, sign, floor, period, solution } => (
+        Payload::Pell {
+            radicand,
+            sign,
+            floor,
+            period,
+            solution,
+        } => (
             obj([
-                ("solution", nullable(solution.as_ref(), |s| obj([("x", zv(&s.x)), ("y", zv(&s.y))]))),
-                ("period", array(period.iter().map(|v| Value::Count(u64::from(*v))))),
+                (
+                    "solution",
+                    nullable(solution.as_ref(), |s| {
+                        obj([("x", zv(&s.x)), ("y", zv(&s.y))])
+                    }),
+                ),
+                (
+                    "period",
+                    array(period.iter().map(|v| Value::Count(u64::from(*v)))),
+                ),
             ]),
             "checked_first_period_and_norm",
             obj([
-                ("D", zv(radicand)), ("floor", Value::Count(u64::from(*floor))),
-                ("sign", strv(if *sign == Sign::Plus { "plus" } else { "minus" })),
+                ("D", zv(radicand)),
+                ("floor", Value::Count(u64::from(*floor))),
+                (
+                    "sign",
+                    strv(if *sign == Sign::Plus { "plus" } else { "minus" }),
+                ),
             ]),
         ),
         Payload::PrimeSieve { limit, primes } => (
@@ -332,8 +399,15 @@ fn envelope(operation: &str, domain: &str, result: Result<CheckedOperationResult
             (status, value, kind, complete, certificate, Vec::new())
         }
         Err(e) => (
-            e.status(), Value::Null, "none", false, Value::Null,
-            vec![obj([("code", strv(e.status())), ("message", strv(e.message()))])],
+            e.status(),
+            Value::Null,
+            "none",
+            false,
+            Value::Null,
+            vec![obj([
+                ("code", strv(e.status())),
+                ("message", strv(e.message())),
+            ])],
         ),
     };
     obj([
@@ -343,7 +417,14 @@ fn envelope(operation: &str, domain: &str, result: Result<CheckedOperationResult
         ("status", strv(status)),
         ("payload", value),
         ("conditions", Value::Array(Vec::new())),
-        ("verification", obj([("kind", strv(kind)), ("complete", Value::Bool(complete)), ("certificate", certificate)])),
+        (
+            "verification",
+            obj([
+                ("kind", strv(kind)),
+                ("complete", Value::Bool(complete)),
+                ("certificate", certificate),
+            ]),
+        ),
         ("diagnostics", Value::Array(diagnostics)),
         ("accuracy", Value::Null),
     ])
@@ -376,7 +457,11 @@ fn small_string(fields: &Fields, key: &str, cap: usize) -> String {
     }
 }
 
-fn rendered(operation: &str, domain: &str, result: Result<CheckedOperationResult, Error>) -> String {
+fn rendered(
+    operation: &str,
+    domain: &str,
+    result: Result<CheckedOperationResult, Error>,
+) -> String {
     match json::encode(&envelope(operation, domain, result)) {
         Ok(s) => s,
         Err(_) => json::encode(&envelope(operation, domain, Err(Error::Resource)))

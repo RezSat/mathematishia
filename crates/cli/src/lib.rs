@@ -430,7 +430,9 @@ pub fn operation_json(input: &[u8]) -> String {
 
 pub fn run(args: &[&str]) -> Result<String, CliError> {
     match args {
-        ["operation", "--json"] => Err(invalid("operation --json reads stdin through the CLI binary")),
+        ["operation", "--json"] => Err(invalid(
+            "operation --json reads stdin through the CLI binary",
+        )),
         [] | ["--help" | "-h" | "help"] => Ok(HELP.to_owned()),
         ["--version" | "-V"] => Ok(format!("mathematishia {}", env!("CARGO_PKG_VERSION"))),
         [commands @ .., "--json"] => checked_results::json(commands),

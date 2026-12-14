@@ -5,8 +5,8 @@
 //! from construction must be carried by `DomainExpression` or `RationalFunction`.
 
 pub mod methods;
-pub mod operation_registry;
 mod native;
+pub mod operation_registry;
 mod wire;
 pub use wire::{
     ProblemWireError, SchoolError, checked_infinity_json, checked_periodic_json,

@@ -238,8 +238,9 @@ impl CheckedOperationResult {
 
     pub fn status(&self) -> Status {
         match &self.payload {
-            Payload::Reconstruction { value: None, .. }
-            | Payload::Pell { solution: None, .. } => Status::Empty,
+            Payload::Reconstruction { value: None, .. } | Payload::Pell { solution: None, .. } => {
+                Status::Empty
+            }
             Payload::ModularSolution(None) => Status::Partial,
             _ => Status::Exact,
         }
@@ -293,20 +294,44 @@ pub fn dispatch(
 ) -> Result<CheckedOperationResult, Error> {
     let operation = request.operation();
     let payload = match request {
-        Request::Evaluate { variable, polynomial, at } => {
+        Request::Evaluate {
+            variable,
+            polynomial,
+            at,
+        } => {
             if !valid_variable(variable.name()) {
                 return Err(Error::Invalid);
             }
             Payload::Evaluation(evaluate(ctx, &polynomial, &at)?)
         }
-        Request::Reconstruct { modulus, residue, numerator_bound, denominator_bound } => {
-            for x in [modulus, residue, numerator_bound, u64::from(denominator_bound)] {
+        Request::Reconstruct {
+            modulus,
+            residue,
+            numerator_bound,
+            denominator_bound,
+        } => {
+            for x in [
+                modulus,
+                residue,
+                numerator_bound,
+                u64::from(denominator_bound),
+            ] {
                 z(ctx, x)?;
             }
             let value = bareiss::modular::reconstruct(
-                ctx, modulus, residue, numerator_bound, denominator_bound,
+                ctx,
+                modulus,
+                residue,
+                numerator_bound,
+                denominator_bound,
             )?;
-            Payload::Reconstruction { value, modulus, residue, numerator_bound, denominator_bound }
+            Payload::Reconstruction {
+                value,
+                modulus,
+                residue,
+                numerator_bound,
+                denominator_bound,
+            }
         }
         Request::Convolve { left, right } => {
             if left.is_empty() || right.is_empty() {
@@ -352,7 +377,13 @@ pub fn dispatch(
                 z(ctx, unit.x.clone())?;
                 z(ctx, unit.y.clone())?;
             }
-            Payload::Pell { radicand, sign, floor: result.floor, period: result.period, solution }
+            Payload::Pell {
+                radicand,
+                sign,
+                floor: result.floor,
+                period: result.period,
+                solution,
+            }
         }
         Request::PrimeSieve { limit } => {
             if limit > 1_000_000 {
@@ -382,6 +413,9 @@ fn registry_is_unique_and_typed_evaluation_checked() {
     let result = dispatch(&ctx, request.clone()).unwrap();
     assert_eq!(result.status(), Status::Exact);
     assert_eq!(result.payload(), &Payload::Evaluation(f(3, 4)));
-    let limited = EvaluationContext::new(crate::ResourceLimits { max_work_units: 0, ..ctx.limits() });
+    let limited = EvaluationContext::new(crate::ResourceLimits {
+        max_work_units: 0,
+        ..ctx.limits()
+    });
     assert_eq!(dispatch(&limited, request), Err(Error::Resource));
 }

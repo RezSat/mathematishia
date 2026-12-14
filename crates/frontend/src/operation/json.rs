@@ -1,7 +1,7 @@
 //! Strict bounded JSON for the additive operation envelope. Mathematical
 //! integers are strings; JSON numeric tokens are nonnegative metadata only.
-use std::collections::BTreeMap;
 use super::Error;
+use std::collections::BTreeMap;
 
 pub(super) const INPUT_BYTES: usize = 32_768;
 const OUTPUT_BYTES: usize = 2 * 1024 * 1024;
@@ -83,7 +83,11 @@ impl Parser<'_> {
     }
 
     fn hex4(&mut self) -> Result<u16, Error> {
-        let bytes = self.input.as_bytes().get(self.pos..self.pos + 4).ok_or(Error::Invalid)?;
+        let bytes = self
+            .input
+            .as_bytes()
+            .get(self.pos..self.pos + 4)
+            .ok_or(Error::Invalid)?;
         if !bytes.iter().all(u8::is_ascii_hexdigit) {
             return Err(Error::Invalid);
         }
@@ -137,7 +141,11 @@ impl Parser<'_> {
                 }
                 0..=31 => return Err(Error::Invalid),
                 _ => {
-                    let c = self.input.get(self.pos..).and_then(|s| s.chars().next()).ok_or(Error::Invalid)?;
+                    let c = self
+                        .input
+                        .get(self.pos..)
+                        .and_then(|s| s.chars().next())
+                        .ok_or(Error::Invalid)?;
                     self.pos += c.len_utf8();
                     out.push(c);
                 }
@@ -146,7 +154,11 @@ impl Parser<'_> {
     }
 
     fn literal(&mut self, text: &str, value: Value) -> Result<Value, Error> {
-        if !self.input.get(self.pos..).is_some_and(|s| s.starts_with(text)) {
+        if !self
+            .input
+            .get(self.pos..)
+            .is_some_and(|s| s.starts_with(text))
+        {
             return Err(Error::Invalid);
         }
         self.pos += text.len();
@@ -232,7 +244,11 @@ pub(super) fn parse(input: &str) -> Result<Value, Error> {
     if input.len() > INPUT_BYTES {
         return Err(Error::Resource);
     }
-    let mut p = Parser { input, pos: 0, nodes: 0 };
+    let mut p = Parser {
+        input,
+        pos: 0,
+        nodes: 0,
+    };
     let result = p.value(1)?;
     p.whitespace();
     if p.pos != input.len() {
@@ -311,8 +327,20 @@ pub(super) fn encode(value: &Value) -> Result<String, Error> {
 fn strict_grammar_and_escaped_duplicate() {
     assert_eq!(parse(r#"{"a":0,"\u0061":1}"#), Err(Error::Invalid));
     assert_eq!(parse(r#""\uD800""#), Err(Error::Invalid));
-    assert_eq!(parse(r#""\uD83D\uDE00""#).unwrap(), Value::String("😀".into()));
-    for bad in ["1.0", "1e3", "-0", "01", "[1,]", "{\"a\":1,}", "{}{}", "NaN"] {
+    assert_eq!(
+        parse(r#""\uD83D\uDE00""#).unwrap(),
+        Value::String("😀".into())
+    );
+    for bad in [
+        "1.0",
+        "1e3",
+        "-0",
+        "01",
+        "[1,]",
+        "{\"a\":1,}",
+        "{}{}",
+        "NaN",
+    ] {
         assert!(parse(bad).is_err(), "{bad}");
     }
     let depth = "[".repeat(130) + "0" + &"]".repeat(130);

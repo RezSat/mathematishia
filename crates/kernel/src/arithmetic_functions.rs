@@ -139,7 +139,10 @@ pub fn prime_sieve(ctx: &EvaluationContext, n: u32) -> Result<Vec<u32>, Arithmet
     sieve_with_meter(ctx, &mut Meter::new(ctx), n)
 }
 
-pub(crate) fn checked_sieve(ctx: &EvaluationContext, n: u32) -> Result<Vec<u32>, ArithmeticFunctionError> {
+pub(crate) fn checked_sieve(
+    ctx: &EvaluationContext,
+    n: u32,
+) -> Result<Vec<u32>, ArithmeticFunctionError> {
     let mut meter = Meter::new(ctx);
     let result = sieve_with_meter(ctx, &mut meter, n)?;
     if sieve_with_meter(ctx, &mut meter, n)? != result {
@@ -148,7 +151,11 @@ pub(crate) fn checked_sieve(ctx: &EvaluationContext, n: u32) -> Result<Vec<u32>,
     Ok(result)
 }
 
-fn sieve_with_meter(ctx: &EvaluationContext, meter: &mut Meter, n: u32) -> Result<Vec<u32>, ArithmeticFunctionError> {
+fn sieve_with_meter(
+    ctx: &EvaluationContext,
+    meter: &mut Meter,
+    n: u32,
+) -> Result<Vec<u32>, ArithmeticFunctionError> {
     if n > 1_000_000 {
         return Err(ArithmeticFunctionError::InvalidInput);
     }

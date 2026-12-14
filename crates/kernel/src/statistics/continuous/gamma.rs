@@ -2,9 +2,7 @@
 //! enclosures and explicit singular endpoint densities. Absolute accuracy.
 use super::*;
 use crate::certified_constants::{PiEnclosure, pi_with_meter, verify_pi_with_meter};
-use crate::certified_interval::{
-    SqrtEnclosure, sqrt_with_meter, verify_sqrt_with_meter,
-};
+use crate::certified_interval::{SqrtEnclosure, sqrt_with_meter, verify_sqrt_with_meter};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Density {
@@ -174,9 +172,7 @@ fn half_series(
         // the entire omitted positive series is <= 2 * next.
         if compare(m, &twice_next_ratio, &half)? != Ordering::Greater {
             let tail = rop(m, &next, &integer(2), Multiply)?;
-            if compare(m, &tail, target)? != Ordering::Greater
-                && last.is_none_or(|k| k == n)
-            {
+            if compare(m, &tail, target)? != Ordering::Greater && last.is_none_or(|k| k == n) {
                 return Ok((n, sum, tail));
             }
         }
@@ -222,8 +218,7 @@ fn half_point(
     let bound = rop(m, &factor_bound, &integer(1), Add)?;
     let series_width = rop(m, &base_width, &bound, Divide)?;
     let series_target = ratio(m, &series_width, 16)?;
-    let (last, sum, tail) =
-        half_series(m, a, x, &series_target, supplied.map(|p| p.last))?;
+    let (last, sum, tail) = half_series(m, a, x, &series_target, supplied.map(|p| p.last))?;
     if let Some(p) = supplied {
         ctx.check_rational(&p.sum)?;
         ctx.check_rational(&p.tail)?;
@@ -238,10 +233,18 @@ fn half_point(
     let sqrt_x = root(ctx, m, x, precision, supplied.map(|p| &p.sqrt_x))?;
     let pi = pi(ctx, m, &target, supplied.map(|p| &p.pi))?;
     let sqrt_pi_lower = root(
-        ctx, m, pi.interval.lower(), precision, supplied.map(|p| &p.sqrt_pi_lower),
+        ctx,
+        m,
+        pi.interval.lower(),
+        precision,
+        supplied.map(|p| &p.sqrt_pi_lower),
     )?;
     let sqrt_pi_upper = root(
-        ctx, m, pi.interval.upper(), precision, supplied.map(|p| &p.sqrt_pi_upper),
+        ctx,
+        m,
+        pi.interval.upper(),
+        precision,
+        supplied.map(|p| &p.sqrt_pi_upper),
     )?;
     let decay = decay_proof(ctx, m, x, &target, supplied.map(|p| &p.decay))?;
     let denominator_lower = sqrt_pi_lower.interval.lower();
@@ -318,7 +321,11 @@ fn calculate(
         let scale = rop(m, rate, &integer(1), Add)?;
         let target = rop(m, width, &scale, Divide)?;
         let witness = if let Some(p) = supplied {
-            Some(p.witness.as_deref().ok_or(IntervalError::InvalidCertificate)?)
+            Some(
+                p.witness
+                    .as_deref()
+                    .ok_or(IntervalError::InvalidCertificate)?,
+            )
         } else {
             None
         };
@@ -328,7 +335,12 @@ fn calculate(
             half_point(ctx, m, twice_shape, &arg, &target, witness)?
         };
         let density = scale_positive(m, &at.density, rate)?;
-        (at.cdf, at.survival, Density::Finite(density), Some(Box::new(at.witness)))
+        (
+            at.cdf,
+            at.survival,
+            Density::Finite(density),
+            Some(Box::new(at.witness)),
+        )
     };
     for value in [&cdf, &survival] {
         admit_interval(ctx, value)?;
@@ -340,7 +352,14 @@ fn calculate(
     }
     ctx.check_rational(&mean)?;
     ctx.check_rational(&variance)?;
-    let result = Gamma { cdf, survival, density, mean, variance, witness };
+    let result = Gamma {
+        cdf,
+        survival,
+        density,
+        mean,
+        variance,
+        witness,
+    };
     if let Some(p) = supplied {
         admit_interval(ctx, &p.cdf)?;
         admit_interval(ctx, &p.survival)?;
@@ -374,7 +393,15 @@ pub fn verify_gamma(
     width: &Rational,
     proof: &Gamma,
 ) -> Result<(), IntervalError> {
-    calculate(ctx, &mut Meter::new(ctx), twice_shape, rate, x, width, Some(proof))?;
+    calculate(
+        ctx,
+        &mut Meter::new(ctx),
+        twice_shape,
+        rate,
+        x,
+        width,
+        Some(proof),
+    )?;
     Ok(())
 }
 
@@ -431,8 +458,14 @@ fn exact_endpoints_and_integer_tail() {
     assert_eq!(singular.mean, f(1, 4));
     let g = gamma(&c, 4, &integer(1), &integer(1), &w).unwrap();
     let mut m = Meter::new(&c);
-    assert_eq!(compare(&mut m, g.survival.lower(), &f(735, 1000)).unwrap(), Ordering::Greater);
-    assert_eq!(compare(&mut m, g.survival.upper(), &f(737, 1000)).unwrap(), Ordering::Less);
+    assert_eq!(
+        compare(&mut m, g.survival.lower(), &f(735, 1000)).unwrap(),
+        Ordering::Greater
+    );
+    assert_eq!(
+        compare(&mut m, g.survival.upper(), &f(737, 1000)).unwrap(),
+        Ordering::Less
+    );
     verify_gamma(&c, 4, &integer(1), &integer(1), &w, &g).unwrap();
     let chi = chi_square(&c, 2, &integer(2), &w).unwrap();
     assert_eq!(chi.mean, integer(2));
@@ -448,8 +481,14 @@ fn half_integer_positive_series_and_mutation() {
     let w = f(1, 1000);
     let mut g = regularized_gamma(&c, 1, &integer(1), &w).unwrap();
     let mut m = Meter::new(&c);
-    assert_eq!(compare(&mut m, g.cdf.lower(), &f(842, 1000)).unwrap(), Ordering::Greater);
-    assert_eq!(compare(&mut m, g.cdf.upper(), &f(844, 1000)).unwrap(), Ordering::Less);
+    assert_eq!(
+        compare(&mut m, g.cdf.lower(), &f(842, 1000)).unwrap(),
+        Ordering::Greater
+    );
+    assert_eq!(
+        compare(&mut m, g.cdf.upper(), &f(844, 1000)).unwrap(),
+        Ordering::Less
+    );
     verify_gamma(&c, 1, &integer(1), &integer(1), &w, &g).unwrap();
     let Witness::Half(p) = g.witness.as_deref_mut().unwrap() else {
         panic!("half-integer witness");
@@ -457,6 +496,12 @@ fn half_integer_positive_series_and_mutation() {
     p.sum = integer(1);
     assert!(verify_gamma(&c, 1, &integer(1), &integer(1), &w, &g).is_err());
     let g = regularized_gamma(&c, 3, &integer(1), &w).unwrap();
-    assert_eq!(compare(&mut m, g.cdf.lower(), &f(427, 1000)).unwrap(), Ordering::Greater);
-    assert_eq!(compare(&mut m, g.cdf.upper(), &f(429, 1000)).unwrap(), Ordering::Less);
+    assert_eq!(
+        compare(&mut m, g.cdf.lower(), &f(427, 1000)).unwrap(),
+        Ordering::Greater
+    );
+    assert_eq!(
+        compare(&mut m, g.cdf.upper(), &f(429, 1000)).unwrap(),
+        Ordering::Less
+    );
 }

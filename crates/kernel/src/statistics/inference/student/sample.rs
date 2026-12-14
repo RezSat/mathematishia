@@ -2,6 +2,8 @@
 //! are never rounded; unsupported tails stay absent.
 use super::*;
 
+pub mod confidence;
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Alternative {
     Less,
@@ -150,17 +152,12 @@ fn p_from_tail(
     }
 }
 
-fn calculate(
+fn sample_summary(
     ctx: &EvaluationContext,
     m: &mut Meter,
-    request: Request<'_>,
-    proof: Option<&Inference>,
-) -> Result<Inference, IntervalError> {
-    ctx.check_rational(request.null)?;
-    probability(ctx, request.alpha)?;
-    admit_width(ctx, request.width)?;
-    let approximate_reference = matches!(request.samples, Samples::Welch(..));
-    let (estimate, se_squared, degrees) = match request.samples {
+    samples: Samples<'_>,
+) -> Result<(Rational, Rational, Rational), IntervalError> {
+    let (estimate, se_squared, degrees) = match samples {
         Samples::One(data) => one(ctx, m, data)?,
         Samples::Paired(left, right) => {
             admit_sample(ctx, left)?;
@@ -181,6 +178,20 @@ fn calculate(
     if se_squared.numerator() <= &Integer::zero() {
         return Err(IntervalError::Undefined);
     }
+    Ok((estimate, se_squared, degrees))
+}
+
+fn calculate(
+    ctx: &EvaluationContext,
+    m: &mut Meter,
+    request: Request<'_>,
+    proof: Option<&Inference>,
+) -> Result<Inference, IntervalError> {
+    ctx.check_rational(request.null)?;
+    probability(ctx, request.alpha)?;
+    admit_width(ctx, request.width)?;
+    let approximate_reference = matches!(request.samples, Samples::Welch(..));
+    let (estimate, se_squared, degrees) = sample_summary(ctx, m, request.samples)?;
     let numerator = rop(m, &estimate, request.null, Subtract)?;
     let negative = numerator.numerator() < &Integer::zero();
     let square = rop(m, &numerator, &numerator, Multiply)?;

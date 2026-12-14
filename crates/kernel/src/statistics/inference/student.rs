@@ -10,6 +10,7 @@ use crate::{CheckedRationalOp::*, EvaluationContext};
 use mathema::{Integer, Rational};
 use std::cmp::Ordering;
 
+pub mod inverse;
 pub mod sample;
 
 fn require(ok: bool) -> Result<(), IntervalError> {

@@ -174,7 +174,10 @@ pub fn rational_spectrum(ctx: &EvaluationContext, a: &ExactMatrix) -> Result<Spe
     rational_spectrum_checked(&mut prepare(ctx, a)?, a)
 }
 
-fn rational_spectrum_checked(b: &mut WorkBudget, a: &ExactMatrix) -> Result<Spectrum, Error> {
+pub(super) fn rational_spectrum_checked(
+    b: &mut WorkBudget,
+    a: &ExactMatrix,
+) -> Result<Spectrum, Error> {
     let characteristic = characteristic_checked(b, a)?;
     let n = a.row_count();
     let mut remaining = characteristic.clone();

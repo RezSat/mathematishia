@@ -2,7 +2,9 @@
 use super::*;
 use std::collections::BTreeMap;
 
+pub mod ldl;
 pub mod minimum;
+pub mod ritz;
 
 const NNZ: usize = 8192;
 

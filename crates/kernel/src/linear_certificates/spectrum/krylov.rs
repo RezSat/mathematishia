@@ -13,7 +13,11 @@ pub fn minimal(ctx: &EvaluationContext, a: &ExactMatrix) -> Result<Poly, Error> 
     minimal_checked(ctx, &mut prepare(ctx, a)?, a)
 }
 
-pub(in crate::linear_certificates) fn minimal_checked(ctx: &EvaluationContext, b: &mut WorkBudget, a: &ExactMatrix) -> Result<Poly, Error> {
+pub(in crate::linear_certificates) fn minimal_checked(
+    ctx: &EvaluationContext,
+    b: &mut WorkBudget,
+    a: &ExactMatrix,
+) -> Result<Poly, Error> {
     let n = a.row_count();
     let mut power = vec![vec![q(0); n]; n];
     for (i, row) in power.iter_mut().enumerate() {

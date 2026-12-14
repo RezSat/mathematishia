@@ -3,6 +3,7 @@
 use crate::budget::WorkBudget;
 use crate::{EvaluationContext, EvaluationError, RationalPolynomial, bareiss, pell};
 use mathema::{Integer, Rational, Symbol};
+use crate::{ExactMatrix, MatrixError, LinearSystemSolution, linear_certificates as linear, series};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[repr(usize)]
@@ -13,6 +14,11 @@ pub enum Operation {
     ModularSolve,
     Pell,
     PrimeSieve,
+    SolveCertified,
+    RationalCanonical,
+    PseudoDivrem,
+    ModularGcd,
+    Multipoint,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -74,6 +80,46 @@ pub const REGISTRY: &[Descriptor] = &[
         result: "primes:[Z],sieve_summary",
         capability_status: "bounded_candidate",
     },
+    Descriptor {
+        operation: Operation::SolveCertified,
+        id: "matrix.solve_certified",
+        domain: "Q",
+        arguments: "A:Mat,b:Vec",
+        result: "solution,rank,proof",
+        capability_status: "bounded_candidate",
+    },
+    Descriptor {
+        operation: Operation::RationalCanonical,
+        id: "matrix.rational_canonical",
+        domain: "Q",
+        arguments: "matrix:Mat",
+        result: "invariant_factors,companion_blocks,smith_certificate",
+        capability_status: "bounded_candidate",
+    },
+    Descriptor {
+        operation: Operation::PseudoDivrem,
+        id: "polynomial.pseudo_divrem",
+        domain: "Z",
+        arguments: "left:IntegerPoly,right:IntegerPoly",
+        result: "scale,quotient,remainder",
+        capability_status: "bounded_candidate",
+    },
+    Descriptor {
+        operation: Operation::ModularGcd,
+        id: "polynomial.gcd_modular",
+        domain: "Q",
+        arguments: "left:Poly,right:Poly",
+        result: "gcd,degree_witnesses",
+        capability_status: "bounded_candidate",
+    },
+    Descriptor {
+        operation: Operation::Multipoint,
+        id: "polynomial.multipoint",
+        domain: "Q",
+        arguments: "nodes:Vec,polynomial:Poly optional,values:Vec optional,mode:evaluate|interpolate",
+        result: "values_or_polynomial",
+        capability_status: "bounded_candidate",
+    },
 ];
 
 impl Operation {
@@ -120,6 +166,12 @@ pub enum Request {
     PrimeSieve {
         limit: u32,
     },
+    SolveCertified { matrix: ExactMatrix, rhs: Vec<Rational> },
+    RationalCanonical { matrix: ExactMatrix },
+    PseudoDivrem { variable: Symbol, left: Vec<Integer>, right: Vec<Integer> },
+    ModularGcd { variable: Symbol, left: RationalPolynomial, right: RationalPolynomial },
+    MultipointEvaluate { variable: Symbol, polynomial: RationalPolynomial, nodes: Vec<Rational> },
+    MultipointInterpolate { nodes: Vec<Rational>, values: Vec<Rational> },
 }
 
 impl Request {
@@ -131,6 +183,11 @@ impl Request {
             Self::ModularSolve { .. } => Operation::ModularSolve,
             Self::Pell { .. } => Operation::Pell,
             Self::PrimeSieve { .. } => Operation::PrimeSieve,
+            Self::SolveCertified { .. } => Operation::SolveCertified,
+            Self::RationalCanonical { .. } => Operation::RationalCanonical,
+            Self::PseudoDivrem { .. } => Operation::PseudoDivrem,
+            Self::ModularGcd { .. } => Operation::ModularGcd,
+            Self::MultipointEvaluate { .. } | Self::MultipointInterpolate { .. } => Operation::Multipoint,
         }
     }
 }
@@ -194,6 +251,40 @@ impl From<crate::ArithmeticFunctionError> for Error {
     }
 }
 
+impl From<MatrixError> for Error {
+    fn from(e: MatrixError) -> Self {
+        match e {
+            MatrixError::DimensionLimit => Self::Resource,
+            MatrixError::Evaluation(e) => e.into(),
+            _ => Self::Invalid,
+        }
+    }
+}
+
+impl From<linear::Error> for Error {
+    fn from(e: linear::Error) -> Self {
+        match e {
+            linear::Error::InvalidInput => Self::Invalid,
+            linear::Error::UnsupportedSize => Self::Resource,
+            linear::Error::InvalidCertificate => Self::Verification,
+            linear::Error::Singular | linear::Error::NotPositiveDefinite => Self::Undefined,
+            linear::Error::Evaluation(e) => e.into(),
+        }
+    }
+}
+
+impl From<series::Error> for Error {
+    fn from(e: series::Error) -> Self {
+        match e {
+            series::Error::InvalidInput => Self::Invalid,
+            series::Error::UnsupportedSize => Self::Resource,
+            series::Error::UnsupportedAnsatz => Self::Unsupported,
+            series::Error::InvalidCertificate => Self::Verification,
+            series::Error::Evaluation(e) => e.into(),
+        }
+    }
+}
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Payload {
     Evaluation(Rational),
@@ -217,6 +308,12 @@ pub enum Payload {
         limit: u32,
         primes: Vec<u32>,
     },
+    CertifiedSystem(Box<linear::System>),
+    RationalCanonical(Box<linear::polynomial::canonical::Canonical>),
+    PseudoDivision { variable: Symbol, proof: Box<bareiss::polynomial::PseudoDivision> },
+    ModularGcd { variable: Symbol, proof: Box<bareiss::modular::polynomial::CommonDivisor> },
+    MultipointValues(Vec<Rational>),
+    MultipointPolynomial(RationalPolynomial),
 }
 
 /// Only dispatch can construct a checked result. Certificate summaries are
@@ -242,6 +339,7 @@ impl CheckedOperationResult {
                 Status::Empty
             }
             Payload::ModularSolution(None) => Status::Partial,
+            Payload::CertifiedSystem(s) if s.solution == LinearSystemSolution::Inconsistent => Status::Empty,
             _ => Status::Exact,
         }
     }
@@ -391,6 +489,39 @@ pub fn dispatch(
             }
             let primes = crate::arithmetic_functions::checked_sieve(ctx, limit)?;
             Payload::PrimeSieve { limit, primes }
+        }
+        Request::SolveCertified { matrix, rhs } => {
+            Payload::CertifiedSystem(Box::new(linear::solve(ctx, &matrix, &rhs)?))
+        }
+        Request::RationalCanonical { matrix } => {
+            Payload::RationalCanonical(Box::new(linear::polynomial::canonical::canonical(ctx, &matrix)?))
+        }
+        Request::PseudoDivrem { variable, left, right } => {
+            if !valid_variable(variable.name()) {
+                return Err(Error::Invalid);
+            }
+            Payload::PseudoDivision {
+                variable,
+                proof: Box::new(bareiss::polynomial::pseudo_divrem(ctx, &left, &right)?),
+            }
+        }
+        Request::ModularGcd { variable, left, right } => {
+            if !valid_variable(variable.name()) {
+                return Err(Error::Invalid);
+            }
+            Payload::ModularGcd {
+                variable,
+                proof: Box::new(bareiss::modular::polynomial::common_divisor(ctx, &left, &right)?),
+            }
+        }
+        Request::MultipointEvaluate { variable, polynomial, nodes } => {
+            if !valid_variable(variable.name()) {
+                return Err(Error::Invalid);
+            }
+            Payload::MultipointValues(series::interpolation::evaluate(ctx, &polynomial, &nodes)?)
+        }
+        Request::MultipointInterpolate { nodes, values } => {
+            Payload::MultipointPolynomial(series::interpolation::interpolate(ctx, &nodes, &values)?)
         }
     };
     Ok(CheckedOperationResult { operation, payload })

@@ -1,6 +1,7 @@
 //! Rational witnesses for QR and positive-definite Cholesky factors.
 use super::*;
 
+pub mod functions;
 pub mod models;
 
 #[derive(Clone, Debug, PartialEq, Eq)]

@@ -10,7 +10,10 @@ fn transpose(a: &[Vec<Rational>]) -> Rows {
 /// First linear dependence among I, A, ..., A^n. Prior powers are
 /// independent by the rank witness of the first consistent solve.
 pub fn minimal(ctx: &EvaluationContext, a: &ExactMatrix) -> Result<Poly, Error> {
-    let mut b = prepare(ctx, a)?;
+    minimal_checked(ctx, &mut prepare(ctx, a)?, a)
+}
+
+pub(in crate::linear_certificates) fn minimal_checked(ctx: &EvaluationContext, b: &mut WorkBudget, a: &ExactMatrix) -> Result<Poly, Error> {
     let n = a.row_count();
     let mut power = vec![vec![q(0); n]; n];
     for (i, row) in power.iter_mut().enumerate() {
@@ -21,9 +24,9 @@ pub fn minimal(ctx: &EvaluationContext, a: &ExactMatrix) -> Result<Poly, Error> 
         for (row, entry) in columns.iter_mut().zip(power.iter().flatten()) {
             row.push(entry.clone());
         }
-        power = product(&mut b, &power, a.rows())?;
+        power = product(b, &power, a.rows())?;
         let rhs: Vec<_> = power.iter().flatten().map(|x| -x).collect();
-        let solved = solve_rows(&mut b, &columns, &rhs)?;
+        let solved = solve_rows(b, &columns, &rhs)?;
         require(solved.rank.columns.len() == degree)?;
         match solved.solution {
             LinearSystemSolution::Inconsistent => continue,
@@ -34,7 +37,7 @@ pub fn minimal(ctx: &EvaluationContext, a: &ExactMatrix) -> Result<Poly, Error> 
                 ctx.check_polynomial(&polynomial)?;
                 let mut residual = vec![vec![q(0); n]; n];
                 for x in polynomial.coefficients().iter().rev() {
-                    residual = product(&mut b, a.rows(), &residual)?;
+                    residual = product(b, a.rows(), &residual)?;
                     for (i, row) in residual.iter_mut().enumerate() {
                         row[i] = b.add_scalar(&row[i], x)?;
                     }

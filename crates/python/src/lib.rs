@@ -2042,6 +2042,11 @@ fn py_integrate_expression_dispatch(
     ))
 }
 
+#[pyfunction]
+fn operation_json(request_json: &str) -> String {
+    mathema_frontend::operation::parse_and_dispatch(request_json, &EvaluationContext::default())
+}
+
 #[pymodule]
 fn _native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_expression, m)?)?;
@@ -2097,6 +2102,7 @@ fn _native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_integrate_elementary, m)?)?;
     m.add_function(wrap_pyfunction!(py_expand_polynomial, m)?)?;
     m.add_function(wrap_pyfunction!(py_integrate_expression_dispatch, m)?)?;
+    m.add_function(wrap_pyfunction!(operation_json, m)?)?;
     advanced_operations::register(m)?;
     checked_results::register(m)?;
     legacy_parity::register(m)?;

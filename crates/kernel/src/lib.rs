@@ -71,6 +71,7 @@ mod polynomial_residue;
 mod polynomial_solution_set;
 mod prime_certificates;
 mod problem_result;
+pub use problem_result::operation_registry;
 mod proof_graph;
 mod quadratic;
 mod quadratic_field;

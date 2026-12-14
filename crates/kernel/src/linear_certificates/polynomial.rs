@@ -3,6 +3,7 @@
 use super::*;
 use crate::RationalPolynomial as Poly;
 
+pub mod canonical;
 pub mod state;
 
 pub type Matrix = Vec<Vec<Poly>>;

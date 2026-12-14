@@ -5,6 +5,7 @@
 
 pub mod advanced;
 pub mod natural;
+pub mod operation;
 pub mod problem;
 pub mod school;
 pub mod sequence;

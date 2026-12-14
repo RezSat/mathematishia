@@ -6,6 +6,7 @@
 
 pub mod methods;
 mod native;
+pub mod operation_registry;
 mod wire;
 pub use wire::{
     ProblemWireError, SchoolError, checked_infinity_json, checked_periodic_json,

@@ -1329,7 +1329,13 @@ def division_trace_json(dividend: str, divisors: tuple[str, ...], variables: tup
     return _native.division_trace_json(dividend, list(divisors), list(variables))
 
 
+def operation_json(request_json: str) -> str:
+    """Dispatch one bounded typed operation/1 JSON request through Rust."""
+    return _native.operation_json(request_json)
+
+
 __all__ = [
+    "operation_json",
     "PartialTrigZeros", "trig_zero_examples",
     "GroebnerBasis", "groebner_basis", "IdealMembership", "ideal_membership",
     "special_angle", "AbsoluteInterval", "solve_absolute", "solve_polynomial_in_domain",

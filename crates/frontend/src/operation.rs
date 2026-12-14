@@ -3,11 +3,11 @@
 mod json;
 
 use json::Value;
-use mathema::{Integer, Rational};
+use mathema::{Integer, Rational, Symbol};
 use mathematishia_kernel::operation_registry::{
     self as kernel, CheckedOperationResult, Operation, Payload, Request, Sign, Status,
 };
-use mathematishia_kernel::{EvaluationContext, RationalPolynomial, ResourceLimits};
+use mathematishia_kernel::{EvaluationContext, ExactMatrix, LinearSystemSolution, RationalPolynomial, ResourceLimits};
 use std::collections::BTreeMap;
 
 pub const MAX_INPUT_BYTES: usize = json::INPUT_BYTES;
@@ -186,6 +186,74 @@ fn limits(ctx: &EvaluationContext, o: Option<Value>) -> Result<EvaluationContext
     Ok(EvaluationContext::new(l))
 }
 
+fn symbol(ctx: &EvaluationContext, value: Value) -> Result<Symbol, Error> {
+    let name = value.string()?;
+    if name.len() > 128 {
+        return Err(Error::Resource);
+    }
+    let variable = crate::problem::variable(ctx, &name).map_err(|e| match e {
+        crate::problem::RequestError::Evaluation(mathematishia_kernel::EvaluationError::Limit(_)) => Error::Resource,
+        _ => Error::Invalid,
+    })?;
+    if variable.name() != name {
+        return Err(Error::Invalid);
+    }
+    Ok(variable)
+}
+
+fn rational_poly(ctx: &EvaluationContext, value: Value) -> Result<(Symbol, RationalPolynomial), Error> {
+    let mut p = value.object()?;
+    let variable = symbol(ctx, take(&mut p, "variable")?)?;
+    let values = vector(ctx, take(&mut p, "coefficients")?, ctx.limits().max_polynomial_degree.min(32) + 1)?;
+    exhausted(&p)?;
+    if values.is_empty() || (values.len() > 1 && values.last().is_some_and(|v| v.numerator().is_zero())) {
+        return Err(Error::Invalid);
+    }
+    Ok((variable, RationalPolynomial::new(values)))
+}
+
+fn integer_poly(ctx: &EvaluationContext, value: Value) -> Result<(Symbol, Vec<Integer>), Error> {
+    let mut p = value.object()?;
+    let variable = symbol(ctx, take(&mut p, "variable")?)?;
+    let values = take(&mut p, "coefficients")?.array()?;
+    exhausted(&p)?;
+    if values.len() > ctx.limits().max_polynomial_degree.min(32) + 1 {
+        return Err(Error::Resource);
+    }
+    let values = values.into_iter().map(|v| z(ctx, v)).collect::<Result<Vec<_>, _>>()?;
+    if values.is_empty() || (values.len() > 1 && values.last().is_some_and(Integer::is_zero)) {
+        return Err(Error::Invalid);
+    }
+    Ok((variable, values))
+}
+
+fn exact_matrix(ctx: &EvaluationContext, value: Value) -> Result<ExactMatrix, Error> {
+    let mut m = value.object()?;
+    let shape = take(&mut m, "shape")?.array()?;
+    if shape.len() != 2 {
+        return Err(Error::Invalid);
+    }
+    let mut dims = shape.into_iter().map(Value::count);
+    let rows = dims.next().ok_or(Error::Invalid)??;
+    let cols = dims.next().ok_or(Error::Invalid)??;
+    if rows > 16 || cols > 16 {
+        return Err(Error::Resource);
+    }
+    if rows == 0 || cols == 0 {
+        return Err(Error::Invalid);
+    }
+    let entries = take(&mut m, "rows")?.array()?;
+    exhausted(&m)?;
+    if entries.len() != rows as usize {
+        return Err(Error::Invalid);
+    }
+    let entries = entries.into_iter().map(|r| vector(ctx, r, cols as usize)).collect::<Result<Vec<_>, _>>()?;
+    if entries.iter().any(|r| r.len() != cols as usize) {
+        return Err(Error::Invalid);
+    }
+    Ok(ExactMatrix::new(ctx, entries).map_err(kernel::Error::from)?)
+}
+
 fn typed(
     ctx: &EvaluationContext,
     operation: Operation,
@@ -193,40 +261,9 @@ fn typed(
 ) -> Result<Request, Error> {
     let request = match operation {
         Operation::Evaluate => {
-            let mut p = take(&mut args, "polynomial")?.object()?;
-            let name = take(&mut p, "variable")?.string()?;
-            if name.len() > 128 {
-                return Err(Error::Resource);
-            }
-            // Existing lexical variable admission; no source expression is
-            // substituted for the coefficient data.
-            let variable = crate::problem::variable(ctx, &name).map_err(|e| match e {
-                crate::problem::RequestError::Evaluation(
-                    mathematishia_kernel::EvaluationError::Limit(_),
-                ) => Error::Resource,
-                _ => Error::Invalid,
-            })?;
-            if variable.name() != name {
-                return Err(Error::Invalid);
-            }
-            let values = vector(
-                ctx,
-                take(&mut p, "coefficients")?,
-                ctx.limits().max_polynomial_degree.min(32) + 1,
-            )?;
-            exhausted(&p)?;
-            if values.is_empty()
-                || (values.len() > 1 && values.last().is_some_and(|v| v.numerator().is_zero()))
-            {
-                return Err(Error::Invalid);
-            }
-            let polynomial = RationalPolynomial::new(values);
+            let (variable, polynomial) = rational_poly(ctx, take(&mut args, "polynomial")?)?;
             let at = q(ctx, take(&mut args, "at")?)?;
-            Request::Evaluate {
-                variable,
-                polynomial,
-                at,
-            }
+            Request::Evaluate { variable, polynomial, at }
         }
         Operation::Reconstruct => Request::Reconstruct {
             modulus: positive_z(ctx, take(&mut args, "modulus")?)?,
@@ -282,6 +319,43 @@ fn typed(
         Operation::PrimeSieve => Request::PrimeSieve {
             limit: count32(take(&mut args, "limit")?)?,
         },
+        Operation::SolveCertified => Request::SolveCertified {
+            matrix: exact_matrix(ctx, take(&mut args, "A")?)?,
+            rhs: vector(ctx, take(&mut args, "b")?, 16)?,
+        },
+        Operation::RationalCanonical => Request::RationalCanonical {
+            matrix: exact_matrix(ctx, take(&mut args, "matrix")?)?,
+        },
+        Operation::PseudoDivrem => {
+            let (variable, left) = integer_poly(ctx, take(&mut args, "left")?)?;
+            let (other, right) = integer_poly(ctx, take(&mut args, "right")?)?;
+            if variable != other {
+                return Err(Error::Invalid);
+            }
+            Request::PseudoDivrem { variable, left, right }
+        }
+        Operation::ModularGcd => {
+            let (variable, left) = rational_poly(ctx, take(&mut args, "left")?)?;
+            let (other, right) = rational_poly(ctx, take(&mut args, "right")?)?;
+            if variable != other {
+                return Err(Error::Invalid);
+            }
+            Request::ModularGcd { variable, left, right }
+        }
+        Operation::Multipoint => {
+            let nodes = vector(ctx, take(&mut args, "nodes")?, 64)?;
+            match take(&mut args, "mode")?.string()?.as_str() {
+                "evaluate" => {
+                    let (variable, polynomial) = rational_poly(ctx, take(&mut args, "polynomial")?)?;
+                    Request::MultipointEvaluate { variable, polynomial, nodes }
+                }
+                "interpolate" => Request::MultipointInterpolate {
+                    nodes,
+                    values: vector(ctx, take(&mut args, "values")?, 64)?,
+                },
+                _ => return Err(Error::Invalid),
+            }
+        }
     };
     exhausted(&args)?;
     Ok(request)
@@ -300,6 +374,36 @@ fn qv(q: &Rational) -> Value {
 
 fn nullable<T>(value: Option<T>, f: impl FnOnce(T) -> Value) -> Value {
     value.map_or(Value::Null, f)
+}
+
+fn vecv(v: &[Rational]) -> Value {
+    array(v.iter().map(qv))
+}
+
+fn matrixv(m: &[Vec<Rational>]) -> Value {
+    array(m.iter().map(|row| vecv(row)))
+}
+
+fn indexv(v: &[usize]) -> Value {
+    array(v.iter().map(|&n| Value::Count(n as u64)))
+}
+
+fn polyv(p: &RationalPolynomial, variable: &str) -> Value {
+    let coefficients = if p.coefficients().is_empty() {
+        array([qv(&Rational::from(Integer::zero()))])
+    } else {
+        vecv(p.coefficients())
+    };
+    obj([("variable", strv(variable)), ("coefficients", coefficients)])
+}
+
+fn intpolyv(p: &[Integer], variable: &str) -> Value {
+    let coefficients = if p.is_empty() {
+        array([zv(0)])
+    } else {
+        array(p.iter().map(zv))
+    };
+    obj([("variable", strv(variable)), ("coefficients", coefficients)])
 }
 
 fn payload(result: &CheckedOperationResult) -> (Value, &'static str, Value) {
@@ -382,6 +486,67 @@ fn payload(result: &CheckedOperationResult) -> (Value, &'static str, Value) {
             obj([("primes", array(primes.iter().map(zv)))]),
             "checked_sieve_replay",
             obj([("limit", Value::Count(u64::from(*limit)))]),
+        ),
+        Payload::CertifiedSystem(s) => {
+            let solution = match &s.solution {
+                LinearSystemSolution::Inconsistent => obj([("kind", strv("empty"))]),
+                LinearSystemSolution::Unique(x) => obj([("kind", strv("unique")), ("value", vecv(x))]),
+                LinearSystemSolution::Infinite { particular, nullspace_basis } => obj([
+                    ("kind", strv("affine")),
+                    ("particular", vecv(particular)),
+                    ("basis", matrixv(nullspace_basis)),
+                ]),
+            };
+            (
+                obj([("solution", solution), ("rank", Value::Count(s.rank.rows.len() as u64))]),
+                "checked_rank_and_solution",
+                obj([
+                    ("rows", indexv(&s.rank.rows)),
+                    ("columns", indexv(&s.rank.columns)),
+                    ("kernel", matrixv(&s.rank.kernel)),
+                    ("obstruction", nullable(s.obstruction.as_deref(), vecv)),
+                    ("minor", nullable(s.rank.minor.as_ref(), |lu| obj([
+                        ("permutation", indexv(&lu.permutation)),
+                        ("lower", matrixv(&lu.lower)),
+                        ("upper", matrixv(&lu.upper)),
+                    ]))),
+                ]),
+            )
+        }
+        Payload::RationalCanonical(c) => (
+            obj([
+                ("invariant_factors", array(c.invariant_factors.iter().map(|p| polyv(p, "t")))),
+                ("companion_blocks", matrixv(&c.companion)),
+            ]),
+            "checked_polynomial_smith",
+            obj([
+                ("diagonal", array(c.diagonal.iter().map(|p| polyv(p, "t")))),
+                ("operations", Value::Count(c.operations.len() as u64)),
+            ]),
+        ),
+        Payload::PseudoDivision { variable, proof } => (
+            obj([
+                ("scale", zv(&proof.scale)),
+                ("quotient", intpolyv(&proof.quotient, variable.name())),
+                ("remainder", intpolyv(&proof.remainder, variable.name())),
+            ]),
+            "checked_scaled_division",
+            obj([("identity_and_degree", Value::Bool(true))]),
+        ),
+        Payload::ModularGcd { variable, proof } => (
+            obj([("gcd", polyv(&proof.monic, variable.name()))]),
+            if proof.degree_witnesses.is_empty() { "checked_euclidean_gcd" } else { "checked_modular_degree_gcd" },
+            obj([("degree_witnesses", array(proof.degree_witnesses.iter().map(|&p| Value::Count(u64::from(p)))))]),
+        ),
+        Payload::MultipointValues(v) => (
+            obj([("values", vecv(v))]),
+            "checked_subproduct_evaluation",
+            obj([("point_count", Value::Count(v.len() as u64))]),
+        ),
+        Payload::MultipointPolynomial(p) => (
+            obj([("polynomial", polyv(p, "x"))]),
+            "checked_subproduct_interpolation",
+            obj([("degree_and_values", Value::Bool(true))]),
         ),
     }
 }

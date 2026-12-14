@@ -38,3 +38,7 @@ native adapter, actual CLI process and Python extension. All new operations rema
 bounded candidates pending the applicable review/acceptance criteria. There is no
 claim of arbitrary-domain support, independent review, full draft coverage or
 backward compatibility beyond the existing interface regression suite.
+
+## Exact matrix and polynomial extension
+
+Adds matrix.solve_certified (A,b), matrix.rational_canonical (matrix), polynomial.pseudo_divrem (left,right), polynomial.gcd_modular (left,right) and polynomial.multipoint (nodes, mode plus polynomial or values). Dense matrices use positive shape and row arrays; integer polynomials use variable and ascending decimal-string coefficients. Both polynomial operands must have the same variable. Interpolation returns a polynomial in x; rational canonical factors use t. Primitive GCD is not included in the pseudo-division route. All certificate objects are checked computation summaries, not an import format. The same JSONL fixtures exercise native/CLI/Python. Native mathematical bounds and incomplete-domain caveats remain in force.

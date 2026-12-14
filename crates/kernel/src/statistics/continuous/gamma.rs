@@ -24,7 +24,7 @@ pub struct HalfWitness {
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Witness {
-    Integer(Decay),
+    Integer(Box<Decay>),
     Half(Box<HalfWitness>),
 }
 
@@ -130,7 +130,7 @@ fn integer_point(
     }
     let target = rop(m, width, &sum, Divide)?;
     let supplied = match supplied {
-        Some(Witness::Integer(p)) => Some(p),
+        Some(Witness::Integer(p)) => Some(p.as_ref()),
         Some(_) => return Err(IntervalError::InvalidCertificate),
         None => None,
     };
@@ -144,7 +144,7 @@ fn integer_point(
         cdf,
         survival,
         density,
-        witness: Witness::Integer(decay),
+        witness: Witness::Integer(Box::new(decay)),
     })
 }
 

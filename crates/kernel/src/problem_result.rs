@@ -5,6 +5,7 @@
 //! from construction must be carried by `DomainExpression` or `RationalFunction`.
 
 pub mod methods;
+pub mod operation_registry;
 mod native;
 mod wire;
 pub use wire::{

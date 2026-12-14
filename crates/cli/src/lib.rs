@@ -30,6 +30,7 @@ use mathematishia_kernel::{
 pub const HELP: &str = "Mathematishia (early exact-math CLI)
 Usage:
   mathematishia --version
+  mathematishia operation --json  (bounded JSON request from stdin)
   mathematishia expr <EXPRESSION>
   mathematishia domain <EXPRESSION_OR_EQUATION>
   mathematishia subdomain <EXPRESSION> <SYMBOL> <REPLACEMENT>
@@ -422,8 +423,14 @@ fn show_equation(equation: &Equation) -> String {
 /// Executes one CLI command without performing I/O.
 ///
 /// This function is deterministic for fixed inputs and is suitable for tests.
+/// One additive typed JSON request, using the shared native frontend.
+pub fn operation_json(input: &[u8]) -> String {
+    mathema_frontend::operation::parse_and_dispatch_bytes(input, &EvaluationContext::default())
+}
+
 pub fn run(args: &[&str]) -> Result<String, CliError> {
     match args {
+        ["operation", "--json"] => Err(invalid("operation --json reads stdin through the CLI binary")),
         [] | ["--help" | "-h" | "help"] => Ok(HELP.to_owned()),
         ["--version" | "-V"] => Ok(format!("mathematishia {}", env!("CARGO_PKG_VERSION"))),
         [commands @ .., "--json"] => checked_results::json(commands),

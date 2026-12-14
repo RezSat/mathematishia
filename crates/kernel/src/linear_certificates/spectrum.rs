@@ -3,6 +3,7 @@
 use super::*;
 use crate::RationalPolynomial as Poly;
 
+pub mod generalized;
 pub mod krylov;
 pub mod pca;
 
